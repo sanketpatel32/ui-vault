@@ -50,6 +50,30 @@ describe("browseResults search relevance", () => {
     expect(result.every((e) => e.source === "reactbits")).toBe(true);
   });
 
+  test("finds prefix matches outside the global top results", () => {
+    const result = browseResults(filters({ q: "b", src: "launchui" }));
+    expect(result.map((e) => e.id)).toContain("launchui-badge");
+  });
+
+  test("limits fuzzy matches after combining filters without losing relevance", () => {
+    const q = "button";
+    const ranked = searchEntries(q, entries.length);
+    const selected = { src: "magicui", cat: "buttons", lic: "mit", tag: "button" };
+    const expected = ranked.filter(
+      (e) =>
+        e.source === selected.src &&
+        e.category === selected.cat &&
+        e.license === selected.lic &&
+        e.tags.includes(selected.tag),
+    );
+    const result = browseResults(filters({ q, ...selected }));
+    expect(result.map((e) => e.id)).toContain("magicui-interactive-hover-button");
+    expect(result).toEqual(expected.slice(0, SEARCH_RESULT_LIMIT));
+    expect(browseResults(filters({ q, ...selected, sort: "name" }))).toEqual(
+      [...result].sort((a, b) => a.name.localeCompare(b.name)),
+    );
+  });
+
   test("no query preserves curated registry order", () => {
     const result = browseResults(filters());
     expect(result.map((e) => e.id)).toEqual(entries.map((e) => e.id));
