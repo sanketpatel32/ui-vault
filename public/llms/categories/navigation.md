@@ -93,3 +93,4 @@
 - **Tabs** https://base-ui.com/react/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]
 - **Tabs** https://www.radix-ui.com/primitives/docs/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]
 - **Tabs** https://headlessui.com/react/tabs — Compare signups across time periods with a compact bar chart. [MIT, live-previewable, category: navigation]
+- **Resizable Sidebar** https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#panel — Collapse a project sidebar to a compact icon rail. Open a section and restore the sidebar to its previous width. [MIT, live-previewable, category: navigation]

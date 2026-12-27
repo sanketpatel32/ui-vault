@@ -949,6 +949,9 @@ const data: unknown = {
     {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","range","booking","hotel"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","multiple","schedule","training"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","input","validation","form"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"panels","category":"sections-misc","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","split","palette","orientation"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"panels","category":"navigation","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","sidebar","collapse","rail"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"panels","category":"forms","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","editor","textarea","preview","vertical"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4205,6 +4208,9 @@ const data: unknown = {
     [941,"daypicker-date-range-picker","Date Range Picker","Select check-in and check-out dates for a stay, see the night count and start another range in one click."],
     [942,"daypicker-multiple-dates","Multiple Dates","Plan up to five individual sessions. Review selected dates in order, jump to the earliest one or clear the list."],
     [943,"daypicker-date-picker","Date Picker","Type a date or choose it on a calendar. Keep the month in sync and catch invalid dates, including leap days."],
+    [944,"panels-resizable","Resizable","Choose a color palette and resize its details pane. Switch between split and stacked layouts or set the ratio with one click."],
+    [945,"panels-resizable-sidebar","Resizable Sidebar","Collapse a project sidebar to a compact icon rail. Open a section and restore the sidebar to its previous width."],
+    [946,"panels-resizable-editor","Resizable Editor","Type a note, see a live formatted preview and resize the editor vertically. Choose writing or reading space with the preset buttons."],
   ],
 };
 

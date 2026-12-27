@@ -607,6 +607,22 @@ export const sources: Source[] = [
     color: "#fb923c",
   },
   {
+    id: "panels",
+    name: "React Resizable Panels",
+    url: "https://github.com/bvaughn/react-resizable-panels/tree/4.12.3",
+    tagline: "Split layouts with keyboard controls and collapsible panes.",
+    description:
+      "Resize a palette browser, collapse a project sidebar and adjust the space between an editor and a live preview.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "headless"],
+    install: "npm install react-resizable-panels@4",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples with react-resizable-panels 4.12.3 (MIT) and Tailwind CSS 4. Focus a separator and use the arrow keys. Sizes are pixels for numbers or percentages for strings ending in %.",
+    color: "#818cf8",
+  },
+  {
     id: "daypicker",
     name: "React DayPicker",
     url: "https://daypicker.dev/",

@@ -1304,3 +1304,13 @@ Original UI Vault demos built with @daypicker/react 10.0.1 (MIT) and its stylesh
 | `daypicker-date-range-picker` | https://daypicker.dev/selections/range-mode    | MIT     | 2026-12-28 |
 | `daypicker-multiple-dates`    | https://daypicker.dev/selections/multiple-mode | MIT     | 2026-12-28 |
 | `daypicker-date-picker`       | https://daypicker.dev/guides/input-fields      | MIT     | 2026-12-28 |
+
+## React Resizable Panels
+
+Original UI Vault examples built with react-resizable-panels 4.12.3 (MIT).
+
+| Preview                    | Documentation                                                           | License | Added      |
+| -------------------------- | ----------------------------------------------------------------------- | ------- | ---------- |
+| `panels-resizable`         | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#group     | MIT     | 2026-12-28 |
+| `panels-resizable-sidebar` | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#panel     | MIT     | 2026-12-28 |
+| `panels-resizable-editor`  | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#separator | MIT     | 2026-12-28 |

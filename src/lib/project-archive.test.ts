@@ -44,6 +44,15 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("panel examples include keyboard separators and a pinned React dependency", async () => {
+  const ids = entries.filter((item) => item.source === "panels").map((item) => item.id);
+  expect(ids).toHaveLength(3);
+  const files = await projectFiles(ids, "light");
+  expect(JSON.parse(files["package.json"]).dependencies["react-resizable-panels"]).toBe("4.12.3");
+  for (const id of ids)
+    expect(files["src/examples/" + id + ".tsx"]).toMatch(/<Separator\s+aria-label=/);
+});
+
 test("calendar projects include the DayPicker styles and one shared library", async () => {
   const ids = entries.filter((item) => item.source === "daypicker").map((item) => item.id);
   expect(ids).toHaveLength(4);

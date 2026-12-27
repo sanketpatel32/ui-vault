@@ -652,6 +652,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Combine repeated labels across both chart series, count text categories, sort and limit points. Keep the full donut denominator, share grouping settings in templates and export the transformed points only.
 
+## React Resizable Panels (0.98.0)
+
+- [x] Add an adjustable palette browser, collapsible project sidebar and live note editor with keyboard separators and direct controls. Export any example as standalone TSX or as a runnable project.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
