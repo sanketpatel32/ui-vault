@@ -1,142 +1,22 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ChevronLeft, ChevronRight, EyeOff, RotateCcw } from "lucide-react";
-import { sources, type EntrySummary } from "@/data";
-import { liveMatches, type Match } from "@/lib/alternatives";
+import { ArrowLeft, ChevronLeft, ChevronRight, EyeOff } from "lucide-react";
+import { sources } from "@/data";
+import { liveMatches } from "@/lib/alternatives";
+import { BlindTest } from "@/components/blind-test";
+import { blindTests, useStore } from "@/lib/store";
+import { libraryPair } from "@/lib/blind-test";
 import { sourceById } from "@/lib/registry";
-import { useTheme } from "@/lib/theme";
 import { Comparison } from "@/components/compare-saved";
 import { CopyButton } from "@/components/copy-button";
-import { DemoFrame } from "@/components/demo-frame";
-import { ExportButton } from "@/components/export-button";
-import { Modal } from "@/components/modal";
 import { SourceBadge } from "@/components/source-badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
-import { EditCollection } from "./collections";
 
 const matches = liveMatches();
 const choices = sources
   .filter((s) => matches.has(s.id))
   .sort((a, b) => a.name.localeCompare(b.name));
-
-function BlindTest({ pairs, onClose }: { pairs: Match[]; onClose: () => void }) {
-  const theme = useTheme();
-  const [rounds] = useState(() => pairs.map(([a, b]) => (Math.random() < 0.5 ? [a, b] : [b, a])));
-  const [votes, setVotes] = useState<(EntrySummary | null)[]>([]);
-  const [reveal, setReveal] = useState(false);
-  const picked = votes.filter((item): item is EntrySummary => !!item);
-  const current = rounds[votes.length];
-  const done = reveal || !current;
-  function back() {
-    setReveal(false);
-    setVotes(votes.slice(0, -1));
-  }
-  return (
-    <Modal
-      title={done ? "Your picks" : "Blind test"}
-      onClose={onClose}
-      className={done ? "w-[min(92vw,34rem)]" : "w-[min(96vw,70rem)] max-sm:p-3"}
-    >
-      {done ? (
-        <div className="space-y-4">
-          <p role="status" className="text-muted-fg">
-            {picked.length} chosen · {votes.length - picked.length} skipped ·{" "}
-            {rounds.length - votes.length} remaining
-          </p>
-          {picked.length ? (
-            <>
-              <ol className="max-h-[45dvh] divide-y divide-border overflow-y-auto overscroll-contain">
-                {picked.map((item) => (
-                  <li key={item.id} className="flex flex-wrap justify-between gap-2 py-2.5">
-                    <strong className="font-medium">{item.name}</strong>
-                    <SourceBadge source={item.source} className="text-sm" />
-                  </li>
-                ))}
-              </ol>
-              <div className="flex flex-wrap gap-2">
-                <EditCollection
-                  initialIds={picked.map((item) => item.id)}
-                  initialName="Component picks"
-                />
-                <ExportButton items={picked} />
-                <CopyButton entries={picked} label="Copy install commands" showLabel />
-              </div>
-              <p className="text-xs text-muted-fg">
-                Save or export your picks before closing this test.
-              </p>
-            </>
-          ) : (
-            <p>You skipped every round. Go back to pick an example.</p>
-          )}
-          <button
-            type="button"
-            className="vault-control"
-            onClick={current ? () => setReveal(false) : back}
-          >
-            <ArrowLeft size={15} />
-            {current ? "Continue test" : "Revisit last round"}
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-1">
-            <h3 className="text-lg font-semibold tracking-tight" aria-live="polite">
-              {pairs[votes.length][0].name}
-            </h3>
-            <span className="text-xs text-muted-fg tabular-nums">
-              Round {votes.length + 1} of {rounds.length}
-            </span>
-          </div>
-          <p className="mb-4 text-sm text-muted-fg">
-            Try both versions and pick your favorite. The sides shuffle each round.
-          </p>
-          <div className="grid gap-3 md:grid-cols-2">
-            {current.map((item, i) => (
-              <section className="grid min-w-0 gap-2" key={i}>
-                <DemoFrame
-                  name={"Option " + (i ? "B" : "A")}
-                  key={item.id}
-                  previewKey={item.previewKey!}
-                  theme={theme}
-                  className="h-[clamp(10rem,24dvh,18rem)] w-full rounded-xl border border-border md:h-[clamp(16rem,47dvh,28rem)]"
-                />
-                <Button
-                  type="button"
-                  size="md"
-                  variant="outline"
-                  onClick={() => setVotes([...votes, item])}
-                >
-                  Pick {i ? "B" : "A"}
-                </Button>
-              </section>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" className="vault-control" onClick={back} disabled={!votes.length}>
-              <RotateCcw size={14} /> Undo
-            </button>
-            <button
-              type="button"
-              className="vault-control"
-              onClick={() => setVotes([...votes, null])}
-            >
-              Skip
-            </button>
-            <Button
-              className="ml-auto"
-              type="button"
-              disabled={!votes.length}
-              onClick={() => setReveal(true)}
-            >
-              Reveal picks
-            </Button>
-          </div>
-        </>
-      )}
-    </Modal>
-  );
-}
 
 export default function LibraryCompare() {
   const [params, setParams] = useSearchParams();
@@ -155,6 +35,14 @@ export default function LibraryCompare() {
     pairs.findIndex(([item]) => item.id === params.get("item")),
   );
   const pair = pairs[index];
+  const tests = useStore(blindTests);
+  const session = tests.find((t) => t.key === libraryPair(pair));
+  const answered =
+    session?.rounds.filter(
+      (r) =>
+        r.pick !== undefined &&
+        pairs.some(([a, b]) => (a.id === r.a && b.id === r.b) || (a.id === r.b && b.id === r.a)),
+    ).length ?? 0;
   function change(a: string, b: string, item: string) {
     setParams({ left: a, right: b, item }, { replace: true, state: { keepScroll: true } });
   }
@@ -180,10 +68,42 @@ export default function LibraryCompare() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {tests.some((t) => t !== session) && (
+            <Select
+              className="min-w-0 max-w-full"
+              aria-label="Open a saved blind test"
+              value=""
+              onChange={(e) => {
+                const [first, second] = e.target.value.split(":");
+                if (matches.get(first)?.has(second)) {
+                  change(first, second, "");
+                  setBlind(true);
+                }
+              }}
+            >
+              <option value="" disabled>
+                Saved tests
+              </option>
+              {tests
+                .filter((t) => t !== session)
+                .map((t) => {
+                  const [a, b] = t.key.split(":");
+                  return (
+                    <option key={t.key} value={t.key}>
+                      {sourceById.get(a)?.name} / {sourceById.get(b)?.name}
+                    </option>
+                  );
+                })}
+            </Select>
+          )}
           <CopyButton text={url.href} label="Copy link" showLabel key={url.href} />
           <Button onClick={() => setBlind(true)} aria-haspopup="dialog">
             <EyeOff />
-            Blind test
+            {answered === pairs.length
+              ? "View picks"
+              : answered
+                ? "Resume test (" + answered + "/" + pairs.length + ")"
+                : "Blind test"}
           </Button>
         </div>
       </div>
@@ -263,6 +183,7 @@ export default function LibraryCompare() {
       </div>
       {blind && (
         <BlindTest
+          key={libraryPair(pair)}
           pairs={[...pairs.slice(index), ...pairs.slice(0, index)]}
           onClose={() => setBlind(false)}
         />

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { managers, type PackageManager } from "./install";
 import { viewportQuery, viewportSettings } from "./viewport";
+import { parseBlindTests, type BlindSession } from "./blind-test";
 import { entryById } from "@/lib/registry";
 
 // One immutable snapshot per key. Preserve in-memory changes if storage is unavailable.
@@ -113,6 +114,14 @@ export function parseProjectDraft(values: unknown[]) {
       ),
     ),
   ];
+}
+
+export const blindTests = localList("ui-vault:blind-tests", parseBlindTests);
+export function saveBlindTest({ key, rounds }: BlindSession) {
+  const rest = blindTests.getSnapshot().filter((test) => test.key !== key);
+  blindTests.replace(
+    rounds.some((row) => row.pick !== undefined) ? [{ key, rounds }, ...rest] : rest,
+  );
 }
 
 export const projectDraft = localList("ui-vault:project-draft", parseProjectDraft);
