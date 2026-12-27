@@ -29,7 +29,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Playground** opens any live demo at a chosen width and height. Switch device presets, rotate, try a different theme and copy a link to that setup. Accent swatches affect demos using shared accent tokens.
 - **Quick view** opens from a card thumbnail or the eye in list view. Use the left and right arrows to move through results or Escape to return to the grid. Component names still open full details.
 - **Try a component** at phone width or full width, change its theme, replay animations
-  and inspect or copy the local demo files. These examples may use project-specific imports.
+  and inspect, copy or download individual demo files. Find in file matches lines case-insensitively. Enter and Shift+Enter jump between matches. These examples may use project-specific imports.
   Each entry also links to the original documentation and includes a copyable install command.
 - **Generative Loaders** previews 39 effects. Try your own text, adjust playback speed and copy a working React component with the required CSS import. Eight older entries explain which variants are unavailable in version 0.1.1.
 - **Spinner previews** let you adjust size, duration and color on all 36 loading.dev indicators and copy a React component with those settings.

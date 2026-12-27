@@ -348,6 +348,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Preview all 39 variants in the published package, keep existing links and flag the eight unsupported variants.
 
+## Demo source viewer (0.22.0)
+
+- [x] Highlight JSX, TypeScript and CSS on demand. Search matching lines, toggle wrapping and download individual files.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
