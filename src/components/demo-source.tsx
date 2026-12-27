@@ -207,8 +207,14 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
   const paths = Object.keys(files)
     .filter((path) => path.startsWith(folder))
     .sort();
-  const [selected, setSelected] = useState(folder + "preview.tsx");
-  if (!paths.includes(selected))
+  if (previewKey.startsWith("itshover-")) {
+    const icons = "../showcase/itshover/_icons/";
+    paths.push(icons + previewKey.slice("itshover-".length) + ".tsx", icons + "types.ts");
+  }
+  const [selected, setSelected] = useState(
+    previewKey.startsWith("itshover-") ? paths[1] : folder + "preview.tsx",
+  );
+  if (!paths.includes(selected) || !Object.hasOwn(files, selected))
     return <p className="p-6 text-sm">No demo file available. Open the component at its source.</p>;
   return (
     <div>
@@ -221,7 +227,7 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
         >
           {paths.map((path) => (
             <option key={path} value={path}>
-              {path.slice(folder.length)}
+              {path.split("/").at(-1)}
             </option>
           ))}
         </Select>

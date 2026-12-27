@@ -1,0 +1,2 @@
+<!-- Static rendering of x from Its Hover · https://github.com/itshover/itshover · Apache-2.0 · https://www.apache.org/licenses/LICENSE-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cursor-pointer "><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M18 6l-12 12" class="x-line-1" style="transform-origin:50% 50%"></path><path d="M6 6l12 12" class="x-line-2" style="transform-origin:50% 50%"></path></svg>

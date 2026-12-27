@@ -68,7 +68,23 @@ export function EntryCard({
           aria-label={onSelect ? "Select " + label : quick}
           onClick={onSelect ?? onView}
         >
-          {entry.source === "loadingdev" && entry.previewKey ? (
+          {entry.source === "itshover" && entry.previewKey ? (
+            <span className="grid aspect-[840/456] w-full place-items-center">
+              <img
+                alt=""
+                className="size-14 dark:invert"
+                width="56"
+                height="56"
+                loading="lazy"
+                src={
+                  import.meta.env.BASE_URL +
+                  "itshover/" +
+                  entry.id.slice("itshover-".length) +
+                  ".svg"
+                }
+              />
+            </span>
+          ) : entry.source === "loadingdev" && entry.previewKey ? (
             <Suspense fallback={<span className="block aspect-[840/456] w-full" />}>
               <SpinnerCover id={entry.id} />
             </Suspense>

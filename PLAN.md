@@ -372,6 +372,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Search destinations, recent components, pinned searches and local collections. Offer shortcuts to the full results and playground.
 
+## Icon previews (0.28.0)
+
+- [x] Preview 89 interface icons and export customized static SVGs with attribution.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

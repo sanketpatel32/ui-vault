@@ -113,7 +113,7 @@
   .entry-preview:not(:hover, :focus-visible) .spinner-cover * {
     animation-play-state: paused !important;
   }
-  .entry-preview:has(img) {
+  .entry-preview:has(.entry-cover) {
     background: #101114;
   }
   .entry-preview:focus-visible {

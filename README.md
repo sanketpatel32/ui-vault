@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3158 entries · 25 categories · 33 sources · 687 live previews**
+**3158 entries · 25 categories · 33 sources · 776 live previews**
 
 </div>
 
@@ -35,6 +35,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
   and inspect, copy or download individual demo files. Find in file matches lines case-insensitively. Enter and Shift+Enter jump between matches. These examples may use project-specific imports.
   Each entry also links to the original documentation and includes a copyable install command.
 - **Generative Loaders** previews 39 effects. Try your own text, adjust playback speed and copy a working React component with the required CSS import. Eight older entries explain which variants are unavailable in version 0.1.1.
+- **Its Hover** has 89 animated interface icons with adjustable size and color. Use Play on a touch screen, or copy or download a static SVG with attribution. Demo code includes the upstream component and its types.
 - **Spinner previews** let you adjust size, duration and color on all 36 loading.dev indicators and copy a React component with those settings.
 - **Package manager** in the sidebar or an install snippet sets the command format for this browser. Choose Original, npm, pnpm, Yarn 2+ or Bun. This also applies to batch copies and Markdown.
 - **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
