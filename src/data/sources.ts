@@ -607,6 +607,22 @@ export const sources: Source[] = [
     color: "#fb923c",
   },
   {
+    id: "daypicker",
+    name: "React DayPicker",
+    url: "https://daypicker.dev/",
+    tagline: "Calendars for appointments, booking ranges and multiple dates.",
+    description:
+      "Choose a weekday appointment, plan a stay, schedule several sessions or keep a date input synchronized with a calendar.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "css"],
+    install: "npm install @daypicker/react@10",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples built with @daypicker/react 10.0.1 (MIT). Import @daypicker/react/style.css once. The examples use Tailwind CSS 4 and local calendar dates.",
+    color: "#2dd4bf",
+  },
+  {
     id: "embla",
     name: "Embla Carousel",
     url: "https://www.embla-carousel.com/docs/v8/get-started/react",

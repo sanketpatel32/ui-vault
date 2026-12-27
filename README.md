@@ -6,15 +6,15 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3250 entries · 25 categories · 39 sources · 1050 live previews**
+**3254 entries · 25 categories · 40 sources · 1054 live previews**
 
 </div>
 
-UI Vault groups free React components from 39 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 40 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 
-- **One registry** — every component from the 39 vendorable sources, categorized into a
+- **One registry** — every component from the 40 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
@@ -76,7 +76,7 @@ UI Vault groups free React components from 39 libraries by purpose. It keeps fav
 
 [TanStack Table](https://tanstack.com/table) adds five interactive tables with filtering, sorting, selection, column visibility and expandable details.
 
-[Embla Carousel](https://www.embla-carousel.com/docs/v8/get-started/react) adds four keyboard-accessible examples for looping slides, thumbnail galleries, feature walkthroughs and testimonials. These six libraries, Skullet, loading.dev, the seven Amicro entrances and the working Generative Loaders examples are available in Project builder.
+[Embla Carousel](https://www.embla-carousel.com/docs/v8/get-started/react) adds four keyboard-accessible examples for looping slides, thumbnail galleries, feature walkthroughs and testimonials. [React DayPicker](https://daypicker.dev/) adds four examples for appointments, hotel stays, multi-date scheduling and typed dates. These seven libraries, Skullet, loading.dev, the seven Amicro entrances and the working Generative Loaders examples are available in Project builder.
 
 All vendorable (free code + install command): [React Bits](https://reactbits.dev) ·
 [Motion Primitives](https://motion-primitives.com) ·

@@ -620,6 +620,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] If no single library covers the list, calculate the fewest that do. Start with a preferred source, see unavailable controls, preview the combination and download a runnable project in the original order.
 
+## React DayPicker (0.90.0)
+
+- [x] Add a weekday appointment calendar, weekend booking range, multiple session dates and a validated date field. Each one has a live preview, standalone TypeScript source and a runnable project ZIP.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

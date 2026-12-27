@@ -1293,3 +1293,14 @@ An original interactive file list using skullet/react 0.0.3 with empty and error
 | Preview            | Documentation              | License | Added      |
 | ------------------ | -------------------------- | ------- | ---------- |
 | `skullet-skeleton` | https://skullet.lochie.me/ | MIT     | 2026-12-28 |
+
+## React DayPicker
+
+Original UI Vault demos built with @daypicker/react 10.0.1 (MIT) and its stylesheet.
+
+| Preview                       | Documentation                                  | License | Added      |
+| ----------------------------- | ---------------------------------------------- | ------- | ---------- |
+| `daypicker-calendar`          | https://daypicker.dev/selections/single-mode   | MIT     | 2026-12-28 |
+| `daypicker-date-range-picker` | https://daypicker.dev/selections/range-mode    | MIT     | 2026-12-28 |
+| `daypicker-multiple-dates`    | https://daypicker.dev/selections/multiple-mode | MIT     | 2026-12-28 |
+| `daypicker-date-picker`       | https://daypicker.dev/guides/input-fields      | MIT     | 2026-12-28 |

@@ -44,6 +44,15 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("calendar projects include the DayPicker styles and one shared library", async () => {
+  const ids = entries.filter((item) => item.source === "daypicker").map((item) => item.id);
+  expect(ids).toHaveLength(4);
+  const files = await projectFiles(ids, "dark");
+  expect(JSON.parse(files["package.json"]).dependencies["@daypicker/react"]).toBe("10.0.1");
+  for (const id of ids)
+    expect(files["src/examples/" + id + ".tsx"]).toContain("@daypicker/react/style.css");
+});
+
 test("a comparison ZIP contains both examples, the requested theme and only required libraries", async () => {
   const blob = await projectArchive(["radix-switch", "baseui-switch", "radix-switch"], "dark");
   const archive = unzipSync(new Uint8Array(await blob.arrayBuffer()));

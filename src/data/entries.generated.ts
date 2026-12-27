@@ -947,6 +947,10 @@ const data: unknown = {
     {"category":"cards","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","gallery","image","portfolio","thumbnail"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"category":"features","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","steps","product","onboarding","vertical"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"category":"testimonials","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","review","social-proof","quote"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","appointment","weekday","disabled"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","range","booking","hotel"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","multiple","schedule","training"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"daypicker","sourceCategory":"Selections","category":"forms","tags":["date","calendar","daypicker","project-zip","input","validation","form"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4199,6 +4203,10 @@ const data: unknown = {
     [939,"embla-thumbnail-gallery","Thumbnail Gallery","Browse a portfolio with synchronized thumbnails and captions. Jump to any image or swipe the main viewer."],
     [940,"embla-feature-carousel","Feature Carousel","Explore a release checklist with a vertical slide viewer and a step selector. Each step explains a different part of the workflow."],
     [941,"embla-testimonial-carousel","Testimonial Carousel","Read one customer quote at a time with author shortcuts. The carousel stays put until you navigate."],
+    [942,"daypicker-calendar","Calendar","Pick an upcoming weekday for an appointment. Skip past dates and weekends or jump to the next business day."],
+    [943,"daypicker-date-range-picker","Date Range Picker","Select check-in and check-out dates for a stay, see the night count and start another range in one click."],
+    [944,"daypicker-multiple-dates","Multiple Dates","Plan up to five individual sessions. Review selected dates in order, jump to the earliest one or clear the list."],
+    [945,"daypicker-date-picker","Date Picker","Type a date or choose it on a calendar. Keep the month in sync and catch invalid dates, including leap days."],
   ],
 };
 
