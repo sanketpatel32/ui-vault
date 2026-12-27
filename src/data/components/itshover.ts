@@ -4,6 +4,7 @@ import type { UIEntry } from "../types";
 export const itshover: UIEntry[] = [
   {
     id: "itshover-accessibility",
+    previewKey: "itshover-accessibility",
     name: "Accessibility Icon",
     description:
       'Hover-animated "accessibility" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -18,6 +19,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-airplane",
+    previewKey: "itshover-airplane",
     name: "Airplane Icon",
     description:
       'Hover-animated "airplane" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -32,6 +34,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-alarm-clock-plus",
+    previewKey: "itshover-alarm-clock-plus",
     name: "Alarm Clock Plus Icon",
     description:
       'Hover-animated "alarm clock plus" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -46,6 +49,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-align-center",
+    previewKey: "itshover-align-center",
     name: "Align Center Icon",
     description:
       'Hover-animated "align center" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -60,6 +64,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-align-vertical-space-around",
+    previewKey: "itshover-align-vertical-space-around",
     name: "Align Vertical Space Around Icon",
     description:
       'Hover-animated "align vertical space around" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -74,6 +79,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-ambulance",
+    previewKey: "itshover-ambulance",
     name: "Ambulance Icon",
     description:
       'Hover-animated "ambulance" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -88,6 +94,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-ampersand",
+    previewKey: "itshover-ampersand",
     name: "Ampersand Icon",
     description:
       'Hover-animated "ampersand" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -102,6 +109,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-angry",
+    previewKey: "itshover-angry",
     name: "Angry Icon",
     description:
       'Hover-animated "angry" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -116,6 +124,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-annoyed",
+    previewKey: "itshover-annoyed",
     name: "Annoyed Icon",
     description:
       'Hover-animated "annoyed" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -130,6 +139,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-apple-brand-logo",
+    previewKey: "itshover-apple-brand-logo",
     name: "Apple Brand Logo Icon",
     description:
       'Hover-animated "apple brand logo" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -174,6 +184,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-big-down-dash",
+    previewKey: "itshover-arrow-big-down-dash",
     name: "Arrow Big Down Dash Icon",
     description:
       'Hover-animated "arrow big down dash" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -203,6 +214,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-big-left-dash",
+    previewKey: "itshover-arrow-big-left-dash",
     name: "Arrow Big Left Dash Icon",
     description:
       'Hover-animated "arrow big left dash" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -232,6 +244,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-big-right-dash",
+    previewKey: "itshover-arrow-big-right-dash",
     name: "Arrow Big Right Dash Icon",
     description:
       'Hover-animated "arrow big right dash" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -261,6 +274,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-big-up-dash",
+    previewKey: "itshover-arrow-big-up-dash",
     name: "Arrow Big Up Dash Icon",
     description:
       'Hover-animated "arrow big up dash" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -290,6 +304,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-down-0-1",
+    previewKey: "itshover-arrow-down-0-1",
     name: "Arrow Down 0 1 Icon",
     description:
       'Hover-animated "arrow down 0 1" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -304,6 +319,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-down-1-0",
+    previewKey: "itshover-arrow-down-1-0",
     name: "Arrow Down 1 0 Icon",
     description:
       'Hover-animated "arrow down 1 0" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -318,6 +334,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-down-a-z",
+    previewKey: "itshover-arrow-down-a-z",
     name: "Arrow Down A Z Icon",
     description:
       'Hover-animated "arrow down a z" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -332,6 +349,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-down-dashed",
+    previewKey: "itshover-arrow-narrow-down-dashed",
     name: "Arrow Narrow Down Dashed Icon",
     description:
       'Hover-animated "arrow narrow down dashed" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -346,6 +364,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-down",
+    previewKey: "itshover-arrow-narrow-down",
     name: "Arrow Narrow Down Icon",
     description:
       'Hover-animated "arrow narrow down" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -360,6 +379,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-left-dashed",
+    previewKey: "itshover-arrow-narrow-left-dashed",
     name: "Arrow Narrow Left Dashed Icon",
     description:
       'Hover-animated "arrow narrow left dashed" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -374,6 +394,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-left",
+    previewKey: "itshover-arrow-narrow-left",
     name: "Arrow Narrow Left Icon",
     description:
       'Hover-animated "arrow narrow left" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -388,6 +409,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-right-dashed",
+    previewKey: "itshover-arrow-narrow-right-dashed",
     name: "Arrow Narrow Right Dashed Icon",
     description:
       'Hover-animated "arrow narrow right dashed" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -417,6 +439,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-up-dashed",
+    previewKey: "itshover-arrow-narrow-up-dashed",
     name: "Arrow Narrow Up Dashed Icon",
     description:
       'Hover-animated "arrow narrow up dashed" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -431,6 +454,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-arrow-narrow-up",
+    previewKey: "itshover-arrow-narrow-up",
     name: "Arrow Narrow Up Icon",
     description:
       'Hover-animated "arrow narrow up" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -460,6 +484,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-banana",
+    previewKey: "itshover-banana",
     name: "Banana Icon",
     description:
       'Hover-animated "banana" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -489,6 +514,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-battery",
+    previewKey: "itshover-battery",
     name: "Battery Icon",
     description:
       'Hover-animated "battery" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -503,6 +529,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-battery-pause",
+    previewKey: "itshover-battery-pause",
     name: "Battery Pause Icon",
     description:
       'Hover-animated "battery pause" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -577,6 +604,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brain-circuit",
+    previewKey: "itshover-brain-circuit",
     name: "Brain Circuit Icon",
     description:
       'Hover-animated "brain circuit" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -591,6 +619,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-aistudio",
+    previewKey: "itshover-brand-aistudio",
     name: "Brand Aistudio Icon",
     description:
       'Hover-animated "brand aistudio" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -605,6 +634,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-anthropic",
+    previewKey: "itshover-brand-anthropic",
     name: "Brand Anthropic Icon",
     description:
       'Hover-animated "brand anthropic" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -619,6 +649,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-aws",
+    previewKey: "itshover-brand-aws",
     name: "Brand Aws Icon",
     description:
       'Hover-animated "brand aws" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -633,6 +664,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-bags-fm",
+    previewKey: "itshover-brand-bags-fm",
     name: "Brand Bags Fm Icon",
     description:
       'Hover-animated "brand bags fm" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -647,6 +679,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-chrome",
+    previewKey: "itshover-brand-chrome",
     name: "Brand Chrome Icon",
     description:
       'Hover-animated "brand chrome" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -661,6 +694,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-cursor",
+    previewKey: "itshover-brand-cursor",
     name: "Brand Cursor Icon",
     description:
       'Hover-animated "brand cursor" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -675,6 +709,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-gemini",
+    previewKey: "itshover-brand-gemini",
     name: "Brand Gemini Icon",
     description:
       'Hover-animated "brand gemini" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -689,6 +724,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-google",
+    previewKey: "itshover-brand-google",
     name: "Brand Google Icon",
     description:
       'Hover-animated "brand google" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -703,6 +739,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-grok",
+    previewKey: "itshover-brand-grok",
     name: "Brand Grok Icon",
     description:
       'Hover-animated "brand grok" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -717,6 +754,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-lmstudio",
+    previewKey: "itshover-brand-lmstudio",
     name: "Brand Lmstudio Icon",
     description:
       'Hover-animated "brand lmstudio" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -731,6 +769,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-midjourney",
+    previewKey: "itshover-brand-midjourney",
     name: "Brand Midjourney Icon",
     description:
       'Hover-animated "brand midjourney" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -745,6 +784,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-nextjs",
+    previewKey: "itshover-brand-nextjs",
     name: "Brand Nextjs Icon",
     description:
       'Hover-animated "brand nextjs" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -759,6 +799,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-notion",
+    previewKey: "itshover-brand-notion",
     name: "Brand Notion Icon",
     description:
       'Hover-animated "brand notion" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -773,6 +814,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-ollama",
+    previewKey: "itshover-brand-ollama",
     name: "Brand Ollama Icon",
     description:
       'Hover-animated "brand ollama" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -787,6 +829,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-openai",
+    previewKey: "itshover-brand-openai",
     name: "Brand Openai Icon",
     description:
       'Hover-animated "brand openai" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -801,6 +844,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-paypal",
+    previewKey: "itshover-brand-paypal",
     name: "Brand Paypal Icon",
     description:
       'Hover-animated "brand paypal" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -815,6 +859,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-qwen",
+    previewKey: "itshover-brand-qwen",
     name: "Brand Qwen Icon",
     description:
       'Hover-animated "brand qwen" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -829,6 +874,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-railway",
+    previewKey: "itshover-brand-railway",
     name: "Brand Railway Icon",
     description:
       'Hover-animated "brand railway" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -843,6 +889,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-react",
+    previewKey: "itshover-brand-react",
     name: "Brand React Icon",
     description:
       'Hover-animated "brand react" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -857,6 +904,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-react-native",
+    previewKey: "itshover-brand-react-native",
     name: "Brand React Native Icon",
     description:
       'Hover-animated "brand react native" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -871,6 +919,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-stripe",
+    previewKey: "itshover-brand-stripe",
     name: "Brand Stripe Icon",
     description:
       'Hover-animated "brand stripe" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -885,6 +934,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-telegram",
+    previewKey: "itshover-brand-telegram",
     name: "Brand Telegram Icon",
     description:
       'Hover-animated "brand telegram" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -899,6 +949,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-threads",
+    previewKey: "itshover-brand-threads",
     name: "Brand Threads Icon",
     description:
       'Hover-animated "brand threads" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -913,6 +964,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-twitch",
+    previewKey: "itshover-brand-twitch",
     name: "Brand Twitch Icon",
     description:
       'Hover-animated "brand twitch" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -927,6 +979,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-vercel",
+    previewKey: "itshover-brand-vercel",
     name: "Brand Vercel Icon",
     description:
       'Hover-animated "brand vercel" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -941,6 +994,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-windows",
+    previewKey: "itshover-brand-windows",
     name: "Brand Windows Icon",
     description:
       'Hover-animated "brand windows" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -955,6 +1009,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-wordpress",
+    previewKey: "itshover-brand-wordpress",
     name: "Brand Wordpress Icon",
     description:
       'Hover-animated "brand wordpress" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -969,6 +1024,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-xai",
+    previewKey: "itshover-brand-xai",
     name: "Brand Xai Icon",
     description:
       'Hover-animated "brand xai" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -983,6 +1039,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brand-zoom",
+    previewKey: "itshover-brand-zoom",
     name: "Brand Zoom Icon",
     description:
       'Hover-animated "brand zoom" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -997,6 +1054,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-brightness-down",
+    previewKey: "itshover-brightness-down",
     name: "Brightness Down Icon",
     description:
       'Hover-animated "brightness down" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1011,6 +1069,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-bug",
+    previewKey: "itshover-bug",
     name: "Bug Icon",
     description:
       'Hover-animated "bug" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1025,6 +1084,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-bulb-svg",
+    previewKey: "itshover-bulb-svg",
     name: "Bulb Svg Icon",
     description:
       'Hover-animated "bulb svg" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1069,6 +1129,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-candy-cane",
+    previewKey: "itshover-candy-cane",
     name: "Candy Cane Icon",
     description:
       'Hover-animated "candy cane" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1113,6 +1174,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-chart-covariate",
+    previewKey: "itshover-chart-covariate",
     name: "Chart Covariate Icon",
     description:
       'Hover-animated "chart covariate" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1127,6 +1189,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-chart-histogram",
+    previewKey: "itshover-chart-histogram",
     name: "Chart Histogram Icon",
     description:
       'Hover-animated "chart histogram" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1201,6 +1264,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-cloud-1",
+    previewKey: "itshover-cloud-1",
     name: "Cloud 1 Icon",
     description:
       'Hover-animated "cloud 1" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1215,6 +1279,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-cloud-2",
+    previewKey: "itshover-cloud-2",
     name: "Cloud 2 Icon",
     description:
       'Hover-animated "cloud 2" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1229,6 +1294,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-cloud-3",
+    previewKey: "itshover-cloud-3",
     name: "Cloud 3 Icon",
     description:
       'Hover-animated "cloud 3" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1258,6 +1324,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-code-xml",
+    previewKey: "itshover-code-xml",
     name: "Code Xml Icon",
     description:
       'Hover-animated "code xml" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1287,6 +1354,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-coin-bitcoin",
+    previewKey: "itshover-coin-bitcoin",
     name: "Coin Bitcoin Icon",
     description:
       'Hover-animated "coin bitcoin" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1331,6 +1399,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-copyright",
+    previewKey: "itshover-copyright",
     name: "Copyright Icon",
     description:
       'Hover-animated "copyright" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1345,6 +1414,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-cpu",
+    previewKey: "itshover-cpu",
     name: "CPU Icon",
     description:
       'Hover-animated "cpu" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1374,6 +1444,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-currency-bitcoin",
+    previewKey: "itshover-currency-bitcoin",
     name: "Currency Bitcoin Icon",
     description:
       'Hover-animated "currency bitcoin" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1388,6 +1459,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-currency-dollar",
+    previewKey: "itshover-currency-dollar",
     name: "Currency Dollar Icon",
     description:
       'Hover-animated "currency dollar" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1402,6 +1474,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-currency-ethereum",
+    previewKey: "itshover-currency-ethereum",
     name: "Currency Ethereum Icon",
     description:
       'Hover-animated "currency ethereum" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1416,6 +1489,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-currency-euro",
+    previewKey: "itshover-currency-euro",
     name: "Currency Euro Icon",
     description:
       'Hover-animated "currency euro" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1430,6 +1504,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-currency-rupee",
+    previewKey: "itshover-currency-rupee",
     name: "Currency Rupee Icon",
     description:
       'Hover-animated "currency rupee" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1444,6 +1519,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-device-airpods",
+    previewKey: "itshover-device-airpods",
     name: "Device Airpods Icon",
     description:
       'Hover-animated "device airpods" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1458,6 +1534,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-dialpad",
+    previewKey: "itshover-dialpad",
     name: "Dialpad Icon",
     description:
       'Hover-animated "dialpad" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1472,6 +1549,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-dino",
+    previewKey: "itshover-dino",
     name: "Dino Icon",
     description:
       'Hover-animated "dino" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1486,6 +1564,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-discord",
+    previewKey: "itshover-discord",
     name: "Discord Icon",
     description:
       'Hover-animated "discord" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1500,6 +1579,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-docker",
+    previewKey: "itshover-docker",
     name: "Docker Icon",
     description:
       'Hover-animated "docker" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1589,6 +1669,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-drum",
+    previewKey: "itshover-drum",
     name: "Drum Icon",
     description:
       'Hover-animated "drum" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1663,6 +1744,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-facebook",
+    previewKey: "itshover-facebook",
     name: "Facebook Icon",
     description:
       'Hover-animated "facebook" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1677,6 +1759,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-figma",
+    previewKey: "itshover-figma",
     name: "Figma Icon",
     description:
       'Hover-animated "figma" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1721,6 +1804,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-filled-checked",
+    previewKey: "itshover-filled-checked",
     name: "Filled Checked Icon",
     description:
       'Hover-animated "filled checked" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1765,6 +1849,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-focus",
+    previewKey: "itshover-focus",
     name: "Focus Icon",
     description:
       'Hover-animated "focus" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1779,6 +1864,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-gamepad",
+    previewKey: "itshover-gamepad",
     name: "Gamepad Icon",
     description:
       'Hover-animated "gamepad" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1793,6 +1879,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-gauge",
+    previewKey: "itshover-gauge",
     name: "Gauge Icon",
     description:
       'Hover-animated "gauge" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1822,6 +1909,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-ghost",
+    previewKey: "itshover-ghost",
     name: "Ghost Icon",
     description:
       'Hover-animated "ghost" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1836,6 +1924,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-github-copilot",
+    previewKey: "itshover-github-copilot",
     name: "Github Copilot Icon",
     description:
       'Hover-animated "github copilot" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1850,6 +1939,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-github",
+    previewKey: "itshover-github",
     name: "Github Icon",
     description:
       'Hover-animated "github" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1864,6 +1954,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-gitlab",
+    previewKey: "itshover-gitlab",
     name: "Gitlab Icon",
     description:
       'Hover-animated "gitlab" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1893,6 +1984,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-gmail",
+    previewKey: "itshover-gmail",
     name: "Gmail Icon",
     description:
       'Hover-animated "gmail" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1907,6 +1999,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-golang",
+    previewKey: "itshover-golang",
     name: "Golang Icon",
     description:
       'Hover-animated "golang" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1936,6 +2029,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-hashtag",
+    previewKey: "itshover-hashtag",
     name: "Hashtag Icon",
     description:
       'Hover-animated "hashtag" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1965,6 +2059,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-history-circle",
+    previewKey: "itshover-history-circle",
     name: "History Circle Icon",
     description:
       'Hover-animated "history circle" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -1994,6 +2089,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-hotel",
+    previewKey: "itshover-hotel",
     name: "Hotel Icon",
     description:
       'Hover-animated "hotel" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2023,6 +2119,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-instagram",
+    previewKey: "itshover-instagram",
     name: "Instagram Icon",
     description:
       'Hover-animated "instagram" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2037,6 +2134,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-javascript",
+    previewKey: "itshover-javascript",
     name: "Javascript Icon",
     description:
       'Hover-animated "javascript" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2051,6 +2149,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-keyframes",
+    previewKey: "itshover-keyframes",
     name: "Keyframes Icon",
     description:
       'Hover-animated "keyframes" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2080,6 +2179,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-layout-bottombar-collapse",
+    previewKey: "itshover-layout-bottombar-collapse",
     name: "Layout Bottombar Collapse Icon",
     description:
       'Hover-animated "layout bottombar collapse" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2109,6 +2209,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-layout-sidebar-right-collapse",
+    previewKey: "itshover-layout-sidebar-right-collapse",
     name: "Layout Sidebar Right Collapse Icon",
     description:
       'Hover-animated "layout sidebar right collapse" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2123,6 +2224,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-layout-sidebar-right",
+    previewKey: "itshover-layout-sidebar-right",
     name: "Layout Sidebar Right Icon",
     description:
       'Hover-animated "layout sidebar right" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2152,6 +2254,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-b",
+    previewKey: "itshover-letter-b",
     name: "Letter B Icon",
     description:
       'Hover-animated "letter b" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2166,6 +2269,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-c",
+    previewKey: "itshover-letter-c",
     name: "Letter C Icon",
     description:
       'Hover-animated "letter c" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2180,6 +2284,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-d",
+    previewKey: "itshover-letter-d",
     name: "Letter D Icon",
     description:
       'Hover-animated "letter d" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2194,6 +2299,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-e",
+    previewKey: "itshover-letter-e",
     name: "Letter E Icon",
     description:
       'Hover-animated "letter e" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2208,6 +2314,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-f",
+    previewKey: "itshover-letter-f",
     name: "Letter F Icon",
     description:
       'Hover-animated "letter f" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2222,6 +2329,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-g",
+    previewKey: "itshover-letter-g",
     name: "Letter G Icon",
     description:
       'Hover-animated "letter g" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2236,6 +2344,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-h",
+    previewKey: "itshover-letter-h",
     name: "Letter H Icon",
     description:
       'Hover-animated "letter h" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2250,6 +2359,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-i",
+    previewKey: "itshover-letter-i",
     name: "Letter I Icon",
     description:
       'Hover-animated "letter i" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2264,6 +2374,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-j",
+    previewKey: "itshover-letter-j",
     name: "Letter J Icon",
     description:
       'Hover-animated "letter j" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2278,6 +2389,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-k",
+    previewKey: "itshover-letter-k",
     name: "Letter K Icon",
     description:
       'Hover-animated "letter k" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2292,6 +2404,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-l",
+    previewKey: "itshover-letter-l",
     name: "Letter L Icon",
     description:
       'Hover-animated "letter l" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2306,6 +2419,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-m",
+    previewKey: "itshover-letter-m",
     name: "Letter M Icon",
     description:
       'Hover-animated "letter m" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2320,6 +2434,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-n",
+    previewKey: "itshover-letter-n",
     name: "Letter N Icon",
     description:
       'Hover-animated "letter n" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2334,6 +2449,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-o",
+    previewKey: "itshover-letter-o",
     name: "Letter O Icon",
     description:
       'Hover-animated "letter o" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2348,6 +2464,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-p",
+    previewKey: "itshover-letter-p",
     name: "Letter P Icon",
     description:
       'Hover-animated "letter p" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2362,6 +2479,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-q",
+    previewKey: "itshover-letter-q",
     name: "Letter Q Icon",
     description:
       'Hover-animated "letter q" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2376,6 +2494,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-r",
+    previewKey: "itshover-letter-r",
     name: "Letter R Icon",
     description:
       'Hover-animated "letter r" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2390,6 +2509,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-s",
+    previewKey: "itshover-letter-s",
     name: "Letter S Icon",
     description:
       'Hover-animated "letter s" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2404,6 +2524,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-t",
+    previewKey: "itshover-letter-t",
     name: "Letter T Icon",
     description:
       'Hover-animated "letter t" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2418,6 +2539,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-u",
+    previewKey: "itshover-letter-u",
     name: "Letter U Icon",
     description:
       'Hover-animated "letter u" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2432,6 +2554,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-v",
+    previewKey: "itshover-letter-v",
     name: "Letter V Icon",
     description:
       'Hover-animated "letter v" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2446,6 +2569,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-w",
+    previewKey: "itshover-letter-w",
     name: "Letter W Icon",
     description:
       'Hover-animated "letter w" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2460,6 +2584,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-x",
+    previewKey: "itshover-letter-x",
     name: "Letter X Icon",
     description:
       'Hover-animated "letter x" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2474,6 +2599,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-y",
+    previewKey: "itshover-letter-y",
     name: "Letter Y Icon",
     description:
       'Hover-animated "letter y" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2488,6 +2614,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-letter-z",
+    previewKey: "itshover-letter-z",
     name: "Letter Z Icon",
     description:
       'Hover-animated "letter z" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2547,6 +2674,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-linkedin",
+    previewKey: "itshover-linkedin",
     name: "Linkedin Icon",
     description:
       'Hover-animated "linkedin" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2561,6 +2689,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-locate",
+    previewKey: "itshover-locate",
     name: "Locate Icon",
     description:
       'Hover-animated "locate" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2620,6 +2749,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-mail-filled",
+    previewKey: "itshover-mail-filled",
     name: "Mail Filled Icon",
     description:
       'Hover-animated "mail filled" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2649,6 +2779,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-meh",
+    previewKey: "itshover-meh",
     name: "Meh Icon",
     description:
       'Hover-animated "meh" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2693,6 +2824,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-mouse-pointer-2",
+    previewKey: "itshover-mouse-pointer-2",
     name: "Mouse Pointer 2 Icon",
     description:
       'Hover-animated "mouse pointer 2" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2707,6 +2839,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-mysql",
+    previewKey: "itshover-mysql",
     name: "Mysql Icon",
     description:
       'Hover-animated "mysql" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2721,6 +2854,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-nodejs",
+    previewKey: "itshover-nodejs",
     name: "Nodejs Icon",
     description:
       'Hover-animated "nodejs" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2750,6 +2884,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-party-popper",
+    previewKey: "itshover-party-popper",
     name: "Party Popper Icon",
     description:
       'Hover-animated "party popper" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2764,6 +2899,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-passport",
+    previewKey: "itshover-passport",
     name: "Passport Icon",
     description:
       'Hover-animated "passport" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2778,6 +2914,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-paw-print",
+    previewKey: "itshover-paw-print",
     name: "Paw Print Icon",
     description:
       'Hover-animated "paw print" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2822,6 +2959,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-pinterest",
+    previewKey: "itshover-pinterest",
     name: "Pinterest Icon",
     description:
       'Hover-animated "pinterest" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2836,6 +2974,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-player",
+    previewKey: "itshover-player",
     name: "Player Icon",
     description:
       'Hover-animated "player" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2850,6 +2989,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-plug-connected",
+    previewKey: "itshover-plug-connected",
     name: "Plug Connected Icon",
     description:
       'Hover-animated "plug connected" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2864,6 +3004,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-plug-connected-x",
+    previewKey: "itshover-plug-connected-x",
     name: "Plug Connected X Icon",
     description:
       'Hover-animated "plug connected x" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2878,6 +3019,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-python",
+    previewKey: "itshover-python",
     name: "Python Icon",
     description:
       'Hover-animated "python" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2922,6 +3064,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-radio",
+    previewKey: "itshover-radio",
     name: "Radio Icon",
     description:
       'Hover-animated "radio" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2936,6 +3079,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-rainbow",
+    previewKey: "itshover-rainbow",
     name: "Rainbow Icon",
     description:
       'Hover-animated "rainbow" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2980,6 +3124,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-rocket",
+    previewKey: "itshover-rocket",
     name: "Rocket Icon",
     description:
       'Hover-animated "rocket" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -2994,6 +3139,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-rosette-discount-check",
+    previewKey: "itshover-rosette-discount-check",
     name: "Rosette Discount Check Icon",
     description:
       'Hover-animated "rosette discount check" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3008,6 +3154,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-rosette-discount",
+    previewKey: "itshover-rosette-discount",
     name: "Rosette Discount Icon",
     description:
       'Hover-animated "rosette discount" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3022,6 +3169,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-router",
+    previewKey: "itshover-router",
     name: "Router Icon",
     description:
       'Hover-animated "router" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3036,6 +3184,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-satellite-dish",
+    previewKey: "itshover-satellite-dish",
     name: "Satellite Dish Icon",
     description:
       'Hover-animated "satellite dish" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3080,6 +3229,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-scan-heart",
+    previewKey: "itshover-scan-heart",
     name: "Scan Heart Icon",
     description:
       'Hover-animated "scan heart" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3094,6 +3244,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-send-horizontal",
+    previewKey: "itshover-send-horizontal",
     name: "Send Horizontal Icon",
     description:
       'Hover-animated "send horizontal" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3168,6 +3319,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-skull-emoji",
+    previewKey: "itshover-skull-emoji",
     name: "Skull Emoji Icon",
     description:
       'Hover-animated "skull emoji" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3182,6 +3334,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-slack",
+    previewKey: "itshover-slack",
     name: "Slack Icon",
     description:
       'Hover-animated "slack" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3211,6 +3364,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-snapchat",
+    previewKey: "itshover-snapchat",
     name: "Snapchat Icon",
     description:
       'Hover-animated "snapchat" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3225,6 +3379,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-soup",
+    previewKey: "itshover-soup",
     name: "Soup Icon",
     description:
       'Hover-animated "soup" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3254,6 +3409,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-spotify",
+    previewKey: "itshover-spotify",
     name: "Spotify Icon",
     description:
       'Hover-animated "spotify" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3268,6 +3424,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-stack-3",
+    previewKey: "itshover-stack-3",
     name: "Stack 3 Icon",
     description:
       'Hover-animated "stack 3" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3282,6 +3439,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-stack",
+    previewKey: "itshover-stack",
     name: "Stack Icon",
     description:
       'Hover-animated "stack" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3311,6 +3469,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-subscript",
+    previewKey: "itshover-subscript",
     name: "Subscript Icon",
     description:
       'Hover-animated "subscript" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3325,6 +3484,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-target",
+    previewKey: "itshover-target",
     name: "Target Icon",
     description:
       'Hover-animated "target" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3339,6 +3499,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-telephone",
+    previewKey: "itshover-telephone",
     name: "Telephone Icon",
     description:
       'Hover-animated "telephone" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3398,6 +3559,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-travel-bag",
+    previewKey: "itshover-travel-bag",
     name: "Travel Bag Icon",
     description:
       'Hover-animated "travel bag" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3427,6 +3589,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-trophy",
+    previewKey: "itshover-trophy",
     name: "Trophy Icon",
     description:
       'Hover-animated "trophy" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3441,6 +3604,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-truck-electric",
+    previewKey: "itshover-truck-electric",
     name: "Truck Electric Icon",
     description:
       'Hover-animated "truck electric" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3455,6 +3619,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-twitter",
+    previewKey: "itshover-twitter",
     name: "Twitter Icon",
     description:
       'Hover-animated "twitter" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3469,6 +3634,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-twitter-x",
+    previewKey: "itshover-twitter-x",
     name: "Twitter X Icon",
     description:
       'Hover-animated "twitter x" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3483,6 +3649,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-typescript",
+    previewKey: "itshover-typescript",
     name: "Typescript Icon",
     description:
       'Hover-animated "typescript" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3512,6 +3679,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-unordered-list",
+    previewKey: "itshover-unordered-list",
     name: "Unordered List Icon",
     description:
       'Hover-animated "unordered list" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3586,6 +3754,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-users-group",
+    previewKey: "itshover-users-group",
     name: "Users Group Icon",
     description:
       'Hover-animated "users group" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3615,6 +3784,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-vinyl",
+    previewKey: "itshover-vinyl",
     name: "Vinyl Icon",
     description:
       'Hover-animated "vinyl" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3674,6 +3844,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-washing-machine",
+    previewKey: "itshover-washing-machine",
     name: "Washing Machine Icon",
     description:
       'Hover-animated "washing machine" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3688,6 +3859,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-whatsapp",
+    previewKey: "itshover-whatsapp",
     name: "Whatsapp Icon",
     description:
       'Hover-animated "whatsapp" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3732,6 +3904,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-world",
+    previewKey: "itshover-world",
     name: "World Icon",
     description:
       'Hover-animated "world" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',
@@ -3761,6 +3934,7 @@ export const itshover: UIEntry[] = [
   },
   {
     id: "itshover-youtube",
+    previewKey: "itshover-youtube",
     name: "Youtube Icon",
     description:
       'Hover-animated "youtube" icon built with Motion — the glyph animates on pointer hover (pointer-only interaction; static on touch).',

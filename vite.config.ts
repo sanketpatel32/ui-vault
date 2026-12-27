@@ -4,9 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
-  // GitHub Pages serves this project at /ui-vault/ — only builds need the subpath base
-  base: command === "build" ? "/ui-vault/" : "/",
+export default defineConfig(({ command, isPreview }) => ({
+  // Preview the built assets at the same subpath as GitHub Pages.
+  base: command === "build" || isPreview ? "/ui-vault/" : "/",
   fmt: {
     ignorePatterns: ["public/**", "src/data/entries.generated.ts"],
   },

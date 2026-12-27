@@ -17,10 +17,16 @@ for (const file of files) {
   if (
     tags?.length !== 1 ||
     !tags[0].includes("viewBox=") ||
-    /<script|<foreignObject|<image|\shref=|url\(|\son\w+=/i.test(tags[0])
+    /<script|<foreignObject|<image|\shref=|url\((?!#[a-z0-9_:-]+\))|\son\w+=/i.test(tags[0])
   )
     throw Error("Check SVG output for " + file);
   let svg = tags[0];
+  const localClip = svg.match(/clip-path="url\(#([A-Za-z0-9_:-]+)\)"/)?.[1];
+  if (localClip) {
+    if (!svg.includes('<clipPath id="' + localClip + '"'))
+      throw Error("Missing clip path: " + file);
+    svg = svg.replaceAll(localClip, "itshover-" + file.slice(0, -4) + "-clip");
+  }
   if (!svg.includes("xmlns="))
     svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
   const slug = file.slice(0, -4);

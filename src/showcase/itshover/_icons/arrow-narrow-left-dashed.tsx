@@ -1,0 +1,65 @@
+// Its Hover · Apache-2.0 · 2026-12-27 · https://github.com/itshover/itshover/tree/c09143e45a0e69bec66573a8255a344b5069afc7/icons/arrow-narrow-left-dashed-icon.tsx
+import { forwardRef, useImperativeHandle } from "react";
+import type { AnimatedIconHandle, AnimatedIconProps } from "./types";
+import { motion, useAnimate } from "motion/react";
+
+const ArrowNarrowLeftDashedIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps>(
+  ({ size = 24, color = "currentColor", strokeWidth = 2, className = "" }, ref) => {
+    const [scope, animate] = useAnimate();
+
+    const start = async () => {
+      await animate(".arrow-group", { x: [0, -4, 0] }, { duration: 0.5, ease: "easeInOut" });
+    };
+
+    const stop = () => {
+      animate(".arrow-group", { x: 0 }, { duration: 0.2, ease: "easeOut" });
+    };
+
+    useImperativeHandle(ref, () => {
+      return {
+        startAnimation: start,
+        stopAnimation: stop,
+      };
+    });
+
+    const handleHoverStart = () => {
+      start();
+    };
+
+    const handleHoverEnd = () => {
+      stop();
+    };
+
+    return (
+      <motion.div
+        ref={scope}
+        onHoverStart={handleHoverStart}
+        onHoverEnd={handleHoverEnd}
+        className={`inline-flex cursor-pointer items-center justify-center ${className}`}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <motion.g className="arrow-group">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M5 12h6m3 0h1.5m3 0h.5" />
+            <path d="M5 12l4 4" />
+            <path d="M5 12l4 -4" />
+          </motion.g>
+        </svg>
+      </motion.div>
+    );
+  },
+);
+
+ArrowNarrowLeftDashedIcon.displayName = "ArrowNarrowLeftDashedIcon";
+
+export default ArrowNarrowLeftDashedIcon;

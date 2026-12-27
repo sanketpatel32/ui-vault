@@ -110,3 +110,9 @@ test("every loading.dev tile references an installed indicator and a real previe
     expect(item.previewKey).toBe(item.id);
   }
 });
+
+test("each Its Hover registry icon includes a matching live preview", () => {
+  const icons = entriesBySource("itshover");
+  expect(icons.length).toBeGreaterThan(0);
+  expect(icons.filter((icon) => icon.previewKey !== icon.id).map((icon) => icon.id)).toEqual([]);
+});

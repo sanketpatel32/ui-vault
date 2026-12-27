@@ -380,6 +380,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Browse icon-only pages in a denser grid and copy SVGs without opening a modal.
 
+## Complete icon coverage (0.30.0)
+
+- [x] Provide live previews, editable SVGs and static thumbnails for all 263 cataloged Its Hover icons.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

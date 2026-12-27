@@ -34,6 +34,24 @@ for (const e of entries) {
   if (e.cover && !existsSync("public/covers/" + e.id + ".webp"))
     errors.push(e.id + ": missing illustrated cover");
 
+  if (e.source === "itshover" && e.previewKey) {
+    const slug = e.id.slice("itshover-".length);
+    const path = "public/itshover/" + slug + ".svg";
+    if (!existsSync(path)) errors.push(e.id + ": missing SVG. Run npm run icons:gen");
+    else {
+      const svg = readFileSync(path, "utf8");
+      if (
+        !svg.includes("Apache-2.0") ||
+        !svg.includes('width="48"') ||
+        !svg.includes('height="48"') ||
+        !svg.includes("viewBox=") ||
+        !svg.includes("currentColor")
+      ) {
+        errors.push(e.id + ": missing icon metadata, attribution or editable attributes");
+      }
+    }
+  }
+
   // id prefix convention
   if (!e.id.startsWith(`${e.source}-`))
     warnings.push(`${e.id}: id does not start with source prefix "${e.source}-"`);
