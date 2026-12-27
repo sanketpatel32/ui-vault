@@ -13,6 +13,7 @@ import {
   MonitorSmartphone,
   Maximize2,
   Moon,
+  MousePointer2,
   Ratio,
   RotateCcw,
   Smartphone,
@@ -41,6 +42,7 @@ import { accents, accentPair } from "@/lib/accent";
 import { AccentButton, AccentEditor } from "@/components/accent-editor";
 import { PlaygroundSetups } from "@/components/playground-setups";
 import { LayoutTools } from "@/components/layout-tools";
+import { StyleInspector } from "@/components/style-inspector";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
 import { CollectionButton } from "@/components/collection-button";
@@ -187,6 +189,12 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
   const [tools, setTools] = useState(state.rtl || state.text !== 100);
   const workspace = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState(false);
+  const [inspecting, setInspecting] = useState(false);
+  const inspectButton = useRef<HTMLButtonElement>(null);
+  function stopInspecting() {
+    setInspecting(false);
+    inspectButton.current?.focus();
+  }
   useEffect(() => {
     if (entry?.previewKey) recents.push(entry.id);
   }, [entry]);
@@ -223,7 +231,18 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
     window.location.origin,
   ).href;
   return (
-    <div className="flex h-dvh min-h-[32rem] flex-col">
+    <div
+      className="flex h-dvh min-h-[32rem] flex-col"
+      onKeyDown={(event) => {
+        if (
+          inspecting &&
+          event.key === "Escape" &&
+          !event.defaultPrevented &&
+          !document.querySelector("dialog[open]")
+        )
+          stopInspecting();
+      }}
+    >
       <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border bg-panel px-2 sm:gap-4 sm:px-5">
         <button
           type="button"
@@ -259,6 +278,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             settings={state}
             apply={(settings) => {
               setEditing(false);
+              setInspecting(false);
               setTools(settings.rtl || settings.text !== 100);
               update(settings);
             }}
@@ -419,32 +439,41 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           close={() => setTools(false)}
         />
       )}
-      <div
-        ref={workspace}
-        className={cn(
-          "lab-canvas grid min-h-0 flex-1 grid-cols-1",
-          multiple
-            ? "max-md:auto-rows-[max(20rem,76%)] max-md:overflow-y-auto max-md:divide-y md:grid-rows-1 md:divide-x divide-border"
-            : "grid-rows-1",
-          multiple && (state.screens.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
-          state.split &&
-            "max-md:grid-rows-2 max-md:divide-y md:grid-cols-2 md:divide-x divide-border",
-        )}
-      >
-        {frames.map(({ key, settings }) => (
-          <Canvas
-            key={key}
-            settings={settings}
-            device={multiple ? key : undefined}
-            revision={revision}
-            previewKey={entry.previewKey!}
-            name={entry.name}
-            onExpand={() => {
-              setPrimary(key);
-              update({ screens: [], width: settings.width, height: settings.height });
-            }}
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <div
+          ref={workspace}
+          className={cn(
+            "lab-canvas grid min-h-0 min-w-0 flex-1 grid-cols-1",
+            multiple
+              ? "max-md:auto-rows-[max(20rem,76%)] max-md:overflow-y-auto max-md:divide-y md:grid-rows-1 md:divide-x divide-border"
+              : "grid-rows-1",
+            multiple && (state.screens.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
+            state.split &&
+              "max-md:grid-rows-2 max-md:divide-y md:grid-cols-2 md:divide-x divide-border",
+          )}
+        >
+          {frames.map(({ key, settings }) => (
+            <Canvas
+              key={key}
+              settings={settings}
+              device={multiple ? key : undefined}
+              revision={revision}
+              previewKey={entry.previewKey!}
+              name={entry.name}
+              onExpand={() => {
+                setPrimary(key);
+                update({ screens: [], width: settings.width, height: settings.height });
+              }}
+            />
+          ))}
+        </div>
+        {inspecting && (
+          <StyleInspector
+            key={id + ":" + revision + ":" + viewportQuery(state)}
+            workspace={workspace}
+            close={stopInspecting}
           />
-        ))}
+        )}
       </div>
       {editing && (
         <AccentEditor
@@ -491,16 +520,49 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               </span>
             </button>
           ))}
-          <AccentButton accent={state.accent} open={editing} toggle={() => setEditing((v) => !v)} />
+          <AccentButton
+            accent={state.accent}
+            open={editing}
+            toggle={() => {
+              setInspecting(false);
+              setEditing((v) => !v);
+            }}
+          />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            ref={inspectButton}
+            className="vault-control aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-label="Inspect styles"
+            title="Inspect styles"
+            aria-pressed={inspecting}
+            onClick={(event) => {
+              setEditing(false);
+              setTools(false);
+              setInspecting(!inspecting);
+              if (!inspecting && !event.detail) {
+                requestAnimationFrame(() =>
+                  workspace.current
+                    ?.querySelector<HTMLButtonElement>('[aria-describedby="inspect-hint"]')
+                    ?.focus(),
+                );
+              }
+            }}
+          >
+            <MousePointer2 size={15} />
+            <span className="max-[440px]:sr-only">Inspect</span>
+          </button>
           <button
             type="button"
             className="vault-control aria-expanded:text-accent-text"
             aria-label="Layout tools"
             title="Layout tools"
             aria-expanded={tools}
-            onClick={() => setTools((v) => !v)}
+            onClick={() => {
+              setInspecting(false);
+              setTools((v) => !v);
+            }}
           >
             <ScanLine size={15} />
             <span className="max-[380px]:sr-only">Layout</span>
@@ -517,6 +579,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             onClick={() => {
               setEditing(false);
               setTools(false);
+              setInspecting(false);
               update(viewportSettings(new URLSearchParams(), theme));
             }}
           >

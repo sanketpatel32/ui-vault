@@ -476,6 +476,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Carry both Color Lab colors into every playground viewport, CSS export, setup, backup and shared link.
 
+## Style inspector (0.54.0)
+
+- [x] Select a rendered element in a playground, measure its unscaled box and copy its computed layout, type and appearance.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
