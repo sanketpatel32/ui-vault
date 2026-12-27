@@ -7,6 +7,7 @@ import { favorites, useStore } from "@/lib/store";
 import { EditCollection } from "@/pages/collections";
 import { Modal } from "./modal";
 import { CopyButton } from "./copy-button";
+import { IconPackButton } from "./icon-pack-button";
 import { ExportButton } from "./export-button";
 import { Button } from "./ui/button";
 
@@ -35,15 +36,31 @@ function Review({
           const source = sourceById.get(item.source)!.name;
           return (
             <li key={item.id} className="flex items-center gap-3 py-2">
-              {item.thumbnail && (
+              {item.source === "itshover" && item.previewKey ? (
                 <img
-                  className="w-16 rounded-md"
-                  src={import.meta.env.BASE_URL + "covers/" + item.id + ".webp"}
+                  className="mx-4 size-8 dark:invert"
+                  src={
+                    import.meta.env.BASE_URL +
+                    "itshover/" +
+                    item.id.slice("itshover-".length) +
+                    ".svg"
+                  }
                   alt=""
-                  width="64"
-                  height="35"
+                  width="32"
+                  height="32"
                   loading="lazy"
                 />
+              ) : (
+                item.thumbnail && (
+                  <img
+                    className="w-16 rounded-md"
+                    src={import.meta.env.BASE_URL + "covers/" + item.id + ".webp"}
+                    alt=""
+                    width="64"
+                    height="35"
+                    loading="lazy"
+                  />
+                )
               )}
               <div className="flex-1 min-w-0 [overflow-wrap:anywhere]">
                 <div className="font-medium">{item.name}</div>
@@ -83,6 +100,7 @@ function Review({
           )}
         </button>
         <CopyButton entries={items} label="Copy install commands" showLabel />
+        <IconPackButton items={items} />
         <ExportButton items={items} />
       </div>
       {favorites.isTemporary() && (

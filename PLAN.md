@@ -384,6 +384,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Provide live previews, editable SVGs and static thumbnails for all 263 cataloged Its Hover icons.
 
+## Icon packs (0.31.0)
+
+- [x] Export filtered or selected icons as a ZIP with color and size settings, individual SVGs, sprite, usage examples and original license.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

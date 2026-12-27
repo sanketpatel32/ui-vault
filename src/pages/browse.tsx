@@ -23,6 +23,7 @@ import { CopyButton } from "@/components/copy-button";
 import { OrganizeCollection } from "@/components/organize-collection";
 import { PinSearch } from "@/components/pinned-searches";
 import { LibraryBackup } from "@/components/library-backup";
+import { IconPackButton } from "@/components/icon-pack-button";
 import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
@@ -222,6 +223,7 @@ export function Browse({
             {!comparing && items.length > 0 && (
               <>
                 <CopyButton entries={items} label="Copy install commands" showLabel />
+                <IconPackButton items={items} />
                 <ExportButton items={items} notes={project?.notes} />
               </>
             )}
@@ -244,7 +246,19 @@ export function Browse({
           Storage unavailable. Changes last until reload.
         </p>
       )}
-      {source && <SourceInfo source={source} />}
+      {source &&
+        (source.id === "itshover" && !picking ? (
+          <div className="flex flex-wrap items-start gap-2">
+            <div className="min-w-0 flex-1 basis-64">
+              <SourceInfo source={source} />
+            </div>
+            <div className="sm:pt-2">
+              <IconPackButton items={items} />
+            </div>
+          </div>
+        ) : (
+          <SourceInfo source={source} />
+        ))}
       {!empty && !comparing && (
         <FilterBar
           pool={pool}

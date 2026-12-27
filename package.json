@@ -1,6 +1,6 @@
 {
   "name": "ui-vault",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -96,6 +96,7 @@
     "dither-plugin": "^1.1.1",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
+    "fflate": "0.8.4",
     "framer-motion": "^13.1.1",
     "fuse.js": "^7.5.0",
     "generative-loaders": "0.1.1",
