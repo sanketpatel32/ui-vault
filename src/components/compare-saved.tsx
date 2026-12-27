@@ -8,6 +8,8 @@ import { LicenseBadge } from "@/components/license-badge";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CopyButton } from "@/components/copy-button";
 import { shortlistLink } from "@/lib/shortlist";
+import { StarButton } from "./star-button";
+import { CollectionButton } from "./collection-button";
 import { CodeBlock } from "@/components/code-block";
 
 function Comparison({ item }: { item: EntrySummary }) {
@@ -24,6 +26,10 @@ function Comparison({ item }: { item: EntrySummary }) {
           <ArrowUpRight size={16} />
         </Link>
         <LicenseBadge license={item.license} />
+        <div className="ml-auto flex items-center">
+          <CollectionButton entry={item} />
+          <StarButton id={item.id} />
+        </div>
       </div>
       {item.previewKey ? (
         <PreviewFrame key={item.id} name={item.name} previewKey={item.previewKey} />
@@ -74,11 +80,12 @@ export function CompareSaved({ items }: { items: EntrySummary[] }) {
           >
             {items.map((e) => (
               <option key={e.id} value={e.id} disabled={e.id === pair[1 - i].id}>
-                {e.name} · {sourceById.get(e.source)?.name}
+                {sourceById.get(e.source)?.name} · {e.name}
+                {e.previewKey ? " · Live" : ""}
               </option>
             ))}
           </Select>
-          <Comparison item={item} />
+          <Comparison key={item.id} item={item} />
         </section>
       ))}
       <div className="flex flex-wrap gap-2 md:col-span-2">

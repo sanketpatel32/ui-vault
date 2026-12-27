@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-re
 import type { EntrySummary } from "@/data";
 import { sourceById, useFullEntry } from "@/lib/registry";
 import { recents } from "@/lib/store";
+import { Alternatives } from "./alternatives";
 import { CodeBlock } from "./code-block";
 import { CollectionButton } from "./collection-button";
 import { LicenseBadge } from "./license-badge";
@@ -129,6 +130,7 @@ export function QuickView({
             <ExternalLink size={14} />
           </a>
         )}
+        <Alternatives key={summary.id} entry={summary} />
         <Link
           to={"/component/" + summary.id}
           state={{ fromCatalog: true }}

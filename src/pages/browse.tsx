@@ -27,7 +27,8 @@ import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
 import type { Selection } from "@/lib/use-selection";
-import { CompareSaved, SelectionTray } from "@/components/selection";
+import { CompareSaved } from "@/components/comparison-dialog";
+import { SelectionTray } from "@/components/selection";
 
 const curated = [...entries].sort(
   (a, b) =>

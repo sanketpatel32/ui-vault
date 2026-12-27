@@ -356,6 +356,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Merge selections into existing projects and arrange or remove items before sharing.
 
+## Compare alternatives (0.24.0)
+
+- [x] Match names across libraries in the same category and offer direct side-by-side comparisons.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

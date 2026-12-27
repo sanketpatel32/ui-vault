@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { Bookmark, Check, Columns2, ListChecks, X } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import type { Selection } from "@/lib/use-selection";
@@ -10,9 +10,7 @@ import { CopyButton } from "./copy-button";
 import { ExportButton } from "./export-button";
 import { Button } from "./ui/button";
 
-export const CompareSaved = lazy(() =>
-  import("./compare-saved").then((m) => ({ default: m.CompareSaved })),
-);
+import { ComparisonDialog } from "./comparison-dialog";
 
 function Review({
   items,
@@ -143,17 +141,7 @@ export function SelectionTray({ selection }: { selection: Selection }) {
         <X size={17} />
       </button>
       {dialog === "review" && <Review items={items} toggle={toggle} onClose={close} />}
-      {dialog === "compare" && (
-        <Modal
-          title="Compare components"
-          onClose={close}
-          className="w-[min(96vw,80rem)] p-4 sm:p-6"
-        >
-          <Suspense fallback={<p role="status">Loading comparison…</p>}>
-            <CompareSaved items={items} />
-          </Suspense>
-        </Modal>
-      )}
+      {dialog === "compare" && <ComparisonDialog items={items} onClose={close} />}
     </div>
   );
 }

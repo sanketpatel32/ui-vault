@@ -11,6 +11,7 @@ import {
 import { recents } from "@/lib/store";
 import { SourceBadge } from "@/components/source-badge";
 import { LicenseBadge } from "@/components/license-badge";
+import { Alternatives } from "@/components/alternatives";
 import { CollectionButton } from "@/components/collection-button";
 import { StarButton } from "@/components/star-button";
 import { PreviewFrame } from "@/components/preview-frame";
@@ -136,8 +137,8 @@ export function ComponentDetail() {
           {category.name}
         </Link>
       </nav>
-      <header className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-1 basis-80">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-semibold tracking-tight [overflow-wrap:anywhere]">
               {summary.name}
@@ -148,7 +149,8 @@ export function ComponentDetail() {
             {summary.description}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Alternatives entry={summary} />
           <CollectionButton entry={summary} expanded />
           <StarButton id={id} className="border border-border bg-panel" />
         </div>
