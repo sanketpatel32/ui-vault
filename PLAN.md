@@ -512,6 +512,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Split larger project ZIPs into on-demand examples, with local search and six-at-a-time loading.
 
+## Grouped project downloads (0.63.0)
+
+- [x] Bundle examples by gallery page so the first six controls share their dependencies.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

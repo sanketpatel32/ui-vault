@@ -13,11 +13,15 @@ test("every project-ready entry resolves to a self-contained React example", asy
   expect(files["src/main.tsx"]).toContain("lazy(() => import(");
   expect(files["src/main.tsx"]).toContain("matches.slice(0, limit)");
   expect(files["src/main.tsx"]).toContain("Search components or libraries");
-  for (const { id } of items) {
+  for (const [i, { id }] of items.entries()) {
     const code = files["src/examples/" + id + ".tsx"];
     expect(code).toContain("export default");
     expect(code).not.toMatch(/from ["'](?:@\/|\.)/);
-    expect(files["src/main.tsx"]).toContain("./examples/" + id + '"');
+    const group = "group-" + (Math.floor(i / 6) + 1);
+    expect(files["src/main.tsx"]).toContain('import("./' + group + '")');
+    expect(files["src/" + group + ".ts"]).toContain(
+      "Example" + i + ' } from "./examples/' + id + '"',
+    );
   }
 });
 

@@ -48,8 +48,13 @@ function manifest(items: EntrySummary[]) {
   });
 }
 
+const pageSize = 6;
+function groupName(i: number) {
+  return "group-" + (Math.floor(i / pageSize) + 1);
+}
+
 function app(items: EntrySummary[]) {
-  const gallery = items.length > 6;
+  const gallery = items.length > pageSize;
   const imports = gallery
     ? ""
     : items
@@ -58,7 +63,13 @@ function app(items: EntrySummary[]) {
   const list = items
     .map((item, i) => {
       const title = JSON.stringify(item.name + " · " + sourceById.get(item.source)!.name);
-      const demo = gallery ? 'lazy(() => import("./examples/' + item.id + '"))' : "Example" + i;
+      const demo = gallery
+        ? 'lazy(() => import("./' +
+          groupName(i) +
+          '").then(group => ({ default: group.Example' +
+          i +
+          " })))"
+        : "Example" + i;
       return "  { title: " + title + ", Demo: " + demo + " },";
     })
     .join("\n");
@@ -76,7 +87,7 @@ function App() {
 ${
   gallery
     ? `  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(6);
+  const [limit, setLimit] = useState(${pageSize});
   const terms = query.toLowerCase().trim().split(/\\s+/);
   const matches = examples.filter(({ title }) => terms.every(term => title.toLowerCase().includes(term)));
   const visible = matches.slice(0, limit);
@@ -104,13 +115,13 @@ ${
           aria-label="Search examples"
           placeholder="Search components or libraries"
           className="h-11 w-full max-w-sm rounded-lg border border-zinc-500 bg-transparent px-3"
-          onChange={event => { setQuery(event.target.value); setLimit(6); }}
+          onChange={event => { setQuery(event.target.value); setLimit(${pageSize}); }}
         />
         <span role="status" className="text-sm">
           {matches.length ? visible.length + " of " + matches.length + " shown" : "No matching examples"}
         </span>
         {query && (
-          <button className="cursor-pointer py-2 text-sm underline" onClick={() => { setQuery(""); setLimit(6); }}>
+          <button className="cursor-pointer py-2 text-sm underline" onClick={() => { setQuery(""); setLimit(${pageSize}); }}>
             Clear search
           </button>
         )}
@@ -139,9 +150,9 @@ ${
         <button
           type="button"
           className="mx-auto mt-6 block cursor-pointer rounded-lg border border-zinc-500 px-4 py-2"
-          onClick={() => setLimit(value => value + 6)}
+          onClick={() => setLimit(value => value + ${pageSize})}
         >
-          Show {Math.min(6, matches.length - visible.length)} more
+          Show {Math.min(${pageSize}, matches.length - visible.length)} more
         </button>
       )}
 `
@@ -232,6 +243,20 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "",
     ].join("\n"),
   };
+  // Group examples as displayed. A separate dynamic import for each demo
+  // generates dozens of tiny shared chunks even on the first screen.
+  if (items.length > pageSize) {
+    items.forEach((item, i) => {
+      const file = "src/" + groupName(i) + ".ts";
+      files[file] =
+        (files[file] ?? "") +
+        "export { default as Example" +
+        i +
+        ' } from "./examples/' +
+        item.id +
+        '";\n';
+    });
+  }
   await Promise.all(
     items.map(async (item) => {
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
