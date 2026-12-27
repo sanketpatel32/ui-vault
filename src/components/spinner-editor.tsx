@@ -1,7 +1,7 @@
 import { useId, useState, type ComponentType } from "react";
 import type { SpinnerProps } from "loading-dev";
 import { RotateCcw, Pause, Play } from "lucide-react";
-import { CopyButton } from "./copy-button";
+import { CopyAction } from "./copy-action";
 
 export function SpinnerEditor({
   spinner: Spinner,
@@ -113,7 +113,7 @@ export function SpinnerEditor({
             >
               <RotateCcw size={15} />
             </button>
-            <CopyButton text={jsx} key={jsx} showLabel label="Copy JSX" />
+            <CopyAction text={jsx} key={jsx} showLabel label="Copy JSX" />
           </div>
         </div>
       </div>
