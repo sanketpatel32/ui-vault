@@ -644,6 +644,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Include the templates rendered directly in Chart Studio in the catalog stylesheet. Keep table headers, rows and controls legible in both themes without loading the entire showcase.
 
+## Portable Chart Studio drafts and templates (0.96.0)
+
+- [x] Download a private working draft or a template with only selected column names, title and styling. Validate file structure, preview changes before replacing the sheet and map template columns by name even after a reorder.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

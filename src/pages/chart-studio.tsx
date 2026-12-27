@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Check, Code2, Download, Eye, RotateCcw, Upload } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Code2,
+  Download,
+  Eye,
+  FolderOpen,
+  RotateCcw,
+  Upload,
+} from "lucide-react";
 import {
   chartSpec,
   suggestFields,
@@ -20,6 +29,7 @@ import type { EntrySummary } from "@/data";
 import { entriesBySource, entryById, sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
+import { StudioFiles } from "@/components/studio-files";
 import { ProjectButton } from "@/components/project-button";
 import { CodeBlock } from "@/components/code-block";
 import { Button } from "@/components/ui/button";
@@ -172,6 +182,7 @@ export default function ChartStudio() {
   const [manualFields, setFields] = useState<Fields>();
   const [title, setTitle] = useState(initialTitle);
   const [accent, setAccent] = useState(palette[0]);
+  const [filesOpen, setFilesOpen] = useState(false);
   const [fileError, setFileError] = useState("");
   const sheet = useMemo(() => result(() => readSheet(text)), [text]);
   const single = singleSeries(chart.id);
@@ -216,24 +227,67 @@ export default function ChartStudio() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Chart Studio</h1>
           <p className="mt-1.5 text-sm text-muted-fg">
-            Build a chart or searchable table. Your data stays in this tab until you export it.
+            Build a chart or searchable table. Save a draft before leaving to keep your edits.
           </p>
         </div>
-        <button
-          type="button"
-          className="vault-control @min-[760px]:hidden"
-          onClick={() => jumpTo("chart-data")}
-        >
-          Edit data
-        </button>
-        <Link
-          className="vault-control hidden @min-[760px]:inline-flex"
-          to={"/source/" + item.source}
-        >
-          Browse {sourceById.get(item.source)!.name}
-          <ArrowUpRight size={15} />
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="vault-control"
+            aria-haspopup="dialog"
+            onClick={() => setFilesOpen(true)}
+          >
+            <FolderOpen size={16} /> Drafts &amp; templates
+          </button>
+          <button
+            type="button"
+            className="vault-control @min-[760px]:hidden"
+            onClick={() => jumpTo("chart-data")}
+          >
+            Edit data
+          </button>
+          <Link
+            className="vault-control hidden @min-[760px]:inline-flex"
+            to={"/source/" + item.source}
+          >
+            Browse {sourceById.get(item.source)!.name}
+            <ArrowUpRight size={15} />
+          </Link>
+        </div>
       </header>
+      {filesOpen && (
+        <StudioFiles
+          current={{
+            text,
+            chart: chart.id,
+            table: isTable,
+            title,
+            tableTitle,
+            accent,
+            pageSize,
+            fields: sheet.value ? mapped : fields,
+            included:
+              included && sheet.value ? columns.filter((h) => included.includes(h)) : included,
+          }}
+          onClose={() => setFilesOpen(false)}
+          onRestore={(next) => {
+            setText(next.text);
+            setTableTitle(next.tableTitle);
+            setTitle(next.title);
+            setAccent(next.accent);
+            setIncluded(next.included);
+            setPageSize(next.pageSize);
+            setFields(next.fields);
+            setFileError("");
+            setFilesOpen(false);
+            setParams(
+              next.table ? { type: table.id, previous: next.chart } : { type: next.chart },
+              { replace: true, state: { keepScroll: true } },
+            );
+          }}
+        />
+      )}
+
       <div className="grid items-start gap-5 @min-[760px]:grid-cols-[minmax(19rem,2fr)_minmax(0,3fr)]">
         <section
           id="chart-data"
