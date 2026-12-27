@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Archive, Download, Upload, Check } from "lucide-react";
-import { collections, favorites, pinnedSearches, useStore } from "@/lib/store";
-import { createBackup, mergeBackup, readBackup } from "@/lib/backup";
+import { collections, favorites, pinnedSearches, setups, useStore } from "@/lib/store";
+import { backupFilename, createBackup, mergeBackup, readBackup } from "@/lib/backup";
 import { downloadText } from "@/lib/download";
 import { Modal } from "./modal";
 import { Button } from "./ui/button";
@@ -9,17 +9,19 @@ import { Button } from "./ui/button";
 function BackupDialog({ onClose }: { onClose: () => void }) {
   const projects = useStore(collections);
   const pins = useStore(pinnedSearches);
+  const layouts = useStore(setups);
   const saved = useStore(favorites);
   const [file, setFile] = useState<ReturnType<typeof readBackup>>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const plan = useMemo(
-    () => (file ? mergeBackup(file, saved, projects, pins) : null),
-    [file, saved, projects, pins],
+    () => (file ? mergeBackup(file, saved, projects, pins, layouts) : null),
+    [file, saved, projects, pins, layouts],
   );
   const hasAdditions =
-    plan && plan.bookmarks.length + plan.additions.length + plan.searches.length > 0;
+    plan &&
+    plan.bookmarks.length + plan.additions.length + plan.searches.length + plan.setups.length > 0;
   async function load(input: HTMLInputElement) {
     const chosen = input.files?.[0];
     if (!chosen) return;
@@ -43,11 +45,17 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
   }
   function restore() {
     if (!plan) return;
+    if (plan.setups.length) setups.replace([...layouts, ...plan.setups]);
     if (plan.searches.length) pinnedSearches.replace([...pins, ...plan.searches]);
     if (plan.additions.length) collections.replace([...plan.additions, ...projects]);
     if (plan.bookmarks.length) favorites.replace([...saved, ...plan.bookmarks]);
     setFile(undefined);
-    if (collections.isTemporary() || favorites.isTemporary() || pinnedSearches.isTemporary()) {
+    if (
+      collections.isTemporary() ||
+      favorites.isTemporary() ||
+      pinnedSearches.isTemporary() ||
+      setups.isTemporary()
+    ) {
       setError(
         "Browser storage is full or unavailable. Some changes will only last until reload. Keep the backup file.",
       );
@@ -58,8 +66,8 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       <div className="space-y-3">
         <h3 className="font-semibold">Download a backup</h3>
         <p className="leading-relaxed text-muted-fg">
-          Includes bookmarks, pinned searches, collections and their project and component notes in
-          this browser. Keep the JSON file private.
+          Includes bookmarks, pinned searches, playground setups, collections and their project and
+          component notes in this browser. Keep the JSON file private.
         </p>
         <Button
           type="button"
@@ -67,12 +75,12 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
           size="md"
           onClick={() =>
             downloadText(
-              createBackup(saved, projects, pins),
-              "ui-vault-" + new Date().toISOString().slice(0, 10) + ".json",
+              createBackup(saved, projects, pins, layouts),
+              backupFilename(),
               "application/json",
             )
           }
-          disabled={!saved.length && !projects.length && !pins.length}
+          disabled={!saved.length && !projects.length && !pins.length && !layouts.length}
         >
           <Download />
           Download backup
@@ -116,6 +124,8 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
                   plan.additions.length +
                   ") · New searches (" +
                   plan.searches.length +
+                  ") · New setups (" +
+                  plan.setups.length +
                   ")"
                 : "No new items to add."}
             </p>
@@ -134,6 +144,11 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
             {plan.searches.length > 0 && (
               <p className="max-h-24 overflow-auto text-xs text-muted-fg [overflow-wrap:anywhere]">
                 {plan.searches.map((p) => p.name).join(" · ")}
+              </p>
+            )}
+            {plan.setups.length > 0 && (
+              <p className="max-h-24 overflow-auto text-xs text-muted-fg [overflow-wrap:anywhere]">
+                Playground setups · {plan.setups.map((p) => p.name).join(" · ")}
               </p>
             )}
             {plan.renamed.length > 0 && (

@@ -3,12 +3,26 @@ import {
   itemNoteLimit,
   parseCollections,
   parseSearches,
+  parseSetups,
+  type NamedQuery,
   type SavedSearch,
   type Collection,
 } from "./store";
 
-export function createBackup(saved: string[], collections: Collection[], searches?: SavedSearch[]) {
-  return JSON.stringify({ format: "ui-vault", version: 1, saved, collections, searches });
+export function backupFilename(date = new Date()) {
+  const day = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("-");
+  return "ui-vault-" + day + ".json";
+}
+
+export function createBackup(
+  saved: string[],
+  collections: Collection[],
+  searches?: SavedSearch[],
+  setups?: NamedQuery[],
+) {
+  return JSON.stringify({ format: "ui-vault", version: 1, saved, collections, searches, setups });
 }
 
 function validIds(value: unknown): value is string[] {
@@ -39,6 +53,14 @@ export function readBackup(text: string) {
     new Set(searches.map((s) => s.name.toLowerCase())).size !== searches.length
   )
     throw Error("A pinned search is invalid or duplicated.");
+  const layouts = "setups" in data ? data.setups : [];
+  if (!Array.isArray(layouts)) throw Error("The playground setup list is invalid.");
+  const setups = parseSetups(layouts);
+  if (
+    setups.length !== layouts.length ||
+    new Set(setups.map((s) => s.name.toLowerCase())).size !== setups.length
+  )
+    throw Error("A playground setup is invalid or duplicated.");
   const projects = parseCollections(data.collections);
   const unavailable = new Set<string>();
   const names = new Set(projects.map((project) => project.name.toLowerCase()));
@@ -72,6 +94,7 @@ export function readBackup(text: string) {
     saved: [...new Set(data.saved.filter((id) => entryById.has(id)))],
     collections: projects,
     searches,
+    setups,
     unavailable: unavailable.size,
   };
 }
@@ -82,6 +105,7 @@ export function mergeBackup(
   saved: string[],
   projects: Collection[],
   pins: SavedSearch[] = [],
+  layouts: NamedQuery[] = [],
 ) {
   const existing = new Set(saved);
   const bookmarks = data.saved.filter((id) => !existing.has(id));
@@ -118,10 +142,16 @@ export function mergeBackup(
       name = incoming.name.slice(0, 80 - suffix.length).trimEnd() + suffix;
     }
   }
+  const searches = newQueries(data.searches, pins, renamed);
+  const setups = newQueries(data.setups, layouts, renamed);
+  return { bookmarks, additions, renamed, searches, setups };
+}
+
+function newQueries(incoming: NamedQuery[], pins: NamedQuery[], renamed: string[]) {
   const queries = new Set(pins.map((p) => p.query));
   const titles = new Set(pins.map((p) => p.name.toLowerCase()));
-  const searches: SavedSearch[] = [];
-  for (const search of data.searches) {
+  const searches: NamedQuery[] = [];
+  for (const search of incoming) {
     if (queries.has(search.query)) continue;
     let name = search.name;
     let i = 1;
@@ -133,5 +163,5 @@ export function mergeBackup(
     searches.push({ ...search, name });
     if (i > 1) renamed.push(name);
   }
-  return { bookmarks, additions, renamed, searches };
+  return searches;
 }

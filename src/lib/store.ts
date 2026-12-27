@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { managers, type PackageManager } from "./install";
+import { viewportQuery, viewportSettings } from "./viewport";
 import { entryById } from "@/lib/registry";
 
 // One immutable snapshot per key. Preserve in-memory changes if storage is unavailable.
@@ -252,21 +253,28 @@ export function searchKey(input: URLSearchParams, category?: string, source?: st
   return fields.toString();
 }
 
-export interface SavedSearch {
+export interface NamedQuery {
   name: string;
   query: string;
 }
+export type SavedSearch = NamedQuery;
 export function parseSearches(items: unknown[]) {
+  return parseNamedQueries(items, searchKey);
+}
+export function parseSetups(items: unknown[]) {
+  return parseNamedQueries(items, (params) => viewportQuery(viewportSettings(params, "dark")));
+}
+function parseNamedQueries(items: unknown[], canonical: (params: URLSearchParams) => string) {
   const keys = new Set<string>();
-  const results: SavedSearch[] = [];
+  const results: NamedQuery[] = [];
   for (const item of items) {
     if (!item || typeof item !== "object") continue;
-    const { query, name } = item as Partial<SavedSearch>;
+    const { query, name } = item as Partial<NamedQuery>;
     if (
       typeof query !== "string" ||
       !query ||
       query.length > 4000 ||
-      searchKey(new URLSearchParams(query)) !== query ||
+      canonical(new URLSearchParams(query)) !== query ||
       keys.has(query) ||
       typeof name !== "string" ||
       !name.trim() ||
@@ -280,14 +288,19 @@ export function parseSearches(items: unknown[]) {
 }
 
 export const pinnedSearches = localList("ui-vault:searches", parseSearches);
-export function pinSearch(query: string, name: string) {
-  const [item] = parseSearches([{ query, name }]);
+export const setups = localList("ui-vault:playground-setups", parseSetups);
+
+function saveNamed(store: typeof setups, item: NamedQuery | undefined) {
   if (!item) throw Error("Enter a name of up to 64 characters.");
-  const existing = pinnedSearches.getSnapshot();
-  const current = existing.find((s) => s.query === query);
-  if (existing.some((s) => s.query !== query && s.name.toLowerCase() === item.name.toLowerCase()))
-    throw Error("Choose a different name. This one is already in the sidebar.");
-  pinnedSearches.replace(
-    current ? existing.map((s) => (s === current ? item : s)) : [item, ...existing],
-  );
+  const existing = store.getSnapshot();
+  const current = existing.find((s) => s.query === item.query);
+  if (existing.some((s) => s !== current && s.name.toLowerCase() === item.name.toLowerCase()))
+    throw Error("Choose a different name. This name is already in use.");
+  store.replace(current ? existing.map((s) => (s === current ? item : s)) : [item, ...existing]);
+}
+export function pinSearch(query: string, name: string) {
+  saveNamed(pinnedSearches, parseSearches([{ query, name }])[0]);
+}
+export function saveSetup(query: string, name: string) {
+  saveNamed(setups, parseSetups([{ query, name }])[0]);
 }

@@ -218,3 +218,19 @@ test("component notes belong to one project and survive renaming, ordering and r
   saveItemNote(b.id, id, "Second project", "");
   expect(collections.getSnapshot().find((c) => c.id === b.id)?.itemNotes).toBeUndefined();
 });
+
+test("saved playground setups are named, canonical and do not accept arbitrary URL fields", async () => {
+  const { setups, saveSetup, parseSetups } = await import("./store");
+  const query = "w=390&h=844&theme=light&dir=rtl&text=200";
+  saveSetup(query, "Phone");
+  saveSetup(query, " Large phone ");
+  expect(setups.getSnapshot()).toEqual([{ name: "Large phone", query }]);
+  expect(() => saveSetup("w=450&h=640&theme=light", "large PHONE")).toThrow(/different name/);
+  expect(
+    parseSetups([
+      { name: "External", query: "https://test.example" },
+      { name: "Private", query: query + "&q=secret" },
+      { name: "Unbounded", query: "w=99999&h=250&theme=dark" },
+    ]),
+  ).toEqual([]);
+});

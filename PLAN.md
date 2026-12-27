@@ -452,6 +452,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Try larger root fonts and RTL, then measure the active viewports and copy an overflow report.
 
+## Playground setups (0.48.0)
+
+- [x] Save named viewport combinations, apply them across previews and merge them through library backups.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

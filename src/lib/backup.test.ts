@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { createBackup, mergeBackup, readBackup } from "./backup";
+import { backupFilename, createBackup, mergeBackup, readBackup } from "./backup";
 
 const original = { id: "a", name: "Project", notes: "Keep my notes", ids: ["shadcn-input"] };
 
@@ -15,6 +15,7 @@ test("restores only local library fields, prunes retired IDs and preserves order
     collections: [{ ...original, ids: ["shadcn-calendar", "shadcn-input"] }],
     unavailable: 1,
     searches: [],
+    setups: [],
   });
 });
 
@@ -70,4 +71,21 @@ test("note-only conflicts survive a backup round trip without overwriting the cu
       createBackup([], [{ ...original, itemNotes: { "shadcn-input": "x".repeat(1001) } }]),
     ),
   ).toThrow(/note/);
+});
+
+test("backups round-trip playground setups without replacing local names or importing twice", () => {
+  const mine = { name: "Phone", query: "w=360&h=640&theme=dark" };
+  const other = { name: "Phone", query: "w=390&h=844&theme=light&dir=rtl&text=150" };
+  const file = readBackup(createBackup([], [], [], [other]));
+  const merged = mergeBackup(file, [], [], [], [mine]);
+  expect(merged.setups).toEqual([{ ...other, name: "Phone (2)" }]);
+  expect(mergeBackup(file, [], [], [], [mine, ...merged.setups]).setups).toEqual([]);
+  expect(() =>
+    readBackup(createBackup([], [], [], [{ name: "Invalid", query: other.query + "&link=bad" }])),
+  ).toThrow(/setup/);
+});
+
+test("backups use the local calendar date near midnight", () => {
+  expect(backupFilename(new Date(2026, 0, 2, 0, 5))).toBe("ui-vault-2026-01-02.json");
+  expect(backupFilename(new Date(2026, 11, 28, 23, 59))).toBe("ui-vault-2026-12-28.json");
 });

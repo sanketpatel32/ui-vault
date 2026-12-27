@@ -39,6 +39,7 @@ import {
 } from "@/lib/viewport";
 import { accents, accentPair } from "@/lib/accent";
 import { AccentButton, AccentEditor } from "@/components/accent-editor";
+import { PlaygroundSetups } from "@/components/playground-setups";
 import { LayoutTools } from "@/components/layout-tools";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
@@ -253,6 +254,14 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           </button>
         </h1>
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
+          <PlaygroundSetups
+            settings={state}
+            apply={(settings) => {
+              setEditing(false);
+              setTools(settings.rtl || settings.text !== 100);
+              update(settings);
+            }}
+          />
           <StarButton id={id} className="hidden sm:inline-flex" />
           <CollectionButton entry={entry} />
           <Link
