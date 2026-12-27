@@ -1057,6 +1057,7 @@ export const showcaseLoaders: Record<string, () => Promise<{ default: ComponentT
   "tanstack-inventory-filters": () => import("./tanstack/inventory-filters/preview"),
   "tanstack-column-chooser": () => import("./tanstack/column-chooser/preview"),
   "tanstack-expandable-orders": () => import("./tanstack/expandable-orders/preview"),
+  "skullet-skeleton": () => import("./skullet/skeleton/preview"),
   "embla-carousel": () => import("./embla/carousel/preview"),
   "embla-thumbnail-gallery": () => import("./embla/thumbnail-gallery/preview"),
   "embla-feature-carousel": () => import("./embla/feature-carousel/preview"),

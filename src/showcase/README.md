@@ -1285,3 +1285,11 @@ Original UI Vault demos built with embla-carousel-react 8.6.0 (MIT). The demo ar
 | `embla-thumbnail-gallery`    | https://www.embla-carousel.com/docs/v8/examples/predefined#thumbnails | MIT     | 2026-12-28 |
 | `embla-feature-carousel`     | https://www.embla-carousel.com/docs/v8/examples/predefined#y-axis     | MIT     | 2026-12-28 |
 | `embla-testimonial-carousel` | https://www.embla-carousel.com/docs/v8/examples/predefined#default    | MIT     | 2026-12-28 |
+
+## Skullet
+
+An original interactive file list using skullet/react 0.0.3 with empty and error states, skeleton styling and retry.
+
+| Preview            | Documentation              | License | Added      |
+| ------------------ | -------------------------- | ------- | ---------- |
+| `skullet-skeleton` | https://skullet.lochie.me/ | MIT     | 2026-12-28 |

@@ -281,6 +281,12 @@ export default function LoadingLab() {
             Delay skips the indicator on quick requests. Minimum visible time prevents a brief flash
             once it appears.
           </p>
+          <Link
+            to="/component/skullet-skeleton"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-text"
+          >
+            Try a skeleton layout <ArrowUpRight size={15} />
+          </Link>
         </section>
       </div>
       <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-6">

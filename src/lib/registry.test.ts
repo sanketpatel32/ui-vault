@@ -20,6 +20,7 @@ import {
 
 describe("registry selectors", () => {
   test.each([
+    ["skullet", 1],
     ["embla", 4],
     ["tanstack", 5],
     ["headlessui", 15],

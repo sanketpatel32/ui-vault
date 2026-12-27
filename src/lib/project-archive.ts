@@ -8,7 +8,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -23,6 +23,7 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
 const react = "19.2.8";
 const packages = {
   amicro: { "framer-motion": "13.1.1" },
+  skullet: { skullet: "0.0.3" },
   embla: { "embla-carousel-react": "8.6.0" },
   baseui: { "@base-ui/react": "1.7.0" },
   tanstack: { "@tanstack/react-table": "8.21.3" },

@@ -596,6 +596,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Build an Embla gallery from local photos, edit ordering, captions, alt text and crop settings, then export self-contained TSX or a runnable ZIP with image assets.
 
+## Interactive Skullet demo (0.84.0)
+
+- [x] Model loading, loaded, empty and error states with Skullet, retry a simulated request and download a reusable React file list.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
