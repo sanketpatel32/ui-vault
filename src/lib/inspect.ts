@@ -55,6 +55,41 @@ export function measureElement(node: Element, frame: HTMLIFrameElement) {
 }
 export type Measurement = ReturnType<typeof measureElement>;
 
+// Pins outlive a demo switch, so keep plain values and release the old frame.
+export function styleSample(pick: Measurement, name: string) {
+  return {
+    title: name + " · <" + pick.tag + "> · " + pick.label + " · " + pick.frame.clientWidth + " px",
+    size: pick.size,
+    styles: pick.styles,
+  };
+}
+export type StyleSample = ReturnType<typeof styleSample>;
+
+function propertyMap(sample: StyleSample) {
+  const map = new Map([["Size", sample.size]]);
+  for (const group of sample.styles) for (const row of group.rows) map.set(row.name, row.value);
+  return map;
+}
+
+export function styleChanges(pinned: StyleSample, current: StyleSample) {
+  const a = propertyMap(pinned);
+  const b = propertyMap(current);
+  const rows = [...new Set([...a.keys(), ...b.keys()])]
+    .filter((key) => a.get(key) !== b.get(key))
+    .map((name) => ({
+      name,
+      before: a.get(name) ?? "Unavailable",
+      after: b.get(name) ?? "Unavailable",
+    }));
+  const report = [
+    "Pinned — " + pinned.title,
+    "Current — " + current.title,
+    "",
+    ...rows.map(({ name, before, after }) => name + ": " + before + " → " + after),
+  ].join("\n");
+  return { rows, report };
+}
+
 export function nextElement(doc: Document, current?: Element, reverse = false) {
   const root = doc.querySelector(".preview-dots");
   if (!root) return;

@@ -480,6 +480,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Select a rendered element in a playground, measure its unscaled box and copy its computed layout, type and appearance.
 
+## Style comparisons (0.55.0)
+
+- [x] Pin a measurement across demo changes and copy the differences in size, typography, appearance and layout.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

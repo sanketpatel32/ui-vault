@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { framePoint, styleCss, styleGroups } from "./inspect";
+import { framePoint, styleChanges, styleCss, styleGroups } from "./inspect";
 
 test("inspection maps pointer positions through fractional zoom and scrolling", () => {
   expect(
@@ -34,4 +34,18 @@ test("CSS export includes only computed style fields and omits target-specific d
   expect(css).toBe(
     ".sample {\n  padding: 8px 12px;\n  font-size: 15px;\n  color: rgb(9, 9, 9);\n}\n",
   );
+});
+
+test("a style comparison lists measured changes in order and reports missing properties", () => {
+  function sample(title: string, size: string, values: Record<string, string>) {
+    return { title, size, styles: styleGroups({ getPropertyValue: (key) => values[key] ?? "" }) };
+  }
+  const a = sample("Phone", "120 × 40 px", { padding: "8px", color: "red", border: "0px" });
+  const b = sample("Laptop", "180 × 40 px", { padding: "8px", color: "blue", opacity: "1" });
+  expect(styleChanges(a, a).rows).toEqual([]);
+  const diff = styleChanges(a, b);
+  expect(diff.rows.map((row) => row.name)).toEqual(["Size", "color", "border", "opacity"]);
+  expect(diff.report).toContain("color: red → blue");
+  expect(diff.report).toContain("border: 0px → Unavailable");
+  expect(diff.report).not.toContain("padding");
 });

@@ -43,6 +43,7 @@ import { AccentButton, AccentEditor } from "@/components/accent-editor";
 import { PlaygroundSetups } from "@/components/playground-setups";
 import { LayoutTools } from "@/components/layout-tools";
 import { StyleInspector } from "@/components/style-inspector";
+import type { StyleSample } from "@/lib/inspect";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
 import { CollectionButton } from "@/components/collection-button";
@@ -190,6 +191,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
   const workspace = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState(false);
   const [inspecting, setInspecting] = useState(false);
+  const [pinned, setPinned] = useState<StyleSample>();
   const inspectButton = useRef<HTMLButtonElement>(null);
   function stopInspecting() {
     setInspecting(false);
@@ -444,12 +446,11 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           ref={workspace}
           className={cn(
             "lab-canvas grid min-h-0 min-w-0 flex-1 grid-cols-1",
-            multiple
+            multiple || state.split
               ? "max-md:auto-rows-[max(20rem,76%)] max-md:overflow-y-auto max-md:divide-y md:grid-rows-1 md:divide-x divide-border"
               : "grid-rows-1",
             multiple && (state.screens.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
-            state.split &&
-              "max-md:grid-rows-2 max-md:divide-y md:grid-cols-2 md:divide-x divide-border",
+            state.split && "md:grid-cols-2",
           )}
         >
           {frames.map(({ key, settings }) => (
@@ -470,6 +471,9 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
         {inspecting && (
           <StyleInspector
             key={id + ":" + revision + ":" + viewportQuery(state)}
+            name={entry.name + " · " + sourceById.get(entry.source)?.name}
+            pinned={pinned}
+            pin={setPinned}
             workspace={workspace}
             close={stopInspecting}
           />
@@ -580,6 +584,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               setEditing(false);
               setTools(false);
               setInspecting(false);
+              setPinned(undefined);
               update(viewportSettings(new URLSearchParams(), theme));
             }}
           >
@@ -589,7 +594,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             entries={[entry]}
             label="Copy install command"
             showLabel
-            className="text-xs"
+            className="text-xs max-[440px]:w-9 max-[440px]:px-0 max-[440px]:[&>span]:sr-only"
           />
         </div>
       </footer>

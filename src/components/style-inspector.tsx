@@ -1,14 +1,44 @@
 import { useCallback, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUp, ChevronLeft, ChevronRight, MousePointer2, X } from "lucide-react";
-import { framePoint, measureElement, nextElement, styleCss, type Measurement } from "@/lib/inspect";
+import { ArrowUp, ChevronLeft, ChevronRight, MousePointer2, Pin, PinOff, X } from "lucide-react";
+import {
+  framePoint,
+  measureElement,
+  nextElement,
+  styleCss,
+  styleChanges,
+  styleSample,
+  type StyleSample,
+  type Measurement,
+} from "@/lib/inspect";
 import { CopyButton } from "./copy-button";
+
+function StyleValue({ name, value }: { name: string; value: string }) {
+  return (
+    <code className="select-all [overflow-wrap:anywhere]">
+      {name.endsWith("color") && value !== "Unavailable" && (
+        <span
+          aria-hidden
+          className="mr-1.5 inline-block size-3 rounded-sm border border-border align-middle"
+          style={{ backgroundColor: value }}
+        />
+      )}
+      {value}
+    </code>
+  );
+}
 
 export function StyleInspector({
   workspace,
+  name,
+  pinned,
+  pin,
   close,
 }: {
   workspace: RefObject<HTMLDivElement | null>;
+  name: string;
+  pinned?: StyleSample;
+  pin: (sample?: StyleSample) => void;
   close: () => void;
 }) {
   const [frames, setFrames] = useState<HTMLIFrameElement[]>([]);
@@ -53,6 +83,8 @@ export function StyleInspector({
 
   const parent = pick?.node.parentElement;
   const css = pick && styleCss(pick.styles);
+  const sample = pick && styleSample(pick, name);
+  const changes = pinned && sample && styleChanges(pinned, sample);
   return (
     <aside
       ref={attach}
@@ -98,6 +130,22 @@ export function StyleInspector({
       <div className="flex items-center gap-1 border-b border-border px-3 py-1.5">
         <MousePointer2 size={15} aria-hidden />
         <h2 className="mr-auto pl-1 font-semibold">Inspect</h2>
+        {(sample || pinned) && (
+          <button
+            type="button"
+            className="vault-control text-xs aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-label={pinned ? "Unpin styles" : "Pin styles to compare"}
+            title={pinned ? "Unpin styles" : "Pin styles to compare"}
+            aria-pressed={!!pinned}
+            onClick={() => {
+              pin(pinned ? undefined : sample);
+              details.current?.scrollTo(0, 0);
+            }}
+          >
+            {pinned ? <PinOff size={14} /> : <Pin size={14} />}
+            <span className="max-[350px]:sr-only">{pinned ? "Unpin" : "Pin"}</span>
+          </button>
+        )}
         {css && <CopyButton key={css} text={css} label="Copy CSS" showLabel className="text-xs" />}
         <button type="button" className="vault-icon" aria-label="Close inspector" onClick={close}>
           <X size={16} />
@@ -107,8 +155,10 @@ export function StyleInspector({
         id="inspect-hint"
         className={pick ? "sr-only" : "p-4 text-[.8125rem] leading-relaxed text-muted-fg"}
       >
-        Pick an element in a preview to see its size and CSS. With a keyboard, focus a preview and
-        use the left and right arrows.
+        {pinned
+          ? "Pick an element to compare with " + pinned.title + "."
+          : "Pick an element in a preview to see its size and CSS."}{" "}
+        With a keyboard, focus a preview and use the left and right arrows.
       </p>
       {error && (
         <p role="status" className="px-4 py-2 text-xs text-warning-text">
@@ -164,30 +214,72 @@ export function StyleInspector({
             tabIndex={0}
             className="min-h-0 overflow-y-auto overscroll-contain px-4 text-xs focus-visible:-outline-offset-2"
           >
-            {pick.styles.map(({ title, rows }) => (
-              <section key={title} className="border-b border-border py-3">
-                <h3 className="mb-2 font-semibold">{title}</h3>
-                <dl className="space-y-2">
-                  {rows.map(({ name, value }) => (
-                    <div className="flex items-start justify-between gap-3" key={name}>
-                      <dt className="shrink-0 text-muted-fg">{name}</dt>
-                      <dd className="min-w-0 select-all text-right font-mono [overflow-wrap:anywhere]">
-                        {name.endsWith("color") && (
-                          <span
-                            className="mr-1.5 inline-block size-3 rounded-sm border border-border align-middle"
-                            style={{ backgroundColor: value }}
-                          />
-                        )}
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+            {changes && pinned && (
+              <section className="space-y-3 py-3">
+                <div className="flex items-center justify-between gap-1">
+                  <h3 className="font-semibold" aria-live="polite">
+                    Changes ({changes.rows.length})
+                  </h3>
+                  {!!changes.rows.length && (
+                    <CopyButton
+                      key={changes.report}
+                      text={changes.report}
+                      label="Copy changes"
+                      showLabel
+                      className="text-xs"
+                    />
+                  )}
+                </div>
+                <p className="leading-relaxed text-muted-fg [overflow-wrap:anywhere]">
+                  Pinned · {pinned.title}
+                </p>
+                {changes.rows.length ? (
+                  <dl className="divide-y divide-border border-y border-border">
+                    {changes.rows.map(({ name, before, after }) => (
+                      <div key={name} className="space-y-1 py-2.5">
+                        <dt className="font-medium">{name}</dt>
+                        <dd className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 gap-y-1 text-muted-fg">
+                          <span>Pinned</span>
+                          <StyleValue name={name} value={before} />
+                          <span>Current</span>
+                          <span className="text-fg">
+                            <StyleValue name={name} value={after} />
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p className="leading-relaxed">
+                    The measured styles match. Pick another element or switch previews to compare.
+                  </p>
+                )}
+                <p className="leading-relaxed text-muted-fg">
+                  Copy CSS uses the current element. Unpin to see all its properties.
+                </p>
               </section>
-            ))}
-            <p className="py-3 leading-relaxed text-muted-fg">
-              Measured before zoom. Copy CSS exports these properties without fixed dimensions.
-            </p>
+            )}
+            {!changes &&
+              pick.styles.map(({ title, rows }) => (
+                <section key={title} className="border-b border-border py-3">
+                  <h3 className="mb-2 font-semibold">{title}</h3>
+                  <dl className="space-y-2">
+                    {rows.map(({ name, value }) => (
+                      <div className="flex items-start justify-between gap-3" key={name}>
+                        <dt className="shrink-0 text-muted-fg">{name}</dt>
+                        <dd className="min-w-0 text-right">
+                          <StyleValue name={name} value={value} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ))}
+            {!changes && (
+              <p className="py-3 leading-relaxed text-muted-fg">
+                Measured before zoom. Copy CSS exports these properties without fixed dimensions.
+              </p>
+            )}
           </div>
         </>
       )}
