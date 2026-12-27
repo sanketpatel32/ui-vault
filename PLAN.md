@@ -508,6 +508,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add 15 interactive Headless UI examples, with captured previews, cross-library comparison and project ZIP support.
 
+## Searchable project galleries (0.62.0)
+
+- [x] Split larger project ZIPs into on-demand examples, with local search and six-at-a-time loading.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

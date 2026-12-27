@@ -49,20 +49,20 @@ function manifest(items: EntrySummary[]) {
 }
 
 function app(items: EntrySummary[]) {
-  const imports = items
-    .map((item, i) => "import Example" + i + ' from "./examples/' + item.id + '";')
-    .join("\n");
+  const gallery = items.length > 6;
+  const imports = gallery
+    ? ""
+    : items
+        .map((item, i) => "import Example" + i + ' from "./examples/' + item.id + '";')
+        .join("\n");
   const list = items
-    .map(
-      (item, i) =>
-        "  { title: " +
-        JSON.stringify(item.name + " · " + sourceById.get(item.source)!.name) +
-        ", Demo: Example" +
-        i +
-        " },",
-    )
+    .map((item, i) => {
+      const title = JSON.stringify(item.name + " · " + sourceById.get(item.source)!.name);
+      const demo = gallery ? 'lazy(() => import("./examples/' + item.id + '"))' : "Example" + i;
+      return "  { title: " + title + ", Demo: " + demo + " },";
+    })
     .join("\n");
-  return `import { useState } from "react";
+  return `import { ${gallery ? "lazy, Suspense, " : ""}useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 ${imports}
@@ -73,6 +73,16 @@ ${list}
 
 function App() {
   const [dark, setDark] = useState(document.documentElement.classList.contains("dark"));
+${
+  gallery
+    ? `  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(6);
+  const terms = query.toLowerCase().trim().split(/\\s+/);
+  const matches = examples.filter(({ title }) => terms.every(term => title.toLowerCase().includes(term)));
+  const visible = matches.slice(0, limit);
+`
+    : ""
+}
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-8">
       <header className="mb-8 flex items-center justify-between gap-4">
@@ -85,17 +95,58 @@ function App() {
           {dark ? "Light mode" : "Dark mode"}
         </button>
       </header>
-      <div className="${items.length === 1 ? "mx-auto max-w-2xl" : "grid gap-6 md:grid-cols-2"}">
-        {examples.map(({title, Demo}, i) => (
-          <section key={i} className="min-w-0">
+${
+  gallery
+    ? `      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <input
+          type="search"
+          value={query}
+          aria-label="Search examples"
+          placeholder="Search components or libraries"
+          className="h-11 w-full max-w-sm rounded-lg border border-zinc-500 bg-transparent px-3"
+          onChange={event => { setQuery(event.target.value); setLimit(6); }}
+        />
+        <span role="status" className="text-sm">
+          {matches.length ? visible.length + " of " + matches.length + " shown" : "No matching examples"}
+        </span>
+        {query && (
+          <button className="cursor-pointer py-2 text-sm underline" onClick={() => { setQuery(""); setLimit(6); }}>
+            Clear search
+          </button>
+        )}
+      </div>
+`
+    : ""
+}      <div className="${items.length === 1 ? "mx-auto max-w-2xl" : "grid gap-6 md:grid-cols-2"}">
+        {${gallery ? "visible" : "examples"}.map(({ title, Demo }) => (
+          <section key={title} className="min-w-0">
             <h2 className="mb-2 text-sm font-medium">{title}</h2>
             <div className="flex min-h-80 items-center justify-center rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
-              <Demo />
+              ${
+                gallery
+                  ? `<Suspense fallback={<p role="status">Loading example…</p>}>
+                <Demo />
+              </Suspense>`
+                  : "<Demo />"
+              }
             </div>
           </section>
         ))}
       </div>
-    </main>
+${
+  gallery
+    ? `      {visible.length < matches.length && (
+        <button
+          type="button"
+          className="mx-auto mt-6 block cursor-pointer rounded-lg border border-zinc-500 px-4 py-2"
+          onClick={() => setLimit(value => value + 6)}
+        >
+          Show {Math.min(6, matches.length - visible.length)} more
+        </button>
+      )}
+`
+    : ""
+}    </main>
   );
 }
 

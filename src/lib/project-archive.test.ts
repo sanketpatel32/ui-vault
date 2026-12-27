@@ -9,7 +9,10 @@ test("every project-ready entry resolves to a self-contained React example", asy
     items.map((e) => e.id),
     "light",
   );
-  expect(items.length).toBeGreaterThanOrEqual(36);
+  expect(items.length).toBeGreaterThanOrEqual(51);
+  expect(files["src/main.tsx"]).toContain("lazy(() => import(");
+  expect(files["src/main.tsx"]).toContain("matches.slice(0, limit)");
+  expect(files["src/main.tsx"]).toContain("Search components or libraries");
   for (const { id } of items) {
     const code = files["src/examples/" + id + ".tsx"];
     expect(code).toContain("export default");
@@ -25,6 +28,7 @@ test("a comparison ZIP contains both examples, the requested theme and only requ
   const deps = JSON.parse(strFromU8(archive["package.json"])).dependencies;
   expect(Object.keys(deps).sort()).toEqual(["@base-ui/react", "radix-ui", "react", "react-dom"]);
   expect(strFromU8(archive["index.html"])).toContain('class="dark"');
+  expect(strFromU8(archive["src/main.tsx"])).not.toContain("lazy(");
   expect(strFromU8(archive["README.md"])).toContain("npm run dev");
   expect(strFromU8(archive["src/examples/radix-switch.tsx"])).toContain(
     "https://www.radix-ui.com/",
