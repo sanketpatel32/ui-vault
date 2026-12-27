@@ -943,6 +943,10 @@ const data: unknown = {
     {"source":"tanstack","sourceCategory":"Tables","category":"data-display","tags":["tanstack","table","data-grid","project-zip","stock","filter","range","catalog"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"tanstack","sourceCategory":"Tables","category":"data-display","tags":["tanstack","table","data-grid","project-zip","directory","visibility","columns","settings"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"tanstack","sourceCategory":"Tables","category":"data-display","tags":["tanstack","table","data-grid","project-zip","disclosure","orders","shipping","expanding"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"cards","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","drag","travel","slider","loop"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"cards","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","gallery","image","portfolio","thumbnail"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"features","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","steps","product","onboarding","vertical"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"testimonials","source":"embla","sourceCategory":"Examples","tags":["carousel","embla","swipe","project-zip","review","social-proof","quote"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4191,6 +4195,10 @@ const data: unknown = {
     [935,"tanstack-inventory-filters","Inventory Filters","Narrow a stock list by category and remaining quantity. Clear both filters to recover from empty results."],
     [936,"tanstack-column-chooser","Column Chooser","Toggle contact fields in a directory while keeping the name column visible. Restore all fields in one click."],
     [937,"tanstack-expandable-orders","Expandable Orders","Open order details inside a table to check shipment contents and delivery estimates without leaving the list."],
+    [938,"embla-carousel","Carousel","Loop through illustrated travel guides with arrow keys, swipe gestures and slide markers."],
+    [939,"embla-thumbnail-gallery","Thumbnail Gallery","Browse a portfolio with synchronized thumbnails and captions. Jump to any image or swipe the main viewer."],
+    [940,"embla-feature-carousel","Feature Carousel","Explore a release checklist with a vertical slide viewer and a step selector. Each step explains a different part of the workflow."],
+    [941,"embla-testimonial-carousel","Testimonial Carousel","Read one customer quote at a time with author shortcuts. The carousel stays put until you navigate."],
   ],
 };
 

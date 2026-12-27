@@ -1274,3 +1274,14 @@ MIT components by SYED SUBHAN UDDIN. Each effect file includes the upstream lice
 | `amicro-slide-right` | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/slide-right.tsx | MIT     | 2026-12-28 |
 | `amicro-scale-in`    | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/scale-in.tsx    | MIT     | 2026-12-28 |
 | `amicro-zoom-in`     | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/zoom-in.tsx     | MIT     | 2026-12-28 |
+
+## Embla Carousel
+
+Original UI Vault demos built with embla-carousel-react 8.6.0 (MIT). The demo artwork is inline and ships with each example.
+
+| Preview                      | Documentation                                                         | License | Added      |
+| ---------------------------- | --------------------------------------------------------------------- | ------- | ---------- |
+| `embla-carousel`             | https://www.embla-carousel.com/docs/v8/examples/predefined#loop       | MIT     | 2026-12-28 |
+| `embla-thumbnail-gallery`    | https://www.embla-carousel.com/docs/v8/examples/predefined#thumbnails | MIT     | 2026-12-28 |
+| `embla-feature-carousel`     | https://www.embla-carousel.com/docs/v8/examples/predefined#y-axis     | MIT     | 2026-12-28 |
+| `embla-testimonial-carousel` | https://www.embla-carousel.com/docs/v8/examples/predefined#default    | MIT     | 2026-12-28 |

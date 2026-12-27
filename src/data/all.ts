@@ -38,6 +38,7 @@ import { baseui } from "./components/baseui";
 import { radix } from "./components/radix";
 
 import { recharts } from "./components/recharts";
+import { embla } from "./components/embla";
 import { tanstack } from "./components/tanstack";
 import { headlessui } from "./components/headlessui";
 
@@ -87,4 +88,5 @@ export const fullEntries: UIEntry[] = [
   ...recharts,
   ...headlessui,
   ...tanstack,
+  ...embla,
 ];

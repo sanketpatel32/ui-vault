@@ -588,6 +588,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Remember shuffled choices per library pair, including skipped rounds. Show scores, revisit individual votes and send compatible picks to Project builder.
 
+## Embla Carousel (0.82.0)
+
+- [x] Add four original Embla examples with illustrations, keyboard navigation, direct slide controls, reduced motion and standalone React project exports.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

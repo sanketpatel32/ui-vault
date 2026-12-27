@@ -87,3 +87,5 @@
 - **Stat Card Area** https://bklit.com/blocks — Revenue stat card with a gradient area sparkline, hover-to-read values, NumberFlow, and trend badge [MIT, live-previewable, category: cards]
 - **Stat Card Line** https://bklit.com/blocks — Sessions stat card with a line sparkline, hover-to-read values, overlaid NumberFlow, and trend badge [MIT, live-previewable, category: cards]
 - **Stat Card Choropleth** https://bklit.com/blocks — Visitor map stat card with choropleth sparkline, NumberFlow, and trend badge [MIT, live-previewable, category: cards]
+- **Carousel** https://www.embla-carousel.com/docs/v8/examples/predefined#loop — Loop through illustrated travel guides with arrow keys, swipe gestures and slide markers. [MIT, live-previewable, category: cards]
+- **Thumbnail Gallery** https://www.embla-carousel.com/docs/v8/examples/predefined#thumbnails — Browse a portfolio with synchronized thumbnails and captions. Jump to any image or swipe the main viewer. [MIT, live-previewable, category: cards]

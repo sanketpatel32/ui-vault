@@ -606,4 +606,20 @@ export const sources: Source[] = [
       "Original UI Vault examples using @tanstack/react-table 8.21.3 and Tailwind CSS v4. Each one includes a standalone TSX file and runnable project.",
     color: "#fb923c",
   },
+  {
+    id: "embla",
+    name: "Embla Carousel",
+    url: "https://www.embla-carousel.com/docs/v8/get-started/react",
+    tagline: "Touch-friendly carousels and galleries for React.",
+    description:
+      "Drag through illustrated slides, choose a thumbnail or navigate with the keyboard. Try horizontal and vertical layouts, each with reduced-motion support.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "tailwind", "headless"],
+    install: "npm install embla-carousel-react@8",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples with embla-carousel-react 8.6.0 and Tailwind CSS v4. The sample artwork is included. Focus the slides and use the arrow keys, Home or End.",
+    color: "#f472b6",
+  },
 ];

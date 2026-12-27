@@ -11,3 +11,4 @@
 - **Logo marquee** https://uiarc.dev/components/blocks/logo-marquee — A quiet, continuously moving row of brand marks with a pause control. [MIT, live-previewable, category: testimonials]
 - **Follower Rush** https://snapcn.dev/docs/social/follower-rush — An X-style follower notification that piles up — avatars stack in and the count explodes, then the row bends into an undulating wave of faces [MIT, live-previewable, category: testimonials]
 - **Marquee** https://beui.dev/components/motion/marquee — Infinite horizontal or vertical scroll with pause-on-hover. [MIT, live-previewable, category: testimonials]
+- **Testimonial Carousel** https://www.embla-carousel.com/docs/v8/examples/predefined#default — Read one customer quote at a time with author shortcuts. The carousel stays put until you navigate. [MIT, live-previewable, category: testimonials]

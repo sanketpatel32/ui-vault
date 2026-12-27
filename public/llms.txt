@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3246 entries, 38 sources, 25 categories).
+> lives in TypeScript files under src/data (3250 entries, 39 sources, 25 categories).
 
 ## Sources
 
@@ -46,6 +46,7 @@
 - [Recharts](https://recharts.github.io) — Responsive charts built from composable React components. (MIT, live-previewable, 8 cataloged)
 - [Headless UI](https://headlessui.com/) — Unstyled React controls from Tailwind Labs. (MIT, live-previewable, 15 cataloged)
 - [TanStack Table](https://tanstack.com/table) — Headless data tables for React. (MIT, live-previewable, 5 cataloged)
+- [Embla Carousel](https://www.embla-carousel.com/docs/v8/get-started/react) — Touch-friendly carousels and galleries for React. (MIT, live-previewable, 4 cataloged)
 
 ## Categories
 
@@ -54,7 +55,7 @@
 - `backgrounds` Backgrounds (80) — Shader, gradient and generative backgrounds for heroes and panels.
 - `3d-webgl` 3D & WebGL (7) — Globes, physics and Three.js scenes that drop into a page.
 - `buttons` Buttons & Actions (101) — Buttons with borders, magnets and sparks — actions that feel alive.
-- `cards` Cards & Bento (83) — Spotlight, tilt, bento and stacking card treatments.
+- `cards` Cards & Bento (85) — Spotlight, tilt, bento and stacking card treatments.
 - `navigation` Navigation (89) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
 - `forms` Forms & Inputs (271) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
 - `overlays` Overlays (141) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
@@ -68,9 +69,9 @@
 
 ### Blocks
 - `hero` Hero Sections (31) — Above-the-fold sections that set the tone of a page.
-- `features` Feature Sections (14) — Feature grids, bento layouts and product story sections.
+- `features` Feature Sections (15) — Feature grids, bento layouts and product story sections.
 - `pricing` Pricing (6) — Pricing tables, plan comparisons and checkout prompts.
-- `testimonials` Testimonials & Social Proof (7) — Quotes, marquees, logos and proof sections.
+- `testimonials` Testimonials & Social Proof (8) — Quotes, marquees, logos and proof sections.
 - `cta` CTA Sections (5) — Big closing calls-to-action and conversion moments.
 - `faq` FAQ (20) — Frequently-asked-question sections and accordion groups.
 - `footers` Footers (3) — Multi-column footers, sitemaps and newsletter captures.

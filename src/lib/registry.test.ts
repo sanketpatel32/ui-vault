@@ -20,6 +20,7 @@ import {
 
 describe("registry selectors", () => {
   test.each([
+    ["embla", 4],
     ["tanstack", 5],
     ["headlessui", 15],
   ] as const)("%s demos have covers, working loaders and project downloads", (source, count) => {
