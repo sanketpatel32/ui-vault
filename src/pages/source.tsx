@@ -1,6 +1,15 @@
-import { useState } from "react";
+import { iconUrl } from "@/lib/icon-svg";
+import { lazy, Suspense, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Play, Eye, Columns2, ListChecks } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Play,
+  Eye,
+  Columns2,
+  ListChecks,
+  FileArchive,
+} from "lucide-react";
 import { stackLabel } from "@/lib/browse";
 import { findLibraries, stacks, type Library } from "@/lib/libraries";
 import { QuickView } from "@/components/quick-view";
@@ -11,34 +20,79 @@ import { CodeBlock } from "@/components/code-block";
 import { LicenseBadge } from "@/components/license-badge";
 import { SourceBadge } from "@/components/source-badge";
 
-function LibraryCard({ item, onPreview }: { item: Library; onPreview: (i: number) => void }) {
-  const { source, count, examples, live } = item;
+const SpinnerCover = lazy(() => import("@/components/spinner-cover"));
+
+function LibraryCover({ entry, large }: { entry: EntrySummary; large: boolean }) {
+  const [failed, setFailed] = useState(false);
+  const icon = entry.source === "itshover";
+  if (entry.source === "loadingdev")
+    return (
+      <Suspense fallback={null}>
+        <SpinnerCover id={entry.id} tile={large ? 46 : 26} />
+      </Suspense>
+    );
+  if (failed || (!icon && !entry.thumbnail))
+    return (
+      <span className="grid size-full place-items-center px-2 text-xs font-medium [overflow-wrap:anywhere]">
+        {entry.name}
+      </span>
+    );
+  const src = icon
+    ? iconUrl(entry.id.slice("itshover-".length), import.meta.env.BASE_URL)
+    : import.meta.env.BASE_URL + "covers/" + entry.id + ".webp";
+  return (
+    <img
+      className={
+        icon
+          ? "m-auto size-1/2 object-contain dark:invert"
+          : "size-full object-contain bg-[#101114]"
+      }
+      src={src}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+function LibraryCard({
+  item,
+  projectsOnly,
+  onPreview,
+}: {
+  item: Library;
+  projectsOnly: boolean;
+  onPreview: (items: EntrySummary[], i: number) => void;
+}) {
+  const { source, count, live, projects } = item;
+  const examples = projectsOnly ? projects : item.examples;
   const to = "/source/" + source.id;
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border bg-panel">
       {examples.length > 0 && (
-        <div className="grid aspect-[2.75] grid-cols-[2fr_1fr] grid-rows-2 gap-1 bg-bg">
+        <div
+          className={
+            examples.length === 1
+              ? "grid aspect-[2.75] bg-bg"
+              : examples.length === 2
+                ? "grid aspect-[2.75] grid-cols-2 gap-1 bg-bg"
+                : "grid aspect-[2.75] grid-cols-[2fr_1fr] grid-rows-2 gap-1 bg-bg"
+          }
+        >
           {examples.slice(0, 3).map((entry, i) => (
             <button
               key={entry.id}
               type="button"
               aria-haspopup="dialog"
-              onClick={() => onPreview(i)}
+              onClick={() => onPreview(examples, i)}
               title={"Quick view — " + entry.name}
               aria-label={"Quick view — " + entry.name + " from " + source.name}
               className={
                 "group relative min-h-0 cursor-pointer overflow-hidden focus-visible:-outline-offset-2 " +
-                (i === 0 ? "row-span-2" : "")
+                (i === 0 && examples.length > 2 ? "row-span-2" : "")
               }
             >
-              <img
-                className="size-full object-cover"
-                src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
-                width={840}
-                height={456}
-                alt=""
-                loading="lazy"
-              />
+              <LibraryCover entry={entry} large={i === 0} />
               <span className="absolute inset-0 hidden place-content-center bg-black/40 text-white group-hover:grid group-focus-visible:grid">
                 <Eye size={18} />
               </span>
@@ -47,7 +101,7 @@ function LibraryCard({ item, onPreview }: { item: Library; onPreview: (i: number
         </div>
       )}
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-        <Link to={to} className="group block flex-1">
+        <Link to={projectsOnly ? to + "?zip=1" : to} className="group block flex-1">
           <div className="flex items-center justify-between gap-2">
             <h2 className="min-w-0">
               <SourceBadge
@@ -70,10 +124,27 @@ function LibraryCard({ item, onPreview }: { item: Library; onPreview: (i: number
               className="inline-flex items-center gap-1.5 font-medium text-accent-text hover:underline"
             >
               <Play size={13} />
-              {live} live {live === 1 ? "preview" : "previews"}
+              {live} live
             </Link>
           ) : (
             <LicenseBadge license={source.license} />
+          )}
+          {projects.length > 0 && (
+            <Link
+              to={to + "?zip=1"}
+              className="inline-flex items-center gap-1.5 font-medium text-accent-text hover:underline"
+              aria-label={
+                "Browse " +
+                projects.length +
+                " project " +
+                (projects.length === 1 ? "ZIP" : "ZIPs") +
+                " from " +
+                source.name
+              }
+            >
+              <FileArchive size={14} />
+              {projects.length} {projects.length === 1 ? "ZIP" : "ZIPs"}
+            </Link>
           )}
         </div>
       </div>
@@ -86,6 +157,7 @@ export function Libraries() {
   const [view, setView] = useState<{ items: EntrySummary[]; start: number }>();
   const results = findLibraries(params);
   const mode = params.get("mode") ?? "";
+  const projects = results.reduce((sum, item) => sum + item.projects.length, 0);
   const total = results.reduce((sum, item) => sum + item.count, 0);
   const previews = results.reduce((sum, item) => sum + item.live, 0);
   function set(key: string, value: string) {
@@ -112,8 +184,18 @@ export function Libraries() {
         </div>
         <p role="status" className="mt-1.5 text-sm leading-relaxed text-muted-fg">
           {results.length} {results.length === 1 ? "library" : "libraries"} ·{" "}
-          {total.toLocaleString("en-US")} {total === 1 ? "component" : "components"} · {previews}{" "}
-          live {previews === 1 ? "preview" : "previews"}
+          {mode !== "zip" && (
+            <>
+              {total.toLocaleString("en-US")} {total === 1 ? "component" : "components"} ·{" "}
+              {previews} live {previews === 1 ? "preview" : "previews"}
+            </>
+          )}
+          {(projects > 0 || mode === "zip") && (
+            <span>
+              {mode === "zip" ? "" : " · "}
+              {projects} project {projects === 1 ? "ZIP" : "ZIPs"}
+            </span>
+          )}
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -124,14 +206,15 @@ export function Libraries() {
         >
           {[
             ["", "All"],
-            ["live", "Live previews"],
+            ["live", "Live"],
+            ["zip", "Project ZIP"],
             ["docs", "Install only"],
           ].map(([key, name]) => (
             <button
               type="button"
               key={key}
               aria-pressed={mode === key}
-              className="h-8 cursor-pointer rounded-md px-2.5 text-[.8125rem] font-medium text-muted-fg hover:text-fg aria-pressed:bg-muted aria-pressed:text-fg sm:px-3.5"
+              className="h-8 cursor-pointer rounded-md px-1.5 text-xs sm:text-[.8125rem] font-medium text-muted-fg hover:text-fg aria-pressed:bg-muted aria-pressed:text-fg sm:px-3.5"
               onClick={() => set("mode", key)}
             >
               {name}
@@ -145,7 +228,7 @@ export function Libraries() {
             value={params.get("stack") ?? ""}
             onChange={(e) => set("stack", e.target.value)}
           >
-            <option value="">All technologies</option>
+            <option value="">All stacks</option>
             {stacks.map((s) => (
               <option value={s} key={s}>
                 {stackLabel(s)}
@@ -162,6 +245,7 @@ export function Libraries() {
             <option value="name">Name A–Z</option>
             <option value="count">Most components</option>
             <option value="live">Most demos</option>
+            <option value="zip">Most ZIPs</option>
           </Select>
         </div>
       </div>
@@ -181,7 +265,8 @@ export function Libraries() {
             <LibraryCard
               key={item.source.id}
               item={item}
-              onPreview={(start) => setView({ items: item.examples, start })}
+              projectsOnly={mode === "zip"}
+              onPreview={(items, start) => setView({ items, start })}
             />
           ))}
         </div>

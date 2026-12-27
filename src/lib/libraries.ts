@@ -10,18 +10,18 @@ function keywords(source: Source) {
 const libraries = sources.map((source) => {
   const components = entriesBySource(source.id);
   const live = components.filter((e) => e.previewKey);
-  const examples = live
-    .filter((e) => e.thumbnail)
-    .sort(
-      (a, b) =>
-        (a.cover ?? Infinity) - (b.cover ?? Infinity) ||
-        Number(!!b.featured) - Number(!!a.featured),
-    );
+  const examples = live.sort(
+    (a, b) =>
+      Number(!!b.thumbnail) - Number(!!a.thumbnail) ||
+      (a.cover ?? Infinity) - (b.cover ?? Infinity) ||
+      Number(!!b.featured) - Number(!!a.featured),
+  );
   return {
     source,
     keywords: keywords(source),
     count: components.length,
     live: live.length,
+    projects: examples.filter((e) => e.tags.includes("project-zip")),
     examples,
   };
 });
@@ -37,7 +37,8 @@ export function findLibraries(params: URLSearchParams) {
   const sort = params.get("sort");
   return libraries
     .filter(
-      ({ source, keywords, live }) =>
+      ({ source, keywords, live, projects }) =>
+        (mode !== "zip" || projects.length > 0) &&
         terms.every((t) => keywords.includes(t)) &&
         (!stack || source.stack.includes(stack)) &&
         (mode !== "live" || live > 0) &&
@@ -47,6 +48,7 @@ export function findLibraries(params: URLSearchParams) {
       const byName = a.source.name.localeCompare(b.source.name);
       if (sort === "name") return byName;
       if (sort === "count") return b.count - a.count || byName;
+      if (sort === "zip") return b.projects.length - a.projects.length || byName;
       if (sort === "live") return b.live - a.live || byName;
       return (
         (a.examples[0]?.cover ?? Infinity) - (b.examples[0]?.cover ?? Infinity) ||

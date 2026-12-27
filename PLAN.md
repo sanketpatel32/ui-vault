@@ -624,6 +624,10 @@ Machine-readable docs for the whole site, **generated — never hand-edited** �
 
 - [x] Add a weekday appointment calendar, weekend booking range, multiple session dates and a validated date field. Each one has a live preview, standalone TypeScript source and a runnable project ZIP.
 
+## Project discovery in Libraries (0.91.0)
+
+- [x] Filter libraries by runnable examples, sort by project count and jump to each source’s ZIPs. Open all live demos from a library card, including icons and spinners.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
