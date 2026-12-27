@@ -81,3 +81,14 @@ test("UI Vault links restore known component IDs and ignore unrelated origins or
     vi.unstubAllGlobals();
   }
 });
+
+test("starter kit links import only the selected components, including replacements", () => {
+  const url = "https://sanketpatel32.github.io/ui-vault/kits/checkout";
+  expect(lookup(url).choices).toHaveLength(6);
+  const changed = lookup(
+    url + "?swap=shadcn-calendar:kiboui-calendar&pick=kiboui-calendar,shadcn-field",
+  );
+  expect(changed.choices.map((c) => c.item.id)).toEqual(["kiboui-calendar", "shadcn-field"]);
+  expect(changed.missing).toEqual([]);
+  expect(lookup(url + "?pick=").choices).toEqual([]);
+});

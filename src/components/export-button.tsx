@@ -14,11 +14,13 @@ function ExportDialog({
   items,
   notes,
   itemNotes,
+  kitLink,
   onClose,
 }: {
   items: EntrySummary[];
   notes?: string;
   itemNotes?: Record<string, string>;
+  kitLink?: string;
   onClose: () => void;
 }) {
   const [include, setInclude] = useState(false);
@@ -28,7 +30,7 @@ function ExportDialog({
     attempt: number;
     rows: UIEntry[] | null;
   }>();
-  const url = shortlistLink(items);
+  const url = kitLink ?? shortlistLink(items);
   useEffect(() => {
     let active = true;
     loadSelection(items)
@@ -59,13 +61,14 @@ function ExportDialog({
       <section className="space-y-3">
         <h3 className="flex items-center gap-2 font-semibold">
           <Link2 size={16} />
-          Read-only link
+          {kitLink ? "Starter kit link" : "Read-only link"}
         </h3>
         {url ? (
           <>
             <p className="text-sm leading-relaxed text-muted-fg">
-              Anyone with this link can open a snapshot of these components. Your collection name
-              and notes stay private.
+              {kitLink
+                ? "Open the kit with your swaps and checkboxes intact. Anyone can edit their own copy."
+                : "Anyone with this link can open a snapshot of these components. Your collection name and notes stay private."}
             </p>
             <div className="flex items-center gap-2">
               <input
@@ -74,7 +77,7 @@ function ExportDialog({
                 onFocus={(e) => e.target.select()}
                 value={url}
                 className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-bg px-3 text-sm text-muted-fg focus:outline-ring"
-                aria-label="Shortlist link"
+                aria-label={kitLink ? "Starter kit link" : "Shortlist link"}
               />
               <CopyButton text={url} label="Copy link" showLabel />
             </div>
@@ -147,10 +150,12 @@ export function ExportButton({
   items,
   notes,
   itemNotes,
+  kitLink,
 }: {
   items: EntrySummary[];
   notes?: string;
   itemNotes?: Record<string, string>;
+  kitLink?: string;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -169,6 +174,7 @@ export function ExportButton({
           items={items}
           notes={notes}
           itemNotes={itemNotes}
+          kitLink={kitLink}
           onClose={() => setOpen(false)}
         />
       )}

@@ -23,7 +23,8 @@ function Page({ selection }: { selection: Selection }) {
   const location = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
-    window.scrollTo(0, navigation === "POP" ? (positions.get(location.key) ?? 0) : 0);
+    if (navigation === "POP") window.scrollTo(0, positions.get(location.key) ?? 0);
+    else if (!location.state?.keepScroll) window.scrollTo(0, 0);
     // Record while the outgoing page is still tall enough. After React replaces
     // the grid, the browser may already have clamped scrollY to the detail page.
     function remember() {
@@ -32,7 +33,7 @@ function Page({ selection }: { selection: Selection }) {
     }
     window.addEventListener("scroll", remember, { passive: true });
     return () => window.removeEventListener("scroll", remember);
-  }, [location.key, navigation]);
+  }, [location.key, location.state, navigation]);
   return (
     <Routes>
       <Route path="/" element={catalog} />

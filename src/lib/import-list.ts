@@ -1,4 +1,6 @@
 import { sources, type UIEntry } from "@/data";
+import { kits } from "@/data/kits";
+import { readKit } from "./kit-builder";
 import { loadSourceEntries } from "./registry";
 
 function linkKey(url: URL) {
@@ -80,6 +82,14 @@ export function indexReferences(rows: UIEntry[]) {
           const id = url.pathname.match(/\/(?:component|playground)\/([a-z0-9-]+)\/?$/i)?.[1];
           if (id) {
             lookupId(id);
+            continue;
+          }
+          const slug = url.pathname.match(/\/kits\/([a-z0-9-]+)\/?$/)?.[1];
+          if (slug) {
+            const kit = kits.find((row) => row.slug === slug);
+            const view = kit && readKit(kit, url.searchParams);
+            if (!view || view.invalid || !view.selected.length) missing.add(line);
+            view?.selected.forEach((item) => lookupId(item.id));
             continue;
           }
           const ids = url.searchParams.get("pick")?.split(",").filter(Boolean);

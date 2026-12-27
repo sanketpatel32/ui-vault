@@ -412,6 +412,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Keep a working shortlist in this browser and select a page without losing picks from other searches.
 
+## Custom starter kits (0.38.0)
+
+- [x] Preview and replace kit components, try the selection in Live view and share or import the customized kit.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
