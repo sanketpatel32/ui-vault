@@ -12,7 +12,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-in.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -28,7 +28,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-up.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -44,7 +44,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-down.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -60,7 +60,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/slide-left.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -76,7 +76,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/slide-right.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -92,7 +92,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/scale-in.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -108,7 +108,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/zoom-in.tsx",
     sourceCategory: "Entrance",
     category: "micro-interactions",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "entrance", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:

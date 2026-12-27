@@ -84,7 +84,7 @@ export function ComponentDetail() {
         <div className="grid gap-2 border-t border-border pt-4">
           <ProjectButton items={[summary]} />
           <p className="text-xs leading-relaxed text-muted-fg">
-            {isIndicator(summary)
+            {isIndicator(summary) || summary.source === "amicro"
               ? "This ZIP uses the original settings. Choose ZIP inside the preview to keep your edits."
               : "Run the demo locally with React, TypeScript, Vite and Tailwind CSS. Includes setup instructions."}
           </p>

@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from "fflate";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
+import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
 import { loadingContent, loadingDemo } from "./loading-export";
 import type { Timing } from "./loading-lab";
 import { loadingExample, type IndicatorSettings } from "./loading-code";
@@ -14,8 +15,14 @@ const templates = import.meta.glob<string>(
   },
 );
 
+const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
+  query: "?raw",
+  import: "default",
+});
+
 const react = "19.2.8";
 const packages = {
+  amicro: { "framer-motion": "13.1.1" },
   baseui: { "@base-ui/react": "1.7.0" },
   tanstack: { "@tanstack/react-table": "8.21.3" },
   headlessui: { "@headlessui/react": "2.2.10" },
@@ -174,8 +181,9 @@ createRoot(document.getElementById("root")!).render(<App />);
 export async function projectFiles(
   ids: string[],
   theme: "light" | "dark",
-  settings?: ChartSpec | TableSpec | Timing | IndicatorSettings,
+  settings?: ChartSpec | TableSpec | Timing | IndicatorSettings | EntranceSettings,
 ) {
+  const entrance = settings && "duration" in settings && "delay" in settings ? settings : undefined;
   const indicator = settings && "indicator" in settings ? settings : undefined;
   const table = settings && "rows" in settings ? settings : undefined;
   const chart = settings && "data" in settings ? settings : undefined;
@@ -187,6 +195,8 @@ export async function projectFiles(
       throw Error("Unsupported component");
     return item;
   });
+  if (entrance && (items.length !== 1 || items[0].source !== "amicro"))
+    throw Error("Choose a single entrance");
   if (indicator && (items.length !== 1 || !["loadingdev", "genloaders"].includes(items[0].source)))
     throw Error("Choose one indicator");
   if (chart && (items.length !== 1 || items[0].source !== "recharts"))
@@ -246,7 +256,14 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "",
       "## Sources",
       "",
-      "Original UI Vault examples. Each file retains its library and documentation reference.",
+      "UI Vault examples include library references and applicable attribution in the source files.",
+      ...(items.some((item) => item.source === "amicro")
+        ? [
+            "",
+            "Amicro effects include the MIT source in the TSX file. For the standalone CSS variant, use the corresponding file in `src/effects/` and follow the class name in its first line.",
+            "",
+          ]
+        : []),
       ...items.map(
         (item) =>
           "- " +
@@ -284,6 +301,15 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
   await Promise.all(
     items.map(async (item) => {
       const path = "src/examples/" + item.id + ".tsx";
+      if (item.source === "amicro") {
+        const slug = item.id.slice("amicro-".length) as Entrance;
+        const load = effects["../showcase/amicro/" + slug + "/effect.tsx"];
+        if (!load) throw Error("Missing effect");
+        const { css, tsx } = entranceProject(slug, await load(), entrance);
+        files[path] = tsx;
+        files["src/effects/" + slug + ".css"] = css;
+        return;
+      }
       if (item.source === "loadingdev" || item.source === "genloaders") {
         files[path] = timing ? loadingDemo(timing.request) : loadingExample(item.id, indicator);
         return;

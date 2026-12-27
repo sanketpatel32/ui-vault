@@ -14,6 +14,7 @@ import {
 import { usePrefersReducedMotion } from "@/showcase/reduced-motion";
 import { entrances, entranceCode, type Entrance } from "@/lib/entrance";
 import { downloadText } from "@/lib/download";
+import { ProjectDownload } from "./project-download";
 import { CopyAction } from "./copy-action";
 import { Button } from "./ui/button";
 
@@ -58,7 +59,7 @@ export function EntranceEditor({ slug, effect: Effect }: Props) {
         if (e.key === "Escape") setPass(0);
       }}
     >
-      <div className="grid min-h-32 place-items-center overflow-hidden">
+      <div className="grid min-h-[7.5rem] place-items-center overflow-hidden">
         {pass && !reduced ? (
           <Effect key={pass} duration={duration / 1000} delay={delay / 1000}>
             {tile}
@@ -130,6 +131,7 @@ export function EntranceEditor({ slug, effect: Effect }: Props) {
         >
           <Download size={16} />
         </button>
+        <ProjectDownload ids={["amicro-" + slug]} settings={{ duration, delay }} compact />
       </div>
     </div>
   );

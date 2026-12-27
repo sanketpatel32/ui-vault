@@ -56,3 +56,38 @@ export default function Notice() {
 `;
   return { css, jsx, title };
 }
+
+export type EntranceSettings = { duration: number; delay: number };
+
+export function entranceProject(slug: Entrance, source: string, settings?: EntranceSettings) {
+  const duration = settings?.duration ?? entrances[slug].ms;
+  const delay = settings?.delay ?? 0;
+  const { css, title } = entranceCode(slug, duration, delay);
+  const name = title.replaceAll(" ", "");
+  const tsx = `"use client";
+import { useReducedMotion } from "framer-motion";
+
+${source.trim()}
+
+export default function Demo() {
+  const reduced = useReducedMotion();
+  const [pass, setPass] = React.useState(0);
+  const content = <p className="rounded-xl border border-zinc-400 px-8 py-6 font-medium">${title}</p>;
+  return (
+    <div className="grid justify-items-center gap-4">
+      {reduced || !pass ? content : (
+        <${name} key={pass} duration={${duration / 1000}} delay={${delay / 1000}}>
+          {content}
+        </${name}>
+      )}
+      {reduced ? <p>Reduced motion is on.</p> : (
+        <button type="button" className="cursor-pointer rounded-lg border px-4 py-2" onClick={() => setPass(i => i + 1)}>
+          Replay ${duration} ms entrance
+        </button>
+      )}
+    </div>
+  );
+}
+`;
+  return { css, tsx };
+}
