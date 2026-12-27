@@ -24,6 +24,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Search** with a component name, tags or a library and a name together. Press / to search
   this view, or Ctrl/⌘ K to jump directly to a component. Filter by library, category, license,
   tag or live preview availability. The URL keeps the query, filters, layout and page.
+- **Quick view** opens from a card thumbnail or the eye in list view. Use the left and right arrows to move through results or Escape to return to the grid. Component names still open full details.
 - **Try a component** at phone width or full width, change its theme, replay animations
   and inspect or copy the local demo files. These examples may use project-specific imports.
   Each entry also links to the original documentation and includes a copyable install command.

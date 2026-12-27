@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { QuickView } from "./quick-view";
 import { useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { EntrySummary } from "@/data";
@@ -5,6 +7,8 @@ import { EntryCard } from "./entry-card";
 
 const PAGE_SIZE = 24;
 export function EntryGrid({ items, list = false }: { items: EntrySummary[]; list?: boolean }) {
+  // Freeze the result order while the user saves entries or updates recents.
+  const [view, setView] = useState<{ items: EntrySummary[]; start: number }>();
   const [params, setParams] = useSearchParams();
   const total = Math.ceil(items.length / PAGE_SIZE);
   const page = Math.min(total, Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
@@ -19,10 +23,16 @@ export function EntryGrid({ items, list = false }: { items: EntrySummary[]; list
   return (
     <div>
       <div className={list ? "entry-list" : "entry-grid"}>
-        {items.slice(start, start + PAGE_SIZE).map((entry) => (
-          <EntryCard key={entry.id} entry={entry} list={list} />
+        {items.slice(start, start + PAGE_SIZE).map((entry, i) => (
+          <EntryCard
+            key={entry.id}
+            entry={entry}
+            list={list}
+            onView={() => setView({ items, start: start + i })}
+          />
         ))}
       </div>
+      {view && <QuickView {...view} onClose={() => setView(undefined)} />}
       {total > 1 && (
         <nav
           aria-label="Results pages"

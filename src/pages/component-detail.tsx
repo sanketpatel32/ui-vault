@@ -15,7 +15,7 @@ import { CollectionButton } from "@/components/collection-button";
 import { StarButton } from "@/components/star-button";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
-import { EntryCard } from "@/components/entry-card";
+import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 
@@ -170,11 +170,7 @@ export function ComponentDetail() {
       {related.length > 0 && (
         <section className="pt-3">
           <h2 className="mb-4 text-xl font-semibold tracking-tight">Related components</h2>
-          <div className="entry-grid">
-            {related.map((e) => (
-              <EntryCard key={e.id} entry={e} />
-            ))}
-          </div>
+          <EntryGrid items={related} />
         </section>
       )}
     </div>

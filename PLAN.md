@@ -312,6 +312,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Share filtered results as a read-only list of component IDs. Offer a local import and Markdown export with optional project notes.
 
+## Quick view (0.13.0)
+
+- [x] Browse filtered results in a dialog with keyboard navigation and preserve the underlying grid.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

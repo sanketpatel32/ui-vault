@@ -21,26 +21,26 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
   return (
     <section
       aria-label="Component example"
-      className="min-w-0 overflow-clip rounded-2xl border border-border bg-panel"
+      className="@container min-w-0 overflow-clip rounded-2xl border border-border bg-panel"
     >
-      <div className="flex min-h-14 flex-wrap items-center justify-between gap-1 border-b border-border px-2 py-2 sm:px-3">
+      <div className="flex min-h-14 flex-wrap items-center justify-between gap-1 border-b border-border px-1.5 py-2 @sm:px-3">
         <div className="flex items-center gap-1 text-[.8125rem] font-medium text-muted-fg">
           <button
             type="button"
             aria-pressed={!code}
             onClick={() => setCode(false)}
-            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
+            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @xs:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
           >
-            <Eye size={15} />
+            <Eye size={15} className="hidden @min-[340px]:block" />
             Preview
           </button>
           <button
             type="button"
             aria-pressed={code}
             onClick={() => setCode(true)}
-            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
+            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @xs:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
           >
-            <Code2 size={15} />
+            <Code2 size={15} className="hidden @min-[340px]:block" />
             Demo code
           </button>
         </div>
@@ -48,7 +48,7 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
           <div className="flex items-center">
             <button
               type="button"
-              className="vault-icon hidden sm:inline-flex"
+              className="vault-icon hidden @min-[400px]:inline-flex"
               aria-label={toggleSize}
               title={toggleSize}
               aria-pressed={mobile}

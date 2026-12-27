@@ -98,6 +98,25 @@
       max-width: 100%;
     }
   }
+  .entry-preview {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: start;
+    cursor: pointer;
+    width: 100%;
+    flex: 1;
+    border-radius: 13px 13px 0 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .entry-preview:has(img) {
+    background: #101114;
+  }
+  .entry-preview:focus-visible {
+    outline-offset: -3px;
+  }
+
   .entry-cover {
     display: block;
     width: 100%;
@@ -105,9 +124,8 @@
     aspect-ratio: 840/456;
     object-fit: cover;
     border-radius: 13px 13px 0 0;
-    border-bottom: 1px solid var(--border);
-    background-color: #101114;
   }
+
   .entry-link::after {
     content: "";
     position: absolute;
@@ -116,19 +134,35 @@
   }
   .entry-open {
     position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0.75rem;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.6rem;
-    background: #111a;
+    inset-block-start: 0.7rem;
+    inset-inline-end: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem;
+    border-radius: 0.5rem;
     color: white;
-    opacity: 0;
-    transition: opacity 140ms ease-out;
+    background: #101114e6;
+    border: 1px solid #ffffff24;
+    transition: opacity 120ms ease-out;
+    font-size: 0.75rem;
+    font-weight: 500;
   }
-  .entry-link:focus-visible .entry-open {
+  .entry-open span {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .entry-open {
+      opacity: 0;
+    }
+    .entry-preview:has(img) .entry-open span {
+      display: block;
+    }
+    .entry-preview:hover .entry-open {
+      opacity: 1;
+    }
+  }
+  .entry-preview:focus-visible .entry-open {
     opacity: 1;
   }
   .entry-list {
@@ -174,8 +208,8 @@
     .entry-row:hover {
       background: var(--panel);
     }
-    .entry-link:hover .entry-open {
-      opacity: 1;
+    .entry-link:hover {
+      color: var(--accent-text);
     }
   }
   @media (max-width: 40rem) {
@@ -224,4 +258,13 @@ label:has(select:focus-visible),
 }
 .entry-link:focus-visible {
   outline: none;
+}
+
+.quick-view iframe {
+  height: clamp(220px, calc(90dvh - 25rem), 460px);
+}
+@media (max-width: 40rem) {
+  .quick-view iframe {
+    height: clamp(210px, calc(90dvh - 27rem), 350px);
+  }
 }

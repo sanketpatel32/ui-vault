@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Play, Terminal } from "lucide-react";
+import { Eye, Play, Terminal } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import { categoryBySlug, sourceById } from "@/lib/registry";
 import { SourceBadge } from "./source-badge";
@@ -8,44 +8,65 @@ import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
 import { cn } from "@/lib/utils";
 
-export function EntryCard({ entry, list = false }: { entry: EntrySummary; list?: boolean }) {
+export function EntryCard({
+  entry,
+  list = false,
+  onView,
+}: {
+  entry: EntrySummary;
+  list?: boolean;
+  onView: () => void;
+}) {
   const category = categoryBySlug.get(entry.category);
   const label = entry.name + " from " + sourceById.get(entry.source)?.name;
-  const art = entry.thumbnail && !list;
+  const quick = "Quick view — " + label;
+  const status = entry.previewKey ? (
+    <>
+      <Play size={14} className="text-accent-text" />
+      Live preview
+    </>
+  ) : (
+    <>
+      <Terminal size={15} />
+      Install & docs
+    </>
+  );
   return (
     <article className={cn("entry-card min-w-0", list && "entry-row")}>
-      {art ? (
-        <img
-          src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
-          width="840"
-          height="456"
-          loading={entry.cover && entry.cover <= 6 ? "eager" : "lazy"}
-          alt=""
-          className="entry-cover"
-        />
-      ) : (
-        !list && (
-          <div className="flex flex-1 flex-col items-start gap-4 border-b border-border p-5">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-fg">
-              {entry.previewKey ? (
-                <>
-                  <Play size={14} className="text-accent-text" />
-                  Live preview
-                </>
-              ) : (
-                <>
-                  <Terminal size={15} />
-                  Install & docs
-                </>
-              )}
+      {!list && (
+        <button
+          type="button"
+          className="entry-preview"
+          aria-haspopup="dialog"
+          aria-label={quick}
+          onClick={onView}
+        >
+          {entry.thumbnail ? (
+            <img
+              src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
+              width="840"
+              height="456"
+              loading={entry.cover && entry.cover <= 6 ? "eager" : "lazy"}
+              alt=""
+              className="entry-cover"
+            />
+          ) : (
+            <span className="flex flex-col items-start gap-4 p-5 text-left">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-fg">
+                {status}
+              </span>
+              <span className="line-clamp-4 text-sm leading-relaxed text-muted-fg">
+                {entry.description}
+              </span>
             </span>
-            <p className="line-clamp-4 text-sm leading-relaxed text-muted-fg">
-              {entry.description}
-            </p>
-          </div>
-        )
+          )}
+          <span aria-hidden className="entry-open">
+            <Eye size={16} />
+            <span>Quick view</span>
+          </span>
+        </button>
       )}
-      <div className="entry-footer mt-auto">
+      <div className="entry-footer">
         <div className="min-w-0 flex-1">
           <h2 className="text-[.9375rem] font-semibold tracking-[-.02em]">
             <Link
@@ -56,11 +77,6 @@ export function EntryCard({ entry, list = false }: { entry: EntrySummary; list?:
               aria-label={label}
             >
               <span className="line-clamp-2 [overflow-wrap:anywhere]">{entry.name}</span>
-              {art && (
-                <span className="entry-open" aria-hidden>
-                  <ArrowUpRight size={16} />
-                </span>
-              )}
             </Link>
           </h2>
           <div className="entry-meta mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-fg">
@@ -80,21 +96,23 @@ export function EntryCard({ entry, list = false }: { entry: EntrySummary; list?:
               {entry.description}
             </p>
             <span className="hidden items-center gap-1.5 text-xs text-muted-fg sm:flex">
-              {entry.previewKey ? (
-                <>
-                  <Play className="text-accent-text" size={13} />
-                  Live preview
-                </>
-              ) : (
-                <>
-                  <Terminal size={14} />
-                  Install & docs
-                </>
-              )}
+              {status}
             </span>
           </>
         )}
         <div className="relative flex shrink-0 items-center">
+          {list && (
+            <button
+              className="vault-icon"
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={quick}
+              title="Quick view"
+              onClick={onView}
+            >
+              <Eye size={16} />
+            </button>
+          )}
           <CopyButton entries={[entry]} label={"Copy install command for " + label} />
           <CollectionButton entry={entry} />
           <StarButton id={entry.id} />

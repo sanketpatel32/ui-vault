@@ -1,14 +1,18 @@
-import { useId, useRef, useEffect, type ReactNode } from "react";
+import { useId, useRef, useEffect, type KeyboardEventHandler, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Modal({
   title,
+  actions,
+  onKeyDown,
   children,
   onClose,
   className,
 }: {
   title: string;
+  actions?: ReactNode;
+  onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
   children: ReactNode;
   onClose: () => void;
   className?: string;
@@ -24,6 +28,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
+      onKeyDown={onKeyDown}
       onClose={(e) => {
         if (!e.currentTarget.open) onClose();
       }}
@@ -41,6 +46,7 @@ export function Modal({
         >
           {title}
         </h2>
+        {actions}
         <button
           type="button"
           className="vault-icon -mr-1"
