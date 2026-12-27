@@ -516,6 +516,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Bundle examples by gallery page so the first six controls share their dependencies.
 
+## Catalog cover quality (0.64.0)
+
+- [x] Add 75 checked demo captures, validate WebP files and show a description when a cover fails to load.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

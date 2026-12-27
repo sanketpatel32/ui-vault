@@ -1,5 +1,5 @@
 // Validates the registry in src/data. Run: npm run registry:check
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { categories, sources } from "../src/data/index";
 import { fullEntries as entries } from "../src/data/all";
 import { showcaseLoaders } from "../src/showcase/index";
@@ -62,6 +62,19 @@ for (const e of entries) {
       `${e.id}: description too short (${e.description.trim().length} chars) — write one sentence on what it is and when to reach for it`,
     );
   }
+}
+
+for (const file of readdirSync("public/covers")) {
+  if (!file.endsWith(".webp")) continue;
+  if (!seen.has(file.slice(0, -5))) errors.push(file + ": no matching registry entry");
+  const bytes = readFileSync("public/covers/" + file);
+  if (
+    bytes.length < 20 ||
+    bytes.toString("ascii", 0, 4) !== "RIFF" ||
+    bytes.toString("ascii", 8, 12) !== "WEBP" ||
+    bytes.readUInt32LE(4) + 8 !== bytes.length
+  )
+    errors.push(file + ": invalid or incomplete WebP cover");
 }
 
 // previewKeys resolve to showcase loaders, and no orphan loaders

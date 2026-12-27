@@ -1,6 +1,6 @@
 import type { Collection } from "@/lib/store";
 import { CollectionNote } from "./collection-note";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Play, Terminal, Check } from "lucide-react";
 import type { EntrySummary } from "@/data";
@@ -33,6 +33,7 @@ export function EntryCard({
   onSelect?: () => void;
 }) {
   const category = categoryBySlug.get(entry.category);
+  const [failedImage, setFailedImage] = useState<string>();
   const label = entry.name + " from " + sourceById.get(entry.source)?.name;
   const quick = "Quick view — " + label;
   const mark = (
@@ -76,7 +77,7 @@ export function EntryCard({
           aria-label={onSelect ? "Select " + label : quick}
           onClick={onSelect ?? onView}
         >
-          {entry.source === "itshover" && entry.previewKey ? (
+          {entry.source === "itshover" && entry.previewKey && failedImage !== entry.id ? (
             <span className="grid aspect-[840/456] w-full place-items-center">
               <img
                 alt=""
@@ -84,6 +85,7 @@ export function EntryCard({
                 width="56"
                 height="56"
                 loading="lazy"
+                onError={() => setFailedImage(entry.id)}
                 src={iconUrl(entry.id.slice("itshover-".length), import.meta.env.BASE_URL)}
               />
             </span>
@@ -91,12 +93,13 @@ export function EntryCard({
             <Suspense fallback={<span className="block aspect-[840/456] w-full" />}>
               <SpinnerCover id={entry.id} />
             </Suspense>
-          ) : entry.thumbnail ? (
+          ) : entry.thumbnail && failedImage !== entry.id ? (
             <img
               src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
               width="840"
               height="456"
               loading={entry.cover && entry.cover <= 6 ? "eager" : "lazy"}
+              onError={() => setFailedImage(entry.id)}
               alt=""
               className="entry-cover"
             />

@@ -20,7 +20,7 @@ UI Vault groups free React components from 37 libraries by purpose. It keeps fav
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
   entries (v0.3.0 policy).
 - **Explore** opens directly to the catalog. The first 18 cards have illustrations. Other
-  images are captures of local demos. Open the card to try the actual example.
+  images are captures of local demos. If a cover fails to load, the card shows its description. Open the card to try the actual example.
 - **Search** with a component name, tags or a library and a name together. To limit results to one or more libraries, type `@baseui @radix switch` or choose **@ Library** in Quick jump. Press / to search
   this view, or Ctrl/⌘ K to jump to components, libraries, categories, kits, collections and pinned searches. Alt+Enter opens a live result in the playground. Ctrl/⌘+Enter shows all matching components. Filter by library, category, license,
   tag, library stack or live preview availability. Search tags and check result counts before applying filters. The stack describes the library as a whole. The URL keeps the query, filters, layout and page.
