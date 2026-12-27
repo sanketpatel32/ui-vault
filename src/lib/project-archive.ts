@@ -3,7 +3,7 @@ import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { loadingContent, loadingDemo } from "./loading-export";
 import type { Timing } from "./loading-lab";
-import { loadingExample } from "./loading-code";
+import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
@@ -174,8 +174,9 @@ createRoot(document.getElementById("root")!).render(<App />);
 export async function projectFiles(
   ids: string[],
   theme: "light" | "dark",
-  settings?: ChartSpec | TableSpec | Timing,
+  settings?: ChartSpec | TableSpec | Timing | IndicatorSettings,
 ) {
+  const indicator = settings && "indicator" in settings ? settings : undefined;
   const table = settings && "rows" in settings ? settings : undefined;
   const chart = settings && "data" in settings ? settings : undefined;
   const timing = settings && "request" in settings ? settings : undefined;
@@ -186,6 +187,8 @@ export async function projectFiles(
       throw Error("Unsupported component");
     return item;
   });
+  if (indicator && (items.length !== 1 || !["loadingdev", "genloaders"].includes(items[0].source)))
+    throw Error("Choose one indicator");
   if (chart && (items.length !== 1 || items[0].source !== "recharts"))
     throw Error("Choose a single chart");
   if (table && (items.length !== 1 || items[0].id !== "tanstack-data-table"))
@@ -282,7 +285,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
     items.map(async (item) => {
       const path = "src/examples/" + item.id + ".tsx";
       if (item.source === "loadingdev" || item.source === "genloaders") {
-        files[path] = timing ? loadingDemo(timing.request) : loadingExample(item.id);
+        files[path] = timing ? loadingDemo(timing.request) : loadingExample(item.id, indicator);
         return;
       }
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];

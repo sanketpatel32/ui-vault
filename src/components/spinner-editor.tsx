@@ -2,6 +2,7 @@ import { spinnerCode } from "@/lib/loading-code";
 import { useId, useState, type ComponentType } from "react";
 import type { SpinnerProps } from "loading-dev";
 import { RotateCcw, Pause, Play } from "lucide-react";
+import { IndicatorDownloads } from "./indicator-downloads";
 import { CopyAction } from "./copy-action";
 
 export function SpinnerEditor({
@@ -100,6 +101,7 @@ export function SpinnerEditor({
           </div>
         </div>
       </div>
+      <IndicatorDownloads settings={{ indicator: "spinner", size, duration, color }} />
     </div>
   );
 }

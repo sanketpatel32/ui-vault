@@ -40,3 +40,29 @@ test("loading code keeps custom dimensions and treats sample text as data", () =
   expect(() => spinnerCode("Arc", 55, Infinity)).toThrow();
   expect(() => loaderCode("image", 'bad" variant', 1)).toThrow();
 });
+
+test("preview exports keep the chosen settings, label and style across ZIP and TSX", async () => {
+  const spinner = { indicator: "spinner", size: 74, duration: 1550, color: "#317caa" } as const;
+  const loader = { indicator: "loader", speed: 0.5, text: "Progress </script>{x}" } as const;
+  for (const [id, settings] of [
+    ["loadingdev-orbit", spinner],
+    ["genloaders-text-decode", loader],
+  ] as const) {
+    const files = await projectFiles([id], "dark", settings);
+    const source = files["src/examples/" + id + ".tsx"];
+    expect(source).toBe(loadingExample(id, settings));
+    expect(source).toContain("export default");
+    expect(source).not.toContain("</script>");
+  }
+  expect(loadingExample("loadingdev-orbit", spinner)).toContain(
+    '<Orbit size={74} duration={1550} color="#317caa" />',
+  );
+  expect(loadingExample("genloaders-text-decode", loader)).toContain("speed={0.5}");
+  expect(loadingExample("genloaders-text-decode", loader)).toContain("Progress");
+  await expect(projectFiles(["baseui-switch"], "light", spinner)).rejects.toThrow();
+  await expect(projectFiles(["loadingdev-arc"], "light", loader)).rejects.toThrow();
+  await expect(projectFiles(["genloaders-inline-chomp"], "light", spinner)).rejects.toThrow();
+  await expect(
+    projectFiles(["loadingdev-arc", "loadingdev-orbit"], "light", spinner),
+  ).rejects.toThrow();
+});

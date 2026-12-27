@@ -556,6 +556,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Show all seven project libraries early, browse examples in batches and bring in compatible entries from personal lists without changing the originals.
 
+## Customized indicator downloads (0.74.0)
+
+- [x] Keep spinner size, duration, color and loader speed or sample text in TSX and runnable ZIP downloads directly from the live editor.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

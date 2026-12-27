@@ -11,6 +11,7 @@ import {
 import "generative-loaders/styles.css";
 import { RotateCcw } from "lucide-react";
 import { usePrefersReducedMotion } from "@/showcase/reduced-motion";
+import { IndicatorDownloads } from "./indicator-downloads";
 import { CopyAction } from "./copy-action";
 import { Input, Select } from "./ui/input";
 
@@ -99,6 +100,7 @@ export function LoaderEditor(props: Loader) {
           <CopyAction key={code} text={code} label="Copy JSX" showLabel />
         </div>
       </div>
+      <IndicatorDownloads settings={{ indicator: "loader", speed, text }} />
     </div>
   );
 }

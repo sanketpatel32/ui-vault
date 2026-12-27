@@ -1,12 +1,10 @@
-import { useState } from "react";
-import { FileArchive, FolderCode } from "lucide-react";
+import { ProjectDownload } from "./project-download";
+import { FolderCode } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectPath } from "@/lib/project";
-import { Button } from "./ui/button";
 import type { EntrySummary } from "@/data";
 import type { Timing } from "@/lib/loading-lab";
 import type { ChartSpec, TableSpec } from "@/lib/chart-studio";
-import { downloadBlob } from "@/lib/download";
 import { useTheme } from "@/lib/theme";
 
 export function ProjectLink({ items }: { items: EntrySummary[] }) {
@@ -33,45 +31,14 @@ export function ProjectButton({
   settings?: ChartSpec | TableSpec | Timing;
   primary?: boolean;
 }) {
-  const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");
   const theme = useTheme();
   if (!items.every((item) => item.tags.includes("project-zip"))) return null;
-  async function download() {
-    setStatus("busy");
-    try {
-      const { projectArchive } = await import("@/lib/project-archive");
-      const blob = await projectArchive(
-        items.map((item) => item.id),
-        theme,
-        settings,
-      );
-      downloadBlob(
-        blob,
-        items.length === 1 ? items[0].id + "-project.zip" : "ui-vault-project.zip",
-      );
-      setStatus("ready");
-    } catch {
-      setStatus("error");
-    }
-  }
   return (
-    <>
-      <Button
-        type="button"
-        variant={primary ? "default" : "outline"}
-        className={primary ? "w-full" : undefined}
-        disabled={status === "busy" || !items.length}
-        onClick={() => void download()}
-        title="React, TypeScript, Vite and Tailwind CSS with a setup guide"
-      >
-        <FileArchive size={15} />
-        {status === "busy" ? "Preparing ZIP…" : "Download project ZIP"}
-      </Button>
-      {status === "error" && (
-        <p role="alert" className="text-xs text-warning-text">
-          Couldn’t prepare all files. Check your connection and retry.
-        </p>
-      )}
-    </>
+    <ProjectDownload
+      ids={items.map((item) => item.id)}
+      theme={theme}
+      settings={settings}
+      primary={primary}
+    />
   );
 }

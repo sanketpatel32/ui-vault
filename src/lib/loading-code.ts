@@ -71,10 +71,19 @@ export function spinnerCode(name: string, size = 56, duration?: number, color = 
   ].join("\n");
 }
 
-export function loadingExample(id: string, mode: "project" | "lab" = "project") {
+export type IndicatorSettings =
+  | { indicator: "spinner"; size: number; duration: number; color: string }
+  | { indicator: "loader"; speed: number; text: string };
+
+export function loadingExample(
+  id: string,
+  mode: "project" | "lab" | IndicatorSettings = "project",
+) {
+  const settings = typeof mode === "object" ? mode : undefined;
   const lab = mode === "lab";
   const spinner = id.match(/^loadingdev-([a-z0-9-]+)$/);
   if (spinner) {
+    if (settings?.indicator === "loader") throw Error("Choose a loader");
     const name = spinner[1]
       .split("-")
       .map((part) => part[0].toUpperCase() + part.slice(1))
@@ -83,16 +92,24 @@ export function loadingExample(id: string, mode: "project" | "lab" = "project") 
       "// https://loading.dev/spinners/" +
       spinner[1] +
       " · MIT\n" +
-      spinnerCode(name, lab ? 48 : 56) +
+      spinnerCode(name, settings?.size ?? (lab ? 48 : 56), settings?.duration, settings?.color) +
       (lab ? "" : "\n\nexport default LoadingIndicator;\n")
     );
   }
   const loader = id.match(/^genloaders-(inline|text|image)-([a-z-]+)$/);
-  if (loader)
+  if (loader) {
+    if (settings?.indicator === "spinner") throw Error("Choose a spinner");
     return (
       "// https://generativeloaders.com/#loaders · MIT\n" +
-      loaderCode(loader[1] as LoaderKind, loader[2], 1, lab ? "Loading…" : defaultMessage, lab) +
+      loaderCode(
+        loader[1] as LoaderKind,
+        loader[2],
+        settings?.speed ?? 1,
+        settings?.text ?? (lab ? "Loading…" : defaultMessage),
+        lab,
+      ) +
       (lab ? "" : "\n\nexport default LoadingState;\n")
     );
+  }
   throw Error("Unknown loading example");
 }
