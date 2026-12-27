@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Bookmark, Check, Columns2, ListChecks, X } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import type { Selection } from "@/lib/use-selection";
@@ -15,11 +16,11 @@ import { ComparisonDialog } from "./comparison-dialog";
 
 function Review({
   items,
-  toggle,
+  openPage,
   onClose,
 }: {
   items: EntrySummary[];
-  toggle: Selection["toggle"];
+  openPage?: boolean;
   onClose: () => void;
 }) {
   const saved = useStore(favorites);
@@ -72,7 +73,7 @@ function Review({
                 className="vault-icon"
                 aria-label={"Remove " + item.name + " from " + source + " from selection"}
                 onClick={() => {
-                  toggle(item);
+                  selectItems([item.id], false);
                   if (items.length === 1) onClose();
                 }}
               >
@@ -83,6 +84,11 @@ function Review({
         })}
       </ul>
       <div className="flex flex-wrap gap-2">
+        {openPage && (
+          <Link className="vault-control" to="/shortlist">
+            <ListChecks size={15} /> Open shortlist
+          </Link>
+        )}
         <EditCollection initialIds={ids} />
         <button
           type="button"
@@ -136,9 +142,26 @@ function Review({
   );
 }
 
+export function ReviewShortlist({ items }: { items: EntrySummary[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="vault-control"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        <ListChecks size={16} /> Review all ({items.length})
+      </button>
+      {open && <Review items={items} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 export function SelectionTray({ selection }: { selection: Selection }) {
   const [dialog, setDialog] = useState<"review" | "compare">();
-  const { items, toggle, stop } = selection;
+  const { items, stop } = selection;
   if (!items) return null;
   const close = () => setDialog(undefined);
   // Another tab can remove the last pick while a dialog is open.
@@ -184,9 +207,7 @@ export function SelectionTray({ selection }: { selection: Selection }) {
       >
         <X size={17} />
       </button>
-      {dialog === "review" && items.length > 0 && (
-        <Review items={items} toggle={toggle} onClose={close} />
-      )}
+      {dialog === "review" && items.length > 0 && <Review items={items} openPage onClose={close} />}
       {dialog === "compare" && items.length > 1 && (
         <ComparisonDialog items={items} onClose={close} />
       )}

@@ -13,6 +13,7 @@ import { SourceBadge } from "@/components/source-badge";
 import { LicenseBadge } from "@/components/license-badge";
 import { Alternatives } from "@/components/alternatives";
 import { CollectionButton } from "@/components/collection-button";
+import { ShortlistButton } from "@/components/shortlist-button";
 import { StarButton } from "@/components/star-button";
 import { NoPreview } from "@/components/quick-view";
 import { PreviewFrame } from "@/components/preview-frame";
@@ -147,6 +148,7 @@ export function ComponentDetail() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Alternatives entry={summary} />
+          <ShortlistButton entry={summary} />
           <CollectionButton entry={summary} expanded />
           <StarButton id={id} className="border border-border bg-panel" />
         </div>

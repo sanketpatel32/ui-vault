@@ -8,6 +8,7 @@ import { LicenseBadge } from "@/components/license-badge";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CopyButton } from "@/components/copy-button";
 import { shortlistLink } from "@/lib/shortlist";
+import { ShortlistButton } from "@/components/shortlist-button";
 import { StarButton } from "./star-button";
 import { CollectionButton } from "./collection-button";
 import { CodeBlock } from "@/components/code-block";
@@ -27,6 +28,7 @@ function Comparison({ item }: { item: EntrySummary }) {
         </Link>
         <LicenseBadge license={item.license} />
         <div className="ml-auto flex items-center">
+          <ShortlistButton entry={item} compact />
           <CollectionButton entry={item} />
           <StarButton id={item.id} />
         </div>

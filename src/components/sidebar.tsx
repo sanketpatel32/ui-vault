@@ -19,6 +19,7 @@ import {
   LayoutDashboard,
   LayoutPanelTop,
   Library,
+  ListChecks,
   LogIn,
   MessageCircle,
   MousePointerClick,
@@ -42,7 +43,15 @@ import {
 } from "lucide-react";
 import { groupedCategories, entryById } from "@/lib/registry";
 import { sources, entries } from "@/data";
-import { collections, favorites, recents, pinnedSearches, searchKey, useStore } from "@/lib/store";
+import {
+  collections,
+  draftSelection,
+  favorites,
+  recents,
+  pinnedSearches,
+  searchKey,
+  useStore,
+} from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
@@ -76,6 +85,7 @@ const groups = groupedCategories();
 
 function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?: () => void }) {
   const saved = useStore(favorites);
+  const picks = useStore(draftSelection);
   const projects = useStore(collections);
   const lastDemo =
     useStore(recents).find((id) => entryById.get(id)?.previewKey) ??
@@ -141,6 +151,8 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
           {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}
+          {(picks.length > 0 || pathname === "/shortlist") &&
+            link("/shortlist", ListChecks, "Shortlist", picks.length)}
           {link("/favorites", Bookmark, "Saved", saved.length)}
           {link("/collections", Folders, "Collections", projects.length)}
           {link("/recent", Clock3, "Recently viewed")}

@@ -12,6 +12,7 @@ import { LicenseBadge } from "./license-badge";
 import { Modal } from "./modal";
 import { PreviewFrame } from "./preview-frame";
 import { SourceBadge } from "./source-badge";
+import { ShortlistButton } from "@/components/shortlist-button";
 import { StarButton } from "./star-button";
 
 export function NoPreview({ entry }: { entry: EntrySummary }) {
@@ -154,6 +155,7 @@ export function QuickView({
           </div>
         </div>
         <div className="flex shrink-0 gap-1">
+          <ShortlistButton entry={summary} />
           <CollectionButton entry={summary} expanded />
           <StarButton id={summary.id} />
         </div>

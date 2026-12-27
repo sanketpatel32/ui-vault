@@ -44,11 +44,13 @@ function SearchBox() {
           ? "Search components and notes…"
           : pathname === "/libraries"
             ? "Search libraries…"
-            : pathname === "/favorites"
-              ? "Search saved components…"
-              : pathname === "/recent"
-                ? "Search recently viewed…"
-                : "Search components, libraries, tags…";
+            : pathname === "/shortlist"
+              ? "Search shortlisted components…"
+              : pathname === "/favorites"
+                ? "Search saved components…"
+                : pathname === "/recent"
+                  ? "Search recently viewed…"
+                  : "Search components, libraries, tags…";
   return (
     <form
       role="search"

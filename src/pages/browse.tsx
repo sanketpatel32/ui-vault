@@ -1,4 +1,4 @@
-import { Suspense, useId, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ListChecks,
@@ -14,7 +14,7 @@ import {
 import { kits } from "@/data/kits";
 import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
-import { collections, favorites, recents, useStore } from "@/lib/store";
+import { collections, draftSelection, favorites, recents, useStore } from "@/lib/store";
 import { browseResults, liveOnly } from "@/lib/browse";
 import { FilterBar } from "@/components/filter-bar";
 import { EntryGrid } from "@/components/entry-grid";
@@ -31,7 +31,7 @@ import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
 import type { Selection } from "@/lib/use-selection";
 import { CompareSaved } from "@/components/comparison-dialog";
-import { SelectionTray } from "@/components/selection";
+import { ReviewShortlist, SelectionTray } from "@/components/selection";
 
 const curated = [...entries].sort(
   (a, b) =>
@@ -74,19 +74,20 @@ export function Browse({
   selection,
 }: {
   selection?: Selection;
-  collection?: "saved" | "recent" | "project";
+  collection?: "saved" | "recent" | "project" | "shortlist";
 }) {
   const { slug, sourceId, collectionId } = useParams();
   const [params, setParams] = useSearchParams();
   const category = categoryBySlug.get(slug ?? "");
   const source = sourceById.get(sourceId ?? "");
   const saved = collection === "saved";
-  const library = useStore(saved ? favorites : recents);
+  const shortlist = collection === "shortlist";
+  const library = useStore(shortlist ? draftSelection : saved ? favorites : recents);
   const project = useStore(collections).find((c) => c.id === collectionId);
   const pick = !collection && !slug && !sourceId ? params.get("pick") : null;
   const shared = useMemo(() => (pick !== null ? readShortlist(pick) : null), [pick]);
   const ids = shared?.ids ?? project?.ids ?? library;
-  const personal = saved || !!project || !!shared;
+  const personal = shortlist || saved || !!project || !!shared;
   const pool = useMemo(() => {
     const rows =
       collection || shared
@@ -111,6 +112,13 @@ export function Browse({
       project?.itemNotes,
     );
   }, [pool, params, slug, sourceId, project?.itemNotes]);
+  // End comparison if a removal or search leaves fewer than two choices.
+  useEffect(() => {
+    if (!personal || items.length >= 2 || params.get("compare") !== "1") return;
+    const next = new URLSearchParams(params);
+    next.delete("compare");
+    setParams(next, { replace: true });
+  }, [personal, items.length, params, setParams]);
   if (shared && !ids.length)
     return (
       <EmptyState
@@ -159,7 +167,7 @@ export function Browse({
     project?.name ??
     category?.name ??
     source?.name ??
-    (saved ? "Saved" : collection ? "Recently viewed" : "Explore");
+    (shortlist ? "Shortlist" : saved ? "Saved" : collection ? "Recently viewed" : "Explore");
   return (
     <div className="space-y-5">
       {project && (
@@ -231,7 +239,7 @@ export function Browse({
             <ArrowUpRight size={15} className="text-muted-fg" />
           </Link>
         )}
-        {personal && (
+        {personal && !(shortlist && empty) && (
           <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
             {comparing ? (
               <button type="button" className="vault-control" aria-pressed onClick={toggleCompare}>
@@ -239,13 +247,16 @@ export function Browse({
               </button>
             ) : (
               <>
-                {project ? (
+                {shortlist ? (
+                  <ReviewShortlist items={pool} />
+                ) : project ? (
                   <EditCollection project={project} />
                 ) : (
                   items.length > 0 && <EditCollection initialIds={items.map((e) => e.id)} />
                 )}
                 {items.length || (project && !empty) ? (
                   <ResultActions key={project?.id ?? collection ?? "shared"}>
+                    {shortlist && <EditCollection initialIds={items.map((e) => e.id)} />}
                     {saved && <LibraryBackup />}
                     {project && <OrganizeCollection project={project} />}
                     {items.length > 1 && (
@@ -278,6 +289,11 @@ export function Browse({
           </div>
         )}
       </div>
+      {shortlist && draftSelection.isTemporary() && (
+        <p role="alert" className="text-sm text-warning-text">
+          Storage unavailable. Changes last until reload.
+        </p>
+      )}
       {shared && shared.missing > 0 && (
         <p role="status" className="text-sm text-warning-text">
           {shared.missing} unavailable {shared.missing === 1 ? "component was" : "components were"}{" "}
@@ -316,11 +332,13 @@ export function Browse({
           defaultSort={
             shared
               ? "Shared order"
-              : project
-                ? "Collection order"
-                : collection
-                  ? "Most recent"
-                  : "Curated"
+              : shortlist
+                ? "Pick order"
+                : project
+                  ? "Collection order"
+                  : collection
+                    ? "Most recent"
+                    : "Curated"
           }
         />
       )}
@@ -335,6 +353,17 @@ export function Browse({
           items={items}
           list={params.get("view") === "list"}
           live={params.get("view") === "live"}
+        />
+      ) : shortlist && empty ? (
+        <EmptyState
+          title="Your shortlist is empty"
+          icon={<ListChecks />}
+          description="Choose Select in Explore or add a component from Quick view. Your shortlist stays in this browser."
+          action={
+            <Button asChild>
+              <Link to="/">Explore components</Link>
+            </Button>
+          }
         />
       ) : empty ? (
         <EmptyState

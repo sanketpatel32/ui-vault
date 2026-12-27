@@ -20,6 +20,7 @@ export type Destination = {
 
 const destinations: Destination[] = [
   { title: "Explore", path: "/", kind: "Page" },
+  { title: "Shortlist", path: "/shortlist", kind: "Page" },
   { title: "Saved", path: "/favorites", kind: "Page" },
   { title: "Collections", path: "/collections", kind: "Page" },
   { title: "Starter kits", path: "/kits", kind: "Page" },

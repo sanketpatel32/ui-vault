@@ -42,6 +42,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/source/:sourceId" element={catalog} />
       <Route path="/kits" element={<Kits />} />
       <Route path="/kits/:slug" element={<KitDetail />} />
+      <Route path="/shortlist" element={<Browse collection="shortlist" />} />
       <Route path="/favorites" element={<Browse collection="saved" />} />
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:collectionId" element={<Browse collection="project" />} />

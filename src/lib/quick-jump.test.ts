@@ -7,6 +7,7 @@ const search = (query: string, playground = false) =>
   jumpResults(query, playground, ["retired", "shadcn-calendar"], projects, pins);
 
 test("quick jump ranks exact controls, libraries and local destinations", () => {
+  expect(search("shortlist")[0].path).toBe("/shortlist");
   expect(search("calendar")[0].kind).toBe("Component");
   expect(search("magicui")[0].path).toBe("/source/magicui");
   expect(search("design system")[0].path).toBe("/collections/mine");
