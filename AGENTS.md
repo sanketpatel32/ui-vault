@@ -1,6 +1,6 @@
 # AGENTS.md — UI Vault
 
-Personal, frontend-only React hub that aggregates UI components from 35 free, vendorable sources into one categorized, searchable, previewable library. **The owner is the only user.** There is no backend and there never will be one.
+Personal, frontend-only React hub that aggregates UI components from 36 free, vendorable sources into one categorized, searchable, previewable library. **The owner is the only user.** There is no backend and there never will be one.
 
 **Registry policy (v0.3.0, owner decision 2026-08-29): the registry carries ONLY vendorable sources.** Paid/gated/gallery sources (21st.dev, shadcnStudio, UI Layouts Pro, Cue, CollectUI, The Component Gallery) were removed from `src/data/` entirely — every entry must be something we can actually show (free code + install command). Do not re-add link-out entries or link-out-only sources; if the owner asks for a paid/gated source, surface the policy before doing it.
 
@@ -82,6 +82,7 @@ Fresh checkout: `npm install` (or `vp install`) first.
 | assistant-ui.com       | `assistantui`      | MIT                             | ✅ yes (147, v0.8.0)   |
 | base-ui.com            | `baseui`           | MIT                             | ✅ 14 live examples    |
 | radix-ui.com           | `radix`            | MIT                             | ✅ 14 live examples    |
+| recharts.github.io     | `recharts`         | MIT                             | ✅ 8 live examples     |
 | 21st.dev               | `21st`             | Freemium (2 copies/day)         | ❌ removed in v0.3.0   |
 | shadcnstudio.com       | `shadcnstudio`     | Free tier + $249 Pro            | ❌ removed in v0.3.0   |
 | pro.ui-layouts.com     | `uilayouts`        | Paid ($139+)                    | ❌ removed in v0.3.0   |

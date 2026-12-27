@@ -558,4 +558,20 @@ export const sources: Source[] = [
       "Original UI Vault examples using radix-ui 1.6.7 (MIT). Install the package in a React project with Tailwind CSS v4. The primitives are unstyled. The demo files include the styles and interaction logic.",
     color: "#c4b5fd",
   },
+  {
+    id: "recharts",
+    name: "Recharts",
+    url: "https://recharts.github.io",
+    tagline: "Responsive charts built from composable React components.",
+    description:
+      "Eight live dashboard examples with tooltips, labeled axes and flexible series. Use grouped, stacked and horizontal bars, compare trends or show how a total breaks down.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "svg", "d3"],
+    install: "npm install recharts react-is",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples using Recharts 3.10.1 (MIT). Install recharts and a version of react-is matching your React major version. Each demo is a standalone TSX file. Its parent needs a nonzero width.",
+    color: "#22b8a7",
+  },
 ];

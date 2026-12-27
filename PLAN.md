@@ -436,6 +436,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Find matching live controls across libraries and run a blind test with a reviewable, exportable list of picks.
 
+## Recharts (0.44.0)
+
+- [x] Add eight responsive chart examples with tooltips and standalone React code.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -1179,3 +1179,18 @@ Original UI Vault examples using radix-ui 1.6.7 (MIT). The component implementat
 | `radix-toggle-group` | https://www.radix-ui.com/primitives/docs/components/toggle-group | MIT     | 2026-12-28 | Toggle Group |
 | `radix-toolbar`      | https://www.radix-ui.com/primitives/docs/components/toolbar      | MIT     | 2026-12-28 | Toolbar      |
 | `radix-hover-card`   | https://www.radix-ui.com/primitives/docs/components/hover-card   | MIT     | 2026-12-28 | Hover Card   |
+
+## Recharts
+
+Original UI Vault examples using Recharts 3.10.1 (MIT). The component implementations are loaded from the installed package.
+
+| Preview                         | Documentation                                       | License | Added      | Example              |
+| ------------------------------- | --------------------------------------------------- | ------- | ---------- | -------------------- |
+| `recharts-area-chart`           | https://recharts.github.io/en-US/api/AreaChart/     | MIT     | 2026-12-28 | Area Chart           |
+| `recharts-bar-chart`            | https://recharts.github.io/en-US/api/BarChart/      | MIT     | 2026-12-28 | Bar Chart            |
+| `recharts-donut-chart`          | https://recharts.github.io/en-US/api/PieChart/      | MIT     | 2026-12-28 | Donut Chart          |
+| `recharts-line-chart`           | https://recharts.github.io/en-US/api/LineChart/     | MIT     | 2026-12-28 | Line Chart           |
+| `recharts-horizontal-bar-chart` | https://recharts.github.io/en-US/api/BarChart/      | MIT     | 2026-12-28 | Horizontal Bar Chart |
+| `recharts-stacked-bar-chart`    | https://recharts.github.io/en-US/api/BarChart/      | MIT     | 2026-12-28 | Stacked Bar Chart    |
+| `recharts-composed-chart`       | https://recharts.github.io/en-US/api/ComposedChart/ | MIT     | 2026-12-28 | Composed Chart       |
+| `recharts-radar-chart`          | https://recharts.github.io/en-US/api/RadarChart/    | MIT     | 2026-12-28 | Radar Chart          |

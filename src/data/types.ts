@@ -33,7 +33,8 @@ export type SourceId =
   | "remocn"
   | "assistantui"
   | "baseui"
-  | "radix";
+  | "radix"
+  | "recharts";
 
 export type License = "mit" | "mit-commons-clause" | "free" | "freemium" | "paid";
 export type PreviewMode = "live" | "linkout";

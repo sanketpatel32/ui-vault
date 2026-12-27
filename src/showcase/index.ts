@@ -990,4 +990,12 @@ export const showcaseLoaders: Record<string, () => Promise<{ default: ComponentT
   "radix-toggle-group": () => import("./radix/toggle-group/preview"),
   "radix-toolbar": () => import("./radix/toolbar/preview"),
   "radix-hover-card": () => import("./radix/hover-card/preview"),
+  "recharts-area-chart": () => import("./recharts/area-chart/preview"),
+  "recharts-bar-chart": () => import("./recharts/bar-chart/preview"),
+  "recharts-donut-chart": () => import("./recharts/donut-chart/preview"),
+  "recharts-line-chart": () => import("./recharts/line-chart/preview"),
+  "recharts-horizontal-bar-chart": () => import("./recharts/horizontal-bar-chart/preview"),
+  "recharts-stacked-bar-chart": () => import("./recharts/stacked-bar-chart/preview"),
+  "recharts-composed-chart": () => import("./recharts/composed-chart/preview"),
+  "recharts-radar-chart": () => import("./recharts/radar-chart/preview"),
 };
