@@ -1,6 +1,12 @@
 import { expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { matchLibraries, needLimit, readNeeds, suggestNeeds } from "./library-match";
+import {
+  combineLibraries,
+  matchLibraries,
+  needLimit,
+  readNeeds,
+  suggestNeeds,
+} from "./library-match";
 
 test("all entries resolve to the same categories and controls as Compare and variants count once", () => {
   const { needs, missing } = readNeeds([
@@ -51,4 +57,63 @@ test("preview, project and technology constraints apply to the exact matches", (
   expect(matchLibraries(needs, "zip", stack)).toEqual(
     zip.filter((r) => r.source.stack.includes(stack)),
   );
+});
+
+test("a mixed project fills gaps once, honors a chosen library and preserves the request order", () => {
+  const { needs } = readNeeds(["radix-switch", "embla-carousel", "baseui-tabs", "radix-dialog"]);
+  const rows = matchLibraries(needs, "zip", "");
+  const plan = combineLibraries(needs, rows, "radix");
+  expect(plan.items.map((i) => i.id)).toEqual([
+    "radix-switch",
+    "embla-carousel",
+    "radix-tabs",
+    "radix-dialog",
+  ]);
+  expect(plan.groups.map((g) => g.source.id)).toEqual(["radix", "embla"]);
+  expect(plan.missing).toEqual([]);
+  expect(combineLibraries(needs, rows, "unknown")).toEqual(combineLibraries(needs, rows));
+  expect(
+    combineLibraries(
+      needs,
+      rows.filter((row) => row.source.id !== "embla"),
+    ).missing.map((n) => n.name),
+  ).toEqual(["Carousel"]);
+  expect(combineLibraries(needs, [])).toEqual({ items: [], groups: [], missing: needs });
+});
+
+test("the smallest set can exclude the largest individual match", () => {
+  // Three suppliers offer ABCD, ABE, CDF. A largest-first strategy needs all three.
+  const { needs } = readNeeds([
+    "radix-switch",
+    "radix-tabs",
+    "radix-dialog",
+    "radix-slider",
+    "radix-checkbox",
+    "radix-popover",
+  ]);
+  expect(needs).toHaveLength(6);
+  const candidates = matchLibraries(needs, "all", "");
+  const rows = ["radix", "baseui", "shadcn"].map((id, i) => {
+    const row = candidates.find((r) => r.source.id === id)!;
+    const missing = needs.filter(
+      (_, index) =>
+        ![
+          [0, 1, 2, 3],
+          [0, 1, 4],
+          [2, 3, 5],
+        ][i].includes(index),
+    );
+    return { ...row, missing };
+  });
+  const plan = combineLibraries(needs, rows);
+  expect(plan.groups.map((group) => group.source.id)).toEqual(["baseui", "shadcn"]);
+  expect(plan.items.map((item) => item.id)).toEqual([
+    "baseui-switch",
+    "baseui-tabs",
+    "shadcn-dialog",
+    "shadcn-slider",
+    "baseui-checkbox",
+    "shadcn-popover",
+  ]);
+  expect(combineLibraries(needs, rows, "radix").groups).toHaveLength(3);
 });

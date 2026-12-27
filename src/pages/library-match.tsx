@@ -2,7 +2,14 @@ import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Check, FileCode2, ListChecks, Play, Plus, X } from "lucide-react";
 import type { EntrySummary } from "@/data";
-import { matchLibraries, readNeeds, suggestNeeds, needLimit, type Need } from "@/lib/library-match";
+import {
+  combineLibraries,
+  matchLibraries,
+  readNeeds,
+  suggestNeeds,
+  needLimit,
+  type Need,
+} from "@/lib/library-match";
 import { stacks } from "@/lib/libraries";
 import { stackLabel } from "@/lib/browse";
 import { draftSelection, useStore } from "@/lib/store";
@@ -10,7 +17,7 @@ import { Input, Select } from "@/components/ui/input";
 import { QuickView } from "@/components/quick-view";
 import { SourceBadge } from "@/components/source-badge";
 import { CopyButton } from "@/components/copy-button";
-import { ProjectLink } from "@/components/project-button";
+import { ProjectLink, ProjectButton } from "@/components/project-button";
 import { EmptyState } from "@/components/empty-state";
 
 function Picker({ needs, onChange }: { needs: Need[]; onChange: (next: Need[]) => void }) {
@@ -156,6 +163,11 @@ export default function LibraryMatch() {
   const results = matchLibraries(needs, availability, stack);
   const complete = results.filter((row) => !row.missing.length);
   const shown = full ? complete : results;
+  const first = !complete.length
+    ? results.find((row) => row.source.id === params.get("first"))?.source
+    : undefined;
+  const combo =
+    !complete.length && results.length ? combineLibraries(needs, results, first?.id) : null;
   function change(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
     for (const [key, value] of Object.entries(changes)) {
@@ -170,6 +182,7 @@ export default function LibraryMatch() {
     ...(availability !== "all" ? { mode: availability } : {}),
     ...(stack ? { stack } : {}),
     ...(full ? { full: "1" } : {}),
+    ...(first ? { first: first.id } : {}),
   }).toString();
   share.hash = "";
   return (
@@ -243,7 +256,93 @@ export default function LibraryMatch() {
               {complete.length} complete · {results.length - complete.length} partial
             </p>
           </div>
-          {shown.length === 0 ? (
+          {combo && (!full || combo.missing.length === 0) && (
+            <section
+              aria-label="Combined match"
+              className="space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-semibold tracking-tight" role="status">
+                    {combo.items.length} of {needs.length} components with {combo.groups.length}{" "}
+                    {combo.groups.length === 1 ? "library" : "libraries"}
+                  </h2>
+                  <p className="mt-1 text-[.8125rem] text-muted-fg">
+                    {first
+                      ? "Starts with " + first.name + " and adds the fewest other libraries."
+                      : "The fewest libraries for the available components."}
+                  </p>
+                </div>
+                {results.length > 1 && (
+                  <label className="flex max-w-full items-center gap-2 text-sm text-muted-fg">
+                    <span className="shrink-0">Start with</span>
+                    <Select
+                      aria-label="Start with"
+                      className="min-w-0"
+                      value={first?.id ?? ""}
+                      onChange={(e) => change({ first: e.target.value })}
+                    >
+                      <option value="">Automatic</option>
+                      {results.map(({ source }) => (
+                        <option key={source.id} value={source.id}>
+                          {source.name}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                )}
+              </div>
+              <div className="divide-y divide-border rounded-xl border border-border bg-bg px-3">
+                {combo.groups.map(({ source, items }) => (
+                  <div key={source.id} className="flex flex-wrap items-center gap-2 py-3">
+                    <SourceBadge
+                      source={source.id}
+                      className="basis-36 text-sm font-semibold text-fg"
+                    />
+                    <div className="flex min-w-0 flex-1 basis-60 flex-wrap gap-2">
+                      {items.map((item) => (
+                        <button
+                          type="button"
+                          key={item.id}
+                          className="vault-control max-w-full"
+                          aria-label={
+                            "Preview " + item.name + " from " + source.name + " in combined match"
+                          }
+                          aria-haspopup="dialog"
+                          onClick={() =>
+                            setView({ items: combo.items, start: combo.items.indexOf(item) })
+                          }
+                        >
+                          {item.previewKey ? <Play size={13} /> : <FileCode2 size={14} />}
+                          <span className="min-w-0 [overflow-wrap:anywhere]">{item.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {combo.missing.length > 0 && (
+                <p className="text-sm text-warning-text [overflow-wrap:anywhere]">
+                  Unavailable with these filters · {combo.missing.map((n) => n.name).join(", ")}
+                </p>
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <CopyButton
+                  key={combo.items.map((item) => item.id).join()}
+                  entries={combo.items}
+                  label="Copy installs"
+                  showLabel
+                />
+                <ProjectLink items={combo.items} />
+                <ProjectButton items={combo.items} />
+              </div>
+            </section>
+          )}
+          {full && combo && !combo.missing.length ? (
+            <button className="vault-control" type="button" onClick={() => change({ full: "" })}>
+              Show individual libraries
+            </button>
+          ) : shown.length === 0 ? (
             <EmptyState
               title={
                 full && results.length ? "No library covers the full list" : "No matching libraries"
@@ -318,7 +417,12 @@ export default function LibraryMatch() {
                     )}
                   </p>
                   <div className="mt-auto flex flex-wrap gap-2 border-t border-border pt-3">
-                    <CopyButton entries={items} label="Copy installs" showLabel />
+                    <CopyButton
+                      key={items.map((item) => item.id).join()}
+                      entries={items}
+                      label="Copy installs"
+                      showLabel
+                    />
                     <ProjectLink items={items} />
                   </div>
                 </article>

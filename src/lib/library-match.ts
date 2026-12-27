@@ -91,3 +91,47 @@ export function matchLibraries(needs: Need[], availability: Availability, stack:
       a.source.name.localeCompare(b.source.name),
   );
 }
+
+// One bit per requested control, at most 4096 states. Keep the shortest plan for
+// each subset instead of taking the largest library and getting stuck with gaps.
+export function combineLibraries(
+  needs: Need[],
+  rows: ReturnType<typeof matchLibraries>,
+  first?: string,
+) {
+  if (needs.length > needLimit) throw Error("Too many components");
+  function mask(row: (typeof rows)[number]) {
+    return needs.reduce(
+      (value, need, i) => (row.missing.includes(need) ? value : value | (1 << i)),
+      0,
+    );
+  }
+  const start = rows.find((row) => row.source.id === first);
+  let available = start ? mask(start) : 0;
+  const best = new Map<number, typeof rows>([[available, start ? [start] : []]]);
+  for (const row of rows) {
+    if (row === start) continue;
+    const additions = mask(row);
+    available |= additions;
+    for (const [bits, used] of [...best]) {
+      const next = bits | additions;
+      if ((best.get(next)?.length ?? Infinity) > used.length + 1) best.set(next, [...used, row]);
+    }
+  }
+  const choice = best.get(available)!;
+  const items: EntrySummary[] = [];
+  const missing: Need[] = [];
+  for (const need of needs) {
+    const row = choice.find((candidate) => !candidate.missing.includes(need));
+    if (row) items.push(need.choices.get(row.source.id)!);
+    else missing.push(need);
+  }
+  return {
+    items,
+    missing,
+    groups: choice.map(({ source }) => ({
+      source,
+      items: items.filter((entry) => entry.source === source.id),
+    })),
+  };
+}

@@ -616,6 +616,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Choose up to 12 controls or use the shortlist, then rank libraries by exact name and category coverage. Inspect gaps, require live previews or runnable examples, choose a stack, share the requirements and build from the matches.
 
+## Smallest library combination (0.89.0)
+
+- [x] If no single library covers the list, calculate the fewest that do. Start with a preferred source, see unavailable controls, preview the combination and download a runnable project in the original order.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
