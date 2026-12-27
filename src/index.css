@@ -516,9 +516,6 @@
   display: inline-block;
   transform-style: preserve-3d;
 }
-@utility bg-size-* {
-  background-size: --value(--value(arbitrary));
-}
 
 /* shadcn-style base reset: bare `border` utilities default to the theme border
    color instead of currentColor (upstream projects ship this in their base layer;
