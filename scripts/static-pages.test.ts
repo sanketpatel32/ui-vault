@@ -13,7 +13,14 @@ test("direct links cover the catalog, tools and only available playgrounds", () 
   expect(
     pages.every((page) => page.title && page.title !== "Page not found" && page.description),
   ).toBe(true);
-  for (const path of ["colors", "charts", "libraries/compare", "kits/checkout", "source/baseui"])
+  for (const path of [
+    "colors",
+    "charts",
+    "libraries/compare",
+    "libraries/match",
+    "kits/checkout",
+    "source/baseui",
+  ])
     expect(paths.has(path)).toBe(true);
   expect(pages.some((page) => page.path.startsWith("collections/"))).toBe(false);
   expect(

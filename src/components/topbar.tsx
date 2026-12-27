@@ -9,9 +9,15 @@ function SearchBox() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const global =
-    ["/colors", "/builder", "/gallery", "/charts", "/loaders", "/libraries/compare"].includes(
-      pathname.replace(/\/+$/, ""),
-    ) ||
+    [
+      "/colors",
+      "/builder",
+      "/gallery",
+      "/charts",
+      "/loaders",
+      "/libraries/compare",
+      "/libraries/match",
+    ].includes(pathname.replace(/\/+$/, "")) ||
     pathname.startsWith("/component/") ||
     pathname.startsWith("/kits/");
   const current = new URLSearchParams(search).get("q") ?? "";

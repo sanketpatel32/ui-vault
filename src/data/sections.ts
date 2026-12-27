@@ -54,6 +54,11 @@ export const sections = [
       "Turn a spreadsheet into an interactive chart or searchable table and export the React code.",
   },
   {
+    path: "libraries/match",
+    title: "Match libraries",
+    description: "Find which React libraries have the components you need and preview the matches.",
+  },
+  {
     path: "libraries/compare",
     title: "Compare libraries",
     description: "Compare matching controls side by side or try a blind test.",

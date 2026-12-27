@@ -612,6 +612,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Open project-ready examples on their standalone TSX with pinned dependencies, a usage snippet and optional Amicro CSS. Keep local preview files accessible and defer ZIP compression until export.
 
+## Match a list of components to libraries (0.88.0)
+
+- [x] Choose up to 12 controls or use the shortlist, then rank libraries by exact name and category coverage. Inspect gaps, require live previews or runnable examples, choose a stack, share the requirements and build from the matches.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

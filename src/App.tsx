@@ -17,6 +17,7 @@ const ProjectBuilder = lazy(() => import("@/pages/project-builder"));
 const GalleryStudio = lazy(() => import("@/pages/gallery-studio"));
 const LoadingLab = lazy(() => import("@/pages/loading-lab"));
 const ChartStudio = lazy(() => import("@/pages/chart-studio"));
+const LibraryMatch = lazy(() => import("@/pages/library-match"));
 const LibraryCompare = lazy(() => import("@/pages/library-compare"));
 const Playground = lazy(() => import("@/pages/playground"));
 const ComponentDetail = lazy(() =>
@@ -58,6 +59,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:collectionId" element={<Browse collection="project" />} />
       <Route path="/recent" element={<Browse collection="recent" selection={selection} />} />
+      <Route path="/libraries/match" element={<LibraryMatch />} />
       <Route path="/libraries/compare" element={<LibraryCompare />} />
       <Route path="/libraries" element={<Libraries />} />
       <Route path="/component/:id" element={<ComponentDetail key={location.pathname} />} />

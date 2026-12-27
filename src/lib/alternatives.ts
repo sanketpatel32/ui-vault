@@ -27,6 +27,10 @@ for (const entry of entries) {
   else families.set(key, [entry]);
 }
 
+export function componentFamilies() {
+  return families.values();
+}
+
 export function alternativesFor(entry: EntrySummary) {
   return (families.get(family(entry)) ?? [])
     .filter((item) => item.source !== entry.source)
