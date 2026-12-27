@@ -1248,3 +1248,15 @@ Original UI Vault examples using @headlessui/react 2.2.10. The upstream componen
 | `headlessui-fieldset`    | https://headlessui.com/react/fieldset    | MIT     | 2026-12-28 | Fieldset      |
 | `headlessui-button`      | https://headlessui.com/react/button      | MIT     | 2026-12-28 | Button        |
 | `headlessui-listbox`     | https://headlessui.com/react/listbox     | MIT     | 2026-12-28 | Listbox       |
+
+## TanStack Table
+
+Original examples using the installed @tanstack/react-table 8.21.3 package.
+
+| Preview                      | Documentation                                              | License | Added      | Example           |
+| ---------------------------- | ---------------------------------------------------------- | ------- | ---------- | ----------------- |
+| `tanstack-data-table`        | https://tanstack.com/table/v8/docs/guide/sorting           | MIT     | 2026-12-28 | Data Table        |
+| `tanstack-invoice-selection` | https://tanstack.com/table/v8/docs/guide/row-selection     | MIT     | 2026-12-28 | Invoice Selection |
+| `tanstack-inventory-filters` | https://tanstack.com/table/v8/docs/guide/column-filtering  | MIT     | 2026-12-28 | Inventory Filters |
+| `tanstack-column-chooser`    | https://tanstack.com/table/v8/docs/guide/column-visibility | MIT     | 2026-12-28 | Column Chooser    |
+| `tanstack-expandable-orders` | https://tanstack.com/table/v8/docs/guide/expanding         | MIT     | 2026-12-28 | Expandable Orders |

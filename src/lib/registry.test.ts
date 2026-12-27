@@ -19,9 +19,12 @@ import {
 } from "./registry";
 
 describe("registry selectors", () => {
-  test("Headless UI demos have covers, working loaders and project downloads", () => {
-    const demos = entriesBySource("headlessui");
-    expect(demos.length).toBeGreaterThanOrEqual(15);
+  test.each([
+    ["tanstack", 5],
+    ["headlessui", 15],
+  ] as const)("%s demos have covers, working loaders and project downloads", (source, count) => {
+    const demos = entriesBySource(source);
+    expect(demos.length).toBeGreaterThanOrEqual(count);
     for (const item of demos) {
       expect(item.thumbnail).toBe(true);
       expect(item.tags).toContain("project-zip");

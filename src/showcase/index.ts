@@ -1045,4 +1045,9 @@ export const showcaseLoaders: Record<string, () => Promise<{ default: ComponentT
   "headlessui-fieldset": () => import("./headlessui/fieldset/preview"),
   "headlessui-button": () => import("./headlessui/button/preview"),
   "headlessui-listbox": () => import("./headlessui/listbox/preview"),
+  "tanstack-data-table": () => import("./tanstack/data-table/preview"),
+  "tanstack-invoice-selection": () => import("./tanstack/invoice-selection/preview"),
+  "tanstack-inventory-filters": () => import("./tanstack/inventory-filters/preview"),
+  "tanstack-column-chooser": () => import("./tanstack/column-chooser/preview"),
+  "tanstack-expandable-orders": () => import("./tanstack/expandable-orders/preview"),
 };

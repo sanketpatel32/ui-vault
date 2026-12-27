@@ -35,7 +35,8 @@ export type SourceId =
   | "baseui"
   | "radix"
   | "recharts"
-  | "headlessui";
+  | "headlessui"
+  | "tanstack";
 
 export type License = "mit" | "mit-commons-clause" | "free" | "freemium" | "paid";
 export type PreviewMode = "live" | "linkout";

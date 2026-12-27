@@ -540,6 +540,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Give all 39 live Generative Loaders a preview image and replay the effect briefly on hover or keyboard focus, with a reduced-motion fallback.
 
+## TanStack Table (0.70.0)
+
+- [x] Add five original, downloadable TanStack Table demos with keyboard controls, responsive previews and individual covers.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

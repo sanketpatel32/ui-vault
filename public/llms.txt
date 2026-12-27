@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3241 entries, 37 sources, 25 categories).
+> lives in TypeScript files under src/data (3246 entries, 38 sources, 25 categories).
 
 ## Sources
 
@@ -45,6 +45,7 @@
 - [Radix Primitives](https://www.radix-ui.com/primitives) — Headless React primitives with keyboard and focus management. (MIT, live-previewable, 14 cataloged)
 - [Recharts](https://recharts.github.io) — Responsive charts built from composable React components. (MIT, live-previewable, 8 cataloged)
 - [Headless UI](https://headlessui.com/) — Unstyled React controls from Tailwind Labs. (MIT, live-previewable, 15 cataloged)
+- [TanStack Table](https://tanstack.com/table) — Headless data tables for React. (MIT, live-previewable, 5 cataloged)
 
 ## Categories
 
@@ -60,7 +61,7 @@
 - `numbers` Numbers & Counters (21) — Animated numbers, tickers and odometers.
 - `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
 - `feedback` Feedback & Status (323) — Spinners, progress, skeletons, empty states and notifications.
-- `data-display` Data Display (182) — Tables, charts, stats, badges and avatars for showing data.
+- `data-display` Data Display (187) — Tables, charts, stats, badges and avatars for showing data.
 - `chat` Chat & AI (223) — Chat and AI conversation UI — bubbles, message streams, attachments.
 - `pdf` PDF Documents (44) — Components and templates that render PDF documents (invoices, reports, tickets).
 - `video` Video & Remotion (925) — Programmatic video components — scenes, transitions, captions and stings rendered with Remotion.

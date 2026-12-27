@@ -7,7 +7,7 @@ import { loadingExample } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -17,6 +17,7 @@ const templates = import.meta.glob<string>(
 const react = "19.2.8";
 const packages = {
   baseui: { "@base-ui/react": "1.7.0" },
+  tanstack: { "@tanstack/react-table": "8.21.3" },
   headlessui: { "@headlessui/react": "2.2.10" },
   loadingdev: { "loading-dev": "0.6.2" },
   genloaders: { "generative-loaders": "0.1.1" },

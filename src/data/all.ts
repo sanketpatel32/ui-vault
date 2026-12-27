@@ -38,6 +38,7 @@ import { baseui } from "./components/baseui";
 import { radix } from "./components/radix";
 
 import { recharts } from "./components/recharts";
+import { tanstack } from "./components/tanstack";
 import { headlessui } from "./components/headlessui";
 
 // The complete registry with every field. Imported ONLY by scripts and
@@ -85,4 +86,5 @@ export const fullEntries: UIEntry[] = [
   ...radix,
   ...recharts,
   ...headlessui,
+  ...tanstack,
 ];

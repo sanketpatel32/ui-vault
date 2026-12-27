@@ -590,4 +590,20 @@ export const sources: Source[] = [
       "Original UI Vault examples built with @headlessui/react 2.2.10 and Tailwind CSS v4. Each example exports as a standalone TSX file or in a runnable project.",
     color: "#14b8a6",
   },
+  {
+    id: "tanstack",
+    name: "TanStack Table",
+    url: "https://tanstack.com/table",
+    tagline: "Headless data tables for React.",
+    description:
+      "Build tables that sort, filter, paginate and reveal details. Try the controls with keyboard or pointer, then copy a standalone example.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "tailwind", "headless"],
+    install: "npm install @tanstack/react-table",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples using @tanstack/react-table 8.21.3 and Tailwind CSS v4. Each one includes a standalone TSX file and runnable project.",
+    color: "#fb923c",
+  },
 ];
