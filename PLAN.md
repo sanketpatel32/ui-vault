@@ -648,6 +648,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Download a private working draft or a template with only selected column names, title and styling. Validate file structure, preview changes before replacing the sheet and map template columns by name even after a reorder.
 
+## Grouping and ranking in Chart Studio (0.97.0)
+
+- [x] Combine repeated labels across both chart series, count text categories, sort and limit points. Keep the full donut denominator, share grouping settings in templates and export the transformed points only.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

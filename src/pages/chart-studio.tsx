@@ -23,6 +23,11 @@ import {
   sampleSheet,
   singleSeries,
   type ChartSpec,
+  groupModes,
+  sortModes,
+  rowLimits,
+  originalLayout,
+  type ChartLayout,
   type Fields,
 } from "@/lib/chart-studio";
 import type { EntrySummary } from "@/data";
@@ -67,7 +72,15 @@ function jumpTo(id: string) {
   panel?.scrollIntoView({ block: "start" });
 }
 
-function StudioOutput({ item, spec }: { item: EntrySummary; spec: ChartSpec | TableSpec }) {
+function StudioOutput({
+  item,
+  spec,
+  sourceRows,
+}: {
+  item: EntrySummary;
+  spec: ChartSpec | TableSpec;
+  sourceRows: number;
+}) {
   const id = item.id;
   const path = "../showcase/" + id.replace("-", "/") + "/preview.tsx";
   const [code, setCode] = useState(false);
@@ -137,7 +150,9 @@ function StudioOutput({ item, spec }: { item: EntrySummary; spec: ChartSpec | Ta
           </button>
         </div>
         <span className="px-2 text-xs text-muted-fg tabular-nums">
-          {rows} {rows === 1 ? "row" : "rows"}
+          {rows === sourceRows
+            ? rows + (rows === 1 ? " row" : " rows")
+            : rows + (rows === 1 ? " point" : " points") + " from " + sourceRows + " rows"}
         </span>
       </div>
       {code ? (
@@ -182,6 +197,7 @@ export default function ChartStudio() {
   const [manualFields, setFields] = useState<Fields>();
   const [title, setTitle] = useState(initialTitle);
   const [accent, setAccent] = useState(palette[0]);
+  const [layout, setLayout] = useState<ChartLayout>(originalLayout);
   const [filesOpen, setFilesOpen] = useState(false);
   const [fileError, setFileError] = useState("");
   const sheet = useMemo(() => result(() => readSheet(text)), [text]);
@@ -198,17 +214,17 @@ export default function ChartStudio() {
     ? result(() =>
         isTable
           ? tableSpec(sheet.value!, included, tableTitle, pageSize)
-          : chartSpec(chart.id, sheet.value!, mapped, title, accent),
+          : chartSpec(chart.id, sheet.value!, mapped, title, accent, layout),
       )
     : { error: sheet.error };
   function load(value: string) {
     setFileError("");
     setText(value);
+    setLayout(originalLayout);
     setIncluded(undefined);
     setTableTitle("Data table");
-    const next = result(() => readSheet(value)).value;
     setFields(undefined);
-    setTitle(next ? next.headers[suggestFields(next).primary].slice(0, 100) : "");
+    setTitle("");
   }
   async function importFile(file: File) {
     if (file.size > maxSheetSize) {
@@ -266,6 +282,7 @@ export default function ChartStudio() {
             accent,
             pageSize,
             fields: sheet.value ? mapped : fields,
+            layout,
             included:
               included && sheet.value ? columns.filter((h) => included.includes(h)) : included,
           }}
@@ -278,6 +295,7 @@ export default function ChartStudio() {
             setIncluded(next.included);
             setPageSize(next.pageSize);
             setFields(next.fields);
+            setLayout(next.layout ?? originalLayout);
             setFileError("");
             setFilesOpen(false);
             setParams(
@@ -373,7 +391,9 @@ export default function ChartStudio() {
               maxLength={100}
               value={isTable ? tableTitle : title}
               onChange={(e) => (isTable ? setTableTitle : setTitle)(e.target.value)}
-              placeholder={isTable ? "Data table" : columns[mapped.primary] || "Title"}
+              placeholder={
+                isTable ? "Data table" : view.value?.title || columns[mapped.primary] || "Title"
+              }
             />
           </label>
           {isTable && sheet.value && (
@@ -418,7 +438,8 @@ export default function ChartStudio() {
           {!isTable && sheet.value && (
             <div className="grid gap-3 min-[415px]:grid-cols-2 @min-[500px]:grid-cols-3 @min-[760px]:grid-cols-2">
               {(["label", "primary", "comparison"] as const).map((field) =>
-                single && field === "comparison" ? null : (
+                (single && field === "comparison") ||
+                (layout.group === "count" && field !== "label") ? null : (
                   <label key={field} className="grid min-w-0 gap-2 text-sm font-medium">
                     {{ label: "Labels", primary: "Value", comparison: "Compare with" }[field]}
                     <Select
@@ -437,6 +458,77 @@ export default function ChartStudio() {
                 ),
               )}
             </div>
+          )}
+          {!isTable && sheet.value && (
+            <fieldset className="space-y-2 border-t border-border pt-2">
+              <legend className="pr-2 text-sm font-semibold">Group and rank</legend>
+              <label className="grid gap-1.5 text-sm font-medium">
+                Repeated labels
+                <Select
+                  className="min-w-0 bg-bg"
+                  value={layout.group}
+                  onChange={(e) =>
+                    setLayout({ ...layout, group: e.target.value as ChartLayout["group"] })
+                  }
+                >
+                  {Object.entries(groupModes).map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <div className="grid grid-cols-[minmax(0,1fr)_5rem] gap-2">
+                <label className="grid min-w-0 gap-1.5 text-sm font-medium">
+                  Order
+                  <Select
+                    className="min-w-0 bg-bg"
+                    value={layout.sort}
+                    onChange={(e) =>
+                      setLayout({ ...layout, sort: e.target.value as ChartLayout["sort"] })
+                    }
+                  >
+                    {Object.entries(sortModes).map(([id, name]) => (
+                      <option key={id} value={id}>
+                        {name}
+                      </option>
+                    ))}
+                  </Select>
+                </label>
+                <label className="grid min-w-0 gap-1.5 text-sm font-medium">
+                  Limit
+                  <Select
+                    className="min-w-0 bg-bg"
+                    value={layout.limit}
+                    onChange={(e) => setLayout({ ...layout, limit: Number(e.target.value) })}
+                  >
+                    {rowLimits.map((n) => (
+                      <option key={n} value={n}>
+                        {n || "All"}
+                      </option>
+                    ))}
+                  </Select>
+                </label>
+              </div>
+              {(layout.group !== "none" || layout.sort !== "sheet" || layout.limit !== 0) && (
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs leading-relaxed text-muted-fg">
+                    {chart.id === "recharts-donut-chart" && layout.limit
+                      ? "Extra slices combine into Other to keep the full total."
+                      : layout.group === "count"
+                        ? "Each row counts once, even without numeric values."
+                        : "Grouping uses exact labels. Ranking uses the first value."}
+                  </p>
+                  <button
+                    type="button"
+                    className="vault-control"
+                    onClick={() => setLayout(originalLayout)}
+                  >
+                    Reset
+                  </button>
+                </div>
+              )}
+            </fieldset>
           )}
           <div className="space-y-3 @min-[760px]:hidden">
             {view.error && (
@@ -536,7 +628,12 @@ export default function ChartStudio() {
           </div>
           <div className="min-w-0 overflow-clip rounded-2xl border border-border bg-panel">
             {view.value ? (
-              <StudioOutput key={item.id} item={item} spec={view.value} />
+              <StudioOutput
+                key={item.id}
+                item={item}
+                spec={view.value}
+                sourceRows={sheet.value!.rows.length}
+              />
             ) : (
               <div
                 className="grid min-h-48 place-content-center gap-2 p-6 text-center text-sm"

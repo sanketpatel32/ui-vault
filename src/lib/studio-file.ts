@@ -6,6 +6,10 @@ import {
   tableSizes,
   tableSpec,
   type Fields,
+  type ChartLayout,
+  groupModes,
+  sortModes,
+  rowLimits,
 } from "./chart-studio";
 import { entryById } from "./registry";
 
@@ -19,6 +23,7 @@ export interface StudioDraft {
   fields: Fields;
   pageSize: number;
   included?: string[];
+  layout?: ChartLayout;
 }
 
 const format = "ui-vault-chart-studio";
@@ -34,6 +39,7 @@ export function studioFile(draft: StudioDraft, template: boolean) {
       format,
       version,
       kind: "draft",
+      layout: draft.layout,
       text,
       chart,
       table,
@@ -51,16 +57,17 @@ export function studioFile(draft: StudioDraft, template: boolean) {
     const { headers } = tableSpec(sheet, included, tableTitle, pageSize);
     return JSON.stringify({ format, version, kind: "table", headers, title: tableTitle, pageSize });
   }
-  const { primary, comparison } = chartSpec(chart, sheet, fields, title, accent);
+  const { primary, comparison } = chartSpec(chart, sheet, fields, title, accent, draft.layout);
   return JSON.stringify({
     format,
     version,
     kind: "chart",
+    layout: draft.layout,
     chart,
     title,
     accent,
     label: sheet.headers[fields.label],
-    primary,
+    primary: draft.layout?.group === "count" ? undefined : primary,
     comparison,
   });
 }
@@ -95,6 +102,29 @@ function validFields(value: unknown): value is Fields {
     "comparison" in value &&
     (value.comparison === -1 || validIndex(value.comparison))
   );
+}
+
+function readLayout(raw: unknown): ChartLayout | undefined {
+  if (raw === undefined) return;
+  if (
+    raw &&
+    typeof raw === "object" &&
+    "group" in raw &&
+    typeof raw.group === "string" &&
+    Object.hasOwn(groupModes, raw.group) &&
+    "sort" in raw &&
+    typeof raw.sort === "string" &&
+    Object.hasOwn(sortModes, raw.sort) &&
+    "limit" in raw &&
+    typeof raw.limit === "number" &&
+    rowLimits.includes(raw.limit)
+  )
+    return {
+      group: raw.group as ChartLayout["group"],
+      sort: raw.sort as ChartLayout["sort"],
+      limit: raw.limit,
+    };
+  throw Error("Invalid chart grouping, sort order or limit.");
 }
 
 export function readStudioFile(input: string, current: StudioDraft) {
@@ -142,22 +172,25 @@ export function readStudioFile(input: string, current: StudioDraft) {
     !/^#[a-f0-9]{6}$/i.test(accent)
   )
     throw Error("Invalid chart or color.");
+  const layout = readLayout("layout" in data ? data.layout : undefined);
   if (kind === "chart") {
+    const count = layout?.group === "count";
     if (
       !validColumn(label) ||
-      !validColumn(primary) ||
-      (comparison !== undefined && (!validColumn(comparison) || singleSeries(chart)))
+      (!count && !validColumn(primary)) ||
+      (comparison !== undefined && (count || !validColumn(comparison) || singleSeries(chart)))
     )
       throw Error("Invalid chart columns.");
     const sheet = readSheet(current.text);
+    const labelIndex = columnIndex(sheet.headers, label);
     const mapped = {
-      label: columnIndex(sheet.headers, label),
-      primary: columnIndex(sheet.headers, primary),
+      label: labelIndex,
+      primary: count ? (labelIndex === 0 ? 1 : 0) : columnIndex(sheet.headers, primary as string),
       comparison: comparison === undefined ? -1 : columnIndex(sheet.headers, comparison),
     };
-    chartSpec(chart, sheet, mapped, title, accent);
+    chartSpec(chart, sheet, mapped, title, accent, layout);
     return {
-      draft: { ...current, chart, table: false, title, accent, fields: mapped },
+      draft: { ...current, chart, table: false, title, accent, layout, fields: mapped },
       template: true,
     };
   }
@@ -174,6 +207,7 @@ export function readStudioFile(input: string, current: StudioDraft) {
     throw Error(invalid);
   // Preserve unfinished data and invalid column combinations so the editor can repair them.
   const draft: StudioDraft = {
+    layout,
     text,
     chart,
     table,

@@ -103,30 +103,114 @@ export function suggestFields({ headers, rows }: ReturnType<typeof readSheet>): 
   };
 }
 
+export const groupModes = {
+  none: "Keep each row",
+  sum: "Sum by label",
+  mean: "Average by label",
+  min: "Minimum by label",
+  max: "Maximum by label",
+  count: "Count rows by label",
+};
+export const sortModes = {
+  sheet: "Spreadsheet order",
+  desc: "Highest value first",
+  asc: "Lowest value first",
+  label: "Label A–Z",
+};
+export const rowLimits = [0, 5, 8, 10, 12, 20, 50];
+export type ChartLayout = {
+  group: keyof typeof groupModes;
+  sort: keyof typeof sortModes;
+  limit: number;
+};
+export const originalLayout: ChartLayout = { group: "none", sort: "sheet", limit: 0 };
+
+function aggregate(values: number[], group: ChartLayout["group"]) {
+  if (group === "min") return Math.min(...values);
+  if (group === "max") return Math.max(...values);
+  if (group === "count") return values.length;
+  const sum = values.reduce((n, value) => n + value, 0);
+  const result = group === "mean" ? sum / values.length : sum;
+  if (Math.abs(result) > Number.MAX_SAFE_INTEGER)
+    throw Error("Grouped values are too large to plot accurately.");
+  return Number.isInteger(result) ? result : Number(result.toPrecision(15));
+}
+
+function arrange(rows: ChartSpec["data"], { group, sort, limit }: ChartLayout, donut: boolean) {
+  let points = rows;
+  if (group !== "none") {
+    const groups = new Map<string, ChartSpec["data"]>();
+    for (const row of rows) {
+      const existing = groups.get(row.label);
+      if (existing) existing.push(row);
+      else groups.set(row.label, [row]);
+    }
+    points = Array.from(groups, ([label, groupRows]) => ({
+      label,
+      value: aggregate(
+        groupRows.map((row) => row.value),
+        group,
+      ),
+      ...(groupRows[0].other === undefined
+        ? {}
+        : {
+            other: aggregate(
+              groupRows.map((row) => row.other!),
+              group,
+            ),
+          }),
+    }));
+  }
+  if (sort === "label")
+    points.sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
+  if (sort === "desc") points.sort((a, b) => b.value - a.value);
+  if (sort === "asc") points.sort((a, b) => a.value - b.value);
+  if (!limit || points.length <= limit) return points;
+  // Keep the full denominator for percentages when a slice cap is applied.
+  if (donut) {
+    const kept = points.slice(0, limit - 1);
+    const rest = points.slice(limit - 1);
+    let label = "Other (" + rest.length + ")";
+    while (kept.some((point) => point.label === label)) label += "*";
+    return [
+      ...kept,
+      {
+        label,
+        value: aggregate(
+          rest.map((p) => p.value),
+          "sum",
+        ),
+      },
+    ];
+  }
+  return points.slice(0, limit);
+}
+
 export function chartSpec(
   id: string,
   sheet: ReturnType<typeof readSheet>,
   fields: Fields,
   title: string,
   accent: string,
+  layout: ChartLayout = originalLayout,
 ): ChartSpec {
   const { headers, rows } = sheet;
   const { label, primary } = fields;
-  const secondary = singleSeries(id) ? -1 : fields.comparison;
-  if (!headers[label] || !headers[primary] || (secondary !== -1 && !headers[secondary]))
+  const count = layout.group === "count";
+  const secondary = count || singleSeries(id) ? -1 : fields.comparison;
+  if (!headers[label] || (!count && !headers[primary]) || (secondary !== -1 && !headers[secondary]))
     throw Error("Choose columns from this table.");
-  if (label === primary || secondary === label || secondary === primary)
+  if (!count && (label === primary || secondary === label || secondary === primary))
     throw Error("Use different columns for labels and values.");
   if (secondary === -1 && (id === "recharts-composed-chart" || id === "recharts-stacked-bar-chart"))
-    throw Error("Choose a second value column for this chart.");
+    throw Error(
+      count
+        ? "Choose a single-series chart or change how rows are grouped."
+        : "Choose a second value column for this chart.",
+    );
   const donut = id === "recharts-donut-chart";
   const radar = id === "recharts-radar-chart";
-  if (donut && rows.length > 8) throw Error("Use up to 8 slices in a donut chart.");
-  if (radar && (rows.length < 3 || rows.length > 12))
-    throw Error("Use 3 to 12 rows for a radar chart.");
-  if (id === "recharts-horizontal-bar-chart" && rows.length > 12)
-    throw Error("Use up to 12 horizontal bars.");
-  const data = rows.map((row, index) => {
+  const values = rows.map((row, index) => {
     const key = row[label].trim();
     if (!key) throw Error("Add a label to row " + (index + 2) + ".");
     function number(col: number) {
@@ -139,16 +223,31 @@ export function chartSpec(
     }
     return {
       label: key,
-      value: number(primary),
+      value: count ? 1 : number(primary),
       ...(secondary === -1 ? {} : { other: number(secondary) }),
     };
   });
+  const data = arrange(values, layout, donut);
+  if (donut && data.length > 8)
+    throw Error("Use up to 8 slices. Group repeated labels or set a limit of 5 or 8.");
+  if (radar && (data.length < 3 || data.length > 12))
+    throw Error("Use 3 to 12 rows for a radar chart. Try grouping or limiting the results.");
+  if (id === "recharts-horizontal-bar-chart" && data.length > 12)
+    throw Error("Use up to 12 horizontal bars. Group labels or choose a smaller limit.");
   if (donut && data.every((point) => point.value === 0))
     throw Error("At least one donut slice must be greater than zero.");
+  const summary = {
+    none: "",
+    count: "",
+    sum: "Total ",
+    mean: "Average ",
+    min: "Minimum ",
+    max: "Maximum ",
+  }[layout.group];
   return {
-    title: title.trim() || headers[primary],
+    title: title.trim() || (count ? "Count by " + headers[label] : summary + headers[primary]),
     accent,
-    primary: headers[primary],
+    primary: count ? "Count" : headers[primary],
     ...(secondary === -1 ? {} : { comparison: headers[secondary] }),
     data,
   };

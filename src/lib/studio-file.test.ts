@@ -73,3 +73,23 @@ test("missing columns, bad input and unsupported files never overwrite a sheet",
     }),
   ).toThrow(/number/);
 });
+
+test("grouping and ranking travel with a template applied to different rows, including counts", () => {
+  const layout = { group: "count", sort: "desc", limit: 5 } as const;
+  const template = studioFile({ ...state, layout }, true);
+  expect(template).not.toMatch(/Sales|Revenue|Target|Private/);
+  const next = readStudioFile(template, { ...target, text: "User,Region\nAmy,East\nRob,East" });
+  expect(next.draft.layout).toEqual(layout);
+  expect(next.draft.fields.label).toBe(1);
+  expect(readStudioFile(studioFile({ ...state, layout }, false), state).draft.layout).toEqual(
+    layout,
+  );
+  for (const patch of [{ sort: "bad" }, { group: "constructor" }, { limit: -1 }]) {
+    expect(() =>
+      readStudioFile(
+        JSON.stringify({ ...JSON.parse(template), layout: { ...layout, ...patch } }),
+        state,
+      ),
+    ).toThrow(/Invalid chart/);
+  }
+});
