@@ -6,6 +6,7 @@ import {
   Check,
   ChevronsUpDown,
   Columns2,
+  ScanLine,
   Grid2X2,
   Laptop,
   Monitor,
@@ -38,6 +39,7 @@ import {
 } from "@/lib/viewport";
 import { accents, accentPair } from "@/lib/accent";
 import { AccentButton, AccentEditor } from "@/components/accent-editor";
+import { LayoutTools } from "@/components/layout-tools";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
 import { CollectionButton } from "@/components/collection-button";
@@ -147,6 +149,8 @@ function Canvas({
               name={device || settings.split ? name + " — " + (device ?? settings.theme) : name}
               previewKey={previewKey}
               theme={settings.theme}
+              rtl={settings.rtl}
+              text={settings.text}
               dots={settings.dots}
               accent={settings.accent}
               className="absolute left-0 top-0 origin-top-left bg-bg"
@@ -178,6 +182,8 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
       devices.find((d) => d.width === state.width && d.height === state.height)?.name ?? "Laptop",
   );
   const [revision, replay] = useState(0);
+  const [tools, setTools] = useState(state.rtl || state.text !== 100);
+  const workspace = useRef<HTMLDivElement>(null);
   const [editing, setEditing] = useState(false);
   useEffect(() => {
     if (entry?.previewKey) recents.push(entry.id);
@@ -393,7 +399,18 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           </button>
         </div>
       </div>
+      {tools && (
+        <LayoutTools
+          settings={state}
+          name={entry.name}
+          update={update}
+          workspace={workspace}
+          link={link}
+          close={() => setTools(false)}
+        />
+      )}
       <div
+        ref={workspace}
         className={cn(
           "lab-canvas grid min-h-0 flex-1 grid-cols-1",
           multiple
@@ -464,12 +481,30 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           ))}
           <AccentButton accent={state.accent} open={editing} toggle={() => setEditing((v) => !v)} />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            className="vault-control aria-expanded:text-accent-text"
+            aria-label="Layout tools"
+            title="Layout tools"
+            aria-expanded={tools}
+            onClick={() => setTools((v) => !v)}
+          >
+            <ScanLine size={15} />
+            <span className="max-[380px]:sr-only">Layout</span>
+            {!tools && (state.rtl || state.text !== 100) && (
+              <span
+                className="size-1.5 rounded-full bg-accent-text"
+                aria-label="Custom layout active"
+              />
+            )}
+          </button>
           <button
             type="button"
             className="cursor-pointer rounded-md px-1.5 py-2 text-xs font-medium text-muted-fg hover:text-fg"
             onClick={() => {
               setEditing(false);
+              setTools(false);
               update(viewportSettings(new URLSearchParams(), theme));
             }}
           >

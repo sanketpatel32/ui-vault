@@ -24,6 +24,7 @@ export function toggleScreen(screens: string[], name: string) {
   return devices.filter((d) => selected.has(d.name)).map((d) => d.name);
 }
 
+export const textSizes = [100, 125, 150, 200];
 export const minDimension = 240;
 export const maxDimension = 2560;
 export function dimension(raw: string | null, fallback: number) {
@@ -33,6 +34,7 @@ export function dimension(raw: string | null, fallback: number) {
 
 export function viewportSettings(params: URLSearchParams, theme: "dark" | "light") {
   const mode = params.get("theme");
+  const text = Number(params.get("text"));
   const color = params.get("accent") ?? "";
   return {
     width: dimension(params.get("w"), devices[2].width),
@@ -41,6 +43,8 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
     accent: parseAccent(color),
     dots: params.get("surface") === "dots",
     screens: readScreens(params),
+    rtl: params.get("dir") === "rtl",
+    text: textSizes.includes(text) ? text : 100,
     split: params.get("compare") === "themes",
     fit: params.get("zoom") !== "100",
   };
@@ -57,6 +61,8 @@ export function viewportQuery(settings: Viewport) {
     params.set("compare", "devices");
     params.set("screens", settings.screens.join(",").toLowerCase());
   } else if (settings.split) params.set("compare", "themes");
+  if (settings.rtl) params.set("dir", "rtl");
+  if (settings.text !== 100) params.set("text", String(settings.text));
   if (settings.dots) params.set("surface", "dots");
   if (!settings.fit) params.set("zoom", "100");
   return params.toString();

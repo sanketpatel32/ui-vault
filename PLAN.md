@@ -448,6 +448,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compare up to three interactive device sizes, expand one and share the viewport selection.
 
+## Layout tools (0.47.0)
+
+- [x] Try larger root fonts and RTL, then measure the active viewports and copy an overflow report.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

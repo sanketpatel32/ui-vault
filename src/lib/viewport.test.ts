@@ -19,6 +19,8 @@ test("playground links preserve exact viewport and styling when opened in anothe
     dots: true,
     split: false,
     screens: [],
+    rtl: false,
+    text: 100,
     fit: false,
   });
   expect(viewportSettings(new URLSearchParams(viewportQuery(values)), "light")).toEqual(values);
@@ -81,4 +83,13 @@ test("device links preserve two or three unique screen sizes and the original si
   expect(
     viewportSettings(new URLSearchParams("compare=themes&screens=phone,laptop"), "dark").screens,
   ).toEqual([]);
+});
+
+test("layout preferences round-trip, reject unsupported values and leave normal links compact", () => {
+  const state = viewportSettings(new URLSearchParams("compare=devices&text=150&dir=rtl"), "light");
+  expect(state).toMatchObject({ text: 150, rtl: true });
+  expect(viewportSettings(new URLSearchParams(viewportQuery(state)), "dark")).toEqual(state);
+  const safe = viewportSettings(new URLSearchParams("text=987&dir=auto"), "dark");
+  expect(safe).toMatchObject({ text: 100, rtl: false });
+  expect(viewportQuery(safe)).not.toMatch(/text=|dir=/);
 });

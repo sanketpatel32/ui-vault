@@ -9,7 +9,7 @@ class DemoBoundary extends Component<{ children: ReactNode }> {
   }
   render() {
     return this.state.failed ? (
-      <p role="alert" className="max-w-sm text-center text-sm text-muted-fg">
+      <p data-preview-error="" role="alert" className="max-w-sm text-center text-sm text-muted-fg">
         This demo couldn’t render. Try replaying it or open the example at the source.
       </p>
     ) : (

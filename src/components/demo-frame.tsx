@@ -7,6 +7,8 @@ interface Props {
   theme: "light" | "dark";
   dots?: boolean;
   lazy?: boolean;
+  rtl?: boolean;
+  text?: number;
   accent?: Accent;
   className?: string;
   style?: CSSProperties;
@@ -20,6 +22,8 @@ export function DemoFrame({
   theme,
   dots = true,
   lazy = false,
+  rtl = false,
+  text = 100,
   accent = "default",
   className,
   style,
@@ -31,12 +35,14 @@ export function DemoFrame({
     if (!root) return;
     root.classList.toggle("dark", theme === "dark");
     root.toggleAttribute("data-solid-preview", !dots);
+    root.dir = rtl ? "rtl" : "ltr";
+    root.style.fontSize = text === 100 ? "" : text + "%";
     const pair = accentPair(accent);
     for (const key of ["--accent", "--accent-solid", "--ring"]) {
       root.style.setProperty(key, pair?.color ?? "");
     }
     root.style.setProperty("--accent-fg", pair?.ink ?? "");
-  }, [theme, dots, accent]);
+  }, [theme, dots, accent, rtl, text]);
   useLayoutEffect(apply, [apply]);
   const url =
     import.meta.env.BASE_URL +
