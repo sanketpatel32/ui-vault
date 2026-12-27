@@ -31,8 +31,8 @@ jobs:
 
       # Golden rule 3: generated files under public/llms* are never hand-edited
       # and must be regenerated whenever the registry changes.
-      - name: Fail if committed llms artifacts are stale
-        run: git diff --exit-code public/
+      - name: Fail if generated registry or llms artifacts are stale
+        run: git diff --exit-code public/ src/data/entries.generated.ts
 
       - name: Format + lint + typecheck (oxfmt / oxlint / tsgolint)
         run: npm run check

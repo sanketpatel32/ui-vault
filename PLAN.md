@@ -564,6 +564,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Filter Explore and personal lists to project ZIPs, combine the filter with tags and library searches, pin the results or open the full matching set in Project builder.
 
+## Smaller catalog and deferred search (0.76.0)
+
+- [x] Share repeated registry metadata in the generated catalog, build search indexes only on demand, compare all summaries with source entries and guard generated data in CI.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

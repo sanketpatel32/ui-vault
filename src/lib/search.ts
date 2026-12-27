@@ -37,34 +37,39 @@ export function toggleExactName(query: string) {
 }
 
 // Search terms can span the component name, library and metadata. Index once, not per keystroke.
-const items = entries.map((entry) => {
-  const name = normalize(entry.name);
-  const source = normalize(sourceById.get(entry.source)?.name ?? "");
-  const fields = [
-    entry.id,
-    source,
-    entry.source,
-    categoryBySlug.get(entry.category)?.name,
-    entry.sourceCategory,
-    ...entry.tags,
-    entry.description,
-  ];
-  return {
-    entry,
-    name,
-    compact: name.replaceAll(" ", ""),
-    source,
-    library: source.replaceAll(" ", ""),
-    control: nameKey(entry.name),
-    text: normalize(fields.join(" ")),
-  };
-});
-const fuzzy = new Fuse(items, { keys: ["name", "source"], threshold: 0.28, ignoreLocation: true });
+function indexEntries() {
+  return entries.map((entry) => {
+    const name = normalize(entry.name);
+    const source = normalize(sourceById.get(entry.source)?.name ?? "");
+    const fields = [
+      entry.id,
+      source,
+      entry.source,
+      categoryBySlug.get(entry.category)?.name,
+      entry.sourceCategory,
+      ...entry.tags,
+      entry.description,
+    ];
+    return {
+      entry,
+      name,
+      compact: name.replaceAll(" ", ""),
+      source,
+      library: source.replaceAll(" ", ""),
+      control: nameKey(entry.name),
+      text: normalize(fields.join(" ")),
+    };
+  });
+}
+let index: ReturnType<typeof indexEntries> | undefined;
+let fuzzy: Fuse<ReturnType<typeof indexEntries>[number]> | undefined;
 
 export function searchEntries(query: string, limit = 24): EntrySummary[] {
   const { text: term, libraries, unknown, exact } = libraryQuery(query);
   if (unknown || limit <= 0) return [];
   const q = normalize(term);
+  if (!q && !libraries.size) return [];
+  const items = (index ??= indexEntries());
   const pool = libraries.size ? items.filter(({ entry }) => libraries.has(entry.source)) : items;
   if (exact) {
     const key = nameKey(term);
@@ -100,6 +105,7 @@ export function searchEntries(query: string, limit = 24): EntrySummary[] {
   const matches = ranked.flat();
   // Fall back to typo tolerance only if the full query has no literal matches.
   if (matches.length || q.length < 3) return matches.slice(0, limit);
+  fuzzy ??= new Fuse(items, { keys: ["name", "source"], threshold: 0.28, ignoreLocation: true });
   return fuzzy
     .search(q, libraries.size ? {} : { limit })
     .filter(({ item }) => !libraries.size || libraries.has(item.entry.source))
