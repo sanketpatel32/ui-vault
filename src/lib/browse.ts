@@ -1,5 +1,6 @@
 import { entries, type EntrySummary } from "@/data";
 import { searchEntries } from "@/lib/search";
+import { sourceById } from "@/lib/registry";
 
 export interface BrowseFilters {
   q: string;
@@ -8,36 +9,34 @@ export interface BrowseFilters {
   tag: string;
   cat: string;
   sort: string;
+  live?: boolean;
 }
 
-export const SEARCH_RESULT_LIMIT = 24;
-
-export function browseResults(filters: BrowseFilters): EntrySummary[] {
-  const q = filters.q.trim();
-  let list: EntrySummary[];
-
-  if (q) {
-    // A search starts from fuse's relevance-ranked results and keeps that order.
-    // Re-filtering the registry via an id Set would discard the ranking and
-    // render every weak match above the threshold (thousands for broad queries).
-    let ranked = searchEntries(q, SEARCH_RESULT_LIMIT);
-    if (filters.cat) ranked = ranked.filter((e) => e.category === filters.cat);
-    if (filters.src) ranked = ranked.filter((e) => e.source === filters.src);
-    if (filters.lic) ranked = ranked.filter((e) => e.license === filters.lic);
-    if (filters.tag) ranked = ranked.filter((e) => e.tags.includes(filters.tag));
-    list = ranked;
-  } else {
-    list = entries;
-    if (filters.cat) list = list.filter((e) => e.category === filters.cat);
-    if (filters.src) list = list.filter((e) => e.source === filters.src);
-    if (filters.lic) list = list.filter((e) => e.license === filters.lic);
-    if (filters.tag) list = list.filter((e) => e.tags.includes(filters.tag));
-  }
-
-  if (filters.sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-  if (filters.sort === "source")
-    list = [...list].sort(
-      (a, b) => a.source.localeCompare(b.source) || a.name.localeCompare(b.name),
+export function browseResults(
+  filters: BrowseFilters,
+  pool: EntrySummary[] = entries,
+): EntrySummary[] {
+  const { q, src, lic, tag, cat, sort, live } = filters;
+  const searching = q.trim().length > 0;
+  const allowed = searching && pool !== entries ? new Set(pool.map((e) => e.id)) : null;
+  // Paginate only after all filters so a library's matches cannot be cut off.
+  const candidates = searching ? searchEntries(q, entries.length) : pool;
+  const list = candidates.filter(
+    (e) =>
+      (!allowed || allowed.has(e.id)) &&
+      (!src || src === e.source) &&
+      (!cat || cat === e.category) &&
+      (!tag || e.tags.includes(tag)) &&
+      (!lic || lic === e.license) &&
+      (!live || e.previewKey),
+  );
+  if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  if (sort === "source")
+    list.sort(
+      (a, b) =>
+        (sourceById.get(a.source)?.name ?? a.source).localeCompare(
+          sourceById.get(b.source)?.name ?? b.source,
+        ) || a.name.localeCompare(b.name),
     );
   return list;
 }

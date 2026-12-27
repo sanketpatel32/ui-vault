@@ -19,6 +19,11 @@ describe("searchEntries", () => {
     expect(results.every((e) => e.source === "magicui")).toBe(true);
   });
 
+  test("recognizes a library and a spaced component name together", () => {
+    expect(searchEntries("react bits blur text")[0].id).toBe("reactbits-blur-text");
+    expect(searchEntries("shimer button")[0].name).toBe("Shimmer Button");
+  });
+
   test("respects the limit", () => {
     expect(searchEntries("button", 5).length).toBeLessThanOrEqual(5);
   });

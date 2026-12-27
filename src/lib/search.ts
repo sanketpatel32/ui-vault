@@ -1,34 +1,58 @@
 import Fuse from "fuse.js";
 import { entries, type EntrySummary } from "@/data";
-import { sourceById } from "@/lib/registry";
+import { categoryBySlug, sourceById } from "@/lib/registry";
 
-// Extend entries with the source name so searches like "react bits" match by library.
-type SearchItem = EntrySummary & { sourceName: string };
-const items: SearchItem[] = entries.map((e) => ({
-  ...e,
-  sourceName: sourceById.get(e.source)?.name ?? "",
-}));
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[-_./]+/g, " ")
+    .trim();
+}
 
-const searchIndex = new Fuse(items, {
-  keys: [
-    { name: "name", weight: 0.4 },
-    { name: "description", weight: 0.25 },
-    { name: "tags", weight: 0.2 },
-    { name: "sourceCategory", weight: 0.1 },
-    { name: "sourceName", weight: 0.05 },
-  ],
-  threshold: 0.35,
-  ignoreLocation: true,
-  minMatchCharLength: 2,
+// Search terms can span the component name, library and metadata. Index once, not per keystroke.
+const items = entries.map((entry) => {
+  const name = normalize(entry.name);
+  const source = normalize(sourceById.get(entry.source)?.name ?? "");
+  const fields = [
+    entry.id,
+    source,
+    entry.source,
+    categoryBySlug.get(entry.category)?.name,
+    entry.sourceCategory,
+    ...entry.tags,
+    entry.description,
+  ];
+  return {
+    entry,
+    name,
+    compact: name.replaceAll(" ", ""),
+    source,
+    text: normalize(fields.join(" ")),
+  };
 });
+const fuzzy = new Fuse(items, { keys: ["name", "source"], threshold: 0.28, ignoreLocation: true });
 
 export function searchEntries(query: string, limit = 24): EntrySummary[] {
-  const q = query.trim();
+  const q = normalize(query);
   if (!q) return [];
-  // Fuzzy matching on one character matches nearly everything; use a name-prefix match instead.
-  if (q.length < 2) {
-    const c = q.toLowerCase();
-    return items.filter((e) => e.name.toLowerCase().startsWith(c)).slice(0, limit);
+  if (q.length === 1)
+    return items
+      .filter((item) => item.name.startsWith(q))
+      .slice(0, limit)
+      .map((item) => item.entry);
+  const tokens = q.split(/\s+/);
+  const compact = tokens.join("");
+  const ranked: EntrySummary[][] = [[], [], [], [], []];
+  for (const { entry, name, compact: title, text } of items) {
+    if (title === compact) ranked[0].push(entry);
+    else if (title.startsWith(compact)) ranked[1].push(entry);
+    else if (title.includes(compact)) ranked[2].push(entry);
+    else if (tokens.every((token) => name.includes(token) || text.includes(token))) {
+      ranked[tokens.some((token) => name.includes(token)) ? 3 : 4].push(entry);
+    }
   }
-  return searchIndex.search(q, { limit }).map((r) => r.item as EntrySummary);
+  const matches = ranked.flat();
+  // Fall back to typo tolerance only if the full query has no literal matches.
+  if (matches.length || q.length < 3) return matches.slice(0, limit);
+  return fuzzy.search(q, { limit }).map((result) => result.item.entry);
 }

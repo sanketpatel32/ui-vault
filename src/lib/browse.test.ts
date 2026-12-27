@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { searchEntries } from "@/lib/search";
-import { browseResults, SEARCH_RESULT_LIMIT, type BrowseFilters } from "@/lib/browse";
+import { browseResults, type BrowseFilters } from "./browse";
 
 const filters = (patch: Partial<BrowseFilters> = {}): BrowseFilters => ({
   q: "",
@@ -13,45 +12,30 @@ const filters = (patch: Partial<BrowseFilters> = {}): BrowseFilters => ({
   ...patch,
 });
 
-describe("browseResults search relevance", () => {
-  test("keeps fuse relevance order when searching with the default sort", () => {
-    const q = "split text";
-    const ranked = searchEntries(q, SEARCH_RESULT_LIMIT).map((e) => e.id);
-    // The top fuse hit must not be buried behind registry-ordered weaker hits.
-    expect(ranked.length).toBeGreaterThan(1);
-    const top = ranked[0];
-
-    const result = browseResults(filters({ q }));
-    const ids = result.map((e) => e.id);
-
-    expect(ids[0]).toBe(top);
-    expect(ids).toEqual(ranked);
+describe("browseResults", () => {
+  test("filters the whole ranked result set, even beyond the first page", () => {
+    const results = browseResults(filters({ q: "button" }));
+    expect(results.length).toBeGreaterThan(24);
+    const match = results.slice(24).find((e) => e.previewKey)!;
+    const src = match.source;
+    expect(browseResults(filters({ q: "button", src, live: true }))).toEqual(
+      results.filter((e) => e.source === src && e.previewKey),
+    );
   });
-
-  test("does not render every weak fuzzy hit for a broad query", () => {
-    const q = "split text";
-    const ranked = searchEntries(q, SEARCH_RESULT_LIMIT).map((e) => e.id);
-    const result = browseResults(filters({ q }));
-    // A search result set follows the search limit, not the whole registry.
-    expect(result.length).toBeLessThanOrEqual(ranked.length);
+  test("ranks exact names and combines library and component terms", () => {
+    expect(browseResults(filters({ q: "split text" }))[0].id).toBe("reactbits-split-text");
+    expect(
+      browseResults(filters({ q: "shadcn button" })).some((e) => e.id === "shadcn-button"),
+    ).toBe(true);
+    expect(browseResults(filters({ q: "date picker", src: "shadcn" }))[0].id).toBe(
+      "shadcn-date-picker",
+    );
   });
-
-  test("explicit sort still overrides relevance", () => {
-    const q = "split text";
-    const result = browseResults(filters({ q, sort: "name" }));
-    const names = result.map((e) => e.name);
+  test("sorts within saved results and preserves recent order by default", () => {
+    const pool = entries.slice(0, 60).reverse();
+    expect(browseResults(filters(), pool)).toEqual(pool);
+    const names = browseResults(filters({ sort: "name" }), pool).map((e) => e.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
-  });
-
-  test("applies other filters on top of search results", () => {
-    const q = "split text";
-    const result = browseResults(filters({ q, src: "reactbits" }));
-    expect(result.length).toBeGreaterThan(0);
-    expect(result.every((e) => e.source === "reactbits")).toBe(true);
-  });
-
-  test("no query preserves curated registry order", () => {
-    const result = browseResults(filters());
-    expect(result.map((e) => e.id)).toEqual(entries.map((e) => e.id));
+    expect(browseResults(filters({ q: "button" }), [])).toEqual([]);
   });
 });

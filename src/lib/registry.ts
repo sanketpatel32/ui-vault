@@ -63,6 +63,19 @@ export function loadSourceEntries(source: string): Promise<UIEntry[]> {
   return p;
 }
 
+/** Preserve selection order. If any entry is missing, never copy a partial batch. */
+export async function installCommands(items: EntrySummary[]): Promise<string> {
+  const commands = await Promise.all(
+    items.map(async (item) => {
+      const rows = await loadSourceEntries(item.source);
+      const command = rows.find((e) => e.id === item.id)?.install;
+      if (!command) throw new Error("Install command unavailable");
+      return command;
+    }),
+  );
+  return [...new Set(commands)].join("\n");
+}
+
 interface FullEntryResult {
   entry?: UIEntry;
   /** True once the fetch failed (after retry) — the caller should show the miss. */

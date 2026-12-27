@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test, vi } from "vite-plus/test";
 import { categories } from "@/data/categories";
 import { entries } from "@/data";
 import { sources } from "@/data/sources";
@@ -6,6 +6,7 @@ import { showcaseLoaders } from "@/showcase";
 import {
   categoryBySlug,
   entriesByCategory,
+  installCommands,
   entriesBySource,
   entryById,
   featuredEntries,
@@ -54,6 +55,22 @@ describe("registry selectors", () => {
     expect(s.categories).toBe(categories.length);
     expect(s.livePreviews).toBe(entries.filter((e) => e.previewKey).length);
   });
+});
+
+test("batch copying preserves order, removes duplicates and rejects missing commands", async () => {
+  const items = entriesBySource("numberflow");
+  const rows = items
+    .slice(0, 3)
+    .map((entry, i) => ({ ...entry, install: i === 1 ? "second" : "first" }));
+  const fetch = vi.fn().mockResolvedValue(Response.json(rows));
+  vi.stubGlobal("fetch", fetch);
+  try {
+    expect(await installCommands(items.slice(0, 3))).toBe("first\nsecond");
+    await expect(installCommands(items)).rejects.toThrow("Install command unavailable");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 describe("related/featured", () => {
