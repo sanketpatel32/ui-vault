@@ -1,0 +1,52 @@
+export const accents = {
+  default: "",
+  blue: "#386bea",
+  violet: "#8b5cf6",
+  coral: "#e45256",
+  amber: "#f5ae27",
+  mint: "#39d99c",
+} as const;
+
+type Hex = `#${string}`;
+export type Accent = keyof typeof accents | Hex;
+
+export function parseHex(value: string): Hex | undefined {
+  const hex = value.trim().replace(/^#/, "").toLowerCase();
+  if (!/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(hex)) return;
+  return hex.length === 3 ? `#${hex.replace(/./g, "$&$&")}` : `#${hex}`;
+}
+
+export function parseAccent(value: string): Accent {
+  if (Object.hasOwn(accents, value)) return value as keyof typeof accents;
+  return parseHex(value) ?? "default";
+}
+
+function linear(value: number) {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+}
+
+// Compare black and white against the accent using relative sRGB luminance.
+export function accentPair(accent: Accent) {
+  const color = accent.startsWith("#") ? parseHex(accent) : accents[accent as keyof typeof accents];
+  if (!color) return null;
+  const [r, g, b] = [1, 3, 5].map((i) => linear(Number.parseInt(color.slice(i, i + 2), 16)));
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const black = (luminance + 0.05) / 0.05;
+  const white = 1.05 / (luminance + 0.05);
+  return { color, ink: black > white ? "#000000" : "#ffffff", ratio: Math.max(black, white) };
+}
+
+export function accentCss(pair: NonNullable<ReturnType<typeof accentPair>>) {
+  return [
+    ":root, .dark {",
+    "  --primary: " + pair.color + ";",
+    "  --primary-foreground: " + pair.ink + ";",
+    "  --accent: var(--primary);",
+    "  --accent-solid: var(--primary);",
+    "  --accent-fg: var(--primary-foreground);",
+    "  --accent-foreground: var(--primary-foreground);",
+    "  --ring: var(--primary);",
+    "}",
+  ].join("\n");
+}

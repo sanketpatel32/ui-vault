@@ -1,17 +1,11 @@
+import { parseAccent } from "./accent";
+
 export const devices = [
   { name: "Phone", width: 390, height: 844 },
   { name: "Tablet", width: 768, height: 1024 },
   { name: "Laptop", width: 1280, height: 800 },
   { name: "Desktop", width: 1440, height: 900 },
 ];
-export const accents = {
-  default: "",
-  blue: "#386bea",
-  violet: "#8b5cf6",
-  coral: "#e45256",
-  amber: "#f5ae27",
-  mint: "#39d99c",
-};
 
 export const minDimension = 240;
 export const maxDimension = 2560;
@@ -27,7 +21,7 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
     width: dimension(params.get("w"), devices[2].width),
     height: dimension(params.get("h"), devices[2].height),
     theme: mode === "light" || mode === "dark" ? mode : theme,
-    accent: Object.hasOwn(accents, color) ? (color as keyof typeof accents) : ("default" as const),
+    accent: parseAccent(color),
     dots: params.get("surface") === "dots",
     split: params.get("compare") === "themes",
     fit: params.get("zoom") !== "100",

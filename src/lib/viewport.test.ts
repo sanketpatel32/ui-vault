@@ -38,3 +38,19 @@ test("only the explicit theme comparison setting opens a second frame and surviv
   expect(viewportSettings(new URLSearchParams("compare=1"), "dark").split).toBe(false);
   expect(viewportQuery({ ...settings, split: false })).not.toContain("compare");
 });
+
+test("custom accents are normalized, encoded and validated before use", () => {
+  const custom = viewportSettings(new URLSearchParams("accent=%23fC0&compare=themes"), "dark");
+  expect(custom.accent).toBe("#ffcc00");
+  expect(viewportSettings(new URLSearchParams(viewportQuery(custom)), "light")).toEqual(custom);
+  for (const bad of [
+    "#abcd",
+    "currentColor",
+    "url(test)",
+    "transparent",
+    "__proto__",
+    "bad-input",
+  ]) {
+    expect(viewportSettings(new URLSearchParams({ accent: bad }), "dark").accent).toBe("default");
+  }
+});

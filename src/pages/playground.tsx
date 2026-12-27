@@ -23,7 +23,6 @@ import { recents } from "@/lib/store";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import {
-  accents,
   devices,
   dimension,
   fitScale,
@@ -33,6 +32,8 @@ import {
   viewportSettings,
   type Viewport,
 } from "@/lib/viewport";
+import { accents, accentPair } from "@/lib/accent";
+import { AccentButton, AccentEditor } from "@/components/accent-editor";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
 import { CollectionButton } from "@/components/collection-button";
@@ -146,6 +147,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
   const theme = useTheme();
   const state = viewportSettings(new URLSearchParams(location.search), theme);
   const [revision, replay] = useState(0);
+  const [editing, setEditing] = useState(false);
   useEffect(() => {
     if (entry?.previewKey) recents.push(entry.id);
   }, [entry]);
@@ -348,10 +350,21 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           />
         )}
       </div>
+      {editing && (
+        <AccentEditor
+          accent={state.accent}
+          change={(accent) => update({ accent })}
+          close={() => setEditing(false)}
+        />
+      )}
       <footer className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-border bg-panel px-3 py-2 sm:justify-between sm:px-5">
-        <div role="group" aria-label="Accent color" className="flex items-center">
+        <div
+          role="group"
+          aria-label="Accent color"
+          className="flex items-center max-sm:[&>button]:w-8"
+        >
           <span
-            className="mr-2 text-xs font-medium text-muted-fg"
+            className="mr-2 text-xs font-medium text-muted-fg max-[350px]:sr-only"
             title="Applies to components that use the shared accent token"
           >
             Accent
@@ -367,12 +380,12 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               className="vault-icon rounded-full"
             >
               <span
-                style={{ backgroundColor: accents[key] || "var(--accent)" }}
+                style={{
+                  backgroundColor: accents[key] || "var(--accent)",
+                  color: accentPair(key)?.ink ?? "var(--accent-fg)",
+                }}
                 className={cn(
                   "grid size-5 place-items-center rounded-full",
-                  key === "default" || key === "amber" || key === "mint"
-                    ? "text-accent-fg"
-                    : "text-white",
                   state.accent === key && "ring-1 ring-fg ring-offset-2 ring-offset-panel",
                 )}
               >
@@ -380,12 +393,16 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               </span>
             </button>
           ))}
+          <AccentButton accent={state.accent} open={editing} toggle={() => setEditing((v) => !v)} />
         </div>
         <div className="flex items-center gap-3">
           <button
             type="button"
             className="cursor-pointer rounded-md px-1.5 py-2 text-xs font-medium text-muted-fg hover:text-fg"
-            onClick={() => update(viewportSettings(new URLSearchParams(), theme))}
+            onClick={() => {
+              setEditing(false);
+              update(viewportSettings(new URLSearchParams(), theme));
+            }}
           >
             Reset
           </button>

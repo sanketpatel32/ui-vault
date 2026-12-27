@@ -1,12 +1,12 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { accents } from "@/lib/viewport";
+import { accentPair, type Accent } from "@/lib/accent";
 
 interface Props {
   name: string;
   previewKey: string;
   theme: "light" | "dark";
   dots?: boolean;
-  accent?: keyof typeof accents;
+  accent?: Accent;
   className?: string;
   style?: CSSProperties;
 }
@@ -29,14 +29,11 @@ export function DemoFrame({
     if (!root) return;
     root.classList.toggle("dark", theme === "dark");
     root.toggleAttribute("data-solid-preview", !dots);
-    const color = accents[accent];
+    const pair = accentPair(accent);
     for (const key of ["--accent", "--accent-solid", "--ring"]) {
-      root.style.setProperty(key, color);
+      root.style.setProperty(key, pair?.color ?? "");
     }
-    root.style.setProperty(
-      "--accent-fg",
-      color ? (accent === "amber" || accent === "mint" ? "#101114" : "#fff") : "",
-    );
+    root.style.setProperty("--accent-fg", pair?.ink ?? "");
   }, [theme, dots, accent]);
   useLayoutEffect(apply, [apply]);
   const url =
