@@ -110,6 +110,9 @@
     background: var(--bg);
     border-bottom: 1px solid var(--border);
   }
+  .entry-preview:not(:hover, :focus-visible) .spinner-cover * {
+    animation-play-state: paused !important;
+  }
   .entry-preview:has(img) {
     background: #101114;
   }

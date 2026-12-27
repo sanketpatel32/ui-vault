@@ -1,3 +1,4 @@
+import { SPINNERS } from "loading-dev";
 import { kits } from "@/data/kits";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { categories } from "@/data/categories";
@@ -99,5 +100,13 @@ test("starter kits contain distinct entries with thumbnails and demos", () => {
       expect(entry?.previewKey, id).toBeTruthy();
       expect(entry?.thumbnail, id).toBe(true);
     }
+  }
+});
+
+test("every loading.dev tile references an installed indicator and a real preview", () => {
+  for (const item of entriesBySource("loadingdev")) {
+    const slug = item.id.slice("loadingdev-".length);
+    expect(Object.hasOwn(SPINNERS, slug), slug).toBe(true);
+    expect(item.previewKey).toBe(item.id);
   }
 });

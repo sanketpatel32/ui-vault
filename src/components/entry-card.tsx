@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Play, Terminal, Check } from "lucide-react";
 import type { EntrySummary } from "@/data";
@@ -7,6 +8,8 @@ import { CollectionButton } from "./collection-button";
 import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
 import { cn } from "@/lib/utils";
+
+const SpinnerCover = lazy(() => import("./spinner-cover"));
 
 export function EntryCard({
   entry,
@@ -65,7 +68,11 @@ export function EntryCard({
           aria-label={onSelect ? "Select " + label : quick}
           onClick={onSelect ?? onView}
         >
-          {entry.thumbnail ? (
+          {entry.source === "loadingdev" && entry.previewKey ? (
+            <Suspense fallback={<span className="block aspect-[840/456] w-full" />}>
+              <SpinnerCover id={entry.id} />
+            </Suspense>
+          ) : entry.thumbnail ? (
             <img
               src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
               width="840"

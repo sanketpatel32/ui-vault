@@ -340,6 +340,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Switch install snippets, batch copies and Markdown between the original command, npm, pnpm, modern Yarn and Bun.
 
+## Spinner previews (0.20.0)
+
+- [x] Render the 36 loading.dev indicators and let the user copy a customized React component.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

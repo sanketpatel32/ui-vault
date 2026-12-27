@@ -4,6 +4,7 @@ import type { UIEntry } from "../types";
 export const loadingdev: UIEntry[] = [
   {
     id: "loadingdev-arc",
+    previewKey: "loadingdev-arc",
     name: "Arc",
     description:
       "A single open stroke rotating in a circle. Import as <Arc /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -18,6 +19,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-atom",
+    previewKey: "loadingdev-atom",
     name: "Atom",
     description:
       "Three rings tumbling inside a circle. Import as <Atom /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -32,6 +34,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-blocks",
+    previewKey: "loadingdev-blocks",
     name: "Blocks",
     description:
       "Nine blocks shrinking and growing in a sweep across a grid. Import as <Blocks /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -46,6 +49,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-bouncing-dots",
+    previewKey: "loadingdev-bouncing-dots",
     name: "Bouncing dots",
     description:
       "Three staggered dots bouncing up and down. Import as <BouncingDots /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -60,6 +64,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-cascade",
+    previewKey: "loadingdev-cascade",
     name: "Cascade",
     description:
       "Three nested arcs fanning into a spiral and snapping back in line. Import as <Cascade /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -74,6 +79,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-chevrons",
+    previewKey: "loadingdev-chevrons",
     name: "Chevrons",
     description:
       "Three chevrons lighting up in turn, pointing forward. Import as <Chevrons /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -88,6 +94,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-circular-dots",
+    previewKey: "loadingdev-circular-dots",
     name: "Circular dots",
     description:
       "Eight dots in a ring, the brightest hopping around. Import as <CircularDots /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -102,6 +109,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-classic",
+    previewKey: "loadingdev-classic",
     name: "Classic",
     description:
       "Twelve fading bars arranged in a radial pattern. Import as <Classic /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -116,6 +124,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-classic-v2",
+    previewKey: "loadingdev-classic-v2",
     name: "Classic v2",
     description:
       "Two lit ticks stepping around a ring of eight. Import as <ClassicV2 /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -130,6 +139,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-clock",
+    previewKey: "loadingdev-clock",
     name: "Clock",
     description:
       "A clock hand sweeping around a faint face. Import as <Clock /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -144,6 +154,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-comet",
+    previewKey: "loadingdev-comet",
     name: "Comet",
     description:
       "A full ring fading into its tail. Import as <Comet /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -158,6 +169,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-compass",
+    previewKey: "loadingdev-compass",
     name: "Compass",
     description:
       "Four ticks turning a quarter turn at a time. Import as <Compass /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -172,6 +184,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-dual",
+    previewKey: "loadingdev-dual",
     name: "Dual",
     description:
       "Two arcs turning in opposite directions. Import as <Dual /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -186,6 +199,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-eclipse",
+    previewKey: "loadingdev-eclipse",
     name: "Eclipse",
     description:
       "Two dots trading places, one passing behind the other. Import as <Eclipse /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -200,6 +214,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-fill",
+    previewKey: "loadingdev-fill",
     name: "Fill",
     description:
       "A circle filling clockwise like a pie, then emptying. Import as <Fill /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -214,6 +229,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-flip",
+    previewKey: "loadingdev-flip",
     name: "Flip",
     description:
       "A square flipping over on one axis, then the other. Import as <Flip /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -228,6 +244,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-gather",
+    previewKey: "loadingdev-gather",
     name: "Gather",
     description:
       "Four blocks pulling together, turning, and pushing apart. Import as <Gather /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -242,6 +259,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-leap",
+    previewKey: "loadingdev-leap",
     name: "Leap",
     description:
       "Three dots in a row, the last one leaping to the front. Import as <Leap /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -256,6 +274,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-linear-dots",
+    previewKey: "loadingdev-linear-dots",
     name: "Linear dots",
     description:
       "Three dots lighting up in turn from left to right. Import as <LinearDots /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -270,6 +289,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-loading",
+    previewKey: "loadingdev-loading",
     name: "Loading",
     description:
       "The loading.dev mark, its brightest block circling the ring. Import as <Loading /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -284,6 +304,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-loop",
+    previewKey: "loadingdev-loop",
     name: "Loop",
     description:
       "A dash running along a figure-eight. Import as <Loop /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -298,6 +319,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-morph",
+    previewKey: "loadingdev-morph",
     name: "Morph",
     description:
       "A square rounding into a circle and back as it turns. Import as <Morph /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -312,6 +334,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-orbit",
+    previewKey: "loadingdev-orbit",
     name: "Orbit",
     description:
       "A fading half-arc rotating around a dot. Import as <Orbit /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -326,6 +349,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-phases",
+    previewKey: "loadingdev-phases",
     name: "Phases",
     description:
       "A moon moving through its phases. Import as <Phases /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -340,6 +364,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-pulse",
+    previewKey: "loadingdev-pulse",
     name: "Pulse",
     description:
       "A ring rippling outward from a dot. Import as <Pulse /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -354,6 +379,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-radar",
+    previewKey: "loadingdev-radar",
     name: "Radar",
     description:
       "A fading beam sweeping around a faint dish. Import as <Radar /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -368,6 +394,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-ring",
+    previewKey: "loadingdev-ring",
     name: "Ring",
     description:
       "An arc rotating in a faint circle. Import as <Ring /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -382,6 +409,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-ripple",
+    previewKey: "loadingdev-ripple",
     name: "Ripple",
     description:
       "Three rings spreading out from the center. Import as <Ripple /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -396,6 +424,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-scan",
+    previewKey: "loadingdev-scan",
     name: "Scan",
     description:
       "A line sweeping down a page and back up. Import as <Scan /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -410,6 +439,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-slide",
+    previewKey: "loadingdev-slide",
     name: "Slide",
     description:
       "Three dots sliding into the empty corner of a square. Import as <Slide /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -424,6 +454,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-snake",
+    previewKey: "loadingdev-snake",
     name: "Snake",
     description:
       "An arc stretching and shrinking as it circles. Import as <Snake /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -438,6 +469,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-split",
+    previewKey: "loadingdev-split",
     name: "Split",
     description:
       "A dot splitting in two and merging back. Import as <Split /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -452,6 +484,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-steps",
+    previewKey: "loadingdev-steps",
     name: "Steps",
     description:
       "Four segments lighting up in turn, then clearing in turn. Import as <Steps /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -466,6 +499,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-swirl",
+    previewKey: "loadingdev-swirl",
     name: "Swirl",
     description:
       "A bright cell chasing its trail around a square. Import as <Swirl /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -480,6 +514,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-trace",
+    previewKey: "loadingdev-trace",
     name: "Trace",
     description:
       "A dash tracing the outline of a rounded square. Import as <Trace /> from loading-dev; takes size, color and duration props and respects reduced motion.",
@@ -494,6 +529,7 @@ export const loadingdev: UIEntry[] = [
   },
   {
     id: "loadingdev-wave",
+    previewKey: "loadingdev-wave",
     name: "Wave",
     description:
       "Five bars rising and falling in a wave. Import as <Wave /> from loading-dev; takes size, color and duration props and respects reduced motion.",
