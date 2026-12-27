@@ -55,10 +55,11 @@ function ResultActions({ children }: { children: ReactNode }) {
       >
         Actions <ChevronDown size={15} className={expanded ? "rotate-180" : ""} />
       </button>
+      {/* Only hide the triggers. An open dialog must survive a narrower viewport. */}
       <div
         id={id}
         className={
-          (expanded ? "grid" : "hidden") +
+          (expanded ? "grid" : "contents max-sm:[&>button]:hidden") +
           " w-full gap-2 rounded-xl border border-border bg-panel p-2 sm:contents max-sm:[&>button]:min-h-11 min-[420px]:grid-cols-2"
         }
       >

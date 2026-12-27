@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { formatInstall, commandList, managers } from "./install";
+import { formatInstall, commandList, commandGroups, managers } from "./install";
 import { entries } from "@/data";
 
 test("formats scoped packages, registry URLs and command runners without losing arguments", () => {
@@ -46,4 +46,11 @@ test("deduplicates after translation without changing the registry", () => {
   }));
   expect(commandList(rows, "bun")).toEqual(["bun add a", "bun add b"]);
   expect(commandList(rows)).toHaveLength(3);
+  expect([...commandGroups(rows, "bun")]).toEqual([
+    ["bun add a", rows.slice(0, 2)],
+    ["bun add b", [rows[2]]],
+  ]);
+  expect(() => commandGroups([...rows, { ...rows[1], install: undefined }])).toThrow(
+    "Install command unavailable",
+  );
 });

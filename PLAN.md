@@ -420,6 +420,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Try matching examples from other libraries on entries without previews and rank related components by name, tags and section.
 
+## Install command picker (0.40.0)
+
+- [x] Review grouped commands by package manager, skip unneeded packages and copy or download the selection as plain text.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

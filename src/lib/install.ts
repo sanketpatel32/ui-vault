@@ -18,13 +18,19 @@ export function formatInstall(input: string, manager: PackageManager = "original
     .replace(/^npm (?:install|i) (?=\S)/, add + " ");
 }
 
-export function commandList(items: UIEntry[], manager: PackageManager = "original") {
-  return [
-    ...new Set(
-      items.map((item) => {
-        if (!item.install) throw Error("Install command unavailable");
-        return formatInstall(item.install, manager);
-      }),
-    ),
-  ];
+// Group after formatting. Two registry commands can become identical for a given manager.
+export function commandGroups(items: UIEntry[], manager: PackageManager = "original") {
+  const groups = new Map<string, UIEntry[]>();
+  for (const item of items) {
+    if (!item.install) throw Error("Install command unavailable");
+    const command = formatInstall(item.install, manager);
+    const group = groups.get(command);
+    if (group) group.push(item);
+    else groups.set(command, [item]);
+  }
+  return groups;
+}
+
+export function commandList(items: UIEntry[], manager?: PackageManager) {
+  return [...commandGroups(items, manager).keys()];
 }

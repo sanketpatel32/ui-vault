@@ -97,7 +97,7 @@ export function QuickView({
     <Modal
       title={title}
       onClose={onClose}
-      className="quick-view w-[min(96vw,55rem)] p-4 sm:p-5"
+      className="quick-view w-[min(96vw,55rem)] p-4 sm:p-5 max-[370px]:[&_h2]:text-base"
       onKeyDown={(e) => {
         if (
           e.altKey ||
@@ -117,7 +117,7 @@ export function QuickView({
       }}
       actions={
         items.length > 1 && (
-          <div className="ml-auto flex items-center gap-1 text-xs text-muted-fg">
+          <div className="ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-fg">
             <button
               type="button"
               className="vault-icon"
@@ -127,7 +127,7 @@ export function QuickView({
             >
               <ChevronLeft size={18} />
             </button>
-            <span className="tabular-nums">
+            <span className="tabular-nums max-[370px]:sr-only">
               {index + 1} / {items.length}
             </span>
             <button
