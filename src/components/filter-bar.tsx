@@ -59,11 +59,11 @@ export function FilterBar({
   ].filter((f) => f.label);
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
         {!source && (
-          <label className="vault-control relative min-w-0">
-            <Layers size={15} className="text-muted-fg" />
-            <span className="max-w-32 truncate">
+          <label className="vault-control relative min-w-0 max-sm:flex-1 max-sm:justify-between">
+            <Layers size={15} className="hidden text-muted-fg min-[420px]:block" />
+            <span className="truncate sm:max-w-32">
               {sourceById.get(get("src"))?.name ?? "All libraries"}
             </span>
             <ChevronDown size={14} className="text-muted-fg" />
@@ -90,7 +90,8 @@ export function FilterBar({
           aria-haspopup="dialog"
         >
           <SlidersHorizontal size={15} />
-          Filters{active.length > 0 && <span className="text-accent-text">{active.length}</span>}
+          <span className="hidden min-[380px]:block">Filters</span>
+          {active.length > 0 && <span className="text-accent-text">{active.length}</span>}
         </button>
         {open && (
           <FilterDialog
@@ -103,7 +104,9 @@ export function FilterBar({
         )}
         <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
         {interactive ? (
-          <span className="text-[.8125rem] text-muted-fg">{livePageSize} demos per page</span>
+          <span className="text-[.8125rem] text-muted-fg">
+            {livePageSize} <span className="hidden min-[420px]:inline">demos </span>per page
+          </span>
         ) : (
           <button
             type="button"
@@ -126,7 +129,7 @@ export function FilterBar({
             </span>
           </button>
         )}
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex min-w-0 items-center gap-2 max-sm:w-full max-sm:justify-between sm:gap-3">
           <label className="relative flex h-9 items-center gap-2 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg">
             <ArrowDownWideNarrow className="hidden sm:block" size={16} />
             {sort === "name"

@@ -1,4 +1,4 @@
-import { Suspense, useMemo } from "react";
+import { Suspense, useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ListChecks,
@@ -6,6 +6,7 @@ import {
   Clock3,
   SearchX,
   Columns2,
+  ChevronDown,
   FolderPlus,
   ArrowLeft,
   ArrowUpRight,
@@ -39,6 +40,33 @@ const curated = [...entries].sort(
     Number(!!b.previewKey) - Number(!!a.previewKey) ||
     Number(!!b.featured) - Number(!!a.featured),
 );
+
+function ResultActions({ children }: { children: ReactNode }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <button
+        type="button"
+        className="vault-control ml-auto aria-expanded:text-accent-text sm:hidden"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setExpanded(!expanded)}
+      >
+        Actions <ChevronDown size={15} className={expanded ? "rotate-180" : ""} />
+      </button>
+      <div
+        id={id}
+        className={
+          (expanded ? "grid" : "hidden") +
+          " w-full gap-2 rounded-xl border border-border bg-panel p-2 sm:contents max-sm:[&>button]:min-h-11 min-[420px]:grid-cols-2"
+        }
+      >
+        {children}
+      </div>
+    </>
+  );
+}
 
 export function Browse({
   collection,
@@ -203,29 +231,47 @@ export function Browse({
           </Link>
         )}
         {personal && (
-          <div className="flex flex-wrap gap-2">
-            {(shared || saved) && !comparing && items.length > 0 && (
-              <EditCollection initialIds={items.map((e) => e.id)} />
-            )}
-            {saved && !comparing && <LibraryBackup />}
-            {project && !comparing && <EditCollection project={project} />}
-            {project && !comparing && !empty && <OrganizeCollection project={project} />}
-            {items.length > 1 && (
-              <button
-                type="button"
-                className="vault-control"
-                aria-pressed={comparing}
-                onClick={toggleCompare}
-              >
-                <Columns2 size={16} />
-                {comparing ? "End comparison" : "Compare"}
+          <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
+            {comparing ? (
+              <button type="button" className="vault-control" aria-pressed onClick={toggleCompare}>
+                <Columns2 size={16} /> End comparison
               </button>
-            )}
-            {!comparing && items.length > 0 && (
+            ) : (
               <>
-                <CopyButton entries={items} label="Copy install commands" showLabel />
-                <IconPackButton items={items} />
-                <ExportButton items={items} notes={project?.notes} itemNotes={project?.itemNotes} />
+                {project ? (
+                  <EditCollection project={project} />
+                ) : (
+                  items.length > 0 && <EditCollection initialIds={items.map((e) => e.id)} />
+                )}
+                {items.length || (project && !empty) ? (
+                  <ResultActions key={project?.id ?? collection ?? "shared"}>
+                    {saved && <LibraryBackup />}
+                    {project && <OrganizeCollection project={project} />}
+                    {items.length > 1 && (
+                      <button
+                        type="button"
+                        className="vault-control"
+                        aria-pressed={false}
+                        onClick={toggleCompare}
+                      >
+                        <Columns2 size={16} /> Compare
+                      </button>
+                    )}
+                    {items.length > 0 && (
+                      <>
+                        <CopyButton entries={items} label="Copy install commands" showLabel />
+                        <IconPackButton items={items} />
+                        <ExportButton
+                          items={items}
+                          notes={project?.notes}
+                          itemNotes={project?.itemNotes}
+                        />
+                      </>
+                    )}
+                  </ResultActions>
+                ) : (
+                  saved && <LibraryBackup />
+                )}
               </>
             )}
           </div>

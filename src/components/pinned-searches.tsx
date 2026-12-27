@@ -20,7 +20,7 @@ function defaultName(query: string) {
     stackLabel(p.get("stack") ?? ""),
     p.get("tag") && "#" + p.get("tag"),
     p.get("lic")?.toUpperCase(),
-    p.get("live") === "1" && "Live",
+    p.get("view") === "live" ? "Live demos" : p.get("live") === "1" && "Live",
   ];
   return (terms.filter(Boolean).join(" · ") || "My search").slice(0, 64);
 }
