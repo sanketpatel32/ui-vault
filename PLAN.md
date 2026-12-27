@@ -628,6 +628,10 @@ Machine-readable docs for the whole site, **generated — never hand-edited** �
 
 - [x] Filter libraries by runnable examples, sort by project count and jump to each source’s ZIPs. Open all live demos from a library card, including icons and spinners.
 
+## Load showcase styles only for previews (0.92.0)
+
+- [x] Limit the initial Tailwind scan to the catalog and Gallery Studio. Compile showcase utilities with the shared theme and load them inside demo frames so browsing avoids the full preview stylesheet.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

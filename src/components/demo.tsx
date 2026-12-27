@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, type ReactNode } from "react";
+import "@/showcase.css";
 import { sampleFor } from "@/lib/demo-media";
 import { showcaseLoaders } from "@/showcase";
 import { RouteFallback } from "./route-fallback";

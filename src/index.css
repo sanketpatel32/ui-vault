@@ -1,7 +1,17 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "@fontsource-variable/inter";
 @import "./showcase/_shared/animata/theme.css";
 @import "./catalog.css";
+
+/* Keep the public registry, scripts and embedded demos out of the catalog CSS.
+   Gallery Studio also renders the thumbnail gallery in the main document. */
+@source "../index.html";
+@source "./*.tsx";
+@source "./components";
+@source "./hooks";
+@source "./lib";
+@source "./pages";
+@source "./showcase/embla/thumbnail-gallery";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

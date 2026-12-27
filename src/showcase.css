@@ -1,0 +1,4 @@
+/* Loaded only by the isolated preview document. Compile the common utilities
+   and the showcase together so both follow Tailwind's normal cascade order. */
+@import "./index.css";
+@source "./showcase";

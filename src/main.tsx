@@ -10,7 +10,11 @@ import "@/index.css";
 const params = new URLSearchParams(window.location.search);
 const embedded = window.self !== window.top && params.has("preview");
 if (embedded) document.documentElement.classList.toggle("dark", params.get("theme") !== "light");
-export const Content = lazy(() => (embedded ? import("@/components/demo") : import("@/App")));
+// Keep each dynamic import in its own lazy boundary. Combining these imports in
+// one callback can attach the catalog preload list to both branches in production.
+export const Content = embedded
+  ? lazy(() => import("@/components/demo"))
+  : lazy(() => import("@/App"));
 
 // Static hosts serve directory indexes with a trailing slash. Keep router paths
 // consistent with in-app navigation, including on reloads of shared links.
