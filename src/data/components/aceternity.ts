@@ -4,6 +4,7 @@ import type { UIEntry } from "../types";
 export const aceternity: UIEntry[] = [
   {
     id: "aceternity-moving-border",
+    cover: 18,
     name: "Moving Border",
     description: "A rotating conic-gradient light travels around a button or card border.",
     source: "aceternity",
@@ -100,6 +101,7 @@ export const aceternity: UIEntry[] = [
   {
     previewKey: "aceternity-aurora-background",
     id: "aceternity-aurora-background",
+    cover: 1,
     name: "Aurora Background",
     description: "Soft aurora borealis gradient washing behind a hero — calm and colorful.",
     source: "aceternity",

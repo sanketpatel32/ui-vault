@@ -82,6 +82,8 @@ export interface UIEntry {
   /** lazy-import key into src/showcase — live previews only */
   previewKey?: string;
   featured?: boolean;
+  /** Display order of illustrated covers stored in public/covers by entry id. */
+  cover?: number;
 }
 
 /**
@@ -89,4 +91,4 @@ export interface UIEntry {
  * only detail pages need (`install`, `sourceUrl`). The full record ships as
  * public/registry/<source>.json and is fetched on demand.
  */
-export type EntrySummary = Omit<UIEntry, "install" | "sourceUrl">;
+export type EntrySummary = Omit<UIEntry, "install" | "sourceUrl"> & { thumbnail?: boolean };

@@ -20,6 +20,7 @@ export const reactbits: UIEntry[] = [
   },
   {
     id: "reactbits-blur-text",
+    cover: 12,
     name: "BlurText",
     description:
       "Words blur in one by one when they scroll into view. A subtle, premium reading reveal for headings.",
@@ -37,6 +38,7 @@ export const reactbits: UIEntry[] = [
   {
     previewKey: "reactbits-glitch-text",
     id: "reactbits-glitch-text",
+    cover: 16,
     name: "GlitchText",
     description: "RGB-split glitch effect for text — cyberpunk energy without the noise.",
     source: "reactbits",
@@ -66,6 +68,7 @@ export const reactbits: UIEntry[] = [
   {
     previewKey: "reactbits-gradient-text",
     id: "reactbits-gradient-text",
+    cover: 5,
     name: "GradientText",
     description: "Text filled with an animated gradient. Cheap trick, expensive look.",
     source: "reactbits",

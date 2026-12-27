@@ -1,5 +1,5 @@
 // Validates the registry in src/data. Run: npm run registry:check
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { categories, sources } from "../src/data/index";
 import { fullEntries as entries } from "../src/data/all";
 import { showcaseLoaders } from "../src/showcase/index";
@@ -30,6 +30,9 @@ for (const e of entries) {
   if (e.previewMode === "linkout" && e.license === "mit") {
     warnings.push(`${e.id}: link-out entry marked MIT — double-check the source policy`);
   }
+
+  if (e.cover && !existsSync("public/covers/" + e.id + ".webp"))
+    errors.push(e.id + ": missing illustrated cover");
 
   // id prefix convention
   if (!e.id.startsWith(`${e.source}-`))

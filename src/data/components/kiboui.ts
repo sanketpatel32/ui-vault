@@ -126,6 +126,7 @@ export const kiboui: UIEntry[] = [
   },
   {
     id: "kiboui-contribution-graph",
+    cover: 14,
     name: "Contribution Graph",
     description:
       "A GitHub-style contribution graph component that displays activity levels over time.",
@@ -270,6 +271,7 @@ export const kiboui: UIEntry[] = [
   },
   {
     id: "kiboui-credit-card",
+    cover: 8,
     name: "Credit Card",
     description: "Credit card components for displaying and validating credit card information.",
     source: "kiboui",

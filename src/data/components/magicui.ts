@@ -19,6 +19,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-terminal",
     id: "magicui-terminal",
+    cover: 10,
     name: "Terminal",
     description: "macOS terminal mockup for showcasing CLI output.",
     source: "magicui",
@@ -62,6 +63,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-animated-list",
     id: "magicui-animated-list",
+    cover: 2,
     name: "Animated List",
     description:
       "List whose items animate in one by one with a delay; suited to notification or event feeds on landing pages.",
@@ -77,6 +79,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-dock",
     id: "magicui-dock",
+    cover: 4,
     name: "Dock",
     description: "macOS-style magnifying dock navigation built with Tailwind and Motion.",
     source: "magicui",
@@ -92,6 +95,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-globe",
     id: "magicui-globe",
+    cover: 6,
     name: "Globe",
     description: "Auto-rotating, interactive WebGL globe built on cobe.",
     source: "magicui",
@@ -121,6 +125,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-orbiting-circles",
     id: "magicui-orbiting-circles",
+    cover: 11,
     name: "Orbiting Circles",
     description: "Icons or circles orbiting along a circular path.",
     source: "magicui",
@@ -687,6 +692,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-shimmer-button",
     id: "magicui-shimmer-button",
+    cover: 3,
     name: "Shimmer Button",
     description: "Button with a shimmer of light travelling around its perimeter.",
     source: "magicui",
@@ -743,6 +749,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-retro-grid",
     id: "magicui-retro-grid",
+    cover: 13,
     name: "Retro Grid",
     description: "Animated scrolling retro perspective grid background.",
     source: "magicui",
@@ -1037,6 +1044,7 @@ export const magicui: UIEntry[] = [
   {
     previewKey: "magicui-animated-circular-progress-bar",
     id: "magicui-animated-circular-progress-bar",
+    cover: 15,
     name: "Animated Circular Progress Bar",
     description: "Circular gauge that animates to a percentage value; good for stats and KPIs.",
     source: "magicui",

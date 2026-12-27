@@ -48,6 +48,15 @@ export function checkAllPreviews(): { total: number; passed: number; failed: str
       continue;
     }
 
+    const implementation = path.join(path.dirname(previewFile), "index.tsx");
+    if (
+      fs.existsSync(implementation) &&
+      fs.readFileSync(implementation, "utf8").includes("Animate UI interactive component")
+    ) {
+      failed.push(entry.id + " (generic placeholder)");
+      continue;
+    }
+
     // Check for import statement
     if (!/import\s+/.test(content)) {
       failed.push(`${entry.id} (no import statement)`);

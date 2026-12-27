@@ -165,6 +165,7 @@ export const shadcn: UIEntry[] = [
   {
     previewKey: "shadcn-calendar",
     id: "shadcn-calendar",
+    cover: 7,
     name: "Calendar",
     description: "A calendar component that allows users to select a date or a range of dates.",
     source: "shadcn",
@@ -207,6 +208,7 @@ export const shadcn: UIEntry[] = [
   {
     previewKey: "shadcn-chart",
     id: "shadcn-chart",
+    cover: 9,
     name: "Chart",
     description: "Beautiful charts. Built using Recharts. Copy and paste into your apps.",
     source: "shadcn",
@@ -264,6 +266,7 @@ export const shadcn: UIEntry[] = [
   {
     previewKey: "shadcn-command",
     id: "shadcn-command",
+    cover: 17,
     name: "Command",
     description: "Command menu for search and quick actions.",
     source: "shadcn",
