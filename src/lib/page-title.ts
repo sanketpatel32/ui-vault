@@ -1,3 +1,4 @@
+import { sections } from "@/data/sections";
 import { kits } from "@/data/kits";
 import type { SourceId } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
@@ -19,19 +20,11 @@ function segment(pathname: string, prefix: string): string | null {
 export function pageName(pathname: string): string {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return "Home";
-  if (path === "/browse") return "Explore";
-  if (path === "/kits") return "Starter kits";
+  const section = sections.find((item) => "/" + item.path === path);
+  if (section) return section.title;
   const kit = segment(path, "/kits/");
   if (kit !== null) return kits.find((k) => k.slug === kit)?.name ?? "Unknown starter kit";
-  if (path === "/colors") return "Color Lab";
-  if (path === "/charts") return "Chart Studio";
-  if (path === "/shortlist") return "Shortlist";
-  if (path === "/favorites") return "Saved";
-  if (path === "/collections") return "Collections";
   if (segment(path, "/collections/")) return "Collection";
-  if (path === "/recent") return "Recently viewed";
-  if (path === "/libraries/compare") return "Compare libraries";
-  if (path === "/libraries") return "Libraries";
 
   const demoId = segment(path, "/playground/");
   if (demoId) return (entryById.get(demoId)?.name ?? "Unknown component") + " · Playground";

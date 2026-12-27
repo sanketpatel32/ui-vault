@@ -464,6 +464,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Suggest high-contrast foreground and background pairs and share only the colors in a link.
 
+## Public links (0.51.0)
+
+- [x] Generate static pages and link previews for the public catalog and tools, and support a root build for Vercel.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

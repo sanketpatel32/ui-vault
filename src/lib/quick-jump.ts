@@ -1,3 +1,4 @@
+import { sections } from "@/data/sections";
 import { categories, sources, type EntrySummary } from "@/data";
 import { kits } from "@/data/kits";
 import { entryById, featuredEntries } from "./registry";
@@ -19,16 +20,11 @@ export type Destination = {
 };
 
 const destinations: Destination[] = [
-  { title: "Explore", path: "/", kind: "Page" },
-  { title: "Shortlist", path: "/shortlist", kind: "Page" },
-  { title: "Saved", path: "/favorites", kind: "Page" },
-  { title: "Collections", path: "/collections", kind: "Page" },
-  { title: "Starter kits", path: "/kits", kind: "Page" },
-  { title: "Color Lab", path: "/colors", kind: "Page" },
-  { title: "Chart Studio", path: "/charts", kind: "Page" },
-  { title: "Compare libraries", path: "/libraries/compare", kind: "Page" },
-  { title: "Libraries", path: "/libraries", kind: "Page" },
-  { title: "Recently viewed", path: "/recent", kind: "Page" },
+  ...sections.map(({ title, path }) => ({
+    title,
+    path: path === "browse" ? "/" : "/" + path,
+    kind: "Page" as const,
+  })),
   ...sources.map((s) => ({ title: s.name, path: "/source/" + s.id, kind: "Library" as const })),
   ...categories.map((s) => ({ title: s.name, path: "/c/" + s.slug, kind: "Category" as const })),
   ...kits.map((s) => ({ title: s.name, path: "/kits/" + s.slug, kind: "Starter kit" as const })),

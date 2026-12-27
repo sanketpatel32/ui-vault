@@ -10,11 +10,11 @@
 
 </div>
 
-UI Vault brings vendorable components from thirty-three open-source libraries into a consistent taxonomy. It is frontend-only, keeps favorites locally, and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 36 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 
-- **One registry** — every component from the 33 vendorable sources, categorized into a
+- **One registry** — every component from the 36 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
@@ -105,5 +105,12 @@ npm run llms         # regenerate llms.txt artifacts
 npm run registry:check
 ```
 
-Deploy: it's a static SPA — `npm run build` and point any static host at `dist/`
-(remember the SPA fallback to `index.html`).
+## Hosting
+
+GitHub Pages serves the site at `/ui-vault/`. The workflow runs `npm run build` and then
+`npm run pages` to create directory indexes with titles, descriptions and available cover
+images for public links. Browser-only collection IDs use the existing 404 fallback.
+
+For a root-hosted copy, use `npm run build -- --base=/` and serve `dist/` with a fallback
+to `index.html` for client routes. The included `vercel.json` sets this up for Vercel.
+Saved items belong to the current origin. Export a backup before moving to another domain.

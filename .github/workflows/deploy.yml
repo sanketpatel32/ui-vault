@@ -30,9 +30,8 @@ jobs:
       - name: Build (regenerates llms.txt first via prebuild hook)
         run: npm run build
 
-      # GitHub Pages has no SPA fallback — serve the app for unknown paths
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
+      - name: Generate direct links and share previews
+        run: npm run pages
 
       - uses: actions/upload-pages-artifact@v3
         with:

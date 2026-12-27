@@ -1,0 +1,53 @@
+export const sections = [
+  {
+    path: "browse",
+    title: "Explore",
+    description: "Browse free React components, try live examples and copy install commands.",
+  },
+  {
+    path: "shortlist",
+    title: "Shortlist",
+    description: "Review the components you selected in this browser.",
+  },
+  {
+    path: "favorites",
+    title: "Saved",
+    description: "Browse components bookmarked in this browser.",
+  },
+  {
+    path: "collections",
+    title: "Collections",
+    description: "Organize your components and project notes in this browser.",
+  },
+  {
+    path: "kits",
+    title: "Starter kits",
+    description: "Choose and customize a starter kit for your next React project.",
+  },
+  {
+    path: "colors",
+    title: "Color Lab",
+    description:
+      "Pick colors from a screenshot, check text contrast and export your palette as CSS.",
+  },
+  {
+    path: "charts",
+    title: "Chart Studio",
+    description: "Turn a CSV or pasted table into a live chart and export the React code.",
+  },
+  {
+    path: "libraries/compare",
+    title: "Compare libraries",
+    description: "Compare matching controls side by side or try a blind test.",
+  },
+  {
+    path: "libraries",
+    title: "Libraries",
+    description: "Find React libraries by stack, component count and live examples.",
+  },
+  {
+    path: "recent",
+    title: "Recently viewed",
+    description: "Return to the demos you recently viewed in this browser.",
+  },
+];

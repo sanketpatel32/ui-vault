@@ -49,6 +49,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Check static pages
+        run: npm run pages
+
       - name: Upload dist for inspection (on failure)
         if: failure()
         uses: actions/upload-artifact@v4

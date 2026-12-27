@@ -9,3 +9,4 @@ dist-ssr
 .p.json
 
 .vcache/
+.vercel/

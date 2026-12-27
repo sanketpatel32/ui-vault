@@ -1,12 +1,13 @@
 {
   "name": "ui-vault",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vp dev",
     "predev": "npm run llms",
     "build": "tsc -b && vp build",
+    "pages": "tsx scripts/generate-pages.ts",
     "prebuild": "npm run llms",
     "preview": "vp preview",
     "lint": "vp lint",

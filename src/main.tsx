@@ -12,7 +12,14 @@ const embedded = window.self !== window.top && params.has("preview");
 if (embedded) document.documentElement.classList.toggle("dark", params.get("theme") !== "light");
 export const Content = lazy(() => (embedded ? import("@/components/demo") : import("@/App")));
 
-// BASE_URL is "/" in dev and "/ui-vault/" in production (GitHub Pages subpath)
+// Static hosts serve directory indexes with a trailing slash. Keep router paths
+// consistent with in-app navigation, including on reloads of shared links.
+const url = new URL(window.location.href);
+if (url.pathname !== import.meta.env.BASE_URL && url.pathname.endsWith("/")) {
+  url.pathname = url.pathname.replace(/\/+$/, "");
+  history.replaceState(history.state, "", url);
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RootErrorBoundary>
