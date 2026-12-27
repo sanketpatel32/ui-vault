@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { commandList, type PackageManager } from "./install";
 import {
   categories,
   entries,
@@ -74,9 +75,11 @@ export async function loadSelection(items: EntrySummary[]): Promise<UIEntry[]> {
     }),
   );
 }
-export async function installCommands(items: EntrySummary[]): Promise<string> {
-  const commands = (await loadSelection(items)).map((item) => item.install);
-  return [...new Set(commands)].join("\n");
+export async function installCommands(
+  items: EntrySummary[],
+  manager?: PackageManager,
+): Promise<string> {
+  return commandList(await loadSelection(items), manager).join("\n");
 }
 
 interface FullEntryResult {

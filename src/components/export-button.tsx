@@ -4,6 +4,8 @@ import type { EntrySummary, UIEntry } from "@/data";
 import { downloadText } from "@/lib/download";
 import { loadSelection } from "@/lib/registry";
 import { shortlistLink, toMarkdown } from "@/lib/shortlist";
+import { useManager } from "@/lib/store";
+import { ManagerSelect } from "./manager-select";
 import { Modal } from "./modal";
 import { CopyButton } from "./copy-button";
 import { Button } from "./ui/button";
@@ -39,7 +41,8 @@ function ExportDialog({
     };
   }, [items, attempt]);
   const rows = result?.items === items && result.attempt === attempt ? result.rows : undefined;
-  const markdown = rows ? toMarkdown(rows, include ? notes : "") : "";
+  const manager = useManager();
+  const markdown = rows ? toMarkdown(rows, include ? notes : "", manager) : "";
   function download() {
     downloadText(markdown, "ui-vault-shortlist.md", "text/markdown");
   }
@@ -80,10 +83,13 @@ function ExportDialog({
       </section>
       <hr className="my-5" />
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 font-semibold">
-          <FileText size={16} />
-          Markdown
-        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 font-semibold">
+            <FileText size={16} />
+            Markdown
+          </h3>
+          <ManagerSelect className="border border-border bg-bg" />
+        </div>
         <p className="leading-relaxed text-muted-fg">
           Includes descriptions, original docs, licenses, setup notes and unique install commands.
         </p>
@@ -119,7 +125,7 @@ function ExportDialog({
               {markdown}
             </pre>
             <div className="flex flex-wrap justify-end gap-2 pt-1">
-              <CopyButton text={markdown} label="Copy Markdown" showLabel />
+              <CopyButton key={manager} text={markdown} label="Copy Markdown" showLabel />
               <Button type="button" size="md" onClick={download}>
                 <Download />
                 Download .md

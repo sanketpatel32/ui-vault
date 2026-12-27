@@ -1,5 +1,8 @@
 import { CopyButton } from "@/components/copy-button";
 import { highlightShell, type ShellTokenKind } from "@/lib/highlight-shell";
+import { formatInstall } from "@/lib/install";
+import { useManager } from "@/lib/store";
+import { ManagerSelect } from "./manager-select";
 import { cn } from "@/lib/utils";
 
 const tokenClass: Record<ShellTokenKind, string | undefined> = {
@@ -13,7 +16,8 @@ const tokenClass: Record<ShellTokenKind, string | undefined> = {
   space: undefined,
 };
 
-export function CodeBlock({ code, className }: { code: string; className?: string }) {
+export function CodeBlock({ code: input, className }: { code: string; className?: string }) {
+  const code = formatInstall(input, useManager());
   return (
     <div
       className={cn(
@@ -21,7 +25,15 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
         className,
       )}
     >
-      <pre className="overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] p-3.5 pr-12 font-mono text-[13px] leading-relaxed text-zinc-200">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-1.5 py-1">
+        <ManagerSelect className="text-zinc-300" />
+        <CopyButton
+          key={code}
+          text={code}
+          className="text-zinc-300 hover:bg-white/10 hover:text-white"
+        />
+      </div>
+      <pre className="overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] p-3.5 font-mono text-[13px] leading-relaxed text-zinc-200">
         <code>
           {highlightShell(code).map((token, i) =>
             tokenClass[token.kind] ? (
@@ -34,10 +46,6 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
           )}
         </code>
       </pre>
-      <CopyButton
-        text={code}
-        className="absolute top-2 right-2 text-zinc-300 hover:bg-white/10 hover:text-white"
-      />
     </div>
   );
 }

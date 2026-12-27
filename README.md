@@ -31,6 +31,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Try a component** at phone width or full width, change its theme, replay animations
   and inspect or copy the local demo files. These examples may use project-specific imports.
   Each entry also links to the original documentation and includes a copyable install command.
+- **Package manager** in the sidebar or an install snippet sets the command format for this browser. Choose Original, npm, pnpm, Yarn 2+ or Bun. This also applies to batch copies and Markdown.
 - **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
   copy distinct install commands for the current selection. Recently viewed keeps the last
   twelve components you opened.

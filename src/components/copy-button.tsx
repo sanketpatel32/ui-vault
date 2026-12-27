@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Check, Copy, LoaderCircle, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { EntrySummary } from "@/data";
+import { installPreference } from "@/lib/store";
 import { installCommands } from "@/lib/registry";
 
 type Props = ({ text: string; entries?: never } | { entries: EntrySummary[]; text?: never }) & {
@@ -28,7 +29,7 @@ export function CopyButton({
     setState("loading");
     let value = text;
     try {
-      if (entries) value = await installCommands(entries);
+      if (entries) value = await installCommands(entries, installPreference.getSnapshot()[0]);
       if (!value) throw Error("Nothing to copy");
       await navigator.clipboard.writeText(value);
       setState("copied");

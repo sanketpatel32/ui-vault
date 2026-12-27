@@ -1,3 +1,4 @@
+import { ManagerSelect } from "./manager-select";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -157,6 +158,10 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           llms.txt
         </a>
       </nav>
+      <div className="flex shrink-0 items-center justify-between gap-1 border-t border-border px-5 py-3 text-xs text-muted-fg">
+        Package manager
+        <ManagerSelect className="border border-border bg-panel text-fg" />
+      </div>
     </>
   );
 }

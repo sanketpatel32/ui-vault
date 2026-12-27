@@ -33,6 +33,7 @@ test("exports source details and one copy of each command, with optional literal
     }));
   const text = toMarkdown(items);
   expect(text.match(/npm i @number-flow/g)).toHaveLength(1);
+  expect(toMarkdown(items, "", "pnpm")).toContain("pnpm add @number-flow/react");
   expect(text).toContain(items[1].sourceUrl);
   expect(text).toContain("MIT");
   expect(text).not.toContain("Project notes");

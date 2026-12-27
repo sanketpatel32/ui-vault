@@ -1,4 +1,5 @@
 import type { EntrySummary, UIEntry } from "@/data";
+import { commandList, type PackageManager } from "./install";
 import { LICENSE_LABEL } from "./license";
 import { categoryBySlug, entryById, sourceById } from "./registry";
 
@@ -19,7 +20,7 @@ function plainText(value: string) {
   return value.replace(/[\\`*_{}[\]<>#!|~]/g, "\\$&");
 }
 
-export function toMarkdown(items: UIEntry[], notes = "") {
+export function toMarkdown(items: UIEntry[], notes = "", manager?: PackageManager) {
   const lines = ["# UI Vault component shortlist", ""];
   if (notes.trim()) lines.push("## Project notes", "", plainText(notes.trim()), "");
   lines.push("## Components", "");
@@ -39,14 +40,7 @@ export function toMarkdown(items: UIEntry[], notes = "") {
       "",
     );
   }
-  lines.push(
-    "## Install commands",
-    "",
-    "```sh",
-    ...[...new Set(items.map((e) => e.install!))],
-    "```",
-    "",
-  );
+  lines.push("## Install commands", "", "```sh", ...commandList(items, manager), "```", "");
   const sources = [...new Set(items.map((e) => e.source))].map((id) => sourceById.get(id)!);
   lines.push("## Libraries and setup", "");
   for (const s of sources) {

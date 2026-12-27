@@ -336,6 +336,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Search tags, filter by library stack and count matches before applying filters.
 
+## Package managers (0.19.0)
+
+- [x] Switch install snippets, batch copies and Markdown between the original command, npm, pnpm, modern Yarn and Bun.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

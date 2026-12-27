@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { managers, type PackageManager } from "./install";
 import { entryById } from "@/lib/registry";
 
 // One immutable snapshot per key. Preserve in-memory changes if storage is unavailable.
@@ -82,6 +83,15 @@ export type LocalStore = ReturnType<typeof createLocalStore>;
 
 export function useStore<T>(store: ReturnType<typeof localList<T>>) {
   return useSyncExternalStore(store.subscribe, store.getSnapshot);
+}
+
+export const installPreference = localList<PackageManager>("ui-vault:installer", (values) =>
+  values
+    .filter((value): value is PackageManager => managers.some((manager) => manager === value))
+    .slice(0, 1),
+);
+export function useManager(): PackageManager {
+  return useStore(installPreference)[0] ?? "original";
 }
 
 const isKnownEntry = (id: string) => entryById.has(id);
