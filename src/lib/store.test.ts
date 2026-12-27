@@ -158,3 +158,24 @@ test("saving project order preserves edits to notes and rejects duplicates or st
   });
   expect(() => saveCollectionOrder(c, c.ids)).toThrow(/changed/);
 });
+
+test("pinned searches capture reusable filters without arbitrary page data", async () => {
+  const { searchKey, parseSearches, pinSearch, pinnedSearches } = await import("./store");
+  const query = searchKey(
+    new URLSearchParams("page=4&tag=shine&view=list&q=button&pick=x&other=y&cat=wrong"),
+    "buttons",
+    "shadcn",
+  );
+  expect(query).toBe("q=button&src=shadcn&cat=buttons&tag=shine&view=list");
+  expect(
+    parseSearches([
+      { name: "link", query: "https://example.org/" },
+      { name: "unsafe", query: "pick=x" },
+      { name: " ", query },
+    ]),
+  ).toEqual([]);
+  pinSearch(query, "Buttons");
+  pinSearch(query, " Motion buttons ");
+  expect(pinnedSearches.getSnapshot()).toEqual([{ name: "Motion buttons", query }]);
+  expect(() => pinSearch("live=1", "MOTION BUTTONS")).toThrow(/different name/);
+});

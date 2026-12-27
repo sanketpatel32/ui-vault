@@ -364,6 +364,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Preview examples directly in the directory. Filter libraries by stack and availability and sort by catalog or demo count.
 
+## Pinned searches (0.26.0)
+
+- [x] Save reusable catalog filters to the sidebar and include them in local library backups.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

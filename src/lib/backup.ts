@@ -1,8 +1,8 @@
 import { entryById } from "./registry";
-import { parseCollections, type Collection } from "./store";
+import { parseCollections, parseSearches, type SavedSearch, type Collection } from "./store";
 
-export function createBackup(saved: string[], collections: Collection[]) {
-  return JSON.stringify({ format: "ui-vault", version: 1, saved, collections });
+export function createBackup(saved: string[], collections: Collection[], searches?: SavedSearch[]) {
+  return JSON.stringify({ format: "ui-vault", version: 1, saved, collections, searches });
 }
 
 function validIds(value: unknown): value is string[] {
@@ -25,6 +25,14 @@ export function readBackup(text: string) {
   ) {
     throw Error("Choose a UI Vault backup in JSON format.");
   }
+  const raw = "searches" in data ? data.searches : [];
+  if (!Array.isArray(raw)) throw Error("The pinned search list is invalid.");
+  const searches = parseSearches(raw);
+  if (
+    searches.length !== raw.length ||
+    new Set(searches.map((s) => s.name.toLowerCase())).size !== searches.length
+  )
+    throw Error("A pinned search is invalid or duplicated.");
   const projects = parseCollections(data.collections);
   const unavailable = new Set<string>();
   const names = new Set(projects.map((project) => project.name.toLowerCase()));
@@ -45,6 +53,7 @@ export function readBackup(text: string) {
   return {
     saved: [...new Set(data.saved.filter((id) => entryById.has(id)))],
     collections: projects,
+    searches,
     unavailable: unavailable.size,
   };
 }
@@ -54,6 +63,7 @@ export function mergeBackup(
   data: ReturnType<typeof readBackup>,
   saved: string[],
   projects: Collection[],
+  pins: SavedSearch[] = [],
 ) {
   const existing = new Set(saved);
   const bookmarks = data.saved.filter((id) => !existing.has(id));
@@ -88,5 +98,20 @@ export function mergeBackup(
       name = incoming.name.slice(0, 80 - suffix.length).trimEnd() + suffix;
     }
   }
-  return { bookmarks, additions, renamed };
+  const queries = new Set(pins.map((p) => p.query));
+  const titles = new Set(pins.map((p) => p.name.toLowerCase()));
+  const searches: SavedSearch[] = [];
+  for (const search of data.searches) {
+    if (queries.has(search.query)) continue;
+    let name = search.name;
+    let i = 1;
+    while (titles.has(name.toLowerCase())) {
+      const suffix = " (" + ++i + ")";
+      name = search.name.slice(0, 64 - suffix.length).trimEnd() + suffix;
+    }
+    titles.add(name.toLowerCase());
+    searches.push({ ...search, name });
+    if (i > 1) renamed.push(name);
+  }
+  return { bookmarks, additions, renamed, searches };
 }

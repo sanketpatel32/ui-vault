@@ -189,3 +189,54 @@ export function saveCollectionOrder(original: Collection, ids: string[]) {
     throw Error("This list contains an invalid component.");
   collections.replace(all.map((c) => (c === project ? { ...project, ids: [...ids] } : c)));
 }
+
+// Keep only shareable catalog constraints. Ignore page numbers, shortlist IDs and unrelated query data.
+export function searchKey(input: URLSearchParams, category?: string, source?: string) {
+  const fields = new URLSearchParams();
+  for (const key of ["q", "src", "cat", "tag", "lic", "stack", "live", "sort", "view"]) {
+    const value =
+      (key === "cat" ? category : key === "src" ? source : undefined) ?? input.get(key)?.trim();
+    if (value) fields.set(key, value);
+  }
+  return fields.toString();
+}
+
+export interface SavedSearch {
+  name: string;
+  query: string;
+}
+export function parseSearches(items: unknown[]) {
+  const keys = new Set<string>();
+  const results: SavedSearch[] = [];
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+    const { query, name } = item as Partial<SavedSearch>;
+    if (
+      typeof query !== "string" ||
+      !query ||
+      query.length > 4000 ||
+      searchKey(new URLSearchParams(query)) !== query ||
+      keys.has(query) ||
+      typeof name !== "string" ||
+      !name.trim() ||
+      name.length > 64
+    )
+      continue;
+    keys.add(query);
+    results.push({ name: name.trim(), query });
+  }
+  return results;
+}
+
+export const pinnedSearches = localList("ui-vault:searches", parseSearches);
+export function pinSearch(query: string, name: string) {
+  const [item] = parseSearches([{ query, name }]);
+  if (!item) throw Error("Enter a name of up to 64 characters.");
+  const existing = pinnedSearches.getSnapshot();
+  const current = existing.find((s) => s.query === query);
+  if (existing.some((s) => s.query !== query && s.name.toLowerCase() === item.name.toLowerCase()))
+    throw Error("Choose a different name. This one is already in the sidebar.");
+  pinnedSearches.replace(
+    current ? existing.map((s) => (s === current ? item : s)) : [item, ...existing],
+  );
+}

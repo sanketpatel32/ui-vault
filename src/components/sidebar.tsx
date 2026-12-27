@@ -1,3 +1,4 @@
+import { PinnedSearches } from "./pinned-searches";
 import { ManagerSelect } from "./manager-select";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -41,7 +42,7 @@ import {
 } from "lucide-react";
 import { groupedCategories, entryById } from "@/lib/registry";
 import { sources, entries } from "@/data";
-import { collections, favorites, recents, useStore } from "@/lib/store";
+import { collections, favorites, recents, pinnedSearches, searchKey, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
@@ -79,7 +80,10 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
   const lastDemo =
     useStore(recents).find((id) => entryById.get(id)?.previewKey) ??
     entries.find((e) => e.previewKey && e.featured && e.thumbnail)?.id;
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const pins = useStore(pinnedSearches);
+  const pinned =
+    pathname === "/browse" && pins.some((p) => p.query === searchKey(new URLSearchParams(search)));
   function link(to: string, Icon: LucideIcon, name: string, count?: number) {
     return (
       <NavLink
@@ -88,7 +92,10 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
         title={name}
         onClick={onClose}
         className={({ isActive }) =>
-          cn("nav-item", (isActive || (to === "/" && pathname === "/browse")) && "nav-current")
+          cn(
+            "nav-item",
+            (isActive || (to === "/" && pathname === "/browse" && !pinned)) && "nav-current",
+          )
         }
       >
         <Icon size={17} strokeWidth={1.75} aria-hidden />
@@ -139,6 +146,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           {link("/recent", Clock3, "Recently viewed")}
         </div>
         <hr className="mx-2.5 my-5" />
+        <PinnedSearches onClose={onClose} />
         {groups.map((g) => (
           <details open key={g.group} className="nav-group mb-4">
             <summary className="mb-1 flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 text-[.7rem] font-semibold uppercase tracking-[.105em] text-faint-fg hover:text-fg">

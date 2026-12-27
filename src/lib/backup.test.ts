@@ -14,6 +14,7 @@ test("restores only local library fields, prunes retired IDs and preserves order
     saved: ["shadcn-button"],
     collections: [{ ...original, ids: ["shadcn-calendar", "shadcn-input"] }],
     unavailable: 1,
+    searches: [],
   });
 });
 
@@ -43,4 +44,14 @@ test("rejects unknown formats, invalid records, duplicate IDs and bad JSON", () 
   ]) {
     expect(() => readBackup(text)).toThrow();
   }
+});
+
+test("pinned searches restore from new backups, skip duplicates and preserve existing names", () => {
+  const search = { name: "Buttons", query: "q=button" };
+  const other = { name: "Buttons", query: "q=submit" };
+  const file = readBackup(createBackup([], [], [search]));
+  const merged = mergeBackup(file, [], [], [other]);
+  expect(merged.searches).toEqual([{ ...search, name: "Buttons (2)" }]);
+  expect(mergeBackup(file, [], [], [...merged.searches, other]).searches).toEqual([]);
+  expect(() => readBackup(createBackup([], [], [{ name: "link", query: "pick=x" }]))).toThrow();
 });

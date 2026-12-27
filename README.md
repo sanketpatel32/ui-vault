@@ -25,6 +25,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
   this view, or Ctrl/⌘ K to jump directly to a component. Filter by library, category, license,
   tag, library stack or live preview availability. Search tags and check result counts before applying filters. The stack describes the library as a whole. The URL keeps the query, filters, layout and page.
 - **Compare alternatives** in Quick view or component details finds other libraries with the same component name and category. Live examples appear first. You can bookmark and organize either option while comparing.
+- **Pin search** saves the current query, category, library, filters, layout and sort order to the sidebar. Open a pin and choose Pinned to rename or remove it.
 - **Libraries** lets you try examples directly, sort by component or demo count, and filter by technology or live availability. Open the preview count to see only working demos from a source.
 - **Select** builds a temporary shortlist across searches, categories, libraries and pages. Compare any two picks and copy a link to the pair. Choose Review to bookmark all, create a collection, export or copy install commands. Reloading the page clears this selection.
 - **Starter kits** offer six project checklists for a product launch, analytics, checkout, chat, project tracking and developer docs. Preview individual components, then save, share or copy commands for your selection.
@@ -39,7 +40,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
   copy distinct install commands for the current selection. Recently viewed keeps the last
   twelve components you opened.
-- **Back up & restore** in Saved or Collections downloads bookmarks and projects with their notes to a local JSON file. Review additions before importing. Conflicting collections are kept separately, and exact duplicates are skipped.
+- **Back up & restore** in Saved or Collections downloads bookmarks, pinned searches and projects with their notes to a local JSON file. Review additions before importing. Conflicting collections are kept separately, and exact duplicates are skipped.
 - **Collections** group components by project in this browser. Use the folder button to file a component in multiple collections, then compare, filter or copy commands within a project. Add project notes under Edit collection. Your bookmarks stay independent. Add a selection, starter kit, shared link or filtered bookmarks to an existing collection without duplicates. Organize sets the default order for browsing and exports.
 - **Share & export** creates a read-only link to the current results in Saved or a collection. Links contain only public component IDs. Save a copy in another browser or download a Markdown guide with docs, licenses, setup and install commands. Project notes are opt-in for Markdown and never travel in the link.
 - **llms.txt for everything** — `/llms.txt`, `/llms-full.txt`, `/llms/sources/*`, `/llms/categories/*`

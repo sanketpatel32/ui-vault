@@ -21,6 +21,7 @@ import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
 import { OrganizeCollection } from "@/components/organize-collection";
+import { PinSearch } from "@/components/pinned-searches";
 import { LibraryBackup } from "@/components/library-backup";
 import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
@@ -139,10 +140,25 @@ export function Browse({
           Collections
         </Link>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-auto [overflow-wrap:anywhere]">
+      <div
+        className={
+          "flex flex-wrap items-center justify-between gap-3 " +
+          (selectable && !collection
+            ? "max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-y-1.5"
+            : "")
+        }
+      >
+        <div
+          className={
+            "min-w-0 flex-auto [overflow-wrap:anywhere] " +
+            (selectable && !collection ? "max-sm:contents" : "")
+          }
+        >
           <h1 className="text-[1.875rem] font-semibold leading-tight tracking-[-.04em]">{title}</h1>
-          <p role="status" className="mt-1.5 text-sm text-muted-fg">
+          <p
+            role="status"
+            className="max-sm:row-start-2 max-sm:col-span-full sm:mt-1.5 text-sm text-muted-fg"
+          >
             {items.length.toLocaleString("en-US")} {items.length === 1 ? "component" : "components"}
             {libraries > 0 &&
               !source &&
@@ -150,17 +166,20 @@ export function Browse({
           </p>
         </div>
         {selectable && (!empty || picking) && (
-          <button
-            type="button"
-            aria-pressed={!!picking}
-            className="vault-control sm:h-11 aria-pressed:text-accent-text"
-            onClick={picking ? selection.stop : selection.start}
-          >
-            <ListChecks size={16} />
-            {picking ? "Cancel" : "Select"}
-          </button>
+          <div className="flex items-center gap-2">
+            {!collection && <PinSearch category={slug} source={sourceId} />}
+            <button
+              type="button"
+              aria-pressed={!!picking}
+              className="vault-control sm:h-11 aria-pressed:text-accent-text"
+              onClick={picking ? selection.stop : selection.start}
+            >
+              <ListChecks size={16} />
+              {picking ? "Cancel" : "Select"}
+            </button>
+          </div>
         )}
-        {!collection && !category && !source && !shared && !params.get("q") && (
+        {!collection && !category && !source && !shared && !params.size && (
           <Link
             to="/kits"
             className="vault-control hidden h-11 gap-2.5 hover:bg-muted sm:inline-flex"
