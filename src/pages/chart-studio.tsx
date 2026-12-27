@@ -1,0 +1,379 @@
+import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, Check, Code2, Download, Eye, RotateCcw, Upload } from "lucide-react";
+import {
+  chartSpec,
+  exportChart,
+  maxSheetSize,
+  readSheet,
+  sampleSheet,
+  singleSeries,
+  type ChartSpec,
+  type Fields,
+} from "@/lib/chart-studio";
+import { entriesBySource, sourceById } from "@/lib/registry";
+import { downloadText } from "@/lib/download";
+import { CopyButton } from "@/components/copy-button";
+import { CodeBlock } from "@/components/code-block";
+import { Button } from "@/components/ui/button";
+import { Input, Select } from "@/components/ui/input";
+
+const charts = entriesBySource("recharts");
+const examples = import.meta.glob<{ Chart: ComponentType<ChartSpec> }>(
+  "../showcase/recharts/*/preview.tsx",
+);
+const templates = import.meta.glob<string>("../showcase/recharts/*/preview.tsx", {
+  query: "?raw",
+  import: "default",
+});
+const palette = ["#38bdf8", "#14b8a6", "#8b5cf6", "#f43f5e", "#ea580c"];
+const defaults = { label: 0, primary: 1, comparison: 2 };
+const initialTitle = "Weekly traffic";
+
+function result<T>(action: () => T) {
+  try {
+    return { value: action() };
+  } catch (err) {
+    return { error: (err as Error).message };
+  }
+}
+
+function jumpTo(id: string) {
+  const panel = document.getElementById(id);
+  panel?.focus({ preventScroll: true });
+  panel?.scrollIntoView({ block: "start" });
+}
+
+function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
+  const path = "../showcase/" + id.replace("-", "/") + "/preview.tsx";
+  const [code, setCode] = useState(false);
+  const [example, setExample] = useState<{ Chart: ComponentType<ChartSpec>; source: string }>();
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    Promise.all([examples[path](), templates[path]()])
+      .then(([module, source]) => {
+        if (active) setExample({ Chart: module.Chart, source });
+      })
+      .catch(() => {
+        if (active) setError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [path, attempt]);
+  if (error)
+    return (
+      <div role="alert" className="space-y-3 p-5">
+        <p>Couldn’t load this example.</p>
+        <button
+          type="button"
+          className="vault-control"
+          onClick={() => {
+            setError(false);
+            setAttempt((v) => v + 1);
+          }}
+        >
+          Retry
+        </button>
+      </div>
+    );
+  if (!example)
+    return (
+      <p className="p-6 text-sm text-muted-fg" role="status">
+        Loading chart…
+      </p>
+    );
+  const file = exportChart(example.source, spec);
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-3">
+        <div className="flex gap-1 text-[.8125rem]">
+          <button
+            type="button"
+            aria-pressed={!code}
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-muted-fg aria-pressed:bg-muted aria-pressed:text-fg"
+            onClick={() => setCode(false)}
+          >
+            <Eye size={15} />
+            Preview
+          </button>
+          <button
+            type="button"
+            aria-pressed={code}
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-muted-fg aria-pressed:bg-muted aria-pressed:text-fg"
+            onClick={() => setCode(true)}
+          >
+            <Code2 size={15} />
+            React code
+          </button>
+        </div>
+        <span className="px-2 text-xs text-muted-fg tabular-nums">
+          {spec.data.length} {spec.data.length === 1 ? "row" : "rows"}
+        </span>
+      </div>
+      {code ? (
+        <pre
+          aria-label="Generated React code"
+          tabIndex={0}
+          className="h-[365px] overflow-auto overscroll-contain bg-[#0d1117] p-4 text-xs leading-relaxed text-zinc-100"
+        >
+          <code>{file}</code>
+        </pre>
+      ) : (
+        <div className="preview-dots grid min-h-[300px] sm:min-h-[365px] min-w-0 place-items-center bg-bg p-3 sm:p-6">
+          <example.Chart {...spec} />
+        </div>
+      )}
+      <div className="flex flex-wrap justify-end gap-2 border-t border-border p-3">
+        <CopyButton key={file} text={file} label="Copy TSX" showLabel />
+        <Button type="button" onClick={() => downloadText(file, "MyChart.tsx", "text/plain")}>
+          <Download />
+          Download .tsx
+        </Button>
+      </div>
+    </>
+  );
+}
+
+export default function ChartStudio() {
+  const [params, setParams] = useSearchParams();
+  const chart = charts.find((entry) => entry.id === params.get("type")) ?? charts[0];
+  const [text, setText] = useState(sampleSheet);
+  const [fields, setFields] = useState<Fields>(defaults);
+  const [title, setTitle] = useState(initialTitle);
+  const [accent, setAccent] = useState(palette[0]);
+  const [fileError, setFileError] = useState("");
+  const sheet = useMemo(() => result(() => readSheet(text)), [text]);
+  const single = singleSeries(chart.id);
+  const columns = sheet.value?.headers ?? [];
+  const mapped = {
+    label: fields.label < columns.length ? fields.label : 0,
+    primary: fields.primary < columns.length ? fields.primary : 1,
+    comparison: fields.comparison < columns.length ? fields.comparison : -1,
+  };
+  const view = sheet.value
+    ? result(() => chartSpec(chart.id, sheet.value!, mapped, title, accent))
+    : { error: sheet.error };
+  function load(value: string) {
+    setFileError("");
+    setText(value);
+    const next = result(() => readSheet(value)).value;
+    setFields({ ...defaults, comparison: next && next.headers.length === 3 ? 2 : -1 });
+    setTitle(next?.headers[1]?.slice(0, 100) ?? "");
+  }
+  async function importFile(file: File) {
+    if (file.size > maxSheetSize) {
+      setFileError("Choose a CSV or TSV file up to 64 KB.");
+      return;
+    }
+    try {
+      load(await file.text());
+    } catch {
+      setFileError("Couldn’t read this file. Try pasting the rows instead.");
+    }
+  }
+  return (
+    <div className="@container space-y-5">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">Chart Studio</h1>
+          <p className="mt-1.5 text-sm text-muted-fg">
+            Turn spreadsheet rows into a React chart. Your data stays in this tab.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="vault-control @min-[760px]:hidden"
+          onClick={() => jumpTo("chart-data")}
+        >
+          Edit data
+        </button>
+        <Link className="vault-control hidden @min-[760px]:inline-flex" to="/source/recharts">
+          Browse Recharts
+          <ArrowUpRight size={15} />
+        </Link>
+      </header>
+      <div className="grid items-start gap-5 @min-[760px]:grid-cols-[minmax(19rem,2fr)_minmax(0,3fr)]">
+        <section
+          id="chart-data"
+          aria-label="Chart data"
+          tabIndex={-1}
+          className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">Data</h2>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="vault-control"
+                onClick={() => {
+                  load(sampleSheet);
+                  setTitle(initialTitle);
+                  setAccent(palette[0]);
+                }}
+              >
+                <RotateCcw size={14} />
+                Sample
+              </button>
+              <label className="vault-control relative overflow-hidden focus-within:ring-2 focus-within:ring-ring">
+                <Upload size={14} />
+                Open file
+                <input
+                  type="file"
+                  aria-label="Open CSV or TSV"
+                  accept=".csv,.tsv,text/csv,text/tab-separated-values"
+                  className="absolute inset-0 w-full cursor-pointer opacity-0"
+                  onChange={(e) => {
+                    const file = e.currentTarget.files?.[0];
+                    e.currentTarget.value = "";
+                    if (file) void importFile(file);
+                  }}
+                />
+              </label>
+            </div>
+          </div>
+          <div>
+            <label className="grid gap-2 text-sm font-medium">
+              CSV or spreadsheet data
+              <textarea
+                rows={8}
+                spellCheck={false}
+                autoComplete="off"
+                value={text}
+                wrap="off"
+                onChange={(e) => {
+                  setText(e.target.value);
+                  setFileError("");
+                }}
+                onPaste={(e) => {
+                  if (
+                    e.currentTarget.selectionStart === 0 &&
+                    e.currentTarget.selectionEnd === text.length
+                  ) {
+                    e.preventDefault();
+                    load(e.clipboardData.getData("text/plain"));
+                  }
+                }}
+                className="min-h-32 w-full min-w-0 resize-y rounded-xl border border-border bg-bg p-3 font-mono text-[.8125rem] font-normal leading-relaxed outline-none focus:ring-2 focus:ring-ring"
+                aria-invalid={!!sheet.error}
+              />
+            </label>
+            <p className="mt-2 text-xs leading-relaxed text-muted-fg">
+              Include a header row. Paste up to 100 rows or open a file up to 64 KB.
+            </p>
+            {fileError && (
+              <p role="alert" className="mt-2 text-sm text-warning-text">
+                {fileError}
+              </p>
+            )}
+          </div>
+          <label className="grid gap-2 text-sm font-medium">
+            Chart title
+            <Input
+              className="bg-bg"
+              maxLength={100}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={columns[mapped.primary] || "Title"}
+            />
+          </label>
+          {sheet.value && (
+            <div className="grid gap-3 min-[415px]:grid-cols-2 @min-[500px]:grid-cols-3 @min-[760px]:grid-cols-2">
+              {(["label", "primary", "comparison"] as const).map((field) =>
+                single && field === "comparison" ? null : (
+                  <label key={field} className="grid min-w-0 gap-2 text-sm font-medium">
+                    {{ label: "Labels", primary: "Value", comparison: "Compare with" }[field]}
+                    <Select
+                      className="min-w-0 bg-bg"
+                      value={mapped[field]}
+                      onChange={(e) => setFields({ ...mapped, [field]: Number(e.target.value) })}
+                    >
+                      {field === "comparison" && <option value={-1}>None</option>}
+                      {columns.map((name, i) => (
+                        <option key={i} value={i}>
+                          {name}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                ),
+              )}
+            </div>
+          )}
+          <div className="space-y-3 @min-[760px]:hidden">
+            {view.error && (
+              <p className="text-sm text-warning-text [overflow-wrap:anywhere]">{view.error}</p>
+            )}
+            <Button type="button" className="w-full" onClick={() => jumpTo("chart-preview")}>
+              <Eye />
+              View chart
+            </Button>
+          </div>
+        </section>
+        <section
+          id="chart-preview"
+          aria-label="Chart preview"
+          tabIndex={-1}
+          className="order-first min-w-0 space-y-4 @min-[760px]:order-last"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Select
+              aria-label="Chart type"
+              value={chart.id}
+              className="h-10 min-w-0 max-w-full font-semibold"
+              onChange={(e) =>
+                setParams({ type: e.target.value }, { replace: true, state: { keepScroll: true } })
+              }
+            >
+              {charts.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+            <div role="group" aria-label="Chart color" className="flex items-center gap-1">
+              {palette.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  aria-label={"Chart color " + color}
+                  title={color}
+                  aria-pressed={color === accent}
+                  onClick={() => setAccent(color)}
+                  className="grid size-9 cursor-pointer place-items-center rounded-full aria-pressed:ring-1 aria-pressed:ring-fg"
+                >
+                  <span
+                    className="grid size-7 place-items-center rounded-full"
+                    style={{ background: color }}
+                  >
+                    {accent === color && <Check className="text-white drop-shadow-sm" size={17} />}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 overflow-clip rounded-2xl border border-border bg-panel">
+            {view.value ? (
+              <ChartOutput key={chart.id} id={chart.id} spec={view.value} />
+            ) : (
+              <div
+                className="grid min-h-48 place-content-center gap-2 p-6 text-center text-sm"
+                role="alert"
+              >
+                <strong>Check your data</strong>
+                <p className="text-muted-fg [overflow-wrap:anywhere]">{view.error}</p>
+              </div>
+            )}
+          </div>
+          <p className="text-xs leading-relaxed text-muted-fg">
+            The TSX file includes only the plotted columns and your chart settings. Install Recharts
+            in your React project, then import MyChart.
+          </p>
+          <CodeBlock code={sourceById.get(chart.source)!.install!} />
+        </section>
+      </div>
+    </div>
+  );
+}

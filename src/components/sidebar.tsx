@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   Box,
   ChartNoAxesCombined,
+  ChartSpline,
   ChevronDown,
   CircleHelp,
   ClipboardList,
@@ -149,6 +150,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
+          {link("/charts", ChartSpline, "Chart Studio")}
           {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}
           {(picks.length > 0 || pathname === "/shortlist") &&

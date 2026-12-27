@@ -195,6 +195,12 @@ export function QuickView({
             <ExternalLink size={14} />
           </a>
         )}
+        {summary.source === "recharts" && (
+          <Link className="vault-control" to={"/charts?type=" + summary.id}>
+            Try your data
+            <ArrowUpRight size={15} />
+          </Link>
+        )}
         <Alternatives key={summary.id} entry={summary} />
         <Link
           to={"/component/" + summary.id}

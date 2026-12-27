@@ -23,6 +23,7 @@ export function pageName(pathname: string): string {
   if (path === "/kits") return "Starter kits";
   const kit = segment(path, "/kits/");
   if (kit !== null) return kits.find((k) => k.slug === kit)?.name ?? "Unknown starter kit";
+  if (path === "/charts") return "Chart Studio";
   if (path === "/shortlist") return "Shortlist";
   if (path === "/favorites") return "Saved";
   if (path === "/collections") return "Collections";

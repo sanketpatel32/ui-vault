@@ -147,6 +147,12 @@ export function ComponentDetail() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {summary.source === "recharts" && (
+            <Link className="vault-control" to={"/charts?type=" + summary.id}>
+              Try your data
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
           <Alternatives entry={summary} />
           <ShortlistButton entry={summary} />
           <CollectionButton entry={summary} expanded />

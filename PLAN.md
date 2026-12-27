@@ -440,6 +440,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add eight responsive chart examples with tooltips and standalone React code.
 
+## Chart Studio (0.45.0)
+
+- [x] Paste or import tabular data, map columns and download a standalone Recharts example without sending the data to a server.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
