@@ -1,5 +1,12 @@
 import { expect, test } from "vite-plus/test";
-import { builderProject, moveExample, projectExamples, projectPath, readProject } from "./project";
+import {
+  projectResults,
+  builderProject,
+  moveExample,
+  projectExamples,
+  projectPath,
+  readProject,
+} from "./project";
 
 test("projects keep ordered, distinct standalone examples and flag incompatible links", () => {
   const { items, missing } = readProject(
@@ -40,4 +47,28 @@ test("linked projects stay separate even when empty and only append new examples
     "radix-tabs",
   ]);
   expect(local).toEqual(["baseui-switch", "radix-dialog"]);
+});
+
+test("the first set of builder results represents every installable library exactly once", () => {
+  const libraries = new Set(projectExamples.map((e) => e.source));
+  expect(new Set(projectExamples.slice(0, libraries.size).map((e) => e.source))).toEqual(libraries);
+  expect(new Set(projectExamples.map((e) => e.id)).size).toBe(projectExamples.length);
+});
+test("personal lists preserve their own order and combine with filters", () => {
+  const ids = [
+    "radix-tabs",
+    "unknown",
+    "baseui-switch",
+    "radix-tabs",
+    "radix-checkbox",
+    "shadcn-button",
+  ];
+  const results = (source = "", cat = "", list = ids) =>
+    projectResults(projectExamples, source, cat, list).map((item) => item.id);
+  expect(results()).toEqual(["radix-tabs", "baseui-switch", "radix-checkbox"]);
+  expect(results("radix")).toEqual(["radix-tabs", "radix-checkbox"]);
+  expect(results("", "forms")).toEqual(["baseui-switch", "radix-checkbox"]);
+  expect(results("radix", "forms")).toEqual(["radix-checkbox"]);
+  expect(results("", "", [])).toEqual([]);
+  expect(projectResults(projectExamples.slice(0, 2), "", "", ids)).toEqual([]);
 });

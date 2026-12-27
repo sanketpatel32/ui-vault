@@ -1,12 +1,43 @@
 import { entries, type EntrySummary } from "@/data";
 
-export const projectExamples = entries.filter((item) => item.tags.includes("project-zip"));
+// Give every library a place near the top. Preserve curation within each one.
+function interleaveLibraries() {
+  const groups = new Map<string, EntrySummary[]>();
+  for (const item of entries) {
+    if (!item.tags.includes("project-zip")) continue;
+    if (!groups.has(item.source)) groups.set(item.source, []);
+    groups.get(item.source)!.push(item);
+  }
+  const libraries = [...groups.values()].sort((a, b) => a.length - b.length);
+  const result: EntrySummary[] = [];
+  for (let i = 0; i < (libraries.at(-1)?.length ?? 0); i++)
+    for (const group of libraries) if (group[i]) result.push(group[i]);
+  return result;
+}
+export const projectExamples = interleaveLibraries();
 const byId = new Map(projectExamples.map((item) => [item.id, item]));
 
 export function readProject(value: string | null) {
   const ids = [...new Set(value?.split(",").filter(Boolean))];
   const items = ids.flatMap((id) => byId.get(id) ?? []);
   return { items, missing: ids.length - items.length };
+}
+
+export function projectResults(
+  pool: EntrySummary[],
+  source: string,
+  category: string,
+  ids?: string[],
+) {
+  const matches = pool.filter(
+    (item) =>
+      byId.has(item.id) &&
+      (!source || item.source === source) &&
+      (!category || item.category === category),
+  );
+  if (!ids) return matches;
+  const allowed = new Set(matches.map((item) => item.id));
+  return [...new Set(ids)].filter((id) => allowed.has(id)).map((id) => byId.get(id)!);
 }
 
 // A pick link is independent, even if its contents are empty or incompatible.

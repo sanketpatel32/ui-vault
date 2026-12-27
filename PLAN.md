@@ -552,6 +552,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Save an ordered local draft, isolate shared and imported projects, merge new examples without duplication, undo changes and save named projects as collections.
 
+## Project discovery (0.73.0)
+
+- [x] Show all seven project libraries early, browse examples in batches and bring in compatible entries from personal lists without changing the originals.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

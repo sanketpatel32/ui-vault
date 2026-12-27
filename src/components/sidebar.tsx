@@ -50,6 +50,7 @@ import { sources, entries } from "@/data";
 import {
   collections,
   draftSelection,
+  projectDraft,
   favorites,
   recents,
   pinnedSearches,
@@ -90,6 +91,7 @@ const groups = groupedCategories();
 function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?: () => void }) {
   const saved = useStore(favorites);
   const picks = useStore(draftSelection);
+  const draft = useStore(projectDraft);
   const projects = useStore(collections);
   const lastDemo =
     useStore(recents).find((id) => entryById.get(id)?.previewKey) ??
@@ -153,7 +155,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
-          {link("/builder", FolderCode, "Project builder")}
+          {link("/builder", FolderCode, "Project builder", draft.length || undefined)}
           {link("/charts", ChartSpline, "Chart Studio")}
           {link("/loaders", Timer, "Loading Lab")}
           {link("/colors", Palette, "Color Lab")}

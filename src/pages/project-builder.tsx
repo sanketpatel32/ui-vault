@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronUp, ChevronDown, Eye, FolderCode, Search, X } from "lucide-react";
-import { sources, type EntrySummary } from "@/data";
+import { categories, sources, type EntrySummary } from "@/data";
 import { EditCollection } from "./collections";
-import { useStore, projectDraft } from "@/lib/store";
-import { projectExamples, projectPath, builderProject, moveExample } from "@/lib/project";
+import { collections, draftSelection, favorites, useStore, projectDraft } from "@/lib/store";
+import {
+  projectResults,
+  projectExamples,
+  projectPath,
+  builderProject,
+  moveExample,
+} from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
 import { ProjectButton } from "@/components/project-button";
@@ -13,6 +19,11 @@ import { QuickView } from "@/components/quick-view";
 import { SourceBadge } from "@/components/source-badge";
 import { Select } from "@/components/ui/input";
 
+const SpinnerCover = lazy(() => import("@/components/spinner-cover"));
+const pageSize = 24;
+const exampleCategories = categories.filter((c) =>
+  projectExamples.some((item) => item.category === c.slug),
+);
 const libraries = sources.filter((source) =>
   projectExamples.some((item) => item.source === source.id),
 );
@@ -35,7 +46,12 @@ export default function ProjectBuilder() {
   const skipped = missing + (Number(location.state?.skipped) || 0);
   const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
-  const [preview, setPreview] = useState<number>();
+  const [preview, setPreview] = useState<{ items: EntrySummary[]; start: number }>();
+  const [scope, setScope] = useState("");
+  const [limit, setLimit] = useState(pageSize);
+  const saved = useStore(favorites);
+  const shortlist = useStore(draftSelection);
+  const projects = useStore(collections);
   const [undo, setUndo] = useState<{ previous: EntrySummary[]; after: string; linked: boolean }>();
   const canUndo = undo && linked === undo.linked && undo.after === projectPath(items);
   const summary = useRef<HTMLElement>(null);
@@ -51,12 +67,21 @@ export default function ProjectBuilder() {
     return () => observer.disconnect();
   }, []);
   const picked = new Set(items.map((item) => item.id));
-  const pool = query.trim()
-    ? searchEntries(query, Number.MAX_SAFE_INTEGER).filter((item) =>
-        item.tags.includes("project-zip"),
-      )
-    : projectExamples;
-  const shown = pool.filter((item) => !source || source === item.source);
+  const pool = query.trim() ? searchEntries(query, Number.MAX_SAFE_INTEGER) : projectExamples;
+  const collection = projects.find((c) => scope === "collection:" + c.id);
+  const ids =
+    scope === "saved"
+      ? [...saved].reverse()
+      : scope === "shortlist"
+        ? shortlist
+        : scope === "selected"
+          ? items.map((item) => item.id)
+          : scope.startsWith("collection:")
+            ? (collection?.ids ?? [])
+            : undefined;
+  const shown = projectResults(pool, source, ids ? "" : scope, ids);
+  const compatible = ids ? projectResults(projectExamples, "", "", ids).length : 0;
+  const visible = shown.slice(0, limit);
   const additions = shown.filter((item) => !picked.has(item.id));
   const link = new URL(
     projectPath(items).slice(1),
@@ -135,15 +160,58 @@ export default function ProjectBuilder() {
                 value={query}
                 placeholder="Search examples"
                 aria-label="Search project examples"
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setLimit(pageSize);
+                }}
                 className="w-full min-w-0 bg-transparent text-base outline-none sm:text-sm"
               />
             </label>
             <Select
+              value={scope}
+              aria-label="Filter project examples"
+              className="h-10 min-w-0 max-w-full flex-1 basis-36 @min-[550px]:max-w-44"
+              onChange={(e) => {
+                setScope(e.target.value);
+                setLimit(pageSize);
+              }}
+            >
+              <option value="">All examples</option>
+              <optgroup label="My library">
+                <option value="selected">Selected ({items.length})</option>
+                <option value="saved">Saved ({saved.length})</option>
+                <option value="shortlist">Shortlist ({shortlist.length})</option>
+              </optgroup>
+              {(projects.length > 0 || scope.startsWith("collection:")) && (
+                <optgroup label="Collections">
+                  {scope.startsWith("collection:") && !collection && (
+                    <option disabled value={scope}>
+                      Unavailable collection
+                    </option>
+                  )}
+                  {projects.map((c) => (
+                    <option key={c.id} value={"collection:" + c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              <optgroup label="Category">
+                {exampleCategories.map((c) => (
+                  <option value={c.slug} key={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </optgroup>
+            </Select>
+            <Select
               value={source}
               aria-label="Project library"
-              className="h-10 max-w-full"
-              onChange={(e) => setSource(e.target.value)}
+              className="h-10 min-w-0 max-w-full flex-1 basis-36 @min-[550px]:max-w-44"
+              onChange={(e) => {
+                setSource(e.target.value);
+                setLimit(pageSize);
+              }}
             >
               <option value="">All libraries</option>
               {libraries.map((s) => (
@@ -153,6 +221,12 @@ export default function ProjectBuilder() {
               ))}
             </Select>
           </div>
+          {ids && compatible < ids.length && (
+            <p className="text-xs leading-relaxed text-muted-fg" role="status">
+              {compatible} of {ids.length} have standalone examples. The original list stays
+              unchanged.
+            </p>
+          )}
           <div className="flex min-h-9 items-center justify-between text-sm">
             <h2 className="font-semibold" aria-live="polite">
               Examples ({shown.length})
@@ -164,7 +238,7 @@ export default function ProjectBuilder() {
                 disabled={!additions.length}
                 onClick={() => update([...items, ...additions])}
               >
-                {additions.length ? "Add all shown" : "All added"}
+                {additions.length ? "Add all (" + additions.length + ")" : "All added"}
               </button>
             )}
           </div>
@@ -176,6 +250,8 @@ export default function ProjectBuilder() {
                 type="button"
                 onClick={() => {
                   setSource("");
+                  setScope("");
+                  setLimit(pageSize);
                   setQuery("");
                 }}
               >
@@ -184,7 +260,7 @@ export default function ProjectBuilder() {
             </div>
           )}
           <ul className="grid gap-2">
-            {shown.map((item, index) => (
+            {visible.map((item, index) => (
               <li
                 key={item.id}
                 className="flex min-w-0 items-center gap-1 rounded-xl border border-border bg-panel pr-2 has-checked:border-accent-text has-checked:bg-accent-soft"
@@ -197,6 +273,13 @@ export default function ProjectBuilder() {
                     aria-label={label(item)}
                     onChange={() => toggle(item)}
                   />
+                  {item.source === "loadingdev" && (
+                    <Suspense
+                      fallback={<span className="h-12 w-[86px] shrink-0 max-[420px]:hidden" />}
+                    >
+                      <SpinnerCover compact id={item.id} />
+                    </Suspense>
+                  )}
                   {item.thumbnail && (
                     <img
                       loading="lazy"
@@ -220,16 +303,24 @@ export default function ProjectBuilder() {
                   aria-label={"Preview " + label(item)}
                   aria-haspopup="dialog"
                   title="Preview"
-                  onClick={() => setPreview(index)}
+                  onClick={() => setPreview({ items: shown, start: index })}
                 >
                   <Eye size={16} />
                 </button>
               </li>
             ))}
           </ul>
-          {preview !== undefined && (
-            <QuickView items={shown} start={preview} onClose={() => setPreview(undefined)} />
+          {visible.length < shown.length && (
+            <button
+              type="button"
+              className="vault-control w-full"
+              onClick={() => setLimit((value) => value + pageSize)}
+            >
+              Show {Math.min(shown.length - visible.length, pageSize)} more (
+              {shown.length - visible.length} left)
+            </button>
           )}
+          {preview && <QuickView {...preview} onClose={() => setPreview(undefined)} />}
           {offscreen && items.length > 0 && (
             <div className="sticky bottom-3 flex justify-center @min-[800px]:hidden">
               <button
