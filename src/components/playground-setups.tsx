@@ -12,6 +12,7 @@ function summary(view: Viewport) {
     size,
     view.split ? "Both themes" : view.theme,
     view.accent !== "default" && view.accent,
+    view.ink && view.ink + " text",
     view.text !== 100 && view.text + "% text",
     view.rtl && "RTL",
     view.dots && "Dots",

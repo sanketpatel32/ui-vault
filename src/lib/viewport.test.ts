@@ -37,6 +37,17 @@ test("invalid URL values fall back to known dimensions and styles", () => {
   expect(fitScale(safe, { width: 3000, height: 2200 })).toBe(1);
 });
 
+test("custom text travels with the accent, never without it", () => {
+  const read = (params: string) => viewportSettings(new URLSearchParams(params), "light");
+  const custom = read("accent=57fffe&ink=092757&compare=devices");
+  expect(custom.ink).toBe("#092757");
+  expect(read(viewportQuery(custom))).toEqual(custom);
+  expect(read("accent=blue&ink=bad-color").ink).toBeUndefined();
+  expect(read("ink=123").ink).toBeUndefined();
+  expect(read("accent=nope&ink=fff").ink).toBeUndefined();
+  expect(viewportQuery({ ...custom, accent: "default" })).not.toContain("ink");
+});
+
 test("only the explicit theme comparison setting opens a second frame and survives sharing", () => {
   const settings = viewportSettings(
     new URLSearchParams("compare=themes&theme=dark&w=390&h=844"),

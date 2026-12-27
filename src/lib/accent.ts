@@ -41,10 +41,11 @@ export function contrast(foreground: Hex, background: Hex) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-// Compare black and white against the accent using relative sRGB luminance.
-export function accentPair(accent: Accent) {
+// Use the chosen text color, or compare black and white against the accent.
+export function accentPair(accent: Accent, ink?: Hex) {
   const color = accent.startsWith("#") ? parseHex(accent) : accents[accent as keyof typeof accents];
   if (!color) return null;
+  if (ink) return { color, ink, ratio: contrast(ink, color) };
   const brightness = luminance(color);
   const black = (brightness + 0.05) / 0.05;
   const white = 1.05 / (brightness + 0.05);

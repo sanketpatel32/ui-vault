@@ -75,7 +75,10 @@ test("note-only conflicts survive a backup round trip without overwriting the cu
 
 test("backups round-trip playground setups without replacing local names or importing twice", () => {
   const mine = { name: "Phone", query: "w=360&h=640&theme=dark" };
-  const other = { name: "Phone", query: "w=390&h=844&theme=light&dir=rtl&text=150" };
+  const other = {
+    name: "Phone",
+    query: "w=390&h=844&theme=light&accent=%2357fffe&ink=%23092757&dir=rtl&text=150",
+  };
   const file = readBackup(createBackup([], [], [], [other]));
   const merged = mergeBackup(file, [], [], [], [mine]);
   expect(merged.setups).toEqual([{ ...other, name: "Phone (2)" }]);

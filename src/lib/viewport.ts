@@ -1,4 +1,4 @@
-import { parseAccent } from "./accent";
+import { parseAccent, parseHex } from "./accent";
 
 export const devices = [
   { name: "Phone", width: 390, height: 844 },
@@ -35,12 +35,13 @@ export function dimension(raw: string | null, fallback: number) {
 export function viewportSettings(params: URLSearchParams, theme: "dark" | "light") {
   const mode = params.get("theme");
   const text = Number(params.get("text"));
-  const color = params.get("accent") ?? "";
+  const accent = parseAccent(params.get("accent") ?? "");
   return {
     width: dimension(params.get("w"), devices[2].width),
     height: dimension(params.get("h"), devices[2].height),
     theme: mode === "light" || mode === "dark" ? mode : theme,
-    accent: parseAccent(color),
+    accent,
+    ink: accent === "default" ? undefined : parseHex(params.get("ink") ?? ""),
     dots: params.get("surface") === "dots",
     screens: readScreens(params),
     rtl: params.get("dir") === "rtl",
@@ -56,7 +57,10 @@ export function viewportQuery(settings: Viewport) {
     h: String(settings.height),
     theme: settings.theme,
   });
-  if (settings.accent !== "default") params.set("accent", settings.accent);
+  if (settings.accent !== "default") {
+    params.set("accent", settings.accent);
+    if (settings.ink) params.set("ink", settings.ink);
+  }
   if (settings.screens.length) {
     params.set("compare", "devices");
     params.set("screens", settings.screens.join(",").toLowerCase());

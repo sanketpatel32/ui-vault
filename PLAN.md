@@ -472,6 +472,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Preview fixes for unreadable color pairs, keep one color when possible and undo a fix.
 
+## Custom text colors (0.53.0)
+
+- [x] Carry both Color Lab colors into every playground viewport, CSS export, setup, backup and shared link.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

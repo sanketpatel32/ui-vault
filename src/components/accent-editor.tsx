@@ -1,22 +1,33 @@
 import { useState } from "react";
 import { Palette, X } from "lucide-react";
-import { accentCss, accentPair, parseHex, type Accent } from "@/lib/accent";
+import {
+  accentCss,
+  accentPair,
+  formatContrast,
+  parseHex,
+  type Accent,
+  type Hex,
+} from "@/lib/accent";
 import { CopyAction } from "./copy-action";
 
 export function AccentEditor({
   accent,
+  ink,
+  changeInk,
   change,
   close,
 }: {
   accent: Accent;
+  ink?: Hex;
+  changeInk: (ink?: Hex) => void;
   change: (color: Accent) => void;
   close: () => void;
 }) {
-  const pair = accentPair(accent);
+  const pair = accentPair(accent, ink);
   const [draft, setDraft] = useState<string>();
   const value = draft ?? pair?.color ?? "";
   const hex = parseHex(value);
-  const preview = hex ? accentPair(hex) : null;
+  const preview = hex ? accentPair(hex, ink) : null;
   const invalid = !!value && !hex;
   function apply() {
     if (draft !== undefined && hex && hex !== pair?.color) change(hex);
@@ -69,22 +80,53 @@ export function AccentEditor({
         aria-invalid={invalid}
       />
       {preview ? (
-        <div className="inline-flex items-center gap-2 max-sm:order-last">
-          <span
-            className="rounded-md px-2.5 py-1.5 text-sm font-semibold"
-            style={{ color: preview.ink, backgroundColor: preview.color }}
+        <>
+          <label className="inline-flex items-center gap-1.5 text-xs text-muted-fg">
+            Text
+            <input
+              type="color"
+              className="size-8 cursor-pointer rounded-md border border-border bg-bg p-0.5"
+              aria-label="Accent text color"
+              value={preview.ink}
+              onChange={(e) => changeInk(parseHex(e.target.value))}
+            />
+            <span className="font-mono">{preview.ink}</span>
+          </label>
+          <button
+            type="button"
+            className="vault-control text-xs"
+            disabled={!ink}
+            onClick={() => changeInk()}
           >
-            Aa
-          </span>
-          <span
-            className="text-xs text-muted-fg tabular-nums"
-            title="Contrast between the accent and its text"
-            role="status"
-          >
-            Contrast {preview.ratio.toFixed(2)}∶1
-          </span>
-          <CopyAction text={accentCss(preview)} key={preview.color} label="Copy CSS" showLabel />
-        </div>
+            {ink ? "Auto text" : "Auto text on"}
+          </button>
+          <div className="inline-flex flex-wrap justify-center items-center gap-2 max-sm:order-last">
+            <span
+              className="rounded-md px-2.5 py-1.5 text-sm font-semibold"
+              style={{ color: preview.ink, backgroundColor: preview.color }}
+            >
+              Aa
+            </span>
+            <span
+              className="text-xs text-muted-fg tabular-nums"
+              title="Contrast between the accent and its text"
+              role="status"
+            >
+              {formatContrast(preview.ratio)} ·{" "}
+              {preview.ratio >= 4.5
+                ? "AA normal"
+                : preview.ratio >= 3
+                  ? "AA large only"
+                  : "Low contrast"}
+            </span>
+            <CopyAction
+              text={accentCss(preview)}
+              key={preview.color + preview.ink}
+              label="Copy CSS"
+              showLabel
+            />
+          </div>
+        </>
       ) : invalid ? (
         <span role="alert" className="text-xs text-warning-text max-sm:order-last">
           Use 3 or 6 hex digits.

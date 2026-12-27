@@ -64,13 +64,13 @@ function AccentPreview({ bg, fg, close }: { bg: Hex; fg: Hex; close: () => void 
           className="h-52 w-full rounded-xl border border-border"
         />
         <p className="text-xs text-muted-fg">
-          This demo uses your color pair. The full playground uses your background with automatic
-          black or white text.
+          Opens your color pair in a new tab so you can keep sampling here.
         </p>
         <Link
           className="vault-control"
-          state={{ fromVault: true }}
-          to={"/playground/" + id + "?" + new URLSearchParams({ accent: bg })}
+          target="_blank"
+          rel="noopener"
+          to={"/playground/" + id + "?" + new URLSearchParams({ accent: bg, ink: fg, theme })}
         >
           Open playground
           <ArrowUpRight size={15} />

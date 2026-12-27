@@ -154,6 +154,7 @@ function Canvas({
               text={settings.text}
               dots={settings.dots}
               accent={settings.accent}
+              accentInk={settings.ink}
               className="absolute left-0 top-0 origin-top-left bg-bg"
               style={{ width, height, transform: "scale(" + scale + ")" }}
             />
@@ -448,6 +449,8 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
       {editing && (
         <AccentEditor
           accent={state.accent}
+          ink={state.ink}
+          changeInk={(ink) => update({ ink })}
           change={(accent) => update({ accent })}
           close={() => setEditing(false)}
         />
@@ -471,7 +474,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               title={key === "default" ? "Original accent" : "Use " + key + " accent"}
               aria-label={key + " accent"}
               aria-pressed={state.accent === key}
-              onClick={() => update({ accent: key })}
+              onClick={() => update({ accent: key, ink: undefined })}
               className="vault-icon rounded-full"
             >
               <span
