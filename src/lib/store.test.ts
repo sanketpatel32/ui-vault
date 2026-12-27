@@ -23,7 +23,8 @@ Object.defineProperty(globalThis, "localStorage", {
 });
 
 const { createLocalStore } = await import("./store");
-const { favorites, recents } = await import("./store");
+const { favorites, recents, collections, saveCollection, assignComponent, parseCollections } =
+  await import("./store");
 
 beforeEach(() => {
   storage.clear();
@@ -84,5 +85,37 @@ describe("registry-backed stores", () => {
   test("favorites/recents expose has()", () => {
     expect(favorites.has("definitely-not-an-entry")).toBe(false);
     expect(recents.has("definitely-not-an-entry")).toBe(false);
+  });
+});
+
+describe("project collections", () => {
+  beforeEach(() => collections.replace([]));
+  test("assigns and removes independently and preserves membership on edit", () => {
+    const first = saveCollection(" Site ", "", []);
+    const second = saveCollection("Other", "", []);
+    assignComponent("shadcn-button", new Set([first.id, second.id]));
+    assignComponent("shadcn-calendar", new Set([first.id]));
+    expect(collections.getSnapshot().every((c) => c.ids.includes("shadcn-button"))).toBe(true);
+    assignComponent("shadcn-button", new Set([second.id]));
+    saveCollection("Project A", "Plan", [], first.id);
+    const saved = JSON.parse(storage.getItem("ui-vault:collections") ?? "[]");
+    expect(parseCollections(saved)).toEqual([
+      { ...second, ids: ["shadcn-button"] },
+      { ...first, name: "Project A", notes: "Plan", ids: ["shadcn-calendar"] },
+    ]);
+    expect(favorites.has("shadcn-button")).toBe(false);
+  });
+  test("rejects duplicate and blank names and prunes invalid ids on load", () => {
+    const c = saveCollection("One", "", []);
+    expect(() => saveCollection("  ONE ", "", [])).toThrow(/already exists/);
+    expect(() => saveCollection("   ", "", [])).toThrow();
+    expect(
+      parseCollections([
+        null,
+        {},
+        { ...c, ids: ["shadcn-button", "shadcn-button", "missing", 12] },
+        c,
+      ]),
+    ).toEqual([{ ...c, ids: ["shadcn-button"] }]);
   });
 });

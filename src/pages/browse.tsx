@@ -1,15 +1,16 @@
 import { lazy, Suspense, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Bookmark, Clock3, SearchX, Columns2 } from "lucide-react";
+import { Bookmark, Clock3, SearchX, Columns2, FolderPlus, ArrowLeft } from "lucide-react";
 import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
-import { favorites, recents, useStore } from "@/lib/store";
+import { collections, favorites, recents, useStore } from "@/lib/store";
 import { browseResults } from "@/lib/browse";
 import { FilterBar } from "@/components/filter-bar";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
+import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
 
 const CompareSaved = lazy(() =>
@@ -23,13 +24,16 @@ const curated = [...entries].sort(
     Number(!!b.featured) - Number(!!a.featured),
 );
 
-export function Browse({ collection }: { collection?: "saved" | "recent" }) {
-  const { slug, sourceId } = useParams();
+export function Browse({ collection }: { collection?: "saved" | "recent" | "project" }) {
+  const { slug, sourceId, collectionId } = useParams();
   const [params, setParams] = useSearchParams();
   const category = categoryBySlug.get(slug ?? "");
   const source = sourceById.get(sourceId ?? "");
   const saved = collection === "saved";
-  const ids = useStore(saved ? favorites : recents);
+  const library = useStore(saved ? favorites : recents);
+  const project = useStore(collections).find((c) => c.id === collectionId);
+  const ids = project?.ids ?? library;
+  const personal = saved || !!project;
   const items = useMemo(() => {
     const pool = collection
       ? ids.map((id) => entryById.get(id)).filter((e): e is EntrySummary => !!e)
@@ -49,6 +53,18 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
       pool,
     );
   }, [collection, ids, params, saved, slug, sourceId]);
+  if (collection === "project" && !project)
+    return (
+      <EmptyState
+        title="Collection unavailable"
+        description="Collections live in the browser where you created them."
+        action={
+          <Link className="vault-control" to="/collections">
+            View collections
+          </Link>
+        }
+      />
+    );
   if ((slug && !category) || (sourceId && !source))
     return (
       <EmptyState
@@ -59,7 +75,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
     );
   const libraries = new Set(items.map((e) => e.source)).size;
   const empty = collection && ids.length === 0;
-  const comparing = saved && items.length > 1 && params.get("compare") === "1";
+  const comparing = personal && items.length > 1 && params.get("compare") === "1";
   function toggleCompare() {
     const next = new URLSearchParams(params);
     if (comparing) next.delete("compare");
@@ -67,13 +83,23 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
     setParams(next);
   }
   const title =
+    project?.name ??
     category?.name ??
     source?.name ??
     (saved ? "Saved" : collection ? "Recently viewed" : "Explore");
   return (
     <div className="space-y-5">
+      {project && (
+        <Link
+          to="/collections"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-fg hover:text-fg"
+        >
+          <ArrowLeft size={15} />
+          Collections
+        </Link>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0 flex-auto [overflow-wrap:anywhere]">
           <h1 className="text-[1.875rem] font-semibold leading-tight tracking-[-.04em]">{title}</h1>
           <p role="status" className="mt-1.5 text-sm text-muted-fg">
             {items.length.toLocaleString("en-US")} {items.length === 1 ? "component" : "components"}
@@ -82,8 +108,9 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
               " from " + libraries + (libraries === 1 ? " library" : " libraries")}
           </p>
         </div>
-        {saved && items.length > 0 && (
+        {personal && (
           <div className="flex flex-wrap gap-2">
+            {project && !comparing && <EditCollection project={project} />}
             {items.length > 1 && (
               <button
                 type="button"
@@ -95,10 +122,22 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
                 {comparing ? "End comparison" : "Compare"}
               </button>
             )}
-            {!comparing && <CopyButton entries={items} label="Copy install commands" showLabel />}
+            {!comparing && items.length > 0 && (
+              <CopyButton entries={items} label="Copy install commands" showLabel />
+            )}
           </div>
         )}
       </div>
+      {project?.notes && (
+        <p className="max-w-3xl whitespace-pre-wrap text-sm leading-relaxed text-muted-fg [overflow-wrap:anywhere]">
+          {project.notes}
+        </p>
+      )}
+      {project && collections.isTemporary() && (
+        <p role="alert" className="text-sm text-warning-text">
+          Storage unavailable. Changes last until reload.
+        </p>
+      )}
       {source && <SourceInfo source={source} />}
       {!empty && !comparing && (
         <FilterBar
@@ -115,12 +154,20 @@ export function Browse({ collection }: { collection?: "saved" | "recent" }) {
         <EntryGrid items={items} list={params.get("view") === "list"} />
       ) : empty ? (
         <EmptyState
-          title={saved ? "No saved components" : "No recent components"}
-          icon={saved ? <Bookmark /> : <Clock3 />}
+          title={
+            project
+              ? "Add your first component"
+              : saved
+                ? "No saved components"
+                : "No recent components"
+          }
+          icon={project ? <FolderPlus /> : saved ? <Bookmark /> : <Clock3 />}
           description={
-            saved
-              ? "Use the bookmark on a component to save it in this browser."
-              : "Open a component and it’ll appear here for easy access."
+            project
+              ? "Use the folder button on a component to add it to this collection."
+              : saved
+                ? "Use the bookmark on a component to save it in this browser."
+                : "Open a component and it’ll appear here for easy access."
           }
           action={
             <Button asChild>

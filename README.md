@@ -30,6 +30,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
   copy distinct install commands for the current selection. Recently viewed keeps the last
   twelve components you opened.
+- **Collections** group components by project in this browser. Use the folder button to file a component in multiple collections, then compare, filter or copy commands within a project. Add project notes under Edit collection. Your bookmarks stay independent.
 - **llms.txt for everything** — `/llms.txt`, `/llms-full.txt`, `/llms/sources/*`, `/llms/categories/*`
   are generated from the registry on every `npm run llms` (runs automatically before dev/build).
 

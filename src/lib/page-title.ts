@@ -20,6 +20,8 @@ export function pageName(pathname: string): string {
   if (path === "/") return "Home";
   if (path === "/browse") return "Explore";
   if (path === "/favorites") return "Saved";
+  if (path === "/collections") return "Collections";
+  if (segment(path, "/collections/")) return "Collection";
   if (path === "/recent") return "Recently viewed";
   if (path === "/libraries") return "Libraries";
 

@@ -1,87 +1,155 @@
 import { useSyncExternalStore } from "react";
 import { entryById } from "@/lib/registry";
 
-/**
- * Tiny localStorage-backed store for personal state (favorites, recents).
- * No backend — this is the whole persistence layer.
- * Ids rejected by `isValid` (e.g. entries removed from the registry) are pruned on load.
- */
-export function createLocalStore(
-  key: string,
-  { cap, isValid }: { cap?: number; isValid?: (id: string) => boolean } = {},
-) {
+// One immutable snapshot per key. Preserve in-memory changes if storage is unavailable.
+function localList<T>(key: string, parse: (input: unknown[]) => T[]) {
   const listeners = new Set<() => void>();
-  let value: string[] = load();
-
-  function load(): string[] {
+  let temporary = false;
+  function persist(next: T[]) {
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+      temporary = false;
+    } catch {
+      temporary = true;
+    }
+  }
+  function load(): T[] {
     try {
       const raw = localStorage.getItem(key);
       const parsed: unknown = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(parsed)) return [];
-      const ids = parsed.filter((x): x is string => typeof x === "string");
-      const valid = isValid ? ids.filter(isValid) : ids;
+      const valid = parse(parsed);
       if (valid.length !== parsed.length) persist(valid);
       return valid;
     } catch {
       return [];
     }
   }
-
-  function persist(next: string[] = value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {
-      // storage full or unavailable — state stays in-memory
-    }
-  }
-
+  let value = load();
   function notify() {
     listeners.forEach((l) => l());
   }
-
   if (typeof window !== "undefined") {
     window.addEventListener("storage", (e) => {
       if (e.key !== key && e.key !== null) return;
+      temporary = false;
       value = load();
       notify();
     });
   }
-
   return {
-    subscribe(listener: () => void) {
+    subscribe(this: void, listener: () => void) {
       listeners.add(listener);
-      return () => listeners.delete(listener);
+      return () => {
+        listeners.delete(listener);
+      };
     },
-    getSnapshot(): string[] {
-      return value;
+    getSnapshot: () => value,
+    isTemporary: () => temporary,
+    replace(next: T[]) {
+      value = next;
+      persist(next);
+      notify();
     },
+  };
+}
+
+export function createLocalStore(
+  key: string,
+  { cap, isValid }: { cap?: number; isValid?: (id: string) => boolean } = {},
+) {
+  const store = localList(key, (parsed) =>
+    parsed.filter((x): x is string => typeof x === "string" && (!isValid || isValid(x))),
+  );
+  return {
+    ...store,
     has(id: string) {
-      return value.includes(id);
+      return store.getSnapshot().includes(id);
     },
     toggle(id: string) {
-      value = value.includes(id) ? value.filter((x) => x !== id) : [...value, id];
-      persist();
-      notify();
+      const value = store.getSnapshot();
+      store.replace(value.includes(id) ? value.filter((x) => x !== id) : [...value, id]);
     },
     push(id: string) {
+      const value = store.getSnapshot();
       if (value[0] === id) return;
-      value = [id, ...value.filter((x) => x !== id)].slice(0, cap ?? 50);
-      persist();
-      notify();
+      store.replace([id, ...value.filter((x) => x !== id)].slice(0, cap ?? 50));
     },
   };
 }
 
 export type LocalStore = ReturnType<typeof createLocalStore>;
 
-export function useStore(store: LocalStore): string[] {
-  return useSyncExternalStore(
-    (listener) => store.subscribe(listener),
-    () => store.getSnapshot(),
-  );
+export function useStore<T>(store: ReturnType<typeof localList<T>>) {
+  return useSyncExternalStore(store.subscribe, store.getSnapshot);
 }
 
 const isKnownEntry = (id: string) => entryById.has(id);
-
 export const favorites = createLocalStore("ui-vault:favorites", { isValid: isKnownEntry });
 export const recents = createLocalStore("ui-vault:recents", { cap: 12, isValid: isKnownEntry });
+
+export interface Collection {
+  id: string;
+  name: string;
+  notes: string;
+  ids: string[];
+}
+
+export function parseCollections(data: unknown[]): Collection[] {
+  const seen = new Set<string>();
+  const result: Collection[] = [];
+  for (const row of data) {
+    if (!row || typeof row !== "object") continue;
+    const { id, name, notes, ids } = row as Partial<Collection>;
+    if (
+      typeof id !== "string" ||
+      !/^[a-z0-9-]+$/i.test(id) ||
+      seen.has(id) ||
+      typeof name !== "string" ||
+      !name.trim() ||
+      !Array.isArray(ids)
+    )
+      continue;
+    seen.add(id);
+    result.push({
+      id,
+      name: name.trim(),
+      notes: typeof notes === "string" ? notes : "",
+      ids: [...new Set(ids.filter(isKnownEntry))],
+    });
+  }
+  return result;
+}
+
+export const collections = localList("ui-vault:collections", parseCollections);
+
+export function saveCollection(name: string, notes: string, ids: string[], id?: string) {
+  const list = collections.getSnapshot();
+  const title = name.trim();
+  if (!title) throw Error("Enter a collection name.");
+  if (title.length > 80) throw Error("Use 80 characters or fewer.");
+  if (list.some((c) => c.id !== id && c.name.toLowerCase() === title.toLowerCase()))
+    throw Error("A collection with this name already exists.");
+  const current = list.find((c) => c.id === id);
+  if (id && !current) throw Error("This collection no longer exists.");
+  const next = {
+    id: id ?? crypto.randomUUID(),
+    name: title,
+    notes: notes.trim(),
+    ids: current?.ids ?? [...new Set(ids.filter(isKnownEntry))],
+  };
+  collections.replace(current ? list.map((c) => (c.id === id ? next : c)) : [next, ...list]);
+  return next;
+}
+
+export function assignComponent(entryId: string, targets: Set<string>) {
+  if (!isKnownEntry(entryId)) return;
+  const list = collections.getSnapshot();
+  collections.replace(
+    list.map((c) => {
+      const add = targets.has(c.id);
+      if (c.ids.includes(entryId) === add) return c;
+      return { ...c, ids: add ? [entryId, ...c.ids] : c.ids.filter((id) => id !== entryId) };
+    }),
+  );
+}

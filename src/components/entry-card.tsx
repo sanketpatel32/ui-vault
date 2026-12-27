@@ -3,6 +3,7 @@ import { ArrowUpRight, Play, Terminal } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import { categoryBySlug, sourceById } from "@/lib/registry";
 import { SourceBadge } from "./source-badge";
+import { CollectionButton } from "./collection-button";
 import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
 import { cn } from "@/lib/utils";
@@ -95,6 +96,7 @@ export function EntryCard({ entry, list = false }: { entry: EntrySummary; list?:
         )}
         <div className="relative flex shrink-0 items-center">
           <CopyButton entries={[entry]} label={"Copy install command for " + label} />
+          <CollectionButton entry={entry} />
           <StarButton id={entry.id} />
         </div>
       </div>

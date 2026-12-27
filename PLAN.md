@@ -304,6 +304,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 - [x] Keep 3,157 entries across 33 libraries and 25 categories. Exclude generic Animate UI placeholders from the 612 available local demos.
 - [x] Associate static thumbnails by registry ID in public/covers. The optional cover field orders the illustrated picks.
 
+## Project collections (0.11.0)
+
+- [x] Add /collections and /collections/:collectionId with local project notes, multi-collection membership and optional seeding from bookmarks.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

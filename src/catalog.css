@@ -90,7 +90,7 @@
     gap: 0.6rem;
     padding: 0.94rem 0.7rem 0.94rem 1.05rem;
   }
-  @container (width < 17.5rem) {
+  @container (width < 19rem) {
     .entry-meta > span:not(:first-child) {
       display: none;
     }

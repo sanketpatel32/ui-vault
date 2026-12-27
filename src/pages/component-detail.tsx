@@ -11,6 +11,7 @@ import {
 import { recents } from "@/lib/store";
 import { SourceBadge } from "@/components/source-badge";
 import { LicenseBadge } from "@/components/license-badge";
+import { CollectionButton } from "@/components/collection-button";
 import { StarButton } from "@/components/star-button";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
@@ -147,7 +148,10 @@ export function ComponentDetail() {
             {summary.description}
           </p>
         </div>
-        <StarButton id={id} className="border border-border bg-panel" />
+        <div className="flex shrink-0 items-center gap-2">
+          <CollectionButton entry={summary} expanded />
+          <StarButton id={id} className="border border-border bg-panel" />
+        </div>
       </header>
       {summary.previewKey ? (
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">

@@ -36,13 +36,17 @@ function SearchBox() {
   }, [value, current, submit, global]);
   const placeholder = global
     ? "Search all components and press Enter…"
-    : pathname === "/libraries"
-      ? "Search libraries…"
-      : pathname === "/favorites"
-        ? "Search saved components…"
-        : pathname === "/recent"
-          ? "Search recently viewed…"
-          : "Search components, libraries, tags…";
+    : pathname === "/collections"
+      ? "Search collections, notes, components…"
+      : pathname.startsWith("/collections/")
+        ? "Search this collection…"
+        : pathname === "/libraries"
+          ? "Search libraries…"
+          : pathname === "/favorites"
+            ? "Search saved components…"
+            : pathname === "/recent"
+              ? "Search recently viewed…"
+              : "Search components, libraries, tags…";
   return (
     <form
       role="search"

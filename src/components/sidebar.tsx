@@ -9,6 +9,7 @@ import {
   Clock3,
   Compass,
   FileText,
+  Folders,
   FormInput,
   Grid2X2,
   Images,
@@ -38,7 +39,7 @@ import {
 } from "lucide-react";
 import { groupedCategories } from "@/lib/registry";
 import { sources } from "@/data";
-import { favorites, useStore } from "@/lib/store";
+import { collections, favorites, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
@@ -72,6 +73,7 @@ const groups = groupedCategories();
 
 function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?: () => void }) {
   const saved = useStore(favorites);
+  const projects = useStore(collections);
   const { pathname } = useLocation();
   function link(to: string, Icon: LucideIcon, name: string, count?: number) {
     return (
@@ -126,6 +128,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           {link("/", Compass, "Explore")}
           {link("/libraries", Library, "Libraries", sources.length)}
           {link("/favorites", Bookmark, "Saved", saved.length)}
+          {link("/collections", Folders, "Collections", projects.length)}
           {link("/recent", Clock3, "Recently viewed")}
         </div>
         <hr className="mx-2.5 my-5" />
