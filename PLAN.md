@@ -428,6 +428,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add picks directly from previews and comparisons, then filter, compare and export the working shortlist from its own page.
 
+## Headless controls (0.42.0)
+
+- [x] Add 14 Base UI and 14 Radix Primitives demos with 12 matching interaction examples.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

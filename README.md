@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3158 entries · 25 categories · 33 sources · 950 live previews**
+**3186 entries · 25 categories · 35 sources · 978 live previews**
 
 </div>
 
@@ -51,6 +51,8 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
   are generated from the registry on every `npm run llms` (runs automatically before dev/build).
 
 ## Sources
+
+[Base UI](https://base-ui.com/react/overview/quick-start) and [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/getting-started) each have 14 live examples with standalone React and Tailwind CSS files. The first 12 examples cover the same interactions in both libraries.
 
 All vendorable (free code + install command): [React Bits](https://reactbits.dev) ·
 [Motion Primitives](https://motion-primitives.com) ·

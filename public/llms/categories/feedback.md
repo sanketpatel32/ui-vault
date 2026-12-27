@@ -292,3 +292,6 @@
 - **Loader** https://beui.dev/components/motion/loader — Loading indicator with seventeen variants: spinner, dots, bars, dot-matrix, dither, morph, comet, scramble, metaballs, newton, helix, percent, and five terminal-style ascii spinners. [MIT, live-previewable, category: feedback]
 - **Notification Stack** https://beui.dev/components/blocks/notification-stack — Compact notification cards that spring from a stacked summary into a readable list on hover, focus or tap. [MIT, live-previewable, category: feedback]
 - **Feedback Widget** https://beui.dev/components/blocks/feedback-widget — Corner trigger that morphs open into a feedback popup with message entry and animated sending, success and retry states. [MIT, live-previewable, category: feedback]
+- **Progress** https://base-ui.com/react/components/progress — Complete onboarding tasks and track how many steps are left in a setup checklist. [MIT, live-previewable, category: feedback]
+- **Meter** https://base-ui.com/react/components/meter — Inspect storage usage by toggling an optional backup in a quota meter. [MIT, live-previewable, category: feedback]
+- **Progress** https://www.radix-ui.com/primitives/docs/components/progress — Complete onboarding tasks and track how many steps are left in a setup checklist. [MIT, live-previewable, category: feedback]

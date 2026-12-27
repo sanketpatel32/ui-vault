@@ -34,6 +34,9 @@ import { pdfcn } from "./components/pdfcn";
 import { remocn } from "./components/remocn";
 import { assistantui } from "./components/assistantui";
 
+import { baseui } from "./components/baseui";
+import { radix } from "./components/radix";
+
 // The complete registry with every field. Imported ONLY by scripts and
 // scripts/generate-registry.ts — the app bundles the EntrySummary projection
 // (src/data/entries.generated.ts) and fetches per-source full records from
@@ -75,4 +78,6 @@ export const fullEntries: UIEntry[] = [
   ...pdfcn,
   ...remocn,
   ...assistantui,
+  ...baseui,
+  ...radix,
 ];

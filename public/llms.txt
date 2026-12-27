@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3158 entries, 33 sources, 25 categories).
+> lives in TypeScript files under src/data (3186 entries, 35 sources, 25 categories).
 
 ## Sources
 
@@ -41,6 +41,8 @@
 - [pdfcn](https://pdfcn.dev) — Copy-paste PDF components for React, built on Takumi and Forme. (MIT, live-previewable, 44 cataloged)
 - [Remocn](https://remocn.dev) — shadcn/ui for video — MIT Remotion components you own. (MIT, live-previewable, 925 cataloged)
 - [assistant-ui](https://www.assistant-ui.com) — Composable React primitives for AI chat. (MIT, live-previewable, 147 cataloged)
+- [Base UI](https://base-ui.com) — Unstyled form controls and overlays for React. (MIT, live-previewable, 14 cataloged)
+- [Radix Primitives](https://www.radix-ui.com/primitives) — Headless React primitives with keyboard and focus management. (MIT, live-previewable, 14 cataloged)
 
 ## Categories
 
@@ -50,12 +52,12 @@
 - `3d-webgl` 3D & WebGL (7) — Globes, physics and Three.js scenes that drop into a page.
 - `buttons` Buttons & Actions (100) — Buttons with borders, magnets and sparks — actions that feel alive.
 - `cards` Cards & Bento (83) — Spotlight, tilt, bento and stacking card treatments.
-- `navigation` Navigation (86) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
-- `forms` Forms & Inputs (248) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
-- `overlays` Overlays (130) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
+- `navigation` Navigation (88) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
+- `forms` Forms & Inputs (262) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
+- `overlays` Overlays (137) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
 - `numbers` Numbers & Counters (21) — Animated numbers, tickers and odometers.
 - `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
-- `feedback` Feedback & Status (288) — Spinners, progress, skeletons, empty states and notifications.
+- `feedback` Feedback & Status (291) — Spinners, progress, skeletons, empty states and notifications.
 - `data-display` Data Display (174) — Tables, charts, stats, badges and avatars for showing data.
 - `chat` Chat & AI (223) — Chat and AI conversation UI — bubbles, message streams, attachments.
 - `pdf` PDF Documents (44) — Components and templates that render PDF documents (invoices, reports, tickets).
@@ -67,7 +69,7 @@
 - `pricing` Pricing (6) — Pricing tables, plan comparisons and checkout prompts.
 - `testimonials` Testimonials & Social Proof (7) — Quotes, marquees, logos and proof sections.
 - `cta` CTA Sections (5) — Big closing calls-to-action and conversion moments.
-- `faq` FAQ (18) — Frequently-asked-question sections and accordion groups.
+- `faq` FAQ (20) — Frequently-asked-question sections and accordion groups.
 - `footers` Footers (3) — Multi-column footers, sitemaps and newsletter captures.
 - `sections-misc` Other Sections (51) — Team, blog, contact, stats, onboarding and everything else.
 

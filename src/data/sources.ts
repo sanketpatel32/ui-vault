@@ -526,4 +526,36 @@ export const sources: Source[] = [
       "MIT (github.com/assistant-ui/assistant-ui). Runtime components need @assistant-ui/react plus a runtime adapter (npm install @assistant-ui/react); elements-* items are props-driven and render without one. Also published as @assistant-ui/<name>. No vendored previews.",
     color: "#0ea5e9",
   },
+  {
+    id: "baseui",
+    name: "Base UI",
+    url: "https://base-ui.com",
+    tagline: "Unstyled form controls and overlays for React.",
+    description:
+      "Interactive examples of checkout, team settings, filters and data entry. The demos pair Base UI primitives with standard Tailwind classes so you can copy a complete example into your project.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "tailwind", "base-ui"],
+    install: "npm install @base-ui/react",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples using @base-ui/react 1.7.0 (MIT). Install the package in a React project with Tailwind CSS v4. The primitives are unstyled. The demo files include the styles and interaction logic.",
+    color: "#60a5fa",
+  },
+  {
+    id: "radix",
+    name: "Radix Primitives",
+    url: "https://www.radix-ui.com/primitives",
+    tagline: "Headless React primitives with keyboard and focus management.",
+    description:
+      "Recreate common dashboard, account and checkout interactions with Radix Primitives. Try a control in the preview and inspect the implementation alongside its Base UI counterpart.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "tailwind", "radix"],
+    install: "npm install radix-ui",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples using radix-ui 1.6.7 (MIT). Install the package in a React project with Tailwind CSS v4. The primitives are unstyled. The demo files include the styles and interaction logic.",
+    color: "#c4b5fd",
+  },
 ];

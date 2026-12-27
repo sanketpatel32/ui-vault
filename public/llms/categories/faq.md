@@ -22,3 +22,5 @@
 - **Accordion** https://uiarc.dev/components/accordion — Progressively reveal supporting information in place. [MIT, live-previewable, category: faq]
 - **FAQ section** https://uiarc.dev/components/blocks/faq-section — FAQs as an accordion, a topic rail, or a searchable list that highlights matches. [MIT, live-previewable, category: faq]
 - **Bouncy Accordion** https://beui.dev/components/motion/bouncy-accordion — Single-open accordion with weighted spring layout, icon rows and reduced-motion-safe content reveals. [MIT, live-previewable, category: faq]
+- **Accordion** https://base-ui.com/react/components/accordion — Reveal one answer at a time in a project handoff FAQ with keyboard navigation. [MIT, live-previewable, category: faq]
+- **Accordion** https://www.radix-ui.com/primitives/docs/components/accordion — Reveal one answer at a time in a project handoff FAQ with keyboard navigation. [MIT, live-previewable, category: faq]

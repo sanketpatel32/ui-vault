@@ -31,7 +31,9 @@ export type SourceId =
   | "bklit"
   | "pdfcn"
   | "remocn"
-  | "assistantui";
+  | "assistantui"
+  | "baseui"
+  | "radix";
 
 export type License = "mit" | "mit-commons-clause" | "free" | "freemium" | "paid";
 export type PreviewMode = "live" | "linkout";

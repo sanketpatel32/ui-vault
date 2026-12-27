@@ -90,3 +90,5 @@
 - **Expandable Tabs** https://beui.dev/components/blocks/expandable-tabs — Icon tab bar where the active tab expands to a labelled pill, with a panel above that morphs height and slides content direction-aware on switch. [MIT, live-previewable, category: navigation]
 - **Morphing Tabs** https://beui.dev/components/blocks/morphing-tabs — Reorderable tabs whose selected item grows into a white content surface, with the active shape gliding as tabs move and a shared morph between rooms. [MIT, live-previewable, category: navigation]
 - **Bloom Menu** https://beui.dev/components/blocks/bloom-menu — A button that morphs open into a menu and blooms iris-out from the center, the grid revealing in every direction with radially staggered items. [MIT, live-previewable, category: navigation]
+- **Tabs** https://base-ui.com/react/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]
+- **Tabs** https://www.radix-ui.com/primitives/docs/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]

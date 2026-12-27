@@ -1,0 +1,118 @@
+import type { UIEntry } from "../types";
+
+const demos: [slug: string, name: string, category: string, description: string, tags: string[]][] =
+  [
+    [
+      "slider",
+      "Slider",
+      "forms",
+      "Set playback volume by dragging a thumb or using the keyboard. The waveform reflects the selected level.",
+      ["audio", "volume", "range"],
+    ],
+    [
+      "tabs",
+      "Tabs",
+      "navigation",
+      "Switch reporting periods on a compact activity chart without leaving the dashboard.",
+      ["dashboard", "metrics", "chart"],
+    ],
+    [
+      "checkbox",
+      "Checkbox",
+      "forms",
+      "Choose which asset formats to export and see the combined file size before downloading.",
+      ["export", "multiple", "form"],
+    ],
+    [
+      "switch",
+      "Switch",
+      "forms",
+      "Turn a nightly quiet-hours schedule on or off in a notification settings panel.",
+      ["settings", "toggle", "notifications"],
+    ],
+    [
+      "radio-group",
+      "Radio Group",
+      "forms",
+      "Pick one delivery speed and see the updated shipping price in an order summary.",
+      ["shipping", "checkout", "choice"],
+    ],
+    [
+      "accordion",
+      "Accordion",
+      "faq",
+      "Reveal one answer at a time in a project handoff FAQ with keyboard navigation.",
+      ["faq", "disclosure", "help"],
+    ],
+    [
+      "dialog",
+      "Dialog",
+      "overlays",
+      "Rename a project in a modal with validation, cancel and focus restoration.",
+      ["modal", "edit", "rename"],
+    ],
+    [
+      "progress",
+      "Progress",
+      "feedback",
+      "Complete onboarding tasks and track how many steps are left in a setup checklist.",
+      ["onboarding", "status", "checklist"],
+    ],
+    [
+      "popover",
+      "Popover",
+      "overlays",
+      "Change a calendar label color from an anchored palette and see the tag update.",
+      ["palette", "color", "label"],
+    ],
+    [
+      "collapsible",
+      "Collapsible",
+      "overlays",
+      "Expand a cost breakdown to inspect the subtotal, discount and tax behind a price.",
+      ["checkout", "price", "details"],
+    ],
+    [
+      "select",
+      "Select",
+      "forms",
+      "Switch a meeting between time zones and check the local start time.",
+      ["timezone", "schedule", "dropdown"],
+    ],
+    [
+      "toggle-group",
+      "Toggle Group",
+      "forms",
+      "Set the days for a recurring reminder with a multi-select weekday control.",
+      ["schedule", "reminders", "recurring"],
+    ],
+    [
+      "number-field",
+      "Number Field",
+      "forms",
+      "Adjust the number of seats in a workspace and see the monthly total update.",
+      ["quantity", "stepper", "input", "billing"],
+    ],
+    [
+      "meter",
+      "Meter",
+      "feedback",
+      "Inspect storage usage by toggling an optional backup in a quota meter.",
+      ["storage", "capacity", "usage"],
+    ],
+  ];
+
+export const baseui: UIEntry[] = demos.map(([slug, name, category, description, tags]) => ({
+  id: "baseui-" + slug,
+  previewKey: "baseui-" + slug,
+  name,
+  description,
+  category,
+  tags: ["baseui", "headless", ...tags],
+  source: "baseui",
+  sourceCategory: "Primitives",
+  sourceUrl: "https://base-ui.com/react/components/" + slug,
+  license: "mit",
+  previewMode: "live",
+  install: "npm install @base-ui/react",
+}));

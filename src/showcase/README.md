@@ -1137,3 +1137,45 @@ Minimal leak/noise fixes applied on top of the frozen snapshots — re-apply the
 ## Its Hover
 
 Frozen registry files from [Its Hover at c09143e](https://github.com/itshover/itshover/tree/c09143e45a0e69bec66573a8255a344b5069afc7/public/r), licensed under [Apache 2.0](../../public/itshover/LICENSE.txt). The files in `itshover/_icons/` retain the shared types and have local filenames, attribution headers and project formatting. The preview wrapper provides accessible playback and export controls. Run `npm run icons:gen` to regenerate static SVG renders.
+
+## Base UI
+
+Original UI Vault examples using @base-ui/react 1.7.0 (MIT). The component implementations are loaded from the installed package.
+
+| Preview               | Documentation                                     | License | Added      | Example      |
+| --------------------- | ------------------------------------------------- | ------- | ---------- | ------------ |
+| `baseui-slider`       | https://base-ui.com/react/components/slider       | MIT     | 2026-12-28 | Slider       |
+| `baseui-tabs`         | https://base-ui.com/react/components/tabs         | MIT     | 2026-12-28 | Tabs         |
+| `baseui-checkbox`     | https://base-ui.com/react/components/checkbox     | MIT     | 2026-12-28 | Checkbox     |
+| `baseui-switch`       | https://base-ui.com/react/components/switch       | MIT     | 2026-12-28 | Switch       |
+| `baseui-radio-group`  | https://base-ui.com/react/components/radio-group  | MIT     | 2026-12-28 | Radio Group  |
+| `baseui-accordion`    | https://base-ui.com/react/components/accordion    | MIT     | 2026-12-28 | Accordion    |
+| `baseui-dialog`       | https://base-ui.com/react/components/dialog       | MIT     | 2026-12-28 | Dialog       |
+| `baseui-progress`     | https://base-ui.com/react/components/progress     | MIT     | 2026-12-28 | Progress     |
+| `baseui-popover`      | https://base-ui.com/react/components/popover      | MIT     | 2026-12-28 | Popover      |
+| `baseui-collapsible`  | https://base-ui.com/react/components/collapsible  | MIT     | 2026-12-28 | Collapsible  |
+| `baseui-select`       | https://base-ui.com/react/components/select       | MIT     | 2026-12-28 | Select       |
+| `baseui-toggle-group` | https://base-ui.com/react/components/toggle-group | MIT     | 2026-12-28 | Toggle Group |
+| `baseui-number-field` | https://base-ui.com/react/components/number-field | MIT     | 2026-12-28 | Number Field |
+| `baseui-meter`        | https://base-ui.com/react/components/meter        | MIT     | 2026-12-28 | Meter        |
+
+## Radix Primitives
+
+Original UI Vault examples using radix-ui 1.6.7 (MIT). The component implementations are loaded from the installed package.
+
+| Preview              | Documentation                                                    | License | Added      | Example      |
+| -------------------- | ---------------------------------------------------------------- | ------- | ---------- | ------------ |
+| `radix-slider`       | https://www.radix-ui.com/primitives/docs/components/slider       | MIT     | 2026-12-28 | Slider       |
+| `radix-tabs`         | https://www.radix-ui.com/primitives/docs/components/tabs         | MIT     | 2026-12-28 | Tabs         |
+| `radix-checkbox`     | https://www.radix-ui.com/primitives/docs/components/checkbox     | MIT     | 2026-12-28 | Checkbox     |
+| `radix-switch`       | https://www.radix-ui.com/primitives/docs/components/switch       | MIT     | 2026-12-28 | Switch       |
+| `radix-radio-group`  | https://www.radix-ui.com/primitives/docs/components/radio-group  | MIT     | 2026-12-28 | Radio Group  |
+| `radix-accordion`    | https://www.radix-ui.com/primitives/docs/components/accordion    | MIT     | 2026-12-28 | Accordion    |
+| `radix-dialog`       | https://www.radix-ui.com/primitives/docs/components/dialog       | MIT     | 2026-12-28 | Dialog       |
+| `radix-progress`     | https://www.radix-ui.com/primitives/docs/components/progress     | MIT     | 2026-12-28 | Progress     |
+| `radix-popover`      | https://www.radix-ui.com/primitives/docs/components/popover      | MIT     | 2026-12-28 | Popover      |
+| `radix-collapsible`  | https://www.radix-ui.com/primitives/docs/components/collapsible  | MIT     | 2026-12-28 | Collapsible  |
+| `radix-select`       | https://www.radix-ui.com/primitives/docs/components/select       | MIT     | 2026-12-28 | Select       |
+| `radix-toggle-group` | https://www.radix-ui.com/primitives/docs/components/toggle-group | MIT     | 2026-12-28 | Toggle Group |
+| `radix-toolbar`      | https://www.radix-ui.com/primitives/docs/components/toolbar      | MIT     | 2026-12-28 | Toolbar      |
+| `radix-hover-card`   | https://www.radix-ui.com/primitives/docs/components/hover-card   | MIT     | 2026-12-28 | Hover Card   |
