@@ -153,7 +153,7 @@ export function Topbar({
             aria-label="Quick jump"
             title="Quick jump (Ctrl K)"
             onClick={onOpenPalette}
-            className="vault-icon hidden sm:inline-flex"
+            className="vault-icon"
           >
             <Command size={17} />
           </button>

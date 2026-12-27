@@ -368,6 +368,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Save reusable catalog filters to the sidebar and include them in local library backups.
 
+## Quick jump (0.27.0)
+
+- [x] Search destinations, recent components, pinned searches and local collections. Offer shortcuts to the full results and playground.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

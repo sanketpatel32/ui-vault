@@ -22,7 +22,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Explore** opens directly to the catalog. The first 18 cards have illustrations. Other
   images are captures of local demos. Open the card to try the actual example.
 - **Search** with a component name, tags or a library and a name together. Press / to search
-  this view, or Ctrl/⌘ K to jump directly to a component. Filter by library, category, license,
+  this view, or Ctrl/⌘ K to jump to components, libraries, categories, kits, collections and pinned searches. Alt+Enter opens a live result in the playground. Ctrl/⌘+Enter shows all matching components. Filter by library, category, license,
   tag, library stack or live preview availability. Search tags and check result counts before applying filters. The stack describes the library as a whole. The URL keeps the query, filters, layout and page.
 - **Compare alternatives** in Quick view or component details finds other libraries with the same component name and category. Live examples appear first. You can bookmark and organize either option while comparing.
 - **Pin search** saves the current query, category, library, filters, layout and sort order to the sidebar. Open a pin and choose Pinned to rename or remove it.
