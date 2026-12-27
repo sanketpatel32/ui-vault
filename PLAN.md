@@ -392,6 +392,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Match pasted links, IDs and installation commands to local catalog entries, review ambiguities and save the selection.
 
+## Playground theme comparison (0.33.0)
+
+- [x] Compare light and dark examples side by side or stacked on narrow screens, with shared viewport controls and links.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

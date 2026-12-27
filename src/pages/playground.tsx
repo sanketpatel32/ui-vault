@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronsUpDown,
+  Columns2,
   Grid2X2,
   Laptop,
   Monitor,
@@ -98,8 +99,17 @@ function Canvas({
   const { width, height } = settings;
   const scale = fitScale(settings, available);
   return (
-    <div className="lab-canvas flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 p-3 sm:p-6">
+    <section
+      aria-label={settings.theme + " preview"}
+      className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+    >
+      {settings.split && (
+        <h2 className="flex items-center justify-center gap-1.5 pt-2 text-xs font-medium text-fg sm:pt-3">
+          {settings.theme === "light" ? <Sun size={14} /> : <Moon size={14} />}
+          {settings.theme === "light" ? "Light" : "Dark"}
+        </h2>
+      )}
+      <div className={settings.split ? "min-h-0 flex-1 p-2 sm:p-4" : "min-h-0 flex-1 p-3 sm:p-6"}>
         <div ref={area} className="flex h-full w-full overflow-auto overscroll-contain">
           <div
             className="relative m-auto shrink-0 overflow-clip rounded-md shadow-xl ring-1 ring-border"
@@ -107,7 +117,7 @@ function Canvas({
           >
             <DemoFrame
               key={previewKey + ":" + revision}
-              name={name}
+              name={settings.split ? name + " — " + settings.theme : name}
               previewKey={previewKey}
               theme={settings.theme}
               dots={settings.dots}
@@ -124,7 +134,7 @@ function Canvas({
           ? " · Scroll to inspect"
           : ""}
       </p>
-    </div>
+    </section>
   );
 }
 
@@ -207,11 +217,20 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           >
             <ArrowUpRight size={18} />
           </Link>
-          <CopyButton text={link} label="Copy link" showLabel className="text-xs max-sm:px-2" />
+          <CopyButton
+            text={link}
+            label="Copy link"
+            showLabel
+            className="text-xs max-sm:px-2 max-[400px]:w-9 max-[400px]:[&>span]:sr-only"
+          />
         </div>
       </header>
       <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 border-b border-border bg-panel px-2 py-2 sm:flex sm:justify-between sm:px-5">
-        <div className="flex items-center gap-1" role="group" aria-label="Viewport presets">
+        <div
+          className="flex items-center gap-0 sm:gap-1"
+          role="group"
+          aria-label="Viewport presets"
+        >
           {devices.map(({ name, width, height }, i) => {
             const Icon = icons[i];
             return (
@@ -266,7 +285,18 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             {state.fit ? "100%" : "Fit"}
           </button>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0 sm:gap-1 max-sm:[&>button]:w-8">
+          <button
+            type="button"
+            className="vault-icon lg:w-auto lg:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-label="Compare themes"
+            title={state.split ? "Return to one theme" : "Compare light and dark themes"}
+            aria-pressed={state.split}
+            onClick={() => update({ split: !state.split })}
+          >
+            <Columns2 size={16} />
+            <span className="hidden lg:block">Compare themes</span>
+          </button>
           <button
             type="button"
             className="vault-icon"
@@ -279,8 +309,8 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           <button
             type="button"
             className="vault-icon"
-            aria-label={"Preview in " + next + " mode"}
-            title={"Preview in " + next + " mode"}
+            aria-label={state.split ? "Swap themes" : "Preview in " + next + " mode"}
+            title={state.split ? "Swap themes" : "Preview in " + next + " mode"}
             onClick={() => update({ theme: next })}
           >
             {next === "light" ? <Sun size={17} /> : <Moon size={17} />}
@@ -296,12 +326,28 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           </button>
         </div>
       </div>
-      <Canvas
-        settings={state}
-        revision={revision}
-        previewKey={entry.previewKey}
-        name={entry.name}
-      />
+      <div
+        className={cn(
+          "lab-canvas grid min-h-0 flex-1 grid-cols-1 grid-rows-1",
+          state.split &&
+            "max-md:grid-rows-2 max-md:divide-y md:grid-cols-2 md:divide-x divide-border",
+        )}
+      >
+        <Canvas
+          settings={state}
+          revision={revision}
+          previewKey={entry.previewKey}
+          name={entry.name}
+        />
+        {state.split && (
+          <Canvas
+            settings={{ ...state, theme: next }}
+            revision={revision}
+            previewKey={entry.previewKey}
+            name={entry.name}
+          />
+        )}
+      </div>
       <footer className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-border bg-panel px-3 py-2 sm:justify-between sm:px-5">
         <div role="group" aria-label="Accent color" className="flex items-center">
           <span

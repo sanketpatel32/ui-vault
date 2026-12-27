@@ -61,7 +61,7 @@ export function CopyAction({
         ) : (
           <Copy size={16} />
         )}
-        {showLabel && (message || label)}
+        {showLabel && <span>{message || label}</span>}
       </button>
       <span
         role="status"

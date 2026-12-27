@@ -11,6 +11,7 @@ test("playground links preserve exact viewport and styling when opened in anothe
     theme: "dark",
     accent: "coral",
     dots: true,
+    split: false,
     fit: false,
   });
   expect(viewportSettings(new URLSearchParams(viewportQuery(values)), "light")).toEqual(values);
@@ -25,4 +26,15 @@ test("invalid URL values fall back to known dimensions and styles", () => {
   expect(fitScale(safe, { width: 640, height: 900 })).toBe(0.5);
   expect(fitScale(safe, { width: 1440, height: 200 })).toBe(0.25);
   expect(fitScale(safe, { width: 3000, height: 2200 })).toBe(1);
+});
+
+test("only the explicit theme comparison setting opens a second frame and survives sharing", () => {
+  const settings = viewportSettings(
+    new URLSearchParams("compare=themes&theme=dark&w=390&h=844"),
+    "light",
+  );
+  expect(settings.split).toBe(true);
+  expect(viewportSettings(new URLSearchParams(viewportQuery(settings)), "light")).toEqual(settings);
+  expect(viewportSettings(new URLSearchParams("compare=1"), "dark").split).toBe(false);
+  expect(viewportQuery({ ...settings, split: false })).not.toContain("compare");
 });

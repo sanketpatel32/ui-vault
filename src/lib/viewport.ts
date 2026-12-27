@@ -29,6 +29,7 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
     theme: mode === "light" || mode === "dark" ? mode : theme,
     accent: Object.hasOwn(accents, color) ? (color as keyof typeof accents) : ("default" as const),
     dots: params.get("surface") === "dots",
+    split: params.get("compare") === "themes",
     fit: params.get("zoom") !== "100",
   };
 }
@@ -40,6 +41,7 @@ export function viewportQuery(settings: Viewport) {
     theme: settings.theme,
   });
   if (settings.accent !== "default") params.set("accent", settings.accent);
+  if (settings.split) params.set("compare", "themes");
   if (settings.dots) params.set("surface", "dots");
   if (!settings.fit) params.set("zoom", "100");
   return params.toString();
