@@ -1,0 +1,275 @@
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { ChevronUp, ChevronDown, Eye, FolderCode, Search, X } from "lucide-react";
+import { sources, type EntrySummary } from "@/data";
+import { projectExamples, projectPath, readProject, moveExample } from "@/lib/project";
+import { sourceById } from "@/lib/registry";
+import { searchEntries } from "@/lib/search";
+import { ProjectButton } from "@/components/project-button";
+import { CopyButton } from "@/components/copy-button";
+import { QuickView } from "@/components/quick-view";
+import { SourceBadge } from "@/components/source-badge";
+import { Select } from "@/components/ui/input";
+
+const libraries = sources.filter((source) =>
+  projectExamples.some((item) => item.source === source.id),
+);
+function label(item: EntrySummary) {
+  return item.name + " from " + sourceById.get(item.source)!.name;
+}
+
+export default function ProjectBuilder() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const { items, missing } = readProject(params.get("pick"));
+  const skipped = missing + (Number(location.state?.skipped) || 0);
+  const [source, setSource] = useState("");
+  const [query, setQuery] = useState("");
+  const [preview, setPreview] = useState<number>();
+  const [undo, setUndo] = useState<EntrySummary[]>([]);
+  const summary = useRef<HTMLElement>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setOffscreen(!entry.isIntersecting && entry.boundingClientRect.bottom < 72);
+      },
+      { rootMargin: "-72px 0px 0px" },
+    );
+    observer.observe(summary.current!);
+    return () => observer.disconnect();
+  }, []);
+  const picked = new Set(items.map((item) => item.id));
+  const pool = query.trim()
+    ? searchEntries(query, Number.MAX_SAFE_INTEGER).filter((item) =>
+        item.tags.includes("project-zip"),
+      )
+    : projectExamples;
+  const shown = pool.filter((item) => !source || source === item.source);
+  const additions = shown.filter((item) => !picked.has(item.id));
+  const link = new URL(
+    projectPath(items).slice(1),
+    new URL(import.meta.env.BASE_URL, window.location.origin),
+  ).href;
+
+  function update(next: EntrySummary[]) {
+    setUndo(next.length ? [] : items);
+    void navigate(projectPath(next), { replace: true, state: { keepScroll: true } });
+  }
+  function toggle(item: EntrySummary) {
+    update(picked.has(item.id) ? items.filter((e) => e.id !== item.id) : [...items, item]);
+  }
+
+  return (
+    <div className="@container space-y-5">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight">Project builder</h1>
+        <p className="mt-1.5 text-sm text-muted-fg">
+          Choose examples for a React project with TypeScript, Vite and Tailwind CSS.
+        </p>
+      </header>
+      {skipped > 0 && (
+        <p role="status" className="rounded-lg border border-border p-3 text-sm text-warning-text">
+          Skipped {skipped} {skipped === 1 ? "item" : "items"} without a standalone example. Your
+          original selection is unchanged.
+        </p>
+      )}
+      <div className="grid items-start gap-5 @min-[800px]:grid-cols-[minmax(0,1.5fr)_minmax(21rem,1fr)]">
+        <section className="min-w-0 space-y-3 @min-[800px]:order-first">
+          <div className="flex flex-wrap gap-2">
+            <label className="flex h-10 min-w-0 flex-1 basis-48 items-center gap-2 rounded-lg border border-border bg-panel px-3 focus-within:border-ring">
+              <Search size={16} className="shrink-0 text-muted-fg" />
+              <input
+                type="search"
+                value={query}
+                placeholder="Search examples"
+                aria-label="Search project examples"
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full min-w-0 bg-transparent text-base outline-none sm:text-sm"
+              />
+            </label>
+            <Select
+              value={source}
+              aria-label="Project library"
+              className="h-10 max-w-full"
+              onChange={(e) => setSource(e.target.value)}
+            >
+              <option value="">All libraries</option>
+              {libraries.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="flex min-h-9 items-center justify-between text-sm">
+            <h2 className="font-semibold" aria-live="polite">
+              Examples ({shown.length})
+            </h2>
+            {!!shown.length && (
+              <button
+                type="button"
+                className="vault-control"
+                disabled={!additions.length}
+                onClick={() => update([...items, ...additions])}
+              >
+                {additions.length ? "Add all shown" : "All added"}
+              </button>
+            )}
+          </div>
+          {!shown.length && (
+            <div className="py-10 text-center text-sm text-muted-fg">
+              No matching examples.
+              <button
+                className="vault-control ml-2"
+                type="button"
+                onClick={() => {
+                  setSource("");
+                  setQuery("");
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+          <ul className="grid gap-2">
+            {shown.map((item, index) => (
+              <li
+                key={item.id}
+                className="flex min-w-0 items-center gap-1 rounded-xl border border-border bg-panel pr-2 has-checked:border-accent-text has-checked:bg-accent-soft"
+              >
+                <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 p-3">
+                  <input
+                    type="checkbox"
+                    className="size-4 shrink-0 accent-accent-solid"
+                    checked={picked.has(item.id)}
+                    aria-label={label(item)}
+                    onChange={() => toggle(item)}
+                  />
+                  {item.thumbnail && (
+                    <img
+                      loading="lazy"
+                      src={import.meta.env.BASE_URL + "covers/" + item.id + ".webp"}
+                      width="86"
+                      height="48"
+                      alt=""
+                      className="h-12 w-[86px] rounded-md object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 max-[420px]:hidden"
+                    />
+                  )}
+                  <span className="grid min-w-0 gap-1">
+                    <span className="text-sm font-semibold [overflow-wrap:anywhere]">
+                      {item.name}
+                    </span>
+                    <SourceBadge source={item.source} />
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  className="vault-icon"
+                  aria-label={"Preview " + label(item)}
+                  aria-haspopup="dialog"
+                  title="Preview"
+                  onClick={() => setPreview(index)}
+                >
+                  <Eye size={16} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {preview !== undefined && (
+            <QuickView items={shown} start={preview} onClose={() => setPreview(undefined)} />
+          )}
+          {offscreen && items.length > 0 && (
+            <div className="sticky bottom-3 flex justify-center @min-[800px]:hidden">
+              <button
+                type="button"
+                className="vault-control shadow-md"
+                onClick={() => {
+                  summary.current?.focus({ preventScroll: true });
+                  summary.current?.scrollIntoView({ block: "start" });
+                }}
+              >
+                <ChevronUp size={15} /> Review project ({items.length})
+              </button>
+            </div>
+          )}
+        </section>
+        <section
+          ref={summary}
+          tabIndex={-1}
+          className="min-w-0 scroll-mt-20 space-y-4 rounded-2xl border border-border bg-panel p-4 order-first @min-[800px]:order-none @min-[800px]:sticky @min-[800px]:top-24 sm:p-5"
+        >
+          <div className="flex items-center gap-2">
+            <FolderCode size={18} className="text-accent-text" />
+            <h2 className="mr-auto font-semibold" aria-live="polite">
+              Your project ({items.length})
+            </h2>
+            {!!items.length && (
+              <button type="button" className="vault-control" onClick={() => update([])}>
+                Clear
+              </button>
+            )}
+            {!items.length && !!undo.length && (
+              <button type="button" className="vault-control" onClick={() => update(undo)}>
+                Undo
+              </button>
+            )}
+          </div>
+          {items.length ? (
+            <ol className="max-h-[min(36dvh,23rem)] divide-y divide-border overflow-y-auto overscroll-contain border-y border-border">
+              {items.map((item, i) => (
+                <li key={item.id} className="flex items-center gap-1 py-2">
+                  <div className="mr-auto min-w-0">
+                    <p className="truncate text-sm font-medium">{item.name}</p>
+                    <SourceBadge source={item.source} />
+                  </div>
+                  <button
+                    type="button"
+                    className="vault-icon disabled:opacity-30"
+                    disabled={!i}
+                    aria-label={"Move " + label(item) + " up"}
+                    onClick={() => update(moveExample(items, i, -1))}
+                  >
+                    <ChevronUp size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="vault-icon disabled:opacity-30"
+                    disabled={i === items.length - 1}
+                    aria-label={"Move " + label(item) + " down"}
+                    onClick={() => update(moveExample(items, i, 1))}
+                  >
+                    <ChevronDown size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="vault-icon"
+                    aria-label={"Remove " + label(item)}
+                    onClick={() => toggle(item)}
+                  >
+                    <X size={15} />
+                  </button>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="text-sm leading-relaxed text-muted-fg">
+              Select an example to start. Each one gets an editable TSX file in your ZIP.
+            </p>
+          )}
+          <div className="grid gap-2">
+            <ProjectButton primary items={items} />
+            {!!items.length && (
+              <CopyButton key={link} label="Copy project link" text={link} showLabel />
+            )}
+          </div>
+          <p className="text-xs leading-relaxed text-muted-fg">
+            Unzip and run <code>npm install</code>, then <code>npm run dev</code>. Links include the
+            selected examples in order.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

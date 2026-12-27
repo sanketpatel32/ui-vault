@@ -13,6 +13,7 @@ import {
   Clock3,
   Compass,
   FileText,
+  FolderCode,
   Folders,
   Layers,
   FormInput,
@@ -151,6 +152,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
+          {link("/builder", FolderCode, "Project builder")}
           {link("/charts", ChartSpline, "Chart Studio")}
           {link("/colors", Palette, "Color Lab")}
           {link("/kits", Layers, "Starter kits")}

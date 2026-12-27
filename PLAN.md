@@ -500,6 +500,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Export standalone Vite projects from Base UI, Radix and Recharts examples, including pairs and Chart Studio data.
 
+## Project builder (0.60.0)
+
+- [x] Build and share an ordered project from compatible search results, saved components, collections or a shortlist.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

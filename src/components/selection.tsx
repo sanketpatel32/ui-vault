@@ -9,6 +9,7 @@ import { EditCollection } from "@/pages/collections";
 import { Modal } from "./modal";
 import { CopyButton } from "./copy-button";
 import { IconPackButton } from "./icon-pack-button";
+import { ProjectLink } from "./project-button";
 import { ExportButton } from "./export-button";
 import { Button } from "./ui/button";
 
@@ -108,6 +109,7 @@ function Review({
         </button>
         <CopyButton entries={items} label="Copy install commands" showLabel />
         <IconPackButton items={items} />
+        <ProjectLink items={items} />
         <ExportButton items={items} />
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">

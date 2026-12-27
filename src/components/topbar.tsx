@@ -10,6 +10,7 @@ function SearchBox() {
   const navigate = useNavigate();
   const global =
     pathname === "/colors" ||
+    pathname === "/builder" ||
     pathname === "/charts" ||
     pathname === "/libraries/compare" ||
     pathname.startsWith("/component/") ||

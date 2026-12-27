@@ -25,6 +25,12 @@ export const sections = [
     description: "Choose and customize a starter kit for your next React project.",
   },
   {
+    path: "builder",
+    title: "Project builder",
+    description:
+      "Combine live examples into a runnable React and TypeScript project and download it as a ZIP.",
+  },
+  {
     path: "colors",
     title: "Color Lab",
     description:

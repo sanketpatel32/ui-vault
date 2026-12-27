@@ -27,6 +27,7 @@ import { OrganizeCollection } from "@/components/organize-collection";
 import { PinSearch } from "@/components/pinned-searches";
 import { LibraryBackup } from "@/components/library-backup";
 import { IconPackButton } from "@/components/icon-pack-button";
+import { ProjectLink } from "@/components/project-button";
 import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
@@ -322,6 +323,7 @@ export function Browse({
                       <>
                         <CopyButton entries={items} label="Copy install commands" showLabel />
                         <IconPackButton items={items} />
+                        <ProjectLink items={items} />
                         <ExportButton
                           items={items}
                           notes={project?.notes}
