@@ -6,6 +6,7 @@ import {
   Box,
   ChartNoAxesCombined,
   ChartSpline,
+  Timer,
   Palette,
   ChevronDown,
   CircleHelp,
@@ -154,6 +155,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
           {link("/builder", FolderCode, "Project builder")}
           {link("/charts", ChartSpline, "Chart Studio")}
+          {link("/loaders", Timer, "Loading Lab")}
           {link("/colors", Palette, "Color Lab")}
           {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}

@@ -130,6 +130,9 @@ export function Browse({
   const [params, setParams] = useSearchParams();
   const category = categoryBySlug.get(slug ?? "");
   const source = sourceById.get(sourceId ?? "");
+  const indicator =
+    (sourceId === "loadingdev" || sourceId === "genloaders") &&
+    entries.find((item) => item.previewKey && item.source === sourceId);
   const saved = collection === "saved";
   const shortlist = collection === "shortlist";
   const library = useStore(shortlist ? draftSelection : saved ? favorites : recents);
@@ -362,13 +365,19 @@ export function Browse({
         </p>
       )}
       {source &&
-        (source.id === "itshover" && !picking ? (
+        ((source.id === "itshover" || indicator) && !picking ? (
           <div className="flex flex-wrap items-start gap-2">
             <div className="min-w-0 flex-1 basis-64">
               <SourceInfo source={source} />
             </div>
             <div className="sm:pt-2">
-              <IconPackButton items={items} />
+              {indicator ? (
+                <Link className="vault-control" to={"/loaders?indicator=" + indicator.id}>
+                  Test timing <ArrowUpRight size={15} />
+                </Link>
+              ) : (
+                <IconPackButton items={items} />
+              )}
             </div>
           </div>
         ) : (

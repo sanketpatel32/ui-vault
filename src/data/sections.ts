@@ -37,6 +37,11 @@ export const sections = [
       "Pick colors from a screenshot, check text contrast and export your palette as CSS.",
   },
   {
+    path: "loaders",
+    title: "Loading Lab",
+    description: "Simulate fast and slow responses and compare loading indicator timing.",
+  },
+  {
     path: "charts",
     title: "Chart Studio",
     description: "Turn a CSV or pasted table into a live chart and export the React code.",

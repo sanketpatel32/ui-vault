@@ -18,6 +18,7 @@ import { StarButton } from "@/components/star-button";
 import { NoPreview } from "@/components/quick-view";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
+import { isIndicator } from "@/lib/loading-lab";
 import { ProjectButton } from "@/components/project-button";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
@@ -165,6 +166,11 @@ export function ComponentDetail() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {isIndicator(summary) && (
+            <Link className="vault-control" to={"/loaders?indicator=" + summary.id}>
+              Test timing <ArrowUpRight size={15} />
+            </Link>
+          )}
           {summary.source === "recharts" && (
             <Link className="vault-control" to={"/charts?type=" + summary.id}>
               Try your data

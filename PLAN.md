@@ -528,6 +528,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Cover all 68 indicators in loading-dev 0.6.2 with verified live demos, style tags and standalone project support.
 
+## Loading Lab (0.67.0)
+
+- [x] Simulate a request with 107 live indicators, compare immediate and delayed feedback, and share the exact timing settings.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
