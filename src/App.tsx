@@ -12,6 +12,7 @@ import { Browse } from "@/pages/browse";
 import { NotFound } from "@/pages/not-found";
 import { Libraries } from "@/pages/source";
 
+const ColorLab = lazy(() => import("@/pages/color-lab"));
 const ChartStudio = lazy(() => import("@/pages/chart-studio"));
 const LibraryCompare = lazy(() => import("@/pages/library-compare"));
 const Playground = lazy(() => import("@/pages/playground"));
@@ -44,6 +45,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/source/:sourceId" element={catalog} />
       <Route path="/kits" element={<Kits />} />
       <Route path="/kits/:slug" element={<KitDetail />} />
+      <Route path="/colors" element={<ColorLab />} />
       <Route path="/charts" element={<ChartStudio />} />
       <Route path="/shortlist" element={<Browse collection="shortlist" />} />
       <Route path="/favorites" element={<Browse collection="saved" />} />

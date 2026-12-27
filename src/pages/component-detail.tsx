@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Palette, Terminal } from "lucide-react";
 import {
   categoryBySlug,
   entryById,
@@ -82,7 +82,15 @@ export function ComponentDetail() {
   );
   const about = (
     <section className="min-w-0 space-y-3 rounded-2xl border border-border bg-panel p-5">
-      <h2 className="text-base font-semibold tracking-tight">Library</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold tracking-tight">Library</h2>
+        {summary.thumbnail && (
+          <Link to={"/colors?cover=" + summary.id} className="vault-control">
+            <Palette size={15} />
+            Pick colors
+          </Link>
+        )}
+      </div>
       <Link
         to={"/source/" + source.id}
         className="inline-flex items-center gap-2 text-sm text-muted-fg hover:text-accent-text"

@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { accentPair, type Accent } from "@/lib/accent";
+import { accentPair, type Accent, type Hex } from "@/lib/accent";
 
 interface Props {
   name: string;
@@ -10,6 +10,7 @@ interface Props {
   rtl?: boolean;
   text?: number;
   accent?: Accent;
+  accentInk?: Hex;
   className?: string;
   style?: CSSProperties;
 }
@@ -25,6 +26,7 @@ export function DemoFrame({
   rtl = false,
   text = 100,
   accent = "default",
+  accentInk,
   className,
   style,
 }: Props) {
@@ -41,8 +43,8 @@ export function DemoFrame({
     for (const key of ["--accent", "--accent-solid", "--ring"]) {
       root.style.setProperty(key, pair?.color ?? "");
     }
-    root.style.setProperty("--accent-fg", pair?.ink ?? "");
-  }, [theme, dots, accent, rtl, text]);
+    root.style.setProperty("--accent-fg", accentInk ?? pair?.ink ?? "");
+  }, [theme, dots, accent, rtl, text, accentInk]);
   useLayoutEffect(apply, [apply]);
   const url =
     import.meta.env.BASE_URL +

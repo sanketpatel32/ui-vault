@@ -456,6 +456,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Save named viewport combinations, apply them across previews and merge them through library backups.
 
+## Color Lab (0.49.0)
+
+- [x] Sample screenshots and preview covers, check a foreground and background pair, export CSS variables and try the accent in the playground.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

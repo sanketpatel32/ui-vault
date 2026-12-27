@@ -131,3 +131,10 @@ test("each Its Hover registry icon includes a matching live preview", () => {
   expect(icons.length).toBeGreaterThan(0);
   expect(icons.filter((icon) => icon.previewKey !== icon.id).map((icon) => icon.id)).toEqual([]);
 });
+
+test("Color Lab has live accent targets and selectable covers", () => {
+  const choices = entries.filter((e) => e.tags.includes("accent"));
+  expect(choices.length).toBeGreaterThan(0);
+  expect(choices.every((e) => e.previewKey && showcaseLoaders[e.previewKey])).toBe(true);
+  expect(entries.some((e) => e.thumbnail && e.previewKey)).toBe(true);
+});

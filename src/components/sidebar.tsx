@@ -6,6 +6,7 @@ import {
   Box,
   ChartNoAxesCombined,
   ChartSpline,
+  Palette,
   ChevronDown,
   CircleHelp,
   ClipboardList,
@@ -151,6 +152,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
           {link("/", Compass, "Explore")}
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
           {link("/charts", ChartSpline, "Chart Studio")}
+          {link("/colors", Palette, "Color Lab")}
           {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}
           {(picks.length > 0 || pathname === "/shortlist") &&
