@@ -126,6 +126,12 @@ export function saveBlindTest({ key, rounds }: BlindSession) {
 
 export const projectDraft = localList("ui-vault:project-draft", parseProjectDraft);
 
+export function setDraftExample(id: string, selected: boolean) {
+  const ids = projectDraft.getSnapshot();
+  if (selected === ids.includes(id) || !entryById.get(id)?.tags.includes("project-zip")) return;
+  projectDraft.replace(selected ? [...ids, id] : ids.filter((item) => item !== id));
+}
+
 export function selectItems(ids: string[], checked: boolean) {
   const next = new Set(draftSelection.getSnapshot());
   for (const id of ids) {

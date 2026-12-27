@@ -604,6 +604,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Include the shortlist, project draft and blind tests in library backups. Preview additions and preserve local answers, list order and compatibility with earlier backups.
 
+## Build a project while browsing (0.86.0)
+
+- [x] Add or remove runnable examples directly in Quick view and on details pages. Show the current draft count, surface storage failures and route builder previews through the current selection and its Undo history.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

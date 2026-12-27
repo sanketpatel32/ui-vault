@@ -13,6 +13,7 @@ import { Modal } from "./modal";
 import { PreviewFrame } from "./preview-frame";
 import { SourceBadge } from "./source-badge";
 import { ShortlistButton } from "@/components/shortlist-button";
+import { ProjectToggle, type BuilderSelection } from "./project-button";
 import { StarButton } from "./star-button";
 
 export function NoPreview({ entry }: { entry: EntrySummary }) {
@@ -75,11 +76,13 @@ export function NoPreview({ entry }: { entry: EntrySummary }) {
 
 export function QuickView({
   title = "Quick view",
+  builder,
   items,
   start,
   onClose,
 }: {
   title?: string;
+  builder?: BuilderSelection;
   items: EntrySummary[];
   start: number;
   onClose: () => void;
@@ -144,8 +147,8 @@ export function QuickView({
         )
       }
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0" aria-live="polite" aria-atomic="true">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-auto basis-48" aria-live="polite" aria-atomic="true">
           <h3 className="text-xl font-semibold tracking-tight [overflow-wrap:anywhere]">
             {summary.name}
           </h3>
@@ -154,10 +157,13 @@ export function QuickView({
             <LicenseBadge license={summary.license} />
           </div>
         </div>
-        <div className="flex shrink-0 gap-1">
-          <ShortlistButton entry={summary} />
-          <CollectionButton entry={summary} expanded />
-          <StarButton id={summary.id} />
+        <div className="flex flex-wrap items-center gap-1 max-sm:[&_.vault-control]:gap-1 max-sm:[&_.vault-control]:px-1.5">
+          <ProjectToggle entry={summary} builder={builder} />
+          <div className="flex items-center gap-1">
+            <ShortlistButton entry={summary} />
+            <CollectionButton entry={summary} expanded />
+            <StarButton id={summary.id} />
+          </div>
         </div>
       </div>
       <p className="my-3 text-sm leading-relaxed text-muted-fg">

@@ -1,11 +1,64 @@
 import { ProjectDownload } from "./project-download";
-import { FolderCode } from "lucide-react";
+import { projectDraft, setDraftExample, useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
+import { FolderCode, Check, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectPath } from "@/lib/project";
 import type { EntrySummary } from "@/data";
 import type { Timing } from "@/lib/loading-lab";
 import type { ChartSpec, TableSpec } from "@/lib/chart-studio";
 import { useTheme } from "@/lib/theme";
+
+export interface BuilderSelection {
+  picked: Set<string>;
+  linked: boolean;
+  toggle: (entry: EntrySummary) => void;
+}
+
+export function ProjectToggle({
+  entry,
+  builder,
+}: {
+  entry: EntrySummary;
+  builder?: BuilderSelection;
+}) {
+  const draft = useStore(projectDraft);
+  if (!entry.tags.includes("project-zip")) return null;
+  const selected = builder ? builder.picked.has(entry.id) : draft.includes(entry.id);
+  const target = builder?.linked ? "selection" : "project";
+  const label = selected ? "Remove from " + target : "Add to " + target;
+  return (
+    <>
+      <button
+        type="button"
+        aria-pressed={selected}
+        title={label + " — " + entry.name + " (original settings)"}
+        aria-label={(selected ? "In " + target + " — Remove " : label + " — ") + entry.name}
+        className={cn("vault-control", selected && "bg-accent-soft text-accent-text")}
+        onClick={() => (builder ? builder.toggle(entry) : setDraftExample(entry.id, !selected))}
+      >
+        {selected ? <Check size={16} /> : <Plus size={16} />}
+        {selected ? "In " + target : label}
+      </button>
+      {!builder && selected && (
+        <Link
+          to="/builder"
+          className="vault-control tabular-nums"
+          title="Open project draft"
+          aria-label={"Open project draft (" + draft.length + ")"}
+        >
+          <FolderCode size={16} />
+          {draft.length}
+        </Link>
+      )}
+      {!builder?.linked && projectDraft.isTemporary() && (
+        <span role="status" className="basis-full text-xs text-warning-text">
+          Storage unavailable. This draft lasts until reload.
+        </span>
+      )}
+    </>
+  );
+}
 
 export function ProjectLink({ items }: { items: EntrySummary[] }) {
   const ready = items.filter((item) => item.tags.includes("project-zip"));

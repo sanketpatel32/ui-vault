@@ -19,7 +19,7 @@ import { NoPreview } from "@/components/quick-view";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
 import { isIndicator } from "@/lib/loading-lab";
-import { ProjectButton } from "@/components/project-button";
+import { ProjectButton, ProjectToggle } from "@/components/project-button";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
@@ -184,6 +184,7 @@ export function ComponentDetail() {
             </Link>
           )}
           <Alternatives entry={summary} />
+          <ProjectToggle entry={summary} />
           <ShortlistButton entry={summary} />
           <CollectionButton entry={summary} expanded />
           <StarButton id={id} className="border border-border bg-panel" />

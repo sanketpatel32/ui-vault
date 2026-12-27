@@ -26,6 +26,8 @@ const { createLocalStore } = await import("./store");
 const {
   draftSelection,
   parseProjectDraft,
+  projectDraft,
+  setDraftExample,
   selectItems,
   favorites,
   recents,
@@ -54,6 +56,20 @@ test("project drafts keep only distinct downloadable components in selection ord
       "unknown",
     ]),
   ).toEqual(["radix-switch", "baseui-switch"]);
+});
+
+test("draft edits from a preview preserve order, reject unsupported examples and persist", () => {
+  projectDraft.replace(["radix-tabs", "baseui-switch"]);
+  for (const id of ["radix-tabs", "unknown", "shadcn-button", "skullet-skeleton"])
+    setDraftExample(id, true);
+  expect(projectDraft.getSnapshot()).toEqual(["radix-tabs", "baseui-switch", "skullet-skeleton"]);
+  setDraftExample("baseui-switch", false);
+  setDraftExample("baseui-switch", false);
+  expect(JSON.parse(storage.getItem("ui-vault:project-draft")!)).toEqual([
+    "radix-tabs",
+    "skullet-skeleton",
+  ]);
+  projectDraft.replace([]);
 });
 
 describe("createLocalStore", () => {

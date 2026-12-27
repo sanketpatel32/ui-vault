@@ -320,7 +320,13 @@ export default function ProjectBuilder() {
               {shown.length - visible.length} left)
             </button>
           )}
-          {preview && <QuickView {...preview} onClose={() => setPreview(undefined)} />}
+          {preview && (
+            <QuickView
+              {...preview}
+              builder={{ picked, linked, toggle }}
+              onClose={() => setPreview(undefined)}
+            />
+          )}
           {offscreen && items.length > 0 && (
             <div className="sticky bottom-3 flex justify-center @min-[800px]:hidden">
               <button
