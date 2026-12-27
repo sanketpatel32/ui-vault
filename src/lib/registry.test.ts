@@ -152,6 +152,11 @@ test("every loading.dev tile references an installed indicator and a real previe
   }
 });
 
+test("the loader gallery has a still for every available live variant only", () => {
+  for (const entry of entriesBySource("genloaders"))
+    expect(!!entry.thumbnail, entry.id).toBe(!!entry.previewKey);
+});
+
 test("each Its Hover registry icon includes a matching live preview", () => {
   const icons = entriesBySource("itshover");
   expect(icons.length).toBeGreaterThan(0);

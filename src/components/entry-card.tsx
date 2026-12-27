@@ -13,6 +13,10 @@ import { PreviewFrame } from "./preview-frame";
 import { iconUrl } from "@/lib/icon-svg";
 import { cn } from "@/lib/utils";
 
+// The static cover stays in place while the optional replay loads or if it is offline.
+const LoaderReplay = lazy(() =>
+  import("./generative-indicator").catch(() => ({ default: () => null })),
+);
 const SpinnerCover = lazy(() => import("./spinner-cover"));
 
 export function EntryCard({
@@ -34,6 +38,16 @@ export function EntryCard({
 }) {
   const category = categoryBySlug.get(entry.category);
   const [failedImage, setFailedImage] = useState<string>();
+  const [replaying, setReplaying] = useState(false);
+  const canReplay =
+    entry.source === "genloaders" &&
+    entry.previewKey &&
+    entry.thumbnail &&
+    !onSelect &&
+    failedImage !== entry.id;
+  const startReplay = () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setReplaying(true);
+  };
   const label = entry.name + " from " + sourceById.get(entry.source)?.name;
   const quick = "Quick view — " + label;
   const mark = (
@@ -71,7 +85,26 @@ export function EntryCard({
       {!list && !live && (
         <button
           type="button"
-          className="entry-preview"
+          className="entry-preview @container"
+          {...(canReplay
+            ? {
+                onPointerEnter: (e) => {
+                  if (
+                    e.pointerType === "mouse" &&
+                    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+                  )
+                    startReplay();
+                },
+                onPointerLeave: () => setReplaying(false),
+                onFocus: (e) => {
+                  if (e.currentTarget.matches(":focus-visible")) startReplay();
+                },
+                onBlur: () => setReplaying(false),
+                onKeyDown: (e) => {
+                  if (e.key === "Escape") setReplaying(false);
+                },
+              }
+            : {})}
           aria-haspopup={onSelect ? undefined : "dialog"}
           aria-pressed={selected}
           aria-label={onSelect ? "Select " + label : quick}
@@ -112,6 +145,11 @@ export function EntryCard({
                 {entry.description}
               </span>
             </span>
+          )}
+          {canReplay && replaying && (
+            <Suspense fallback={null}>
+              <LoaderReplay key={entry.id} id={entry.id} name={entry.name} />
+            </Suspense>
           )}
           {onSelect ? (
             <span className="absolute top-3 right-3">{mark}</span>

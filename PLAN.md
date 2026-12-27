@@ -536,6 +536,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Export the selected indicator and timing as a standalone pending-state wrapper and runnable project. Keep simulated duration out of application code.
 
+## Generative loader gallery (0.69.0)
+
+- [x] Give all 39 live Generative Loaders a preview image and replay the effect briefly on hover or keyboard focus, with a reduced-motion fallback.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

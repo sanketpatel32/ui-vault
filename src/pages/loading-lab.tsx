@@ -2,15 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check, Download, Play, RotateCcw, Square } from "lucide-react";
 import { SPINNERS } from "loading-dev";
-import {
-  InlineLoader,
-  ImageLoader,
-  TextLoader,
-  type InlineLoaderVariant,
-  type ImageLoaderVariant,
-  type TextLoaderVariant,
-} from "generative-loaders";
-import "generative-loaders/styles.css";
+import { GenerativeIndicator } from "@/components/generative-indicator";
 import { CodeBlock } from "@/components/code-block";
 import { ProjectButton } from "@/components/project-button";
 import { downloadText } from "@/lib/download";
@@ -34,13 +26,7 @@ function Indicator({ id, paused }: { id: string; paused: boolean }) {
     const Spinner = SPINNERS[id.slice("loadingdev-".length) as keyof typeof SPINNERS];
     return <Spinner size={48} playState={paused ? "paused" : "running"} />;
   }
-  const [, kind, variant] = id.match(/^genloaders-(inline|text|image)-(.+)$/)!;
-  const props = { paused, color: "currentColor" };
-  if (kind === "image")
-    return <ImageLoader {...props} variant={variant as ImageLoaderVariant} size={88} radius={12} />;
-  if (kind === "inline")
-    return <InlineLoader {...props} variant={variant as InlineLoaderVariant} size={42} />;
-  return <TextLoader {...props} variant={variant as TextLoaderVariant} text="Loading…" />;
+  return <GenerativeIndicator id={id} paused={paused} />;
 }
 
 function Preview({ title, id, stage }: { title: string; id: string; stage: "idle" | Phase }) {
