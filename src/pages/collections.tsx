@@ -6,6 +6,7 @@ import { entryById } from "@/lib/registry";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/modal";
 import { Input } from "@/components/ui/input";
+import { LibraryBackup } from "@/components/library-backup";
 import { EmptyState } from "@/components/empty-state";
 
 function Editor({
@@ -205,7 +206,10 @@ export function Collections() {
               : "Stored in this browser"}
           </p>
         </div>
-        <EditCollection />
+        <div className="flex flex-wrap items-center gap-2">
+          <LibraryBackup />
+          <EditCollection />
+        </div>
       </div>
       {!list.length ? (
         <EmptyState

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Download, Share2, Link2, FileText } from "lucide-react";
 import type { EntrySummary, UIEntry } from "@/data";
+import { downloadText } from "@/lib/download";
 import { loadSelection } from "@/lib/registry";
 import { shortlistLink, toMarkdown } from "@/lib/shortlist";
 import { Modal } from "./modal";
@@ -40,13 +41,7 @@ function ExportDialog({
   const rows = result?.items === items && result.attempt === attempt ? result.rows : undefined;
   const markdown = rows ? toMarkdown(rows, include ? notes : "") : "";
   function download() {
-    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
-    const href = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = href;
-    anchor.download = "ui-vault-shortlist.md";
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    downloadText(markdown, "ui-vault-shortlist.md", "text/markdown");
   }
   return (
     <Modal title="Share or export" onClose={onClose} className="w-[min(92vw,34rem)]">

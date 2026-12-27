@@ -9,11 +9,10 @@ interface RootErrorBoundaryState {
   error: Error | null;
 }
 
-function clearLocalStateAndReload() {
+function resetDisplayAndReload() {
   try {
-    for (const key of Object.keys(localStorage)) {
-      if (key.startsWith("ui-vault:")) localStorage.removeItem(key);
-    }
+    localStorage.removeItem("ui-vault:theme");
+    localStorage.removeItem("ui-vault:recents");
   } catch {
     // storage unavailable — reload anyway
   }
@@ -28,17 +27,17 @@ function CrashScreen({ error }: { error: Error }) {
     >
       <h1 className="text-2xl font-semibold tracking-tight">Something went wrong</h1>
       <p className="max-w-md text-sm leading-relaxed text-muted-fg">
-        UI Vault hit an unexpected error and couldn't render this page. If it keeps happening,
-        clearing local state (favorites, recents, theme) usually fixes it.
+        Reload this page or reset the theme and browsing history. Your bookmarks, collections and
+        project notes will be kept.
       </p>
       <pre className="max-w-md overflow-auto rounded-lg border border-border bg-panel px-3 py-2 text-left font-mono text-xs text-muted-fg">
         {error.message || String(error)}
       </pre>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         <Button variant="outline" onClick={() => window.location.reload()}>
           Reload
         </Button>
-        <Button onClick={clearLocalStateAndReload}>Clear local state and reload</Button>
+        <Button onClick={resetDisplayAndReload}>Reset theme and history</Button>
       </div>
     </div>
   );

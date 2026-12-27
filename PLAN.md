@@ -324,6 +324,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add /playground/:id with shareable viewport, appearance and zoom settings.
 
+## Personal library backups (0.16.0)
+
+- [x] Back up and merge local bookmarks and projects. Keep them intact during crash recovery.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -19,6 +19,7 @@ import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
+import { LibraryBackup } from "@/components/library-backup";
 import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
@@ -161,6 +162,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
             {shared && !comparing && items.length > 0 && (
               <EditCollection initialIds={items.map((e) => e.id)} />
             )}
+            {saved && !comparing && <LibraryBackup />}
             {project && !comparing && <EditCollection project={project} />}
             {items.length > 1 && (
               <button
