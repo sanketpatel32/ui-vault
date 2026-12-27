@@ -108,7 +108,7 @@ export const radix: UIEntry[] = demos.map(([slug, name, category, description, t
   name,
   description,
   category,
-  tags: ["radix", "headless", ...tags],
+  tags: ["radix", "headless", "project-zip", ...tags],
   source: "radix",
   sourceCategory: "Primitives",
   sourceUrl: "https://www.radix-ui.com/primitives/docs/components/" + slug,

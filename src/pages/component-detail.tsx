@@ -18,6 +18,7 @@ import { StarButton } from "@/components/star-button";
 import { NoPreview } from "@/components/quick-view";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
+import { ProjectButton } from "@/components/project-button";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
@@ -77,6 +78,15 @@ export function ComponentDetail() {
             <ArrowUpRight size={15} />
           </a>
         </Button>
+      )}
+      {summary.tags.includes("project-zip") && (
+        <div className="grid gap-2 border-t border-border pt-4">
+          <ProjectButton items={[summary]} />
+          <p className="text-xs leading-relaxed text-muted-fg">
+            Run the demo locally with React, TypeScript, Vite and Tailwind CSS. Includes setup
+            instructions.
+          </p>
+        </div>
       )}
     </section>
   );

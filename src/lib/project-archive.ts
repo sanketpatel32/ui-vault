@@ -1,0 +1,197 @@
+import { strToU8, zipSync } from "fflate";
+import { entryById, sourceById } from "./registry";
+import { exportChart, type ChartSpec } from "./chart-studio";
+import type { EntrySummary } from "@/data";
+
+const templates = import.meta.glob<string>("../showcase/{baseui,radix,recharts}/*/preview.tsx", {
+  query: "?raw",
+  import: "default",
+});
+
+const react = "19.2.8";
+const packages = {
+  baseui: { "@base-ui/react": "1.7.0" },
+  radix: { "radix-ui": "1.6.7" },
+  recharts: { recharts: "3.10.1", "react-is": react },
+};
+
+function json(value: unknown) {
+  return JSON.stringify(value, null, 2) + "\n";
+}
+
+function manifest(items: EntrySummary[]) {
+  const dependencies: Record<string, string> = { react, "react-dom": react };
+  for (const item of items) {
+    if (!Object.hasOwn(packages, item.source)) throw Error("Missing project dependencies");
+    Object.assign(dependencies, packages[item.source as keyof typeof packages]);
+  }
+  return json({
+    name: "ui-vault-starter",
+    private: true,
+    type: "module",
+    engines: { node: "^20.19.0 || >=22.12.0" },
+    scripts: { dev: "vite", build: "tsc --noEmit && vite build", preview: "vite preview" },
+    dependencies,
+    devDependencies: {
+      "@tailwindcss/vite": "4.3.3",
+      "@types/react": "19.2.18",
+      "@types/react-dom": "19.2.5",
+      "@vitejs/plugin-react": "6.1.1",
+      tailwindcss: "4.3.3",
+      typescript: "6.0.3",
+      vite: "8.4.6",
+    },
+  });
+}
+
+function app(items: EntrySummary[]) {
+  const imports = items
+    .map((item, i) => "import Example" + i + ' from "./examples/' + item.id + '";')
+    .join("\n");
+  const list = items
+    .map(
+      (item, i) =>
+        "  { title: " +
+        JSON.stringify(item.name + " · " + sourceById.get(item.source)!.name) +
+        ", Demo: Example" +
+        i +
+        " },",
+    )
+    .join("\n");
+  return `import { useState } from "react";
+import { createRoot } from "react-dom/client";
+import "./styles.css";
+${imports}
+
+const examples = [
+${list}
+];
+
+function App() {
+  const [dark, setDark] = useState(document.documentElement.classList.contains("dark"));
+  return (
+    <main className="mx-auto max-w-6xl p-4 sm:p-8">
+      <header className="mb-8 flex items-center justify-between gap-4">
+        <h1 className="text-xl font-semibold tracking-tight">Component playground</h1>
+        <button
+          type="button"
+          className="shrink-0 cursor-pointer rounded-lg border border-zinc-500 px-3 py-2 text-sm"
+          onClick={() => setDark(document.documentElement.classList.toggle("dark"))}
+        >
+          {dark ? "Light mode" : "Dark mode"}
+        </button>
+      </header>
+      <div className="${items.length === 1 ? "mx-auto max-w-2xl" : "grid gap-6 md:grid-cols-2"}">
+        {examples.map(({title, Demo}, i) => (
+          <section key={i} className="min-w-0">
+            <h2 className="mb-2 text-sm font-medium">{title}</h2>
+            <div className="flex min-h-80 items-center justify-center rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+              <Demo />
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(<App />);
+`;
+}
+
+export async function projectFiles(ids: string[], theme: "light" | "dark", chart?: ChartSpec) {
+  if (!ids.length) throw Error("Select at least one component");
+  const items = [...new Set(ids)].map((id) => {
+    const item = entryById.get(id);
+    if (!item?.previewKey || !item.tags.includes("project-zip") || !/^[a-z0-9-]+$/.test(id))
+      throw Error("Unsupported component");
+    return item;
+  });
+  if (chart && (items.length !== 1 || items[0].source !== "recharts"))
+    throw Error("Choose a single chart");
+  const files: Record<string, string> = {
+    "package.json": manifest(items),
+    "tsconfig.json": json({
+      compilerOptions: {
+        target: "ES2022",
+        module: "ESNext",
+        moduleResolution: "Bundler",
+        jsx: "react-jsx",
+        types: ["vite/client"],
+        strict: true,
+        skipLibCheck: true,
+        noEmit: true,
+      },
+      include: ["src"],
+    }),
+    "vite.config.ts": `import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({ plugins: [react(), tailwindcss()] });
+`,
+    "index.html": `<!doctype html>
+<html lang="en"${theme === "dark" ? ' class="dark"' : ""}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component playground</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+`,
+    "src/styles.css": `@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #18181b); }
+`,
+    "src/main.tsx": app(items),
+    ".gitignore": "node_modules/\ndist/\n.env*\n",
+    "README.md": [
+      "# Component playground",
+      "",
+      "Use Node.js 22.12 or later. Run `npm install` and then `npm run dev` from this folder.",
+      "Run `npm run build` to type-check and build the site.",
+      "",
+      "Edit the layout in `src/main.tsx` or copy individual examples from `src/examples/`.",
+      "",
+      "## Sources",
+      "",
+      "Original UI Vault examples. Each file retains its library and documentation reference.",
+      ...items.map(
+        (item) =>
+          "- " +
+          item.name +
+          " · " +
+          sourceById.get(item.source)!.name +
+          " · " +
+          item.license.toUpperCase() +
+          " · src/examples/" +
+          item.id +
+          ".tsx",
+      ),
+      "",
+    ].join("\n"),
+  };
+  await Promise.all(
+    items.map(async (item) => {
+      const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
+      if (!load) throw Error("Missing project file");
+      const source = await load();
+      files["src/examples/" + item.id + ".tsx"] = chart ? exportChart(source, chart) : source;
+    }),
+  );
+  return files;
+}
+
+export async function projectArchive(...options: Parameters<typeof projectFiles>) {
+  const files = await projectFiles(...options);
+  const zip = zipSync(
+    Object.fromEntries(Object.entries(files).map(([key, value]) => [key, strToU8(value)])),
+  );
+  return new Blob([new Uint8Array(zip)], { type: "application/zip" });
+}

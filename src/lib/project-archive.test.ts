@@ -1,0 +1,51 @@
+import { strFromU8, unzipSync } from "fflate";
+import { expect, test } from "vite-plus/test";
+import { entries } from "@/data";
+import { projectArchive, projectFiles } from "./project-archive";
+
+test("every project-ready entry resolves to a self-contained React example", async () => {
+  const items = entries.filter((e) => e.tags.includes("project-zip"));
+  const files = await projectFiles(
+    items.map((e) => e.id),
+    "light",
+  );
+  expect(items.length).toBeGreaterThanOrEqual(36);
+  for (const { id } of items) {
+    const code = files["src/examples/" + id + ".tsx"];
+    expect(code).toContain("export default");
+    expect(code).not.toMatch(/from ["'](?:@\/|\.)/);
+    expect(files["src/main.tsx"]).toContain("./examples/" + id + '"');
+  }
+});
+
+test("a comparison ZIP contains both examples, the requested theme and only required libraries", async () => {
+  const blob = await projectArchive(["radix-switch", "baseui-switch", "radix-switch"], "dark");
+  const archive = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+  expect(Object.keys(archive).filter((k) => k.startsWith("src/examples/"))).toHaveLength(2);
+  const deps = JSON.parse(strFromU8(archive["package.json"])).dependencies;
+  expect(Object.keys(deps).sort()).toEqual(["@base-ui/react", "radix-ui", "react", "react-dom"]);
+  expect(strFromU8(archive["index.html"])).toContain('class="dark"');
+  expect(strFromU8(archive["README.md"])).toContain("npm run dev");
+  expect(strFromU8(archive["src/examples/radix-switch.tsx"])).toContain(
+    "https://www.radix-ui.com/",
+  );
+});
+
+test("custom chart archives embed plotted data safely and invalid requests never return partial projects", async () => {
+  const spec = {
+    title: "<script>alert(1)</script>",
+    accent: "#612cdf",
+    primary: "Views",
+    data: [{ label: "Quarterly", value: 324 }],
+  };
+  const files = await projectFiles(["recharts-line-chart"], "light", spec);
+  const code = files["src/examples/recharts-line-chart.tsx"];
+  expect(code).toContain("Quarterly");
+  expect(code).not.toContain("</script>");
+  expect(JSON.parse(files["package.json"]).dependencies["react-is"]).toBe(
+    JSON.parse(files["package.json"]).dependencies.react,
+  );
+  for (const ids of [[], ["../bad"], ["radix-switch", "shadcn-button"]])
+    await expect(projectFiles(ids, "light")).rejects.toThrow();
+  await expect(projectFiles(["radix-switch"], "dark", spec)).rejects.toThrow();
+});

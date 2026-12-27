@@ -80,7 +80,7 @@ export const recharts: UIEntry[] = demos.map(([slug, name, category, description
   name,
   description,
   category,
-  tags: ["recharts", "chart", ...tags],
+  tags: ["recharts", "chart", "project-zip", ...tags],
   source: "recharts",
   sourceCategory: "Charts",
   sourceUrl: "https://recharts.github.io/en-US/api/" + api,

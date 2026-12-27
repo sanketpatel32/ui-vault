@@ -12,6 +12,7 @@ import { ShortlistButton } from "@/components/shortlist-button";
 import { StarButton } from "./star-button";
 import { CollectionButton } from "./collection-button";
 import { CodeBlock } from "@/components/code-block";
+import { ProjectButton } from "./project-button";
 
 export function Comparison({ item }: { item: EntrySummary }) {
   const { entry, failed } = useFullEntry(item);
@@ -86,6 +87,7 @@ export function CompareSaved({ items }: { items: EntrySummary[] }) {
           >
             <PanelsTopLeft size={16} /> Open both in playground
           </Link>
+          <ProjectButton items={pair} />
           <span className="text-xs text-muted-fg">
             Match sizes and themes or inspect styles side by side.
           </span>

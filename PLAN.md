@@ -496,6 +496,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Open two live components from a comparison in the same playground, sync their preview settings, inspect differences and share the pair.
 
+## Runnable project downloads (0.59.0)
+
+- [x] Export standalone Vite projects from Base UI, Radix and Recharts examples, including pairs and Chart Studio data.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

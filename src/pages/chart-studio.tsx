@@ -14,6 +14,7 @@ import {
 import { entriesBySource, sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
+import { ProjectButton } from "@/components/project-button";
 import { CodeBlock } from "@/components/code-block";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
@@ -128,6 +129,7 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
       )}
       <div className="flex flex-wrap justify-end gap-2 border-t border-border p-3">
         <CopyButton key={file} text={file} label="Copy TSX" showLabel />
+        <ProjectButton items={[charts.find((item) => item.id === id)!]} chart={spec} />
         <Button type="button" onClick={() => downloadText(file, "MyChart.tsx", "text/plain")}>
           <Download />
           Download .tsx
