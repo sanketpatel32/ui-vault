@@ -568,6 +568,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Share repeated registry metadata in the generated catalog, build search indexes only on demand, compare all summaries with source entries and guard generated data in CI.
 
+## Reliable demo images (0.77.0)
+
+- [x] Use bundled sample artwork when known image URLs fail in seven demos, explain the difference in Demo code and add eleven reviewed covers.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

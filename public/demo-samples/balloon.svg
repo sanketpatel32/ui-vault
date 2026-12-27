@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" width="220" height="260">
+  <title>Striped hot air balloon</title>
+  <defs>
+    <linearGradient id="red" x2=".65" y2="1"><stop stop-color="#ffb858"/><stop offset=".46" stop-color="#ff7351"/><stop offset="1" stop-color="#992342"/></linearGradient>
+    <linearGradient id="gold" x2=".5" y2="1"><stop stop-color="#fffac8"/><stop offset="1" stop-color="#f1a455"/></linearGradient>
+  </defs>
+  <path d="M57 175l12 45h23l15-46M79 177v44" stroke="#62312b" stroke-width="3" fill="none"/>
+  <path fill="url(#red)" d="M79 20C29 20 3 57 5 96c3 46 31 59 53 92h45c21-33 52-49 52-94 0-40-31-74-76-74"/>
+  <path fill="url(#gold)" d="M77 20C44 20 9 73 30 124c10 26 26 42 36 64h9C51 128 45 52 77 20m5 0c50 7 65 76 39 121l-26 47h-9c29-99 17-147-4-168"/>
+  <path d="M55 185h51l-6 9H61z" fill="#742d37"/>
+  <path d="M64 216h33l-4 25H68z" fill="#99432b"/><path fill="#ed9448" d="M61 214h38v8H61z"/>
+</svg>

@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, type ReactNode } from "react";
+import { sampleFor } from "@/lib/demo-media";
 import { showcaseLoaders } from "@/showcase";
 import { RouteFallback } from "./route-fallback";
 
@@ -32,7 +33,19 @@ const Preview = Object.hasOwn(showcaseLoaders, key)
 
 export default function Demo() {
   return (
-    <div className="preview-dots flex min-h-dvh items-center justify-center-safe p-5">
+    <div
+      className="preview-dots flex min-h-dvh items-center justify-center-safe p-5"
+      onErrorCapture={(event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLImageElement)) return;
+        const sample = sampleFor(key, target.getAttribute("src") ?? "", import.meta.env.BASE_URL);
+        if (!sample) return;
+        target.alt = sample.alt;
+        target.title = "UI Vault sample image";
+        target.removeAttribute("srcset");
+        target.src = sample.src;
+      }}
+    >
       <DemoBoundary>
         <Suspense fallback={<RouteFallback />}>
           {Preview ? <Preview /> : <p>Preview unavailable</p>}

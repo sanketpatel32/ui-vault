@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ChevronDown, ChevronUp, Download, WrapText } from "lucide-react";
+import { demoSamples } from "@/lib/demo-media";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "./copy-button";
 import { Select } from "./ui/input";
@@ -232,8 +233,9 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
           ))}
         </Select>
         <p className="flex-1 basis-60 text-xs leading-relaxed text-muted-fg">
-          Local demo files may import shared styles and utilities. Use the install command for your
-          project.
+          {Object.hasOwn(demoSamples, previewKey)
+            ? "The preview uses local artwork if sample images fail to load. These files keep the original URLs."
+            : "Local demo files may import shared styles and utilities. Use the install command for your project."}
         </p>
       </div>
       <SourceFile key={selected} path={selected} />

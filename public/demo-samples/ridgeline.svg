@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650">
+  <title>Lake and mountain ridges at dusk</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#454890"/><stop offset=".46" stop-color="#ef9080"/><stop offset=".69" stop-color="#ffdc99"/><stop offset="1" stop-color="#ffbc9b"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ffcca9"/><stop offset=".48" stop-color="#ed9094"/><stop offset="1" stop-color="#675094"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fff6b4" stop-opacity=".8"/><stop offset="1" stop-color="#ffb876" stop-opacity="0"/></radialGradient>
+    <path id="fir" d="M0 0l-5 15 3-1-6 13 5-1-7 13 8-1v6h4v-6l8 1-7-13 5 1-6-13 3 1Z"/>
+    <g id="grove"><use href="#fir" x="5" y="6"/><use href="#fir" transform="translate(18 -10) scale(1.4)"/><use href="#fir" x="28" y="10"/><use href="#fir" transform="translate(41 0) scale(1.15)"/><use href="#fir" x="50" y="14"/></g>
+  </defs>
+  <rect width="1000" height="650" fill="url(#sky)"/>
+  <circle cx="563" cy="276" r="265" fill="url(#halo)"/>
+  <circle cx="563" cy="276" r="70" fill="#fff5c4"/>
+  <g fill="#ffe1c8" opacity=".52">
+    <path d="M80 160q110-12 140-5 26-1 87 7H80Zm440 42q70-12 135-4l130 6H520Zm-145 54q26-9 70-4l95 6H375Z"/>
+  </g>
+  <path fill="#cd7480" d="M0 300l152-105 54 29 25-9 122 84 69-21 68 41 69-1 97-49 58 18 82-77 119 68 85-25V480H0Z"/>
+  <path fill="#965c87" d="M0 249l99 60 52-10 113 49 138-112 73 63 24-6 146 89 107-75 50-22 69-73 129 83v172H0Z"/>
+  <path fill="#694d83" d="M0 325l103-50 63 37 45 7 109 62 43-12 187 32 74-21 45-22 48-5 72-38 69 3 142-94v253H0Z"/>
+  <path fill="#493e71" d="M0 339l95 13 37-7 50 29 111 18 38 21 168 23 224-21 115-49 36 4 126-50v155H0Z"/>
+  <path fill="url(#lake)" d="M0 433h1000v217H0Z"/>
+  <path stroke="#ffe5bd" stroke-width="3" stroke-linecap="round" opacity=".8" d="M500 443h104m-151 8h112m-14 10h81m-146 10h59m30 0h40m-90 13h86m-68 20h87m-136 11h61m-28 21h110m-195 30h72m53 2h75m-179 30h41"/>
+  <path d="M0 372l190 32 100 34 122 15L0 480Zm1000 21-206 49-88 15-81 2 375 22Z" fill="#392e58"/>
+  <g fill="#211e3e">
+    <path d="M0 416q90-5 160 60l205 41L0 539Zm1000-6q-70 34-150 97L625 555l375 61Z"/>
+    <use href="#grove" transform="translate(55 359) scale(1.85)"/><use href="#grove" transform="translate(150 426) scale(1.25)"/>
+    <use href="#grove" transform="translate(819 471) scale(.9)"/><use href="#grove" transform="translate(857 417) scale(1.8)"/>
+  </g>
+  <g fill="#16152d">
+    <path d="M0 500q120 56 244 74l195 76H0Zm1000-33-83 88-163 33-155 62h401Z"/>
+    <use href="#grove" transform="translate(2 325) scale(4.8)"/><use href="#grove" transform="translate(173 475) scale(2.2)"/>
+    <use href="#grove" transform="translate(846 346) scale(4.3)"/><use href="#grove" transform="translate(718 502) scale(2.1)"/>
+  </g>
+</svg>
