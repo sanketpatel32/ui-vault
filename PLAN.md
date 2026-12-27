@@ -656,6 +656,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add an adjustable palette browser, collapsible project sidebar and live note editor with keyboard separators and direct controls. Export any example as standalone TSX or as a runnable project.
 
+## Split workspace projects (0.99.0)
+
+- [x] Open two project examples together. Swap and resize panes, switch between side-by-side and stacked views, and download the chosen layout with the full example list and keyboard controls.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

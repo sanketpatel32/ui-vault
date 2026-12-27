@@ -53,6 +53,31 @@ test("panel examples include keyboard separators and a pinned React dependency",
     expect(files["src/examples/" + id + ".tsx"]).toMatch(/<Separator\s+aria-label=/);
 });
 
+test("split workspaces include the chosen panes, size and complete lazy-loaded selection", async () => {
+  const ids = entries.filter((item) => item.source === "radix").map((item) => item.id);
+  const split = { first: 4, second: 1, percent: 37, stacked: true };
+  const files = await projectFiles(ids, "dark", { split });
+  expect(files["src/main.tsx"]).toContain('"percent": 37');
+  expect(files["src/main.tsx"]).toContain('"first": 4');
+  expect(files["src/main.tsx"]).toContain("lazy(() =>");
+  expect(files["src/SplitView.tsx"]).toContain("Resize examples");
+  expect(JSON.parse(files["package.json"]).dependencies["react-resizable-panels"]).toBe("4.12.3");
+  expect(ids.every((id) => !!files["src/examples/" + id + ".tsx"])).toBe(true);
+  const grid = await projectFiles(ids, "dark");
+  expect(JSON.parse(grid["package.json"]).dependencies["react-resizable-panels"]).toBeUndefined();
+  expect(grid["src/SplitView.tsx"]).toBeUndefined();
+  for (const patch of [
+    { first: 1 },
+    { first: 87 },
+    { percent: 19 },
+    { second: 0.5 },
+    { percent: 81 },
+  ])
+    await expect(projectFiles(ids, "light", { split: { ...split, ...patch } })).rejects.toThrow(
+      /workspace/,
+    );
+});
+
 test("calendar projects include the DayPicker styles and one shared library", async () => {
   const ids = entries.filter((item) => item.source === "daypicker").map((item) => item.id);
   expect(ids).toHaveLength(4);

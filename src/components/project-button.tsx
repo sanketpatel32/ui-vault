@@ -1,7 +1,8 @@
+import { lazy, Suspense, useState } from "react";
 import { ProjectDownload } from "./project-download";
 import { projectDraft, setDraftExample, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { FolderCode, Check, Plus } from "lucide-react";
+import { FolderCode, Check, Plus, Columns2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projectPath } from "@/lib/project";
 import type { EntrySummary } from "@/data";
@@ -72,6 +73,37 @@ export function ProjectLink({ items }: { items: EntrySummary[] }) {
       <FolderCode size={15} /> Build project ({ready.length}
       {ready.length !== items.length ? " of " + items.length : ""})
     </Link>
+  );
+}
+
+const ProjectWorkspace = lazy(() => import("./project-workspace"));
+
+export function WorkspaceButton({ items }: { items: EntrySummary[] }) {
+  const [selection, setSelection] = useState<EntrySummary[]>();
+  if (items.length < 2 || items.some((item) => !item.tags.includes("project-zip"))) return null;
+  return (
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        className="vault-control"
+        onClick={() => setSelection(items)}
+      >
+        <Columns2 size={15} />
+        Split workspace
+      </button>
+      {selection && (
+        <Suspense
+          fallback={
+            <span role="status" className="text-xs">
+              Opening workspace…
+            </span>
+          }
+        >
+          <ProjectWorkspace items={selection} onClose={() => setSelection(undefined)} />
+        </Suspense>
+      )}
+    </>
   );
 }
 

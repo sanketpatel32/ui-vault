@@ -17,6 +17,7 @@ export function ProjectDownload({
   compact?: boolean;
   theme?: "light" | "dark";
 }) {
+  const workspace = !!settings && "split" in settings;
   const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");
   async function download() {
     setStatus("busy");
@@ -27,7 +28,14 @@ export function ProjectDownload({
         theme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light"),
         settings,
       );
-      downloadBlob(blob, ids.length === 1 ? ids[0] + "-project.zip" : "ui-vault-project.zip");
+      downloadBlob(
+        blob,
+        workspace
+          ? "ui-vault-workspace.zip"
+          : ids.length === 1
+            ? ids[0] + "-project.zip"
+            : "ui-vault-project.zip",
+      );
       setStatus("ready");
     } catch {
       setStatus("error");
@@ -49,7 +57,13 @@ export function ProjectDownload({
         aria-label={compact ? "Download customized project ZIP" : undefined}
       >
         <FileArchive size={15} />
-        {status === "busy" ? "Preparing ZIP…" : compact ? "ZIP" : "Download project ZIP"}
+        {status === "busy"
+          ? "Preparing ZIP…"
+          : compact
+            ? "ZIP"
+            : workspace
+              ? "Download workspace ZIP"
+              : "Download project ZIP"}
       </Button>
       {status === "error" && (
         <p role="alert" className="text-xs text-warning-text">

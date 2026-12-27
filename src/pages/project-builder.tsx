@@ -13,7 +13,7 @@ import {
 } from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
-import { ProjectButton } from "@/components/project-button";
+import { ProjectButton, WorkspaceButton } from "@/components/project-button";
 import { CopyButton } from "@/components/copy-button";
 import { QuickView } from "@/components/quick-view";
 import { SourceBadge } from "@/components/source-badge";
@@ -426,6 +426,7 @@ export default function ProjectBuilder() {
           )}
           <div className="grid gap-2">
             <ProjectButton primary items={items} />
+            <WorkspaceButton items={items} />
             {!!items.length && (
               <>
                 <EditCollection initialIds={items.map((item) => item.id)} variant="outline" />

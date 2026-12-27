@@ -1,3 +1,4 @@
+import type { SplitLayout } from "@/components/split-view";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
@@ -39,12 +40,13 @@ function json(value: unknown) {
   return JSON.stringify(value, null, 2) + "\n";
 }
 
-function manifest(items: EntrySummary[]) {
+function manifest(items: EntrySummary[], split?: SplitLayout) {
   const dependencies: Record<string, string> = { react, "react-dom": react };
   for (const item of items) {
     if (!Object.hasOwn(packages, item.source)) throw Error("Missing project dependencies");
     Object.assign(dependencies, packages[item.source as keyof typeof packages]);
   }
+  if (split) Object.assign(dependencies, packages.panels);
   return json({
     name: "ui-vault-starter",
     private: true,
@@ -69,7 +71,7 @@ function groupName(i: number) {
   return "group-" + (Math.floor(i / pageSize) + 1);
 }
 
-function app(items: EntrySummary[]) {
+function app(items: EntrySummary[], split?: SplitLayout) {
   const gallery = items.length > pageSize;
   const imports = gallery
     ? ""
@@ -89,6 +91,38 @@ function app(items: EntrySummary[]) {
       return "  { title: " + title + ", Demo: " + demo + " },";
     })
     .join("\n");
+  if (split)
+    return `import { ${gallery ? "lazy, " : ""}Suspense, useState } from "react";
+import {createRoot} from "react-dom/client";
+import {SplitView, type SplitLayout} from "./SplitView";
+import "./styles.css";
+${imports}
+
+const examples = [
+${list}
+];
+const initial: SplitLayout = ${json(split).trim()};
+
+function App(){
+  const [dark,setDark]=useState(document.documentElement.classList.contains("dark"));
+  const [layout,setLayout]=useState({...initial,stacked:initial.stacked||window.innerWidth<720});
+  return <main className="mx-auto max-w-[90rem] p-3 sm:p-6">
+    <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <h1 className="text-xl font-semibold tracking-tight">Split workspace</h1>
+      <button type="button" className="cursor-pointer rounded-lg border border-zinc-500 px-3 py-2 text-sm" onClick={()=>setDark(document.documentElement.classList.toggle("dark"))}>{dark?"Light mode":"Dark mode"}</button>
+    </header>
+    <SplitView titles={examples.map(item=>item.title)} layout={layout} setLayout={setLayout}
+      renderExample={index=>{
+        const Demo=examples[index].Demo;
+        return <div className="flex min-h-full min-w-0 items-center justify-center p-3">
+          <Suspense fallback={<p role="status">Loading example…</p>}><Demo/></Suspense>
+        </div>
+      }}/>
+  </main>;
+}
+
+createRoot(document.getElementById("root")!).render(<App />);
+`;
   return `import { ${gallery ? "lazy, Suspense, " : ""}useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
@@ -184,8 +218,15 @@ createRoot(document.getElementById("root")!).render(<App />);
 export async function projectFiles(
   ids: string[],
   theme: "light" | "dark",
-  settings?: ChartSpec | TableSpec | Timing | IndicatorSettings | EntranceSettings,
+  settings?:
+    | ChartSpec
+    | TableSpec
+    | Timing
+    | IndicatorSettings
+    | EntranceSettings
+    | { split: SplitLayout },
 ) {
+  const split = settings && "split" in settings ? settings.split : undefined;
   const entrance = settings && "duration" in settings && "delay" in settings ? settings : undefined;
   const indicator = settings && "indicator" in settings ? settings : undefined;
   const table = settings && "rows" in settings ? settings : undefined;
@@ -207,8 +248,23 @@ export async function projectFiles(
   if (table && (items.length !== 1 || items[0].id !== "tanstack-data-table"))
     throw Error("Choose one data table");
   if (timing && items.length !== 1) throw Error("Choose a single indicator");
+  if (split) {
+    const { first, second, stacked, percent } = split;
+    if (
+      !Number.isInteger(first) ||
+      !Number.isInteger(second) ||
+      !items[first] ||
+      !items[second] ||
+      first === second ||
+      typeof stacked !== "boolean" ||
+      !Number.isInteger(percent) ||
+      percent < 20 ||
+      percent > 80
+    )
+      throw Error("Invalid workspace selection");
+  }
   const files: Record<string, string> = {
-    "package.json": manifest(items),
+    "package.json": manifest(items, split),
     "tsconfig.json": json({
       compilerOptions: {
         target: "ES2022",
@@ -247,7 +303,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()] });
 :root.dark { color-scheme: dark; }
 body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #18181b); }
 `,
-    "src/main.tsx": app(items),
+    "src/main.tsx": app(items, split),
     ".gitignore": "node_modules/\ndist/\n.env*\n",
     "README.md": [
       "# Component playground",
@@ -282,6 +338,11 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "",
     ].join("\n"),
   };
+  if (split) {
+    files["src/SplitView.tsx"] = (await import("@/components/split-view.tsx?raw")).default;
+    files["README.md"] +=
+      "\n## Split workspace\n\nUse the dropdowns to switch examples. Drag the divider or focus it and press the arrow keys. On narrow screens, the workspace opens stacked. Edit the initial panes and ratio in `src/main.tsx`. The layout uses react-resizable-panels (MIT).\n";
+  }
   if (timing) {
     files["src/LoadingContent.tsx"] = loadingContent(items[0].id, timing);
     files["README.md"] +=
