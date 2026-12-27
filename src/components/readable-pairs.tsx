@@ -1,35 +1,25 @@
-import { useState } from "react";
 import { readablePairs } from "@/lib/palette";
-import type { Hex } from "@/lib/accent";
-import { Select } from "./ui/input";
+import { formatContrast, type Hex } from "@/lib/accent";
 
 export function ReadablePairs({
   colors,
+  goal,
   selected,
   choose,
 }: {
   colors: Hex[];
+  goal: number;
   selected: [Hex, Hex];
   choose: (background: Hex, foreground: Hex) => void;
 }) {
-  const [goal, setGoal] = useState(4.5);
   const pairs = readablePairs(colors, goal);
   return (
     <div className="mt-4 space-y-3 border-t border-border pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold" role="status">
+        <h2 className="text-sm font-semibold" aria-live="polite">
           Readable pairs ({pairs.length})
         </h2>
-        <Select
-          aria-label="Contrast threshold"
-          className="min-w-0 max-w-full bg-bg text-xs"
-          value={goal}
-          onChange={(e) => setGoal(Number(e.target.value))}
-        >
-          <option value="4.5">AA normal · 4.5∶1</option>
-          <option value="7">AAA normal · 7∶1</option>
-          <option value="3">AA large · 3∶1</option>
-        </Select>
+        <span className="text-xs text-muted-fg">{goal}∶1 or higher</span>
       </div>
       {pairs.length ? (
         <div
@@ -56,15 +46,13 @@ export function ReadablePairs({
                 <span>{bg}</span>
                 <span>{fg}</span>
               </span>
-              <span className="ml-auto font-semibold tabular-nums">
-                {(Math.floor(ratio * 100) / 100).toFixed(2)}∶1
-              </span>
+              <span className="ml-auto font-semibold tabular-nums">{formatContrast(ratio)}</span>
             </button>
           ))}
         </div>
       ) : (
         <p className="text-sm text-muted-fg">
-          No two swatches meet this target. Use Auto text to pair a swatch with black or white.
+          No two swatches meet this target. Pick a pair to see suggested adjustments.
         </p>
       )}
     </div>

@@ -31,6 +31,10 @@ function luminance(color: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+export function formatContrast(value: number) {
+  return (Math.floor(value * 100) / 100).toFixed(2) + "∶1";
+}
+
 export function contrast(foreground: Hex, background: Hex) {
   const a = luminance(foreground),
     b = luminance(background);

@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRightLeft,
@@ -11,9 +11,16 @@ import {
 } from "lucide-react";
 import { entries } from "@/data";
 import { sourceById } from "@/lib/registry";
-import { accentPair, contrast, parseHex, type Hex } from "@/lib/accent";
+import { accentPair, contrast, formatContrast, parseHex, type Hex } from "@/lib/accent";
 import { ReadablePairs } from "@/components/readable-pairs";
-import { hexPixel, imagePalette, paletteCSS, paletteKey, readPalette } from "@/lib/palette";
+import {
+  contrastFixes,
+  hexPixel,
+  imagePalette,
+  paletteCSS,
+  paletteKey,
+  readPalette,
+} from "@/lib/palette";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
@@ -258,10 +265,14 @@ export default function ColorLab() {
   const [palette, setPalette] = useState<Hex[]>(shared?.colors ?? []);
   const [bg, setBg] = useState<Hex>(shared?.bg ?? "#386bea");
   const [ink, setInk] = useState<Hex | undefined>(shared?.fg);
+  const [goal, setGoal] = useState(4.5);
+  const [undo, setUndo] = useState<{ bg: Hex; ink?: Hex }>();
+  const result = useRef<HTMLOutputElement>(null);
   const [target, setTarget] = useState<"Background" | "Text">("Background");
   const fg = ink ?? readable(bg);
   const active = target === "Background" ? bg : fg;
   const ratio = contrast(fg, bg);
+  const fixes = contrastFixes(bg, fg, goal);
   const css = paletteCSS(palette, bg, fg);
   const link = new URL(import.meta.env.BASE_URL + "colors", window.location.origin);
   link.searchParams.set("palette", paletteKey(bg, fg, palette));
@@ -297,16 +308,20 @@ export default function ColorLab() {
     return () => window.removeEventListener("paste", paste);
   }, []);
 
+  function changePair(background: Hex, text?: Hex, adjustment = false) {
+    setUndo(adjustment ? { bg, ink } : undefined);
+    setBg(background);
+    setInk(text);
+  }
   function pick(color: Hex) {
-    if (target === "Background") setBg(color);
-    else setInk(color);
+    if (target === "Background") changePair(color, ink);
+    else changePair(bg, color);
   }
   function loadColors(colors: Hex[]) {
     setPalette(colors);
     if (colors.length) {
       setTarget("Background");
-      setBg(colors[1] ?? colors[0]);
-      setInk(undefined);
+      changePair(colors[1] ?? colors[0]);
     }
   }
   function chooseCover(id: string) {
@@ -450,47 +465,68 @@ export default function ColorLab() {
           {palette.length > 0 && (
             <ReadablePairs
               colors={palette}
+              goal={goal}
               selected={[bg, fg]}
               choose={(bg, fg) => {
-                setBg(bg);
-                setInk(fg);
+                changePair(bg, fg);
                 setTarget("Background");
               }}
             />
           )}
         </section>
         <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5">
-          <h2 className="font-semibold">Text contrast</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">Text contrast</h2>
+            <Select
+              aria-label="Contrast threshold"
+              className="min-w-0 max-w-full bg-bg text-xs"
+              value={goal}
+              onChange={(e) => setGoal(Number(e.target.value))}
+            >
+              <option value="4.5">AA normal · 4.5∶1</option>
+              <option value="7">AAA normal · 7∶1</option>
+              <option value="3">AA large · 3∶1</option>
+            </Select>
+          </div>
           <div className="flex items-end gap-1.5">
-            <ColorField name="Background" color={bg} change={setBg} />
+            <ColorField name="Background" color={bg} change={(color) => changePair(color, ink)} />
             <button
               type="button"
               className="vault-icon mb-1"
               aria-label="Swap colors"
               title="Swap colors"
-              onClick={() => {
-                setBg(fg);
-                setInk(bg);
-              }}
+              onClick={() => changePair(fg, bg)}
             >
               <ArrowRightLeft size={16} />
             </button>
-            <ColorField name="Text" color={fg} change={setInk} />
+            <ColorField name="Text" color={fg} change={(color) => changePair(bg, color)} />
           </div>
           <div className="rounded-xl p-5" style={{ color: fg, backgroundColor: bg }}>
             <p className="text-[2.5rem] font-bold leading-tight tracking-tight">Aa 123</p>
             <p className="mt-2 text-sm">A quick check at reading size.</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <output className="text-2xl font-semibold tabular-nums">
-              {(Math.floor(ratio * 100) / 100).toFixed(2)}∶1
+            <output ref={result} tabIndex={-1} className="text-2xl font-semibold tabular-nums">
+              {formatContrast(ratio)}
             </output>
+            {undo && (
+              <button
+                type="button"
+                className="vault-control ml-auto"
+                onClick={() => {
+                  changePair(undo.bg, undo.ink);
+                  result.current?.focus();
+                }}
+              >
+                <RotateCcw size={14} /> Undo fix
+              </button>
+            )}
             <button
               type="button"
               className="vault-control"
               disabled={!ink}
               onClick={() => {
-                setInk(undefined);
+                changePair(bg);
                 setTarget("Background");
               }}
             >
@@ -519,6 +555,43 @@ export default function ColorLab() {
               </div>
             ))}
           </dl>
+          {fixes.length > 0 && (
+            <div className="space-y-2 border-t border-border pt-3">
+              <h3 className="text-sm font-semibold">Adjust to {goal}∶1</h3>
+              {fixes.map((fix) => (
+                <button
+                  key={fix.change}
+                  type="button"
+                  className="flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-bg p-2 text-left text-xs"
+                  onClick={() => {
+                    changePair(fix.bg, fix.fg, true);
+                    result.current?.focus();
+                  }}
+                >
+                  <span
+                    aria-hidden
+                    className="grid size-9 shrink-0 place-items-center rounded-md text-base font-semibold ring-1 ring-border"
+                    style={{ backgroundColor: fix.bg, color: fix.fg }}
+                  >
+                    Aa
+                  </span>
+                  <span className="grid gap-1">
+                    <span className="font-medium">Change {fix.change}</span>
+                    <span className="font-mono text-muted-fg">
+                      {fix.change === "both"
+                        ? fix.fg + " on " + fix.bg
+                        : fix.change === "text"
+                          ? fix.fg
+                          : fix.bg}
+                    </span>
+                  </span>
+                  <span className="ml-auto font-medium tabular-nums">
+                    {formatContrast(fix.ratio)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap gap-2 border-t border-border pt-4">
             <CopyButton key={css} text={css} label="Copy CSS" showLabel />
             <button

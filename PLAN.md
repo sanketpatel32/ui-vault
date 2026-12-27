@@ -468,6 +468,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Generate static pages and link previews for the public catalog and tools, and support a root build for Vercel.
 
+## Contrast adjustments (0.52.0)
+
+- [x] Preview fixes for unreadable color pairs, keep one color when possible and undo a fix.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

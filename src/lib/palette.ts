@@ -63,6 +63,42 @@ export function readablePairs(palette: Hex[], threshold: number) {
     .sort((a, b) => b.ratio - a.ratio);
 }
 
+// Mix toward black or white in 8-bit sRGB so the exported hex values are
+// exactly the ones tested. Find the first passing step in either direction.
+function tint(color: Hex, end: number, step: number) {
+  const channel = (i: number) => {
+    const value = parseInt(color.slice(i, i + 2), 16);
+    return value + ((end - value) * step) / 255;
+  };
+  return hexPixel(channel(1), channel(3), channel(5));
+}
+
+export function contrastFixes(bg: Hex, fg: Hex, goal: number) {
+  if (contrast(bg, fg) >= goal) return [];
+  function suggest(change: "text" | "background" | "both") {
+    const choices = [];
+    for (const end of [0, 255]) {
+      function pair(step: number) {
+        const background = change === "text" ? bg : tint(bg, 255 - end, step);
+        const text = change === "background" ? fg : tint(fg, end, step);
+        return { change, bg: background, fg: text, ratio: contrast(background, text), step };
+      }
+      if (pair(255).ratio < goal) continue;
+      let low = 0,
+        high = 255;
+      while (high - low > 1) {
+        const mid = (high + low) >> 1;
+        if (pair(mid).ratio >= goal) high = mid;
+        else low = mid;
+      }
+      choices.push(pair(high));
+    }
+    return choices.sort((a, b) => a.step - b.step).slice(0, 1);
+  }
+  const single = [...suggest("text"), ...suggest("background")];
+  return single.length ? single.sort((a, b) => a.step - b.step) : suggest("both");
+}
+
 export function paletteKey(background: Hex, foreground: Hex, colors: Hex[]) {
   return [background, foreground, ...colors.slice(0, 6)].map((color) => color.slice(1)).join(".");
 }
