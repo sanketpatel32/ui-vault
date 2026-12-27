@@ -329,9 +329,33 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
 }
 
 export async function projectArchive(...options: Parameters<typeof projectFiles>) {
-  const files = await projectFiles(...options);
+  return zipProject(await projectFiles(...options));
+}
+
+export async function galleryArchive(
+  spec: import("./gallery").GallerySpec,
+  theme: "light" | "dark",
+) {
+  const { galleryAssets, gallerySource } = await import("./gallery");
+  const files = await projectFiles(["embla-thumbnail-gallery"], theme);
+  const path = "src/examples/embla-thumbnail-gallery.tsx";
+  const { assets, settings } = galleryAssets(spec);
+  files[path] = gallerySource(files[path], settings);
+  files["README.md"] +=
+    "\n## Gallery\n\nEdit captions and alt text in `" +
+    path +
+    "`. Imported photos live in `public/gallery/`. The sample illustrations use embedded SVGs.\n";
+  return zipProject({ ...files, ...assets });
+}
+
+function zipProject(files: Record<string, string | Uint8Array>) {
   const zip = zipSync(
-    Object.fromEntries(Object.entries(files).map(([key, value]) => [key, strToU8(value)])),
+    Object.fromEntries(
+      Object.entries(files).map(([key, value]) => [
+        key,
+        typeof value === "string" ? strToU8(value) : value,
+      ]),
+    ),
   );
   return new Blob([new Uint8Array(zip)], { type: "application/zip" });
 }

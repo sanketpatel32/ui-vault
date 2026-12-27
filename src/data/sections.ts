@@ -42,6 +42,12 @@ export const sections = [
     description: "Simulate fast and slow responses and compare loading indicator timing.",
   },
   {
+    path: "gallery",
+    title: "Gallery Studio",
+    description:
+      "Arrange local images, edit alt text and captions and download an interactive React gallery.",
+  },
+  {
     path: "charts",
     title: "Chart Studio",
     description:

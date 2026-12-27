@@ -14,6 +14,7 @@ import { Libraries } from "@/pages/source";
 
 const ColorLab = lazy(() => import("@/pages/color-lab"));
 const ProjectBuilder = lazy(() => import("@/pages/project-builder"));
+const GalleryStudio = lazy(() => import("@/pages/gallery-studio"));
 const LoadingLab = lazy(() => import("@/pages/loading-lab"));
 const ChartStudio = lazy(() => import("@/pages/chart-studio"));
 const LibraryCompare = lazy(() => import("@/pages/library-compare"));
@@ -50,6 +51,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/colors" element={<ColorLab />} />
       <Route path="/builder" element={<ProjectBuilder />} />
       <Route path="/loaders" element={<LoadingLab />} />
+      <Route path="/gallery" element={<GalleryStudio />} />
       <Route path="/charts" element={<ChartStudio />} />
       <Route path="/shortlist" element={<Browse collection="shortlist" />} />
       <Route path="/favorites" element={<Browse collection="saved" />} />

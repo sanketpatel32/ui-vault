@@ -592,6 +592,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add four original Embla examples with illustrations, keyboard navigation, direct slide controls, reduced motion and standalone React project exports.
 
+## Gallery Studio (0.83.0)
+
+- [x] Build an Embla gallery from local photos, edit ordering, captions, alt text and crop settings, then export self-contained TSX or a runnable ZIP with image assets.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

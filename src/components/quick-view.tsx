@@ -195,6 +195,11 @@ export function QuickView({
             <ExternalLink size={14} />
           </a>
         )}
+        {summary.id === "embla-thumbnail-gallery" && (
+          <Link className="vault-control" to="/gallery">
+            Try your images <ArrowUpRight size={15} />
+          </Link>
+        )}
         {(summary.source === "recharts" || summary.id === "tanstack-data-table") && (
           <Link className="vault-control" to={"/charts?type=" + summary.id}>
             Try your data

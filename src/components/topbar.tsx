@@ -9,7 +9,7 @@ function SearchBox() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const global =
-    ["/colors", "/builder", "/charts", "/loaders", "/libraries/compare"].includes(
+    ["/colors", "/builder", "/gallery", "/charts", "/loaders", "/libraries/compare"].includes(
       pathname.replace(/\/+$/, ""),
     ) ||
     pathname.startsWith("/component/") ||
