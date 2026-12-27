@@ -1,0 +1,37 @@
+import { expect, test, vi } from "vite-plus/test";
+import { entries } from "@/data";
+import { readShortlist, shortlistLink, toMarkdown } from "./shortlist";
+
+test("sharing includes only requested IDs, in order, without modifying a collection", () => {
+  vi.stubGlobal("window", { location: { origin: "https://example.org" } });
+  try {
+    const items = [entries[9], entries[0]];
+    const url = new URL(shortlistLink(items)!);
+    expect([...url.searchParams.keys()]).toEqual(["pick"]);
+    expect(url.pathname).toEqual(import.meta.env.BASE_URL);
+    expect(readShortlist(url.searchParams.get("pick") + ",unknown," + items[1].id)).toEqual({
+      ids: items.map((e) => e.id),
+      missing: 1,
+    });
+    expect(shortlistLink(entries)).toBeNull();
+    expect(readShortlist("missing,,unknown")).toEqual({ ids: [], missing: 2 });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+test("exports source details and one copy of each command, with optional literal notes", () => {
+  const items = entries
+    .filter((e) => e.source === "numberflow")
+    .slice(0, 2)
+    .map((e) => ({
+      ...e,
+      install: "npm i @number-flow/react",
+      sourceUrl: "https://example.org/" + e.id,
+    }));
+  const text = toMarkdown(items);
+  expect(text.match(/npm i @number-flow/g)).toHaveLength(1);
+  expect(text).toContain(items[1].sourceUrl);
+  expect(text).toContain("MIT");
+  expect(text).not.toContain("Project notes");
+  expect(toMarkdown(items, "<private>")).toContain("\\<private\\>");
+});

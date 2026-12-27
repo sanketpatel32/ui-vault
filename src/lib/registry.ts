@@ -64,15 +64,18 @@ export function loadSourceEntries(source: string): Promise<UIEntry[]> {
 }
 
 /** Preserve selection order. If any entry is missing, never copy a partial batch. */
-export async function installCommands(items: EntrySummary[]): Promise<string> {
-  const commands = await Promise.all(
+export async function loadSelection(items: EntrySummary[]): Promise<UIEntry[]> {
+  return Promise.all(
     items.map(async (item) => {
       const rows = await loadSourceEntries(item.source);
-      const command = rows.find((e) => e.id === item.id)?.install;
-      if (!command) throw new Error("Install command unavailable");
-      return command;
+      const full = rows.find((e) => e.id === item.id);
+      if (!full?.install) throw new Error("Install command unavailable");
+      return full;
     }),
   );
+}
+export async function installCommands(items: EntrySummary[]): Promise<string> {
+  const commands = (await loadSelection(items)).map((item) => item.install);
   return [...new Set(commands)].join("\n");
 }
 

@@ -49,8 +49,11 @@ export default function App() {
   const [mobile, setMobile] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
-  const { pathname } = useLocation();
-  const title = pageTitle(pathname);
+  const { pathname, search } = useLocation();
+  const title =
+    (pathname === "/" || pathname === "/browse") && new URLSearchParams(search).has("pick")
+      ? "Shared shortlist · UI Vault"
+      : pageTitle(pathname);
   useEffect(() => {
     document.title = title;
   }, [title]);

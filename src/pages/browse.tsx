@@ -10,6 +10,8 @@ import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
+import { ExportButton } from "@/components/export-button";
+import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
 
@@ -32,12 +34,15 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
   const saved = collection === "saved";
   const library = useStore(saved ? favorites : recents);
   const project = useStore(collections).find((c) => c.id === collectionId);
-  const ids = project?.ids ?? library;
-  const personal = saved || !!project;
+  const pick = !collection && !slug && !sourceId ? params.get("pick") : null;
+  const shared = useMemo(() => (pick !== null ? readShortlist(pick) : null), [pick]);
+  const ids = shared?.ids ?? project?.ids ?? library;
+  const personal = saved || !!project || !!shared;
   const items = useMemo(() => {
-    const pool = collection
-      ? ids.map((id) => entryById.get(id)).filter((e): e is EntrySummary => !!e)
-      : curated;
+    const pool =
+      collection || shared
+        ? ids.map((id) => entryById.get(id)).filter((e): e is EntrySummary => !!e)
+        : curated;
     if (saved) pool.reverse();
     const get = (key: string) => params.get(key) ?? "";
     return browseResults(
@@ -52,7 +57,19 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
       },
       pool,
     );
-  }, [collection, ids, params, saved, slug, sourceId]);
+  }, [collection, shared, ids, params, saved, slug, sourceId]);
+  if (shared && !ids.length)
+    return (
+      <EmptyState
+        title="This shortlist is unavailable"
+        description="The shared link has no components in the current library."
+        action={
+          <Link className="vault-control" to="/">
+            Explore components
+          </Link>
+        }
+      />
+    );
   if (collection === "project" && !project)
     return (
       <EmptyState
@@ -83,6 +100,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
     setParams(next);
   }
   const title =
+    (shared ? "Shared shortlist" : undefined) ??
     project?.name ??
     category?.name ??
     source?.name ??
@@ -110,6 +128,9 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
         </div>
         {personal && (
           <div className="flex flex-wrap gap-2">
+            {shared && !comparing && items.length > 0 && (
+              <EditCollection initialIds={items.map((e) => e.id)} />
+            )}
             {project && !comparing && <EditCollection project={project} />}
             {items.length > 1 && (
               <button
@@ -123,11 +144,20 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
               </button>
             )}
             {!comparing && items.length > 0 && (
-              <CopyButton entries={items} label="Copy install commands" showLabel />
+              <>
+                <CopyButton entries={items} label="Copy install commands" showLabel />
+                <ExportButton items={items} notes={project?.notes} />
+              </>
             )}
           </div>
         )}
       </div>
+      {shared && shared.missing > 0 && (
+        <p role="status" className="text-sm text-warning-text">
+          {shared.missing} unavailable {shared.missing === 1 ? "component was" : "components were"}{" "}
+          skipped.
+        </p>
+      )}
       {project?.notes && (
         <p className="max-w-3xl whitespace-pre-wrap text-sm leading-relaxed text-muted-fg [overflow-wrap:anywhere]">
           {project.notes}
@@ -143,7 +173,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
         <FilterBar
           category={slug}
           source={sourceId}
-          defaultSort={collection ? "Most recent" : "Curated"}
+          defaultSort={shared ? "Shared order" : collection ? "Most recent" : "Curated"}
         />
       )}
       {comparing ? (
@@ -181,7 +211,10 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
           title="No matching components"
           description="Try a different search or remove a filter."
           action={
-            <Button variant="outline" onClick={() => setParams({}, { replace: true })}>
+            <Button
+              variant="outline"
+              onClick={() => setParams(pick ? { pick } : {}, { replace: true })}
+            >
               Clear search and filters
             </Button>
           }

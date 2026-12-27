@@ -8,7 +8,15 @@ import { Modal } from "@/components/modal";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/empty-state";
 
-function Editor({ project, onClose }: { project?: Collection; onClose: () => void }) {
+function Editor({
+  project,
+  initialIds,
+  onClose,
+}: {
+  project?: Collection;
+  initialIds?: string[];
+  onClose: () => void;
+}) {
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
   const saved = useStore(favorites);
@@ -51,7 +59,7 @@ function Editor({ project, onClose }: { project?: Collection; onClose: () => voi
             const item = saveCollection(
               data.get("name") as string,
               data.get("notes") as string,
-              data.has("saved") ? [...saved].reverse() : [],
+              initialIds ?? (data.has("saved") ? [...saved].reverse() : []),
               project?.id,
             );
             onClose();
@@ -99,7 +107,13 @@ function Editor({ project, onClose }: { project?: Collection; onClose: () => voi
             defaultValue={project?.notes}
           />
         </div>
-        {!project && saved.length > 0 && (
+        {initialIds && (
+          <p className="text-sm text-muted-fg">
+            Includes {initialIds.length} selected{" "}
+            {initialIds.length === 1 ? "component" : "components"}.
+          </p>
+        )}
+        {!project && !initialIds && saved.length > 0 && (
           <label className="flex cursor-pointer items-center gap-2 py-1">
             <input className="size-4 accent-accent-solid" type="checkbox" name="saved" />
             Include all bookmarks ({saved.length})
@@ -126,7 +140,13 @@ function Editor({ project, onClose }: { project?: Collection; onClose: () => voi
   );
 }
 
-export function EditCollection({ project }: { project?: Collection }) {
+export function EditCollection({
+  project,
+  initialIds,
+}: {
+  project?: Collection;
+  initialIds?: string[];
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -143,10 +163,10 @@ export function EditCollection({ project }: { project?: Collection }) {
       ) : (
         <Button type="button" aria-haspopup="dialog" size="md" onClick={() => setOpen(true)}>
           <Plus />
-          New collection
+          {initialIds ? "Save as collection" : "New collection"}
         </Button>
       )}
-      {open && <Editor project={project} onClose={() => setOpen(false)} />}
+      {open && <Editor project={project} initialIds={initialIds} onClose={() => setOpen(false)} />}
     </>
   );
 }
