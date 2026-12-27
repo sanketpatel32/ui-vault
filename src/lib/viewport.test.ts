@@ -1,5 +1,11 @@
 import { expect, test } from "vite-plus/test";
-import { viewportSettings, viewportQuery, fitScale } from "./viewport";
+import {
+  viewportSettings,
+  viewportQuery,
+  fitScale,
+  toggleScreen,
+  defaultScreens,
+} from "./viewport";
 test("playground links preserve exact viewport and styling when opened in another theme", () => {
   const values = viewportSettings(
     new URLSearchParams("w=845&h=411&theme=dark&accent=coral&surface=dots&zoom=100"),
@@ -12,6 +18,7 @@ test("playground links preserve exact viewport and styling when opened in anothe
     accent: "coral",
     dots: true,
     split: false,
+    screens: [],
     fit: false,
   });
   expect(viewportSettings(new URLSearchParams(viewportQuery(values)), "light")).toEqual(values);
@@ -53,4 +60,25 @@ test("custom accents are normalized, encoded and validated before use", () => {
   ]) {
     expect(viewportSettings(new URLSearchParams({ accent: bad }), "dark").accent).toBe("default");
   }
+});
+
+test("device links preserve two or three unique screen sizes and the original single viewport", () => {
+  const state = viewportSettings(
+    new URLSearchParams("compare=devices&screens=desktop,phone,phone,unknown&w=720&h=640"),
+    "dark",
+  );
+  expect(state.screens).toEqual(["Phone", "Desktop"]);
+  expect(state.split).toBe(false);
+  expect(viewportSettings(new URLSearchParams(viewportQuery(state)), "light")).toEqual(state);
+  expect(toggleScreen(state.screens, "Desktop")).toEqual(state.screens);
+  expect(toggleScreen(state.screens, "Tablet")).toEqual(["Phone", "Tablet", "Desktop"]);
+  expect(toggleScreen(defaultScreens, "Desktop")).toEqual(defaultScreens);
+  for (const screens of ["", "phone", "tablet,phone,desktop,laptop", "unknown,unknown"]) {
+    expect(
+      viewportSettings(new URLSearchParams({ compare: "devices", screens }), "dark").screens,
+    ).toEqual(defaultScreens);
+  }
+  expect(
+    viewportSettings(new URLSearchParams("compare=themes&screens=phone,laptop"), "dark").screens,
+  ).toEqual([]);
 });

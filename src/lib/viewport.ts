@@ -7,6 +7,23 @@ export const devices = [
   { name: "Desktop", width: 1440, height: 900 },
 ];
 
+export const defaultScreens = devices.slice(0, 3).map((d) => d.name);
+function readScreens(params: URLSearchParams) {
+  if (params.get("compare") !== "devices") return [];
+  const names = new Set(params.get("screens")?.toLowerCase().split(","));
+  const selected = devices.filter((d) => names.has(d.name.toLowerCase())).map((d) => d.name);
+  return selected.length === 2 || selected.length === 3 ? selected : defaultScreens;
+}
+
+export function toggleScreen(screens: string[], name: string) {
+  const selected = new Set(screens);
+  if (selected.has(name)) selected.delete(name);
+  else selected.add(name);
+  if (selected.size < 2 || selected.size > 3 || !devices.some((d) => d.name === name))
+    return screens;
+  return devices.filter((d) => selected.has(d.name)).map((d) => d.name);
+}
+
 export const minDimension = 240;
 export const maxDimension = 2560;
 export function dimension(raw: string | null, fallback: number) {
@@ -23,6 +40,7 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
     theme: mode === "light" || mode === "dark" ? mode : theme,
     accent: parseAccent(color),
     dots: params.get("surface") === "dots",
+    screens: readScreens(params),
     split: params.get("compare") === "themes",
     fit: params.get("zoom") !== "100",
   };
@@ -35,7 +53,10 @@ export function viewportQuery(settings: Viewport) {
     theme: settings.theme,
   });
   if (settings.accent !== "default") params.set("accent", settings.accent);
-  if (settings.split) params.set("compare", "themes");
+  if (settings.screens.length) {
+    params.set("compare", "devices");
+    params.set("screens", settings.screens.join(",").toLowerCase());
+  } else if (settings.split) params.set("compare", "themes");
   if (settings.dots) params.set("surface", "dots");
   if (!settings.fit) params.set("zoom", "100");
   return params.toString();

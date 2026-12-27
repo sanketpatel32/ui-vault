@@ -9,6 +9,8 @@ import {
   Grid2X2,
   Laptop,
   Monitor,
+  MonitorSmartphone,
+  Maximize2,
   Moon,
   Ratio,
   RotateCcw,
@@ -24,6 +26,8 @@ import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import {
   devices,
+  defaultScreens,
+  toggleScreen,
   dimension,
   fitScale,
   maxDimension,
@@ -82,11 +86,15 @@ function Canvas({
   name,
   previewKey,
   revision,
+  device,
+  onExpand,
 }: {
   settings: Viewport;
   name: string;
   previewKey: string;
   revision: number;
+  device?: string;
+  onExpand?: () => void;
 }) {
   const area = useRef<HTMLDivElement>(null);
   const [available, setAvailable] = useState({ width: 0, height: 0 });
@@ -101,16 +109,34 @@ function Canvas({
   const scale = fitScale(settings, available);
   return (
     <section
-      aria-label={settings.theme + " preview"}
+      aria-label={(device ?? settings.theme) + " preview"}
       className="relative flex min-h-0 min-w-0 flex-1 flex-col"
     >
+      {device && (
+        <h2 className="flex items-center justify-center pt-1 text-xs font-medium">
+          <button
+            type="button"
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md px-3 hover:bg-muted"
+            onClick={onExpand}
+            title={"Open " + device + " size"}
+            aria-label={"Open " + device + " size"}
+          >
+            {device}
+            <Maximize2 size={14} />
+          </button>
+        </h2>
+      )}
       {settings.split && (
         <h2 className="flex items-center justify-center gap-1.5 pt-2 text-xs font-medium text-fg sm:pt-3">
           {settings.theme === "light" ? <Sun size={14} /> : <Moon size={14} />}
           {settings.theme === "light" ? "Light" : "Dark"}
         </h2>
       )}
-      <div className={settings.split ? "min-h-0 flex-1 p-2 sm:p-4" : "min-h-0 flex-1 p-3 sm:p-6"}>
+      <div
+        className={
+          settings.split || device ? "min-h-0 flex-1 p-2 sm:p-4" : "min-h-0 flex-1 p-3 sm:p-6"
+        }
+      >
         <div ref={area} className="flex h-full w-full overflow-auto overscroll-contain">
           <div
             className="relative m-auto shrink-0 overflow-clip rounded-md shadow-xl ring-1 ring-border"
@@ -118,7 +144,7 @@ function Canvas({
           >
             <DemoFrame
               key={previewKey + ":" + revision}
-              name={settings.split ? name + " — " + settings.theme : name}
+              name={device || settings.split ? name + " — " + (device ?? settings.theme) : name}
               previewKey={previewKey}
               theme={settings.theme}
               dots={settings.dots}
@@ -146,6 +172,11 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
   const location = useLocation();
   const theme = useTheme();
   const state = viewportSettings(new URLSearchParams(location.search), theme);
+  const multiple = state.screens.length > 0;
+  const [primary, setPrimary] = useState(
+    () =>
+      devices.find((d) => d.width === state.width && d.height === state.height)?.name ?? "Laptop",
+  );
   const [revision, replay] = useState(0);
   const [editing, setEditing] = useState(false);
   useEffect(() => {
@@ -172,6 +203,13 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
     );
   }
   const next = state.theme === "dark" ? "light" : "dark";
+  // Keep one keyed list in every mode so expanding a device doesn't reload its iframe.
+  const frames: { key: string; settings: Viewport }[] = multiple
+    ? devices
+        .filter((d) => state.screens.includes(d.name))
+        .map(({ name, width, height }) => ({ key: name, settings: { ...state, width, height } }))
+    : [{ key: primary, settings: state }];
+  if (state.split) frames.push({ key: "second", settings: { ...state, theme: next } });
   const link = new URL(
     import.meta.env.BASE_URL + "playground/" + entry.id + "?" + viewportQuery(state),
     window.location.origin,
@@ -227,7 +265,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           />
         </div>
       </header>
-      <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 border-b border-border bg-panel px-2 py-2 sm:flex sm:justify-between sm:px-5">
+      <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-1 gap-y-1 border-b border-border bg-panel px-2 py-2 sm:flex sm:flex-wrap sm:justify-between lg:px-5">
         <div
           className="flex items-center gap-0 sm:gap-1"
           role="group"
@@ -235,15 +273,25 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
         >
           {devices.map(({ name, width, height }, i) => {
             const Icon = icons[i];
+            const selected = multiple
+              ? state.screens.includes(name)
+              : state.width === width && state.height === height;
+            const locked =
+              multiple && (selected ? state.screens.length === 2 : state.screens.length === 3);
             return (
               <button
                 key={name}
                 type="button"
                 aria-label={name}
                 title={name + " · " + width + " × " + height}
-                aria-pressed={state.width === width && state.height === height}
-                onClick={() => update({ width, height })}
-                className="vault-icon w-auto gap-2 px-2 sm:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+                aria-pressed={selected}
+                disabled={locked}
+                onClick={() =>
+                  multiple
+                    ? update({ screens: toggleScreen(state.screens, name) })
+                    : update({ width, height })
+                }
+                className="vault-icon w-auto gap-2 px-2 disabled:cursor-default disabled:opacity-50 sm:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
               >
                 <Icon size={16} />
                 <span className="hidden xl:inline">{name}</span>
@@ -252,31 +300,37 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           })}
         </div>
         <div className="col-span-2 row-start-1 flex items-center justify-center gap-1.5 text-xs text-muted-fg">
-          <SizeField
-            key={"w" + state.width}
-            label="width"
-            value={state.width}
-            onChange={(width) => update({ width })}
-          />
-          ×
-          <SizeField
-            key={"h" + state.height}
-            label="height"
-            value={state.height}
-            onChange={(height) => update({ height })}
-          />
-          <button
-            type="button"
-            className="vault-icon"
-            aria-label="Rotate viewport"
-            title="Rotate viewport"
-            onClick={() => update({ width: state.height, height: state.width })}
-          >
-            <RectangleHorizontal
-              size={16}
-              className={state.width < state.height ? "rotate-90" : ""}
-            />
-          </button>
+          {multiple ? (
+            <span className="px-1">Select 2 or 3 devices</span>
+          ) : (
+            <>
+              <SizeField
+                key={"w" + state.width}
+                label="width"
+                value={state.width}
+                onChange={(width) => update({ width })}
+              />
+              ×
+              <SizeField
+                key={"h" + state.height}
+                label="height"
+                value={state.height}
+                onChange={(height) => update({ height })}
+              />
+              <button
+                type="button"
+                className="vault-icon"
+                aria-label="Rotate viewport"
+                title="Rotate viewport"
+                onClick={() => update({ width: state.height, height: state.width })}
+              >
+                <RectangleHorizontal
+                  size={16}
+                  className={state.width < state.height ? "rotate-90" : ""}
+                />
+              </button>
+            </>
+          )}
           <button
             type="button"
             className="vault-control h-8 min-h-8 px-2 text-xs"
@@ -287,17 +341,28 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             {state.fit ? "100%" : "Fit"}
           </button>
         </div>
-        <div className="flex items-center gap-0 sm:gap-1 max-sm:[&>button]:w-8">
+        <div className="flex items-center gap-0 sm:gap-1 max-sm:[&>button]:w-[30px]">
+          <button
+            type="button"
+            className="vault-icon lg:w-auto lg:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-label="Compare devices"
+            title={multiple ? "Return to one size" : "Compare devices"}
+            aria-pressed={multiple}
+            onClick={() => update({ screens: multiple ? [] : defaultScreens, split: false })}
+          >
+            <MonitorSmartphone size={17} />
+            <span className="hidden lg:block">Devices</span>
+          </button>
           <button
             type="button"
             className="vault-icon lg:w-auto lg:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
             aria-label="Compare themes"
             title={state.split ? "Return to one theme" : "Compare light and dark themes"}
             aria-pressed={state.split}
-            onClick={() => update({ split: !state.split })}
+            onClick={() => update({ split: !state.split, screens: [] })}
           >
             <Columns2 size={16} />
-            <span className="hidden lg:block">Compare themes</span>
+            <span className="hidden lg:block">Themes</span>
           </button>
           <button
             type="button"
@@ -330,25 +395,29 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
       </div>
       <div
         className={cn(
-          "lab-canvas grid min-h-0 flex-1 grid-cols-1 grid-rows-1",
+          "lab-canvas grid min-h-0 flex-1 grid-cols-1",
+          multiple
+            ? "max-md:auto-rows-[max(20rem,76%)] max-md:overflow-y-auto max-md:divide-y md:grid-rows-1 md:divide-x divide-border"
+            : "grid-rows-1",
+          multiple && (state.screens.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
           state.split &&
             "max-md:grid-rows-2 max-md:divide-y md:grid-cols-2 md:divide-x divide-border",
         )}
       >
-        <Canvas
-          settings={state}
-          revision={revision}
-          previewKey={entry.previewKey}
-          name={entry.name}
-        />
-        {state.split && (
+        {frames.map(({ key, settings }) => (
           <Canvas
-            settings={{ ...state, theme: next }}
+            key={key}
+            settings={settings}
+            device={multiple ? key : undefined}
             revision={revision}
-            previewKey={entry.previewKey}
+            previewKey={entry.previewKey!}
             name={entry.name}
+            onExpand={() => {
+              setPrimary(key);
+              update({ screens: [], width: settings.width, height: settings.height });
+            }}
           />
-        )}
+        ))}
       </div>
       {editing && (
         <AccentEditor
