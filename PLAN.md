@@ -416,6 +416,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Preview and replace kit components, try the selection in Live view and share or import the customized kit.
 
+## Live alternatives (0.39.0)
+
+- [x] Try matching examples from other libraries on entries without previews and rank related components by name, tags and section.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

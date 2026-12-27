@@ -84,6 +84,21 @@ describe("related/featured", () => {
     expect(related.every((e) => e.category === withSiblings!.category)).toBe(true);
   });
 
+  test("related components prioritize exact alternatives, meaningful titles and focused sections", () => {
+    const ids = (id: string) => relatedEntries(entryById.get(id)!).map((item) => item.id);
+    expect(ids("shadcn-calendar")[0]).toBe("cossui-calendar");
+    expect(ids("arcui-button")).not.toContain("shadcn-button");
+    expect(ids("shadcn-chart")).toHaveLength(6);
+    expect(
+      ids("shadcn-chart")
+        .slice(0, 3)
+        .every((id) => id.includes("chart")),
+    ).toBe(true);
+    expect(ids("itshover-arrow-back")[0]).toBe("itshover-arrow-back-up");
+    expect(ids("kiboui-kanban")).toContain("kiboui-gantt");
+    expect(ids("kiboui-kanban")).not.toContain("kiboui-avatar-stack");
+  });
+
   test("featured entries all carry the featured flag", () => {
     expect(featuredEntries().every((e) => e.featured)).toBe(true);
   });

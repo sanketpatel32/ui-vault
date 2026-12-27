@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { alternativesFor } from "./alternatives";
 import { commandList, type PackageManager } from "./install";
 import {
   categories,
@@ -159,19 +160,56 @@ export function featuredEntries(): EntrySummary[] {
   return entries.filter((e) => e.featured);
 }
 
+function nameTerms(name: string) {
+  return new Set(
+    name
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((term) => term.length > 1 && term !== "icon"),
+  );
+}
+
 export function relatedEntries(entry: EntrySummary, limit = 6): EntrySummary[] {
-  const scored = entries
-    .filter((e) => e.id !== entry.id)
-    .map((e) => {
-      let score = 0;
-      if (e.category === entry.category) score += 3;
-      score += e.tags.filter((t) => entry.tags.includes(t)).length;
-      if (e.source === entry.source) score += 0.5;
-      return { e, score };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit).map((x) => x.e);
+  const alternatives = alternativesFor(entry);
+  // Missing demos already have a dedicated list of live alternatives.
+  const direct = entry.previewKey ? alternatives.filter((item) => item.previewKey).slice(0, 2) : [];
+  const pool = entriesByCategory(entry.category).filter(
+    (e) => e.id !== entry.id && !alternatives.includes(e),
+  );
+  const terms = nameTerms(entry.name);
+  // Ignore broad tags and library labels shared by entire catalogs.
+  const tags = entry.tags.filter(
+    (tag) =>
+      !entry.source.startsWith(tag) &&
+      pool.filter((e) => e.tags.includes(tag)).length < pool.length / 4,
+  );
+  const section = pool.filter(
+    (e) =>
+      entry.sourceCategory &&
+      e.source === entry.source &&
+      e.sourceCategory === entry.sourceCategory,
+  );
+  const scored = pool.map((item) => {
+    const words = nameTerms(item.name);
+    const shared = [...words].filter((word) => terms.has(word)).length;
+    const overlap = shared / (words.size + terms.size - shared || 1);
+    const matches = tags.filter((tag) => item.tags.includes(tag) || words.has(tag)).length;
+    const specificSection = section.length <= 12 && section.includes(item);
+    return { item, overlap, matches, specificSection };
+  });
+  const related = scored
+    .filter((row) => row.overlap || row.matches || row.specificSection)
+    .sort(
+      (a, b) =>
+        b.overlap - a.overlap ||
+        Number(!!b.item.previewKey) - Number(!!a.item.previewKey) ||
+        b.matches - a.matches ||
+        Number(b.specificSection) - Number(a.specificSection) ||
+        Number(!!b.item.thumbnail) - Number(!!a.item.thumbnail),
+    )
+    .map(({ item }) => item);
+  return [...direct, ...related].slice(0, limit);
 }
 
 export function topTags(limit = 18): { tag: string; count: number }[] {

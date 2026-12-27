@@ -14,6 +14,7 @@ import { LicenseBadge } from "@/components/license-badge";
 import { Alternatives } from "@/components/alternatives";
 import { CollectionButton } from "@/components/collection-button";
 import { StarButton } from "@/components/star-button";
+import { NoPreview } from "@/components/quick-view";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
 import { EntryGrid } from "@/components/entry-grid";
@@ -75,11 +76,6 @@ export function ComponentDetail() {
             <ArrowUpRight size={15} />
           </a>
         </Button>
-      )}
-      {!summary.previewKey && (
-        <p className="text-sm leading-relaxed text-muted-fg">
-          This component has no local demo. Open the original documentation to see how it works.
-        </p>
       )}
     </section>
   );
@@ -167,6 +163,9 @@ export function ComponentDetail() {
         <div className="grid items-start gap-5 md:grid-cols-2">
           {install}
           {about}
+          <div className="min-w-0 md:col-span-2">
+            <NoPreview key={summary.id} entry={summary} />
+          </div>
         </div>
       )}
       {related.length > 0 && (

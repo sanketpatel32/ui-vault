@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Play } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import { sourceById, useFullEntry } from "@/lib/registry";
+import { alternativesFor } from "@/lib/alternatives";
 import { recents } from "@/lib/store";
 import { Alternatives } from "./alternatives";
 import { CodeBlock } from "./code-block";
@@ -13,11 +14,71 @@ import { PreviewFrame } from "./preview-frame";
 import { SourceBadge } from "./source-badge";
 import { StarButton } from "./star-button";
 
+export function NoPreview({ entry }: { entry: EntrySummary }) {
+  const options = alternativesFor(entry).filter((item) => item.previewKey);
+  const [index, setIndex] = useState<number>();
+  const source = sourceById.get(entry.source)!;
+  return (
+    <div className="space-y-3 text-sm [overflow-wrap:anywhere]">
+      <p className="leading-relaxed text-muted-fg">
+        No local demo for {source.name}’s {entry.name}. See the original documentation for this
+        version.
+      </p>
+      {options.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="font-semibold">Live alternatives from other libraries</h3>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3">
+            {options.map((item, i) => {
+              const library = sourceById.get(item.source)!.name;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-border bg-panel p-2.5 text-left"
+                  aria-label={"Try " + item.name + " from " + library}
+                  aria-haspopup="dialog"
+                  onClick={() => setIndex(i)}
+                >
+                  {item.thumbnail && (
+                    <img
+                      src={import.meta.env.BASE_URL + "covers/" + item.id + ".webp"}
+                      className="w-16 rounded-md"
+                      alt=""
+                      width="64"
+                      height="35"
+                      loading="lazy"
+                    />
+                  )}
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                    <span className="block text-[.8125rem] font-semibold">{item.name}</span>
+                    <SourceBadge source={item.source} className="text-xs font-normal" />
+                  </span>
+                  <Play size={15} className="mr-1 shrink-0 text-accent-text" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {index !== undefined && (
+        <QuickView
+          items={options}
+          start={index}
+          title={"Alternatives to " + source.name + "’s " + entry.name}
+          onClose={() => setIndex(undefined)}
+        />
+      )}
+    </div>
+  );
+}
+
 export function QuickView({
+  title = "Quick view",
   items,
   start,
   onClose,
 }: {
+  title?: string;
   items: EntrySummary[];
   start: number;
   onClose: () => void;
@@ -34,7 +95,7 @@ export function QuickView({
   }
   return (
     <Modal
-      title="Quick view"
+      title={title}
       onClose={onClose}
       className="quick-view w-[min(96vw,55rem)] p-4 sm:p-5"
       onKeyDown={(e) => {
@@ -105,9 +166,7 @@ export function QuickView({
       {summary.previewKey ? (
         <PreviewFrame key={summary.id} name={summary.name} previewKey={summary.previewKey} />
       ) : (
-        <p className="my-4 rounded-xl bg-muted p-4 leading-relaxed text-muted-fg">
-          This entry has install instructions and documentation only.
-        </p>
+        <NoPreview key={summary.id} entry={summary} />
       )}
       <div className="mt-3">
         {entry?.install ? (
