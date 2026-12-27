@@ -636,6 +636,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Save partially captioned galleries as private local drafts. Reopen drafts and previous standalone TSX exports without running code. Check all images and confirm replacement before changing the active gallery.
 
+## Preview themes and interactive covers (0.94.0)
+
+- [x] Define missing raw color and radius tokens in the isolated preview theme, fix the menu group in the COSS UI demo wrapper and capture six examples with their interactive content visible.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

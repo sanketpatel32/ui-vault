@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { BookOpen, Copy, Download, Link2, MoreHorizontal, Star, Trash2 } from "lucide-react";
+import { BookOpen, Copy, Download, Link2, MoreHorizontal, Trash2 } from "lucide-react";
 import {
   Menu,
   MenuCheckboxItem,
+  MenuGroup,
   MenuGroupLabel,
   MenuItem,
   MenuPopup,
@@ -25,27 +26,28 @@ export default function Preview() {
             <MoreHorizontal className="size-4" />
           </MenuTrigger>
           <MenuPopup align="end">
-            <MenuGroupLabel>Component</MenuGroupLabel>
-            <MenuItem>
-              <Copy />
-              Copy install command
-              <MenuShortcut>⌘C</MenuShortcut>
-            </MenuItem>
-            <MenuItem>
-              <Link2 />
-              Copy registry URL
-            </MenuItem>
-            <MenuItem>
-              <Download />
-              Download files
-              <MenuShortcut>⌘D</MenuShortcut>
-            </MenuItem>
+            <MenuGroup>
+              <MenuGroupLabel>Component</MenuGroupLabel>
+              <MenuItem>
+                <Copy />
+                Copy install command
+                <MenuShortcut>⌘C</MenuShortcut>
+              </MenuItem>
+              <MenuItem>
+                <Link2 />
+                Copy registry URL
+              </MenuItem>
+              <MenuItem>
+                <Download />
+                Download files
+                <MenuShortcut>⌘D</MenuShortcut>
+              </MenuItem>
+            </MenuGroup>
             <MenuSeparator />
             <MenuCheckboxItem
               checked={bookmarked}
               onCheckedChange={(checked) => setBookmarked(Boolean(checked))}
             >
-              <Star />
               Bookmarked
             </MenuCheckboxItem>
             <MenuItem>

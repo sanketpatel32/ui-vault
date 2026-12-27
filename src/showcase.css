@@ -2,3 +2,30 @@
    and the showcase together so both follow Tailwind's normal cascade order. */
 @import "./index.css";
 @source "./showcase";
+
+/* Some upstream components read the shadcn tokens directly instead of using
+   Tailwind's --color-* aliases. Include portals outside the preview wrapper. */
+:root,
+.light,
+.dark {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--panel);
+  --card-foreground: var(--fg);
+  --popover: var(--panel);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-fg);
+  --muted-foreground: var(--muted-fg);
+  --radius: 0.625rem;
+}
+
+/* Magic UI uses all five stops in one declaration. A missing stop invalidates
+   the solid face of the button as well as its border. */
+.animate-rainbow {
+  --color-1: #ff5274;
+  --color-2: #a981ff;
+  --color-3: #3ee7a8;
+  --color-4: #49b9ff;
+  --color-5: #ffbe54;
+}
