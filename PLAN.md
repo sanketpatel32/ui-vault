@@ -640,6 +640,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Define missing raw color and radius tokens in the isolated preview theme, fix the menu group in the COSS UI demo wrapper and capture six examples with their interactive content visible.
 
+## Chart Studio table styling (0.95.0)
+
+- [x] Include the templates rendered directly in Chart Studio in the catalog stylesheet. Keep table headers, rows and controls legible in both themes without loading the entire showcase.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

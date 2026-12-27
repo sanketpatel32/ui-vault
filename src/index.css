@@ -4,7 +4,7 @@
 @import "./catalog.css";
 
 /* Keep the public registry, scripts and embedded demos out of the catalog CSS.
-   Gallery Studio also renders the thumbnail gallery in the main document. */
+   Gallery Studio and Chart Studio also render these templates in the main document. */
 @source "../index.html";
 @source "./*.tsx";
 @source "./components";
@@ -12,6 +12,8 @@
 @source "./lib";
 @source "./pages";
 @source "./showcase/embla/thumbnail-gallery";
+@source "./showcase/tanstack/data-table";
+@source "./showcase/recharts";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -14,7 +14,7 @@ UI Vault groups free React components from 40 libraries by purpose. It keeps fav
 
 ## What it does
 
-- **Preview styles** load inside the demo frames. Browsing the catalog uses a smaller stylesheet, including the shared gallery used in Gallery Studio.
+- **Preview styles** load inside the demo frames. Browsing the catalog uses a smaller stylesheet, including the templates used directly by Gallery Studio and Chart Studio.
 - **One registry** — every component from the 40 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
