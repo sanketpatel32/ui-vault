@@ -59,7 +59,7 @@ function SearchBox() {
   return (
     <form
       role="search"
-      className="relative flex h-10 min-w-0 max-w-[560px] flex-1 items-center gap-2.5 rounded-[10px] border border-border bg-panel pl-3.5 pr-2 focus-within:border-ring"
+      className="relative flex h-10 min-w-0 max-w-[560px] flex-1 items-center gap-2.5 rounded-[10px] border border-border bg-panel pl-3.5 pr-2 focus-within:border-ring max-sm:focus-within:absolute max-sm:focus-within:inset-x-3 max-sm:focus-within:z-10 max-sm:focus-within:max-w-none"
       onSubmit={(e) => {
         e.preventDefault();
         submit(value);

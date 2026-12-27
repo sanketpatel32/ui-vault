@@ -2,14 +2,21 @@ import { entries, type EntrySummary } from "@/data";
 
 // Framework labels describe implementations of the same control. Preserve meaningful
 // qualifiers such as "(Word)" and "(Char)" and keep unrelated categories separate.
-function family(entry: EntrySummary) {
-  const name = entry.name
+export function controlName(name: string) {
+  return name.replace(
+    /\s*\((?:(?:animate ui|radix|base ui|headless ui)(?:, primitives)?|primitives)\)$/i,
+    "",
+  );
+}
+
+export function nameKey(name: string) {
+  return controlName(name)
     .toLowerCase()
-    .replace(
-      /\s*\((?:(?:animate ui|radix|base ui|headless ui)(?:, primitives)?|primitives)\)$/,
-      "",
-    );
-  return entry.category + ":" + name.replace(/[\s.-]/g, "");
+    .replace(/[\s._/-]/g, "");
+}
+
+function family(entry: EntrySummary) {
+  return entry.category + ":" + nameKey(entry.name);
 }
 
 const families = new Map<string, EntrySummary[]>();
@@ -31,6 +38,19 @@ export function alternativesFor(entry: EntrySummary) {
 }
 
 export type Match = [EntrySummary, EntrySummary];
+
+// Respect active filters and search order. Don't compare unrelated controls
+// with the same name or include the same library twice.
+export function comparableDemos(matches: EntrySummary[]) {
+  const first = matches.find((item) => item.previewKey);
+  if (!first) return [];
+  const allowed = new Set(alternativesFor(first));
+  const bySource = new Map([[first.source, first]]);
+  for (const item of matches)
+    if (item.previewKey && allowed.has(item) && !bySource.has(item.source))
+      bySource.set(item.source, item);
+  return [...bySource.values()];
+}
 
 // Give each library one place per control, even when it offers several implementations.
 export function liveMatches() {

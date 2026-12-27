@@ -1,6 +1,7 @@
 import Fuse from "fuse.js";
 import { entries, sources, type EntrySummary, type SourceId } from "@/data";
 import { categoryBySlug, sourceById } from "@/lib/registry";
+import { nameKey } from "./alternatives";
 
 function normalize(text: string) {
   return text
@@ -26,7 +27,13 @@ export function libraryQuery(query: string) {
       return space;
     })
     .trim();
-  return { text, libraries, unknown };
+  const quoted = text.match(/^"([^"]+)"$/);
+  return { text: quoted ? quoted[1].trim() : text, libraries, unknown, exact: !!quoted };
+}
+
+export function toggleExactName(query: string) {
+  const { text, exact, libraries } = libraryQuery(query);
+  return [...Array.from(libraries, (id) => "@" + id), exact ? text : '"' + text + '"'].join(" ");
 }
 
 // Search terms can span the component name, library and metadata. Index once, not per keystroke.
@@ -48,16 +55,24 @@ const items = entries.map((entry) => {
     compact: name.replaceAll(" ", ""),
     source,
     library: source.replaceAll(" ", ""),
+    control: nameKey(entry.name),
     text: normalize(fields.join(" ")),
   };
 });
 const fuzzy = new Fuse(items, { keys: ["name", "source"], threshold: 0.28, ignoreLocation: true });
 
 export function searchEntries(query: string, limit = 24): EntrySummary[] {
-  const { text: term, libraries, unknown } = libraryQuery(query);
+  const { text: term, libraries, unknown, exact } = libraryQuery(query);
   if (unknown || limit <= 0) return [];
   const q = normalize(term);
   const pool = libraries.size ? items.filter(({ entry }) => libraries.has(entry.source)) : items;
+  if (exact) {
+    const key = nameKey(term);
+    return pool
+      .filter((item) => item.control === key)
+      .slice(0, limit)
+      .map((item) => item.entry);
+  }
   if (!q) return libraries.size ? pool.slice(0, limit).map((item) => item.entry) : [];
   if (q.length === 1)
     return pool

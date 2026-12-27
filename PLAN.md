@@ -488,6 +488,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Filter search with one or more @library names, autocomplete them in Quick jump and prioritize exact library and component names.
 
+## Compare search results (0.57.0)
+
+- [x] Narrow to exact component names and compare live examples from the matching libraries without building a shortlist.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

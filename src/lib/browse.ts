@@ -88,9 +88,9 @@ export function browseResults(
   const candidates = searching ? searchEntries(q, entries.length) : pool;
   if (searching && itemNotes) {
     const ranked = new Set(candidates.map((e) => e.id));
-    const { text, libraries, unknown } = libraryQuery(q);
+    const { text, libraries, unknown, exact } = libraryQuery(q);
     const term = text.toLowerCase();
-    if (!unknown && term)
+    if (!unknown && !exact && term)
       for (const entry of pool)
         if (
           (!libraries.size || libraries.has(entry.source)) &&

@@ -16,6 +16,8 @@ import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 import { collections, draftSelection, favorites, recents, useStore } from "@/lib/store";
 import { browseResults, liveOnly } from "@/lib/browse";
+import { comparableDemos, controlName, nameKey } from "@/lib/alternatives";
+import { libraryQuery, toggleExactName } from "@/lib/search";
 import { FilterBar } from "@/components/filter-bar";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
@@ -30,7 +32,7 @@ import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
 import type { Selection } from "@/lib/use-selection";
-import { CompareSaved } from "@/components/comparison-dialog";
+import { CompareSaved, ComparisonDialog } from "@/components/comparison-dialog";
 import { ReviewShortlist, SelectionTray } from "@/components/selection";
 
 const curated = [...entries].sort(
@@ -40,6 +42,53 @@ const curated = [...entries].sort(
     Number(!!b.previewKey) - Number(!!a.previewKey) ||
     Number(!!b.featured) - Number(!!a.featured),
 );
+
+function SearchMatches({ items }: { items: EntrySummary[] }) {
+  const [params, setParams] = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const query = params.get("q") ?? "";
+  const { text, exact, unknown } = libraryQuery(query);
+  const key = nameKey(text);
+  if (!key || unknown || text.includes('"')) return null;
+  const matches = exact ? items : items.filter((item) => nameKey(item.name) === key);
+  const demos = comparableDemos(matches);
+  if (!exact && (!matches.length || (items.length === matches.length && demos.length < 2)))
+    return null;
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-xs">
+      <button
+        type="button"
+        className="vault-control aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+        aria-pressed={exact}
+        onClick={() => {
+          const next = new URLSearchParams(params);
+          next.set("q", toggleExactName(query));
+          next.delete("page");
+          setParams(next);
+        }}
+      >
+        Exact name ({matches.length})
+      </button>
+      {demos.length > 1 && (
+        <button
+          type="button"
+          className="vault-control max-w-full"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
+          <Columns2 size={15} className="shrink-0" />
+          <span className="hidden truncate sm:inline">
+            Compare {controlName(demos[0].name)} across {demos.length} libraries
+          </span>
+          <span className="sm:hidden">Compare {demos.length} demos</span>
+        </button>
+      )}
+      {open && demos.length > 1 && (
+        <ComparisonDialog items={demos} onClose={() => setOpen(false)} />
+      )}
+    </div>
+  );
+}
 
 function ResultActions({ children }: { children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
@@ -342,6 +391,7 @@ export function Browse({
           }
         />
       )}
+      {!comparing && !picking && !empty && params.get("q") && <SearchMatches items={items} />}
       {comparing ? (
         <Suspense fallback={<p role="status">Loading comparison…</p>}>
           <CompareSaved items={items} />

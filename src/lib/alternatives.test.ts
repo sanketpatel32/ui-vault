@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { alternativesFor, liveMatches } from "./alternatives";
+import { alternativesFor, comparableDemos, liveMatches, nameKey } from "./alternatives";
 import { entryById } from "./registry";
 
 test("alternatives prioritize live examples of the same control from another library", () => {
@@ -31,4 +31,14 @@ test("library comparisons offer symmetric, distinct, live pairs with matching ca
       }
     }
   }
+});
+
+test("result comparison respects library filters and excludes non-live or unrelated items", () => {
+  const a = entryById.get("baseui-switch")!;
+  const b = entryById.get("radix-switch")!;
+  const other = entryById.get("shadcn-button")!;
+  expect(comparableDemos([{ ...b, previewKey: undefined }, a, a, other])).toEqual([a]);
+  expect(comparableDemos([b, other, a, a])).toEqual([b, a]);
+  expect(nameKey("Switch (Base UI)")).toBe(nameKey("Switch"));
+  expect(nameKey("Split Text (Word)")).not.toBe(nameKey("Split Text"));
 });

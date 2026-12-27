@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { searchEntries } from "./search";
+import { searchEntries, toggleExactName } from "./search";
 
 describe("searchEntries", () => {
   test("blank query returns nothing", () => {
@@ -49,6 +49,19 @@ describe("searchEntries", () => {
 
   test("respects the limit", () => {
     expect(searchEntries("button", 5).length).toBeLessThanOrEqual(5);
+  });
+
+  test("quoted controls exclude description matches and survive a library-scoped round trip", () => {
+    const query = toggleExactName("switch @baseui @radix");
+    expect(query).toBe('@baseui @radix "switch"');
+    expect(
+      searchEntries(query)
+        .map((item) => item.id)
+        .sort(),
+    ).toEqual(["baseui-switch", "radix-switch"]);
+    expect(toggleExactName(query)).toBe("@baseui @radix switch");
+    expect(searchEntries('"switc"')).toEqual([]);
+    expect(searchEntries('"date picker" @shadcn')[0].id).toBe("shadcn-date-picker");
   });
 
   test("single character uses prefix matching", () => {
