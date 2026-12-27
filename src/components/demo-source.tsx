@@ -213,7 +213,11 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
     paths.push(icons + previewKey.slice("itshover-".length) + ".tsx", icons + "types.ts");
   }
   const [selected, setSelected] = useState(
-    previewKey.startsWith("itshover-") ? paths[1] : folder + "preview.tsx",
+    previewKey.startsWith("itshover-")
+      ? paths[1]
+      : paths.includes(folder + "interactive.tsx")
+        ? folder + "interactive.tsx"
+        : folder + "preview.tsx",
   );
   if (!paths.includes(selected) || !Object.hasOwn(files, selected))
     return <p className="p-6 text-sm">No demo file available. Open the component at its source.</p>;

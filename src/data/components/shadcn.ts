@@ -744,7 +744,8 @@ export const shadcn: UIEntry[] = [
     previewKey: "shadcn-sidebar",
     id: "shadcn-sidebar",
     name: "Sidebar",
-    description: "A composable, themeable and customizable sidebar component.",
+    description:
+      "Switch between inbox, today and starred tasks. Collapse the desktop navigation to icons or open and dismiss the mobile drawer.",
     source: "shadcn",
     sourceUrl: "https://ui.shadcn.com/docs/components/sidebar",
     sourceCategory: "navigation",

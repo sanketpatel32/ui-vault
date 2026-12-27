@@ -58,7 +58,7 @@
 - **Select** https://ui.shadcn.com/docs/components/select — Displays a list of options for the user to pick from—triggered by a button. [MIT, live-previewable, category: forms]
 - **Separator** https://ui.shadcn.com/docs/components/separator — Visually or semantically separates content. [MIT, live-previewable, category: sections-misc]
 - **Sheet** https://ui.shadcn.com/docs/components/sheet — Extends the Dialog component to display content that complements the main content of the screen. [MIT, live-previewable, category: overlays]
-- **Sidebar** https://ui.shadcn.com/docs/components/sidebar — A composable, themeable and customizable sidebar component. [MIT, live-previewable, category: navigation]
+- **Sidebar** https://ui.shadcn.com/docs/components/sidebar — Switch between inbox, today and starred tasks. Collapse the desktop navigation to icons or open and dismiss the mobile drawer. [MIT, live-previewable, category: navigation]
 - **Skeleton** https://ui.shadcn.com/docs/components/skeleton — Use to show a placeholder while content is loading. [MIT, live-previewable, category: feedback]
 - **Slider** https://ui.shadcn.com/docs/components/slider — An input where the user selects a value from within a given range. [MIT, live-previewable, category: forms]
 - **Sonner** https://ui.shadcn.com/docs/components/sonner — An opinionated toast component for React. [MIT, live-previewable, category: feedback]

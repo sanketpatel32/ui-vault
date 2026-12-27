@@ -12,7 +12,7 @@
 - **Menubar** https://ui.shadcn.com/docs/components/menubar — A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands. [MIT, live-previewable, category: navigation]
 - **Navigation Menu** https://ui.shadcn.com/docs/components/navigation-menu — A collection of links for navigating websites. [MIT, live-previewable, category: navigation]
 - **Pagination** https://ui.shadcn.com/docs/components/pagination — Pagination with page navigation, next and previous links. [MIT, live-previewable, category: navigation]
-- **Sidebar** https://ui.shadcn.com/docs/components/sidebar — A composable, themeable and customizable sidebar component. [MIT, live-previewable, category: navigation]
+- **Sidebar** https://ui.shadcn.com/docs/components/sidebar — Switch between inbox, today and starred tasks. Collapse the desktop navigation to icons or open and dismiss the mobile drawer. [MIT, live-previewable, category: navigation]
 - **Tabs** https://ui.shadcn.com/docs/components/tabs — A set of layered sections of content—known as tab panels—that are displayed one at a time. [MIT, live-previewable, category: navigation]
 - **Dock** https://magicui.design/docs/components/dock — macOS-style magnifying dock navigation built with Tailwind and Motion. [MIT, live-previewable, category: navigation]
 - **File Tree** https://magicui.design/docs/components/file-tree — Collapsible tree view for presenting folder and file structures. [MIT, live-previewable, category: navigation]

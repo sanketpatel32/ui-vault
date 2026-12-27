@@ -572,6 +572,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Use bundled sample artwork when known image URLs fail in seven demos, explain the difference in Demo code and add eleven reviewed covers.
 
+## Responsive sidebar preview (0.78.0)
+
+- [x] Give the sidebar a real trigger, three navigable task lists, a desktop collapse control, mobile dismissal and keyboard focus return. Keep the upstream files intact.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
