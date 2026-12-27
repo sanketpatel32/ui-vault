@@ -244,6 +244,9 @@ html {
   scrollbar-gutter: stable;
   scroll-padding-block-start: 5rem;
 }
+html:has([data-selection-tray]) {
+  scroll-padding-block-end: 5rem;
+}
 html:has(.preview-dots) {
   scrollbar-gutter: auto;
 }

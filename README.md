@@ -24,6 +24,7 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
 - **Search** with a component name, tags or a library and a name together. Press / to search
   this view, or Ctrl/⌘ K to jump directly to a component. Filter by library, category, license,
   tag or live preview availability. The URL keeps the query, filters, layout and page.
+- **Select** builds a temporary shortlist across searches, categories, libraries and pages. Compare any two picks and copy a link to the pair. Choose Review to bookmark all, create a collection, export or copy install commands. Reloading the page clears this selection.
 - **Starter kits** offer six project checklists for a product launch, analytics, checkout, chat, project tracking and developer docs. Preview individual components, then save, share or copy commands for your selection.
 - **Playground** opens any live demo at a chosen width and height. Switch device presets, rotate, try a different theme and copy a link to that setup. Accent swatches affect demos using shared accent tokens.
 - **Quick view** opens from a card thumbnail or the eye in list view. Use the left and right arrows to move through results or Escape to return to the grid. Component names still open full details.

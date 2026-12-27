@@ -1,6 +1,7 @@
-import { lazy, Suspense, useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
+  ListChecks,
   Bookmark,
   Clock3,
   SearchX,
@@ -24,10 +25,9 @@ import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
 import { EditCollection } from "./collections";
 import { SourceInfo } from "./source";
+import type { Selection } from "@/lib/use-selection";
+import { CompareSaved, SelectionTray } from "@/components/selection";
 
-const CompareSaved = lazy(() =>
-  import("@/components/compare-saved").then((m) => ({ default: m.CompareSaved })),
-);
 const curated = [...entries].sort(
   (a, b) =>
     (a.cover ?? Infinity) - (b.cover ?? Infinity) ||
@@ -36,7 +36,13 @@ const curated = [...entries].sort(
     Number(!!b.featured) - Number(!!a.featured),
 );
 
-export function Browse({ collection }: { collection?: "saved" | "recent" | "project" }) {
+export function Browse({
+  collection,
+  selection,
+}: {
+  selection?: Selection;
+  collection?: "saved" | "recent" | "project";
+}) {
   const { slug, sourceId, collectionId } = useParams();
   const [params, setParams] = useSearchParams();
   const category = categoryBySlug.get(slug ?? "");
@@ -102,6 +108,8 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
     );
   const libraries = new Set(items.map((e) => e.source)).size;
   const empty = collection && ids.length === 0;
+  const selectable = !personal && selection;
+  const picking = selectable && selection.items ? selection : undefined;
   const comparing = personal && items.length > 1 && params.get("compare") === "1";
   function toggleCompare() {
     const next = new URLSearchParams(params);
@@ -136,6 +144,17 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
               " from " + libraries + (libraries === 1 ? " library" : " libraries")}
           </p>
         </div>
+        {selectable && (!empty || picking) && (
+          <button
+            type="button"
+            aria-pressed={!!picking}
+            className="vault-control sm:h-11 aria-pressed:text-accent-text"
+            onClick={picking ? selection.stop : selection.start}
+          >
+            <ListChecks size={16} />
+            {picking ? "Cancel" : "Select"}
+          </button>
+        )}
         {!collection && !category && !source && !shared && !params.get("q") && (
           <Link
             to="/kits"
@@ -213,7 +232,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
           <CompareSaved items={items} />
         </Suspense>
       ) : items.length > 0 ? (
-        <EntryGrid items={items} list={params.get("view") === "list"} />
+        <EntryGrid selection={picking} items={items} list={params.get("view") === "list"} />
       ) : empty ? (
         <EmptyState
           title={
@@ -252,6 +271,7 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
           }
         />
       )}
+      {picking && <SelectionTray selection={picking} />}
     </div>
   );
 }

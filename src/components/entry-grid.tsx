@@ -3,10 +3,19 @@ import { QuickView } from "./quick-view";
 import { useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { EntrySummary } from "@/data";
+import type { Selection } from "@/lib/use-selection";
 import { EntryCard } from "./entry-card";
 
 const PAGE_SIZE = 24;
-export function EntryGrid({ items, list = false }: { items: EntrySummary[]; list?: boolean }) {
+export function EntryGrid({
+  items,
+  list = false,
+  selection,
+}: {
+  items: EntrySummary[];
+  selection?: Selection;
+  list?: boolean;
+}) {
   // Freeze the result order while the user saves entries or updates recents.
   const [view, setView] = useState<{ items: EntrySummary[]; start: number }>();
   const [params, setParams] = useSearchParams();
@@ -27,6 +36,8 @@ export function EntryGrid({ items, list = false }: { items: EntrySummary[]; list
           <EntryCard
             key={entry.id}
             entry={entry}
+            selected={selection?.items?.some((item) => item.id === entry.id)}
+            onSelect={selection ? () => selection.toggle(entry) : undefined}
             list={list}
             onView={() => setView({ items, start: start + i })}
           />

@@ -1,0 +1,159 @@
+import { lazy, Suspense, useState } from "react";
+import { Bookmark, Check, Columns2, ListChecks, X } from "lucide-react";
+import type { EntrySummary } from "@/data";
+import type { Selection } from "@/lib/use-selection";
+import { sourceById } from "@/lib/registry";
+import { favorites, useStore } from "@/lib/store";
+import { EditCollection } from "@/pages/collections";
+import { Modal } from "./modal";
+import { CopyButton } from "./copy-button";
+import { ExportButton } from "./export-button";
+import { Button } from "./ui/button";
+
+export const CompareSaved = lazy(() =>
+  import("./compare-saved").then((m) => ({ default: m.CompareSaved })),
+);
+
+function Review({
+  items,
+  toggle,
+  onClose,
+}: {
+  items: EntrySummary[];
+  toggle: Selection["toggle"];
+  onClose: () => void;
+}) {
+  const saved = useStore(favorites);
+  const ids = items.map((item) => item.id);
+  const additions = ids.filter((id) => !saved.includes(id));
+  return (
+    <Modal
+      title={"Selected components (" + items.length + ")"}
+      onClose={onClose}
+      className="w-[min(94vw,34rem)]"
+    >
+      <ul className="mb-5 max-h-[44dvh] divide-y divide-border overflow-y-auto overscroll-contain">
+        {items.map((item) => {
+          const source = sourceById.get(item.source)!.name;
+          return (
+            <li key={item.id} className="flex items-center gap-3 py-2">
+              {item.thumbnail && (
+                <img
+                  className="w-16 rounded-md"
+                  src={import.meta.env.BASE_URL + "covers/" + item.id + ".webp"}
+                  alt=""
+                  width="64"
+                  height="35"
+                  loading="lazy"
+                />
+              )}
+              <div className="flex-1 min-w-0 [overflow-wrap:anywhere]">
+                <div className="font-medium">{item.name}</div>
+                <div className="text-xs text-muted-fg">{source}</div>
+              </div>
+              <button
+                type="button"
+                className="vault-icon"
+                aria-label={"Remove " + item.name + " from " + source + " from selection"}
+                onClick={() => {
+                  toggle(item);
+                  if (items.length === 1) onClose();
+                }}
+              >
+                <X size={16} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        <EditCollection initialIds={ids} />
+        <button
+          type="button"
+          className="vault-control"
+          disabled={!additions.length}
+          onClick={() => favorites.replace([...saved, ...additions])}
+        >
+          {additions.length ? (
+            <>
+              <Bookmark size={15} /> Bookmark all
+            </>
+          ) : (
+            <>
+              <Check size={15} /> All bookmarked
+            </>
+          )}
+        </button>
+        <CopyButton entries={items} label="Copy install commands" showLabel />
+        <ExportButton items={items} />
+      </div>
+      {favorites.isTemporary() && (
+        <p role="alert" className="mt-3 text-warning-text">
+          Storage unavailable. Bookmarks will only last until reload.
+        </p>
+      )}
+    </Modal>
+  );
+}
+
+export function SelectionTray({ selection }: { selection: Selection }) {
+  const [dialog, setDialog] = useState<"review" | "compare">();
+  const { items, toggle, stop } = selection;
+  if (!items) return null;
+  const close = () => setDialog(undefined);
+  return (
+    <div
+      role="group"
+      aria-label="Component selection"
+      data-selection-tray=""
+      className="sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto flex w-fit max-w-full items-center justify-center gap-2 rounded-2xl border border-border bg-panel p-2 shadow-xl shadow-black/20 sm:gap-3 sm:px-3"
+    >
+      {!items.length ? (
+        <span className="min-w-0 flex-1 pl-2 text-sm text-muted-fg" role="status">
+          Select items to compare or save
+        </span>
+      ) : (
+        <>
+          <button
+            className="vault-control max-sm:gap-1"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setDialog("review")}
+          >
+            <ListChecks className="max-sm:hidden" size={16} />
+            <span aria-live="polite">Review ({items.length})</span>
+          </button>
+          <Button
+            disabled={items.length < 2}
+            aria-haspopup="dialog"
+            type="button"
+            onClick={() => setDialog("compare")}
+          >
+            <Columns2 /> Compare
+          </Button>
+        </>
+      )}
+      <button
+        type="button"
+        aria-label="Exit selection"
+        title="Exit selection"
+        className="vault-icon"
+        onClick={stop}
+      >
+        <X size={17} />
+      </button>
+      {dialog === "review" && <Review items={items} toggle={toggle} onClose={close} />}
+      {dialog === "compare" && (
+        <Modal
+          title="Compare components"
+          onClose={close}
+          className="w-[min(96vw,80rem)] p-4 sm:p-6"
+        >
+          <Suspense fallback={<p role="status">Loading comparison…</p>}>
+            <CompareSaved items={items} />
+          </Suspense>
+        </Modal>
+      )}
+    </div>
+  );
+}

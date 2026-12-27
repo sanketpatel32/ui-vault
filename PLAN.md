@@ -328,6 +328,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Back up and merge local bookmarks and projects. Keep them intact during crash recovery.
 
+## Cross-library selection (0.17.0)
+
+- [x] Select components while exploring, compare any pair, and share, collect or bookmark the selection.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

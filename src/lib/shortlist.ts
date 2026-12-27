@@ -3,9 +3,10 @@ import { LICENSE_LABEL } from "./license";
 import { categoryBySlug, entryById, sourceById } from "./registry";
 
 // Only registry IDs travel in a shared URL. Never read commands or notes from it.
-export function shortlistLink(items: EntrySummary[]) {
+export function shortlistLink(items: EntrySummary[], compare = false) {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin);
   url.searchParams.set("pick", items.map((e) => e.id).join(","));
+  if (compare) url.searchParams.set("compare", "1");
   return url.href.length <= 7200 ? url.href : null;
 }
 export function readShortlist(value: string) {

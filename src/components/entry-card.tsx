@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Eye, Play, Terminal } from "lucide-react";
+import { Eye, Play, Terminal, Check } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import { categoryBySlug, sourceById } from "@/lib/registry";
 import { SourceBadge } from "./source-badge";
@@ -12,14 +12,31 @@ export function EntryCard({
   entry,
   list = false,
   onView,
+  selected,
+  onSelect,
 }: {
   entry: EntrySummary;
   list?: boolean;
   onView: () => void;
+  selected?: boolean;
+  onSelect?: () => void;
 }) {
   const category = categoryBySlug.get(entry.category);
   const label = entry.name + " from " + sourceById.get(entry.source)?.name;
   const quick = "Quick view — " + label;
+  const mark = (
+    <span
+      aria-hidden
+      className={cn(
+        "grid size-6 place-items-center rounded-md border shadow-sm",
+        selected
+          ? "border-accent-solid bg-accent-solid text-accent-fg"
+          : "border-muted-fg bg-panel",
+      )}
+    >
+      {selected && <Check size={16} />}
+    </span>
+  );
   const status = entry.previewKey ? (
     <>
       <Play size={14} className="text-accent-text" />
@@ -32,14 +49,21 @@ export function EntryCard({
     </>
   );
   return (
-    <article className={cn("entry-card min-w-0", list && "entry-row")}>
+    <article
+      className={cn(
+        "entry-card min-w-0",
+        list && "entry-row",
+        selected && "ring-2 ring-accent-solid z-[2]",
+      )}
+    >
       {!list && (
         <button
           type="button"
           className="entry-preview"
-          aria-haspopup="dialog"
-          aria-label={quick}
-          onClick={onView}
+          aria-haspopup={onSelect ? undefined : "dialog"}
+          aria-pressed={selected}
+          aria-label={onSelect ? "Select " + label : quick}
+          onClick={onSelect ?? onView}
         >
           {entry.thumbnail ? (
             <img
@@ -60,13 +84,28 @@ export function EntryCard({
               </span>
             </span>
           )}
-          <span aria-hidden className="entry-open">
-            <Eye size={16} />
-            <span>Quick view</span>
-          </span>
+          {onSelect ? (
+            <span className="absolute top-3 right-3">{mark}</span>
+          ) : (
+            <span aria-hidden className="entry-open">
+              <Eye size={16} />
+              <span>Quick view</span>
+            </span>
+          )}
         </button>
       )}
       <div className="entry-footer">
+        {list && onSelect && (
+          <button
+            className="vault-icon relative z-10"
+            type="button"
+            aria-pressed={selected}
+            aria-label={"Select " + label}
+            onClick={onSelect}
+          >
+            {mark}
+          </button>
+        )}
         <div className="min-w-0 flex-1">
           <h2 className="text-[.9375rem] font-semibold tracking-[-.02em]">
             <Link
@@ -101,7 +140,7 @@ export function EntryCard({
           </>
         )}
         <div className="relative flex shrink-0 items-center">
-          {list && (
+          {(list || onSelect) && (
             <button
               className="vault-icon"
               type="button"
@@ -113,9 +152,13 @@ export function EntryCard({
               <Eye size={16} />
             </button>
           )}
-          <CopyButton entries={[entry]} label={"Copy install command for " + label} />
-          <CollectionButton entry={entry} />
-          <StarButton id={entry.id} />
+          {!onSelect && (
+            <>
+              <CopyButton entries={[entry]} label={"Copy install command for " + label} />
+              <CollectionButton entry={entry} />
+              <StarButton id={entry.id} />
+            </>
+          )}
         </div>
       </div>
     </article>

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { Route, Routes, useLocation, useMatch, useNavigationType } from "react-router-dom";
+import { useSelection, type Selection } from "@/lib/use-selection";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
@@ -17,7 +18,8 @@ const ComponentDetail = lazy(() =>
 );
 
 const positions = new Map<string, number>();
-function Page() {
+function Page({ selection }: { selection: Selection }) {
+  const catalog = <Browse selection={selection} />;
   const location = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
@@ -33,16 +35,16 @@ function Page() {
   }, [location.key, navigation]);
   return (
     <Routes>
-      <Route path="/" element={<Browse />} />
-      <Route path="/browse" element={<Browse />} />
-      <Route path="/c/:slug" element={<Browse />} />
-      <Route path="/source/:sourceId" element={<Browse />} />
+      <Route path="/" element={catalog} />
+      <Route path="/browse" element={catalog} />
+      <Route path="/c/:slug" element={catalog} />
+      <Route path="/source/:sourceId" element={catalog} />
       <Route path="/kits" element={<Kits />} />
       <Route path="/kits/:slug" element={<KitDetail />} />
       <Route path="/favorites" element={<Browse collection="saved" />} />
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:collectionId" element={<Browse collection="project" />} />
-      <Route path="/recent" element={<Browse collection="recent" />} />
+      <Route path="/recent" element={<Browse collection="recent" selection={selection} />} />
       <Route path="/libraries" element={<Libraries />} />
       <Route path="/component/:id" element={<ComponentDetail key={location.pathname} />} />
       <Route path="*" element={<NotFound />} />
@@ -50,6 +52,7 @@ function Page() {
   );
 }
 export default function App() {
+  const selection = useSelection();
   const [mobile, setMobile] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
@@ -128,7 +131,7 @@ export default function App() {
         />
         <main id="main" tabIndex={-1} className="vault-width pb-14 pt-6 sm:pt-8 focus:outline-none">
           <Suspense fallback={<RouteFallback />}>
-            <Page />
+            <Page selection={selection} />
           </Suspense>
         </main>
       </div>

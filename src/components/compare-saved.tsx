@@ -7,6 +7,7 @@ import { Select } from "@/components/ui/input";
 import { LicenseBadge } from "@/components/license-badge";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CopyButton } from "@/components/copy-button";
+import { shortlistLink } from "@/lib/shortlist";
 import { CodeBlock } from "@/components/code-block";
 
 function Comparison({ item }: { item: EntrySummary }) {
@@ -60,6 +61,7 @@ export function CompareSaved({ items }: { items: EntrySummary[] }) {
     items.find((e) => e.id === ids[1] && e.id !== first.id) ??
     items.find((e) => e.id !== first.id)!;
   const pair = [first, second];
+  const link = shortlistLink(pair, true);
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {pair.map((item, i) => (
@@ -79,7 +81,8 @@ export function CompareSaved({ items }: { items: EntrySummary[] }) {
           <Comparison item={item} />
         </section>
       ))}
-      <div className="md:col-span-2">
+      <div className="flex flex-wrap gap-2 md:col-span-2">
+        {link && <CopyButton key={link} text={link} label="Copy comparison link" showLabel />}
         <CopyButton entries={pair} label="Copy both install commands" showLabel />
       </div>
     </div>

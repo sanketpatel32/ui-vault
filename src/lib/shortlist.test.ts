@@ -8,6 +8,9 @@ test("sharing includes only requested IDs, in order, without modifying a collect
     const items = [entries[9], entries[0]];
     const url = new URL(shortlistLink(items)!);
     expect([...url.searchParams.keys()]).toEqual(["pick"]);
+    const comparison = new URL(shortlistLink(items, true)!);
+    expect(comparison.searchParams.get("compare")).toBe("1");
+    expect(comparison.searchParams.get("pick")).toBe(url.searchParams.get("pick"));
     expect(url.pathname).toEqual(import.meta.env.BASE_URL);
     expect(readShortlist(url.searchParams.get("pick") + ",unknown," + items[1].id)).toEqual({
       ids: items.map((e) => e.id),
