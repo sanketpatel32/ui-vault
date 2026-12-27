@@ -54,12 +54,14 @@ export function Browse({
   const shared = useMemo(() => (pick !== null ? readShortlist(pick) : null), [pick]);
   const ids = shared?.ids ?? project?.ids ?? library;
   const personal = saved || !!project || !!shared;
-  const items = useMemo(() => {
-    const pool =
+  const pool = useMemo(() => {
+    const rows =
       collection || shared
         ? ids.map((id) => entryById.get(id)).filter((e): e is EntrySummary => !!e)
         : curated;
-    if (saved) pool.reverse();
+    return saved ? rows.reverse() : rows;
+  }, [collection, shared, ids, saved]);
+  const items = useMemo(() => {
     const get = (key: string) => params.get(key) ?? "";
     return browseResults(
       {
@@ -68,12 +70,13 @@ export function Browse({
         cat: slug ?? get("cat"),
         lic: get("lic"),
         tag: get("tag"),
+        stack: get("stack"),
         sort: get("sort"),
         live: get("live") === "1",
       },
       pool,
     );
-  }, [collection, shared, ids, params, saved, slug, sourceId]);
+  }, [pool, params, slug, sourceId]);
   if (shared && !ids.length)
     return (
       <EmptyState
@@ -222,6 +225,7 @@ export function Browse({
       {source && <SourceInfo source={source} />}
       {!empty && !comparing && (
         <FilterBar
+          pool={pool}
           category={slug}
           source={sourceId}
           defaultSort={shared ? "Shared order" : collection ? "Most recent" : "Curated"}

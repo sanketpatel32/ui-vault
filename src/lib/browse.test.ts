@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { browseResults, type BrowseFilters } from "./browse";
+import { browseResults, filterCounts, type BrowseFilters } from "./browse";
 
 const filters = (patch: Partial<BrowseFilters> = {}): BrowseFilters => ({
   q: "",
@@ -38,4 +38,20 @@ describe("browseResults", () => {
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
     expect(browseResults(filters({ q: "button" }), [])).toEqual([]);
   });
+});
+
+test("facet counts match the results of changing just that filter within the current search", () => {
+  const pool = browseResults(filters({ q: "button", live: true }));
+  const selected = filters({ stack: "motion", lic: "mit", tag: "button" });
+  const counts = filterCounts(pool, selected);
+  expect(counts.results).toBeGreaterThan(0);
+  expect(counts.results).toBe(browseResults(selected, pool).length);
+  for (const key of ["tag", "lic", "cat", "stack"] as const) {
+    for (const [value, n] of counts[key]) {
+      expect(n).toBe(browseResults({ ...selected, [key]: value }, pool).length);
+    }
+  }
+  expect(counts.stack.get("radix")).toBeGreaterThan(0);
+  expect(browseResults({ ...selected, stack: "unknown" }, pool)).toEqual([]);
+  expect(filterCounts([], selected).results).toBe(0);
 });

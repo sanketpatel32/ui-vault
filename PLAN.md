@@ -332,6 +332,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Select components while exploring, compare any pair, and share, collect or bookmark the selection.
 
+## Searchable filters (0.18.0)
+
+- [x] Search tags, filter by library stack and count matches before applying filters.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

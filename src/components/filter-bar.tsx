@@ -1,8 +1,7 @@
-import { useRef } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   ArrowDownWideNarrow,
-  Check,
   ChevronDown,
   Layers,
   LayoutGrid,
@@ -10,26 +9,28 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { categories, entries, sources } from "@/data";
+import { sources, type EntrySummary } from "@/data";
 import { categoryBySlug, licensesWithCounts, sourceById } from "@/lib/registry";
+import { stackLabel } from "@/lib/browse";
 import { LICENSE_LABEL } from "@/lib/license";
-import { Select } from "@/components/ui/input";
+import { FilterDialog } from "./filter-dialog";
 
 const licenses = licensesWithCounts();
-const tags = [...new Set(entries.flatMap((e) => e.tags))].sort((a, b) => a.localeCompare(b));
 const libraries = [...sources].sort((a, b) => a.name.localeCompare(b.name));
 
 export function FilterBar({
+  pool,
   category,
   source,
   defaultSort,
 }: {
+  pool: EntrySummary[];
   category?: string;
   source?: string;
   defaultSort: string;
 }) {
   const [params, setParams] = useSearchParams();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const get = (key: string) => params.get(key) ?? "";
   function set(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -41,12 +42,14 @@ export function FilterBar({
   const list = get("view") === "list";
   const live = get("live") === "1";
   const sort = get("sort");
+  const license = licenses.find((l) => l.license === get("lic"))?.license;
   const active = [
     { key: "cat", label: !category && (categoryBySlug.get(get("cat"))?.name || get("cat")) },
     {
       key: "lic",
-      label: licenses.find((l) => l.license === get("lic"))?.license.toUpperCase() ?? get("lic"),
+      label: license ? LICENSE_LABEL[license] : get("lic"),
     },
+    { key: "stack", label: stackLabel(get("stack")) },
     { key: "tag", label: get("tag") && "#" + get("tag") },
   ].filter((f) => f.label);
   return (
@@ -77,100 +80,21 @@ export function FilterBar({
         <button
           type="button"
           className="vault-control"
-          onClick={() => dialog.current?.showModal()}
+          onClick={() => setOpen(true)}
           aria-label="Filters"
           aria-haspopup="dialog"
         >
           <SlidersHorizontal size={15} />
           Filters{active.length > 0 && <span className="text-accent-text">{active.length}</span>}
         </button>
-        <dialog
-          ref={dialog}
-          aria-label="Filters"
-          {...{ closedby: "any" }}
-          className="fixed inset-0 m-auto w-[min(22rem,92vw)] max-h-[90dvh] space-y-4 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-panel p-5 text-sm text-fg shadow-2xl backdrop:bg-black/40"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Filters</h2>
-            <button
-              type="button"
-              className="vault-icon"
-              aria-label="Close filters"
-              onClick={() => dialog.current?.close()}
-            >
-              <X size={16} />
-            </button>
-          </div>
-          {!category && (
-            <label className="grid gap-2">
-              Category
-              <Select
-                aria-label="Category"
-                value={get("cat")}
-                onChange={(e) => set("cat", e.target.value)}
-              >
-                <option value="">All categories</option>
-                {categories.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
-            </label>
-          )}
-          <label className="grid gap-2">
-            License
-            <Select
-              aria-label="License"
-              value={get("lic")}
-              onChange={(e) => set("lic", e.target.value)}
-            >
-              <option value="">Any license</option>
-              {licenses.map(({ license }) => (
-                <option key={license} value={license}>
-                  {LICENSE_LABEL[license]}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <label className="grid gap-2">
-            Tag
-            <Select
-              aria-label="Tag"
-              value={get("tag")}
-              onChange={(e) => set("tag", e.target.value)}
-              className="min-w-0 w-full"
-            >
-              <option value="">All tags</option>
-              {tags.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </Select>
-          </label>
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              className="vault-control"
-              onClick={() => {
-                const p = new URLSearchParams(params);
-                for (const key of ["cat", "tag", "lic", "page"]) p.delete(key);
-                setParams(p, { replace: true });
-              }}
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={() => dialog.current?.close()}
-              className="vault-control bg-accent-solid text-accent-fg"
-            >
-              <Check size={15} />
-              Done
-            </button>
-          </div>
-        </dialog>
+        {open && (
+          <FilterDialog
+            category={category}
+            source={source}
+            pool={pool}
+            onClose={() => setOpen(false)}
+          />
+        )}
         <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
         <button
           type="button"
