@@ -5,7 +5,7 @@ import { projectPath } from "@/lib/project";
 import { Button } from "./ui/button";
 import type { EntrySummary } from "@/data";
 import type { Timing } from "@/lib/loading-lab";
-import type { ChartSpec } from "@/lib/chart-studio";
+import type { ChartSpec, TableSpec } from "@/lib/chart-studio";
 import { downloadBlob } from "@/lib/download";
 import { useTheme } from "@/lib/theme";
 
@@ -30,7 +30,7 @@ export function ProjectButton({
   primary = false,
 }: {
   items: EntrySummary[];
-  settings?: ChartSpec | Timing;
+  settings?: ChartSpec | TableSpec | Timing;
   primary?: boolean;
 }) {
   const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");

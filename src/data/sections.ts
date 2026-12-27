@@ -44,7 +44,8 @@ export const sections = [
   {
     path: "charts",
     title: "Chart Studio",
-    description: "Turn a CSV or pasted table into a live chart and export the React code.",
+    description:
+      "Turn a spreadsheet into an interactive chart or searchable table and export the React code.",
   },
   {
     path: "libraries/compare",

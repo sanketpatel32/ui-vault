@@ -3,6 +3,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check, Code2, Download, Eye, RotateCcw, Upload } from "lucide-react";
 import {
   chartSpec,
+  suggestFields,
+  tableSpec,
+  exportTable,
+  tableSizes,
+  type TableSpec,
   exportChart,
   maxSheetSize,
   readSheet,
@@ -11,7 +16,8 @@ import {
   type ChartSpec,
   type Fields,
 } from "@/lib/chart-studio";
-import { entriesBySource, sourceById } from "@/lib/registry";
+import type { EntrySummary } from "@/data";
+import { entriesBySource, entryById, sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
 import { ProjectButton } from "@/components/project-button";
@@ -20,15 +26,21 @@ import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 
 const charts = entriesBySource("recharts");
-const examples = import.meta.glob<{ Chart: ComponentType<ChartSpec> }>(
+const table = entryById.get("tanstack-data-table")!;
+type Template = { Chart: ComponentType<ChartSpec> } | { DataTable: ComponentType<TableSpec> };
+const examples = import.meta.glob<Template>([
   "../showcase/recharts/*/preview.tsx",
+  "../showcase/tanstack/data-table/preview.tsx",
+]);
+const templates = import.meta.glob<string>(
+  ["../showcase/recharts/*/preview.tsx", "../showcase/tanstack/data-table/preview.tsx"],
+  {
+    query: "?raw",
+    import: "default",
+  },
 );
-const templates = import.meta.glob<string>("../showcase/recharts/*/preview.tsx", {
-  query: "?raw",
-  import: "default",
-});
 const palette = ["#38bdf8", "#14b8a6", "#8b5cf6", "#f43f5e", "#ea580c"];
-const defaults = { label: 0, primary: 1, comparison: 2 };
+const defaults = { label: 0, primary: 1, comparison: -1 };
 const initialTitle = "Weekly traffic";
 
 function result<T>(action: () => T) {
@@ -45,17 +57,18 @@ function jumpTo(id: string) {
   panel?.scrollIntoView({ block: "start" });
 }
 
-function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
+function StudioOutput({ item, spec }: { item: EntrySummary; spec: ChartSpec | TableSpec }) {
+  const id = item.id;
   const path = "../showcase/" + id.replace("-", "/") + "/preview.tsx";
   const [code, setCode] = useState(false);
-  const [example, setExample] = useState<{ Chart: ComponentType<ChartSpec>; source: string }>();
+  const [example, setExample] = useState<Template & { source: string }>();
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     Promise.all([examples[path](), templates[path]()])
       .then(([module, source]) => {
-        if (active) setExample({ Chart: module.Chart, source });
+        if (active) setExample({ ...module, source });
       })
       .catch(() => {
         if (active) setError(true);
@@ -83,10 +96,13 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
   if (!example)
     return (
       <p className="p-6 text-sm text-muted-fg" role="status">
-        Loading chart…
+        Loading example…
       </p>
     );
-  const file = exportChart(example.source, spec);
+  const rows = "rows" in spec ? spec.rows.length : spec.data.length;
+  const file =
+    "rows" in spec ? exportTable(example.source, spec) : exportChart(example.source, spec);
+  const filename = "rows" in spec ? "MyTable.tsx" : "MyChart.tsx";
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-3">
@@ -111,7 +127,7 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
           </button>
         </div>
         <span className="px-2 text-xs text-muted-fg tabular-nums">
-          {spec.data.length} {spec.data.length === 1 ? "row" : "rows"}
+          {rows} {rows === 1 ? "row" : "rows"}
         </span>
       </div>
       {code ? (
@@ -124,13 +140,17 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
         </pre>
       ) : (
         <div className="preview-dots grid min-h-[300px] sm:min-h-[365px] min-w-0 place-items-center bg-bg p-3 sm:p-6">
-          <example.Chart {...spec} />
+          {"rows" in spec && "DataTable" in example ? (
+            <example.DataTable key={JSON.stringify([spec.headers, spec.pageSize])} {...spec} />
+          ) : "data" in spec && "Chart" in example ? (
+            <example.Chart {...spec} />
+          ) : null}
         </div>
       )}
       <div className="flex flex-wrap justify-end gap-2 border-t border-border p-3">
         <CopyButton key={file} text={file} label="Copy TSX" showLabel />
-        <ProjectButton items={[charts.find((item) => item.id === id)!]} settings={spec} />
-        <Button type="button" onClick={() => downloadText(file, "MyChart.tsx", "text/plain")}>
+        <ProjectButton items={[item]} settings={spec} />
+        <Button type="button" onClick={() => downloadText(file, filename, "text/plain")}>
           <Download />
           Download .tsx
         </Button>
@@ -141,29 +161,43 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
 
 export default function ChartStudio() {
   const [params, setParams] = useSearchParams();
-  const chart = charts.find((entry) => entry.id === params.get("type")) ?? charts[0];
+  const isTable = params.get("type") === table.id;
+  const chart =
+    charts.find((entry) => entry.id === params.get(isTable ? "previous" : "type")) ?? charts[0];
+  const item = isTable ? table : chart;
+  const [included, setIncluded] = useState<string[]>();
+  const [pageSize, setPageSize] = useState(tableSizes[0]);
+  const [tableTitle, setTableTitle] = useState("Data table");
   const [text, setText] = useState(sampleSheet);
-  const [fields, setFields] = useState<Fields>(defaults);
+  const [manualFields, setFields] = useState<Fields>();
   const [title, setTitle] = useState(initialTitle);
   const [accent, setAccent] = useState(palette[0]);
   const [fileError, setFileError] = useState("");
   const sheet = useMemo(() => result(() => readSheet(text)), [text]);
   const single = singleSeries(chart.id);
   const columns = sheet.value?.headers ?? [];
+  const fields = manualFields ?? (sheet.value ? suggestFields(sheet.value) : defaults);
   const mapped = {
     label: fields.label < columns.length ? fields.label : 0,
     primary: fields.primary < columns.length ? fields.primary : 1,
     comparison: fields.comparison < columns.length ? fields.comparison : -1,
   };
+  const chosen = included ?? columns;
   const view = sheet.value
-    ? result(() => chartSpec(chart.id, sheet.value!, mapped, title, accent))
+    ? result(() =>
+        isTable
+          ? tableSpec(sheet.value!, included, tableTitle, pageSize)
+          : chartSpec(chart.id, sheet.value!, mapped, title, accent),
+      )
     : { error: sheet.error };
   function load(value: string) {
     setFileError("");
     setText(value);
+    setIncluded(undefined);
+    setTableTitle("Data table");
     const next = result(() => readSheet(value)).value;
-    setFields({ ...defaults, comparison: next && next.headers.length === 3 ? 2 : -1 });
-    setTitle(next?.headers[1]?.slice(0, 100) ?? "");
+    setFields(undefined);
+    setTitle(next ? next.headers[suggestFields(next).primary].slice(0, 100) : "");
   }
   async function importFile(file: File) {
     if (file.size > maxSheetSize) {
@@ -182,7 +216,7 @@ export default function ChartStudio() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Chart Studio</h1>
           <p className="mt-1.5 text-sm text-muted-fg">
-            Turn spreadsheet rows into a React chart. Your data stays in this tab.
+            Build a chart or searchable table. Your data stays in this tab until you export it.
           </p>
         </div>
         <button
@@ -192,17 +226,20 @@ export default function ChartStudio() {
         >
           Edit data
         </button>
-        <Link className="vault-control hidden @min-[760px]:inline-flex" to="/source/recharts">
-          Browse Recharts
+        <Link
+          className="vault-control hidden @min-[760px]:inline-flex"
+          to={"/source/" + item.source}
+        >
+          Browse {sourceById.get(item.source)!.name}
           <ArrowUpRight size={15} />
         </Link>
       </header>
       <div className="grid items-start gap-5 @min-[760px]:grid-cols-[minmax(19rem,2fr)_minmax(0,3fr)]">
         <section
           id="chart-data"
-          aria-label="Chart data"
+          aria-label="Spreadsheet data"
           tabIndex={-1}
-          className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5"
+          className="min-w-0 scroll-mt-24 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold">Data</h2>
@@ -246,6 +283,10 @@ export default function ChartStudio() {
                 value={text}
                 wrap="off"
                 onChange={(e) => {
+                  if (text.split("\n", 1)[0] !== e.target.value.split("\n", 1)[0]) {
+                    setFields(undefined);
+                    if (title === initialTitle) setTitle("");
+                  }
                   setText(e.target.value);
                   setFileError("");
                 }}
@@ -272,16 +313,55 @@ export default function ChartStudio() {
             )}
           </div>
           <label className="grid gap-2 text-sm font-medium">
-            Chart title
+            {isTable ? "Table title" : "Chart title"}
             <Input
               className="bg-bg"
               maxLength={100}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={columns[mapped.primary] || "Title"}
+              value={isTable ? tableTitle : title}
+              onChange={(e) => (isTable ? setTableTitle : setTitle)(e.target.value)}
+              placeholder={isTable ? "Data table" : columns[mapped.primary] || "Title"}
             />
           </label>
-          {sheet.value && (
+          {isTable && sheet.value && (
+            <fieldset className="min-w-0 space-y-2">
+              <legend className="text-sm font-medium">Include in table and export</legend>
+              <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+                <span className="text-muted-fg">
+                  {columns.filter((h) => chosen.includes(h)).length} of {columns.length} columns
+                </span>
+                <button
+                  type="button"
+                  className="vault-control"
+                  onClick={() => setIncluded(undefined)}
+                >
+                  Select all
+                </button>
+              </div>
+              <div className="max-h-56 divide-y divide-border overflow-auto rounded-xl border border-border bg-bg">
+                {columns.map((header) => (
+                  <label
+                    key={header}
+                    className="flex min-h-10 cursor-pointer items-center gap-2 px-3 py-1.5 text-sm"
+                  >
+                    <input
+                      className="size-4 shrink-0 accent-accent-solid"
+                      type="checkbox"
+                      checked={chosen.includes(header)}
+                      onChange={(e) =>
+                        setIncluded(
+                          e.target.checked
+                            ? [...chosen, header]
+                            : chosen.filter((h) => h !== header),
+                        )
+                      }
+                    />
+                    <span className="[overflow-wrap:anywhere]">{header}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {!isTable && sheet.value && (
             <div className="grid gap-3 min-[415px]:grid-cols-2 @min-[500px]:grid-cols-3 @min-[760px]:grid-cols-2">
               {(["label", "primary", "comparison"] as const).map((field) =>
                 single && field === "comparison" ? null : (
@@ -310,55 +390,99 @@ export default function ChartStudio() {
             )}
             <Button type="button" className="w-full" onClick={() => jumpTo("chart-preview")}>
               <Eye />
-              View chart
+              {isTable ? "View table" : "View chart"}
             </Button>
           </div>
         </section>
         <section
           id="chart-preview"
-          aria-label="Chart preview"
+          aria-label={isTable ? "Table preview" : "Chart preview"}
           tabIndex={-1}
-          className="order-first min-w-0 space-y-4 @min-[760px]:order-last"
+          className="order-first min-w-0 scroll-mt-24 space-y-4 @min-[760px]:order-last"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Select
-              aria-label="Chart type"
-              value={chart.id}
-              className="h-10 min-w-0 max-w-full font-semibold"
-              onChange={(e) =>
-                setParams({ type: e.target.value }, { replace: true, state: { keepScroll: true } })
-              }
+            <div
+              role="group"
+              aria-label="Output format"
+              className="inline-flex gap-1 rounded-xl border border-border bg-panel p-1"
             >
-              {charts.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </Select>
-            <div role="group" aria-label="Chart color" className="flex items-center gap-1">
-              {palette.map((color) => (
+              {["Chart", "Table"].map((mode) => (
                 <button
-                  key={color}
+                  key={mode}
                   type="button"
-                  aria-label={"Chart color " + color}
-                  title={color}
-                  aria-pressed={color === accent}
-                  onClick={() => setAccent(color)}
-                  className="grid size-9 cursor-pointer place-items-center rounded-full aria-pressed:ring-1 aria-pressed:ring-fg"
+                  aria-pressed={isTable === (mode === "Table")}
+                  className="h-8 cursor-pointer rounded-lg px-3 text-[.8125rem] font-medium text-muted-fg aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+                  onClick={() =>
+                    setParams(
+                      mode === "Table"
+                        ? { type: table.id, previous: chart.id }
+                        : { type: chart.id },
+                      { replace: true, state: { keepScroll: true } },
+                    )
+                  }
                 >
-                  <span
-                    className="grid size-7 place-items-center rounded-full"
-                    style={{ background: color }}
-                  >
-                    {accent === color && <Check className="text-white drop-shadow-sm" size={17} />}
-                  </span>
+                  {mode}
                 </button>
               ))}
             </div>
+            {isTable ? (
+              <label className="flex items-center gap-2 text-sm font-medium">
+                Rows per page
+                <Select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))}>
+                  {tableSizes.map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+            ) : (
+              <>
+                <Select
+                  aria-label="Chart type"
+                  value={chart.id}
+                  className="h-10 min-w-0 max-w-full font-semibold"
+                  onChange={(e) =>
+                    setParams(
+                      { type: e.target.value },
+                      { replace: true, state: { keepScroll: true } },
+                    )
+                  }
+                >
+                  {charts.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </Select>
+                <div role="group" aria-label="Chart color" className="flex items-center gap-1">
+                  {palette.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      aria-label={"Chart color " + color}
+                      title={color}
+                      aria-pressed={color === accent}
+                      onClick={() => setAccent(color)}
+                      className="grid size-9 cursor-pointer place-items-center rounded-full aria-pressed:ring-1 aria-pressed:ring-fg"
+                    >
+                      <span
+                        className="grid size-7 place-items-center rounded-full"
+                        style={{ background: color }}
+                      >
+                        {accent === color && (
+                          <Check className="text-white drop-shadow-sm" size={17} />
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
           <div className="min-w-0 overflow-clip rounded-2xl border border-border bg-panel">
             {view.value ? (
-              <ChartOutput key={chart.id} id={chart.id} spec={view.value} />
+              <StudioOutput key={item.id} item={item} spec={view.value} />
             ) : (
               <div
                 className="grid min-h-48 place-content-center gap-2 p-6 text-center text-sm"
@@ -370,10 +494,11 @@ export default function ChartStudio() {
             )}
           </div>
           <p className="text-xs leading-relaxed text-muted-fg">
-            The TSX file includes only the plotted columns and your chart settings. Install Recharts
-            in your React project, then import MyChart.
+            {isTable
+              ? "Exports include all rows of the checked columns. Search and sort only change the preview. Install TanStack Table and use MyTable.tsx with Tailwind CSS."
+              : "The TSX file includes only the plotted columns and your chart settings. Install Recharts in your React project, then import MyChart."}
           </p>
-          <CodeBlock code={sourceById.get(chart.source)!.install!} />
+          <CodeBlock code={sourceById.get(item.source)!.install!} />
         </section>
       </div>
     </div>

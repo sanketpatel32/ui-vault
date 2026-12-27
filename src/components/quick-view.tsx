@@ -195,7 +195,7 @@ export function QuickView({
             <ExternalLink size={14} />
           </a>
         )}
-        {summary.source === "recharts" && (
+        {(summary.source === "recharts" || summary.id === "tanstack-data-table") && (
           <Link className="vault-control" to={"/charts?type=" + summary.id}>
             Try your data
             <ArrowUpRight size={15} />

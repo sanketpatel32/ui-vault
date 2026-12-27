@@ -1,6 +1,6 @@
 import { strToU8, zipSync } from "fflate";
 import { entryById, sourceById } from "./registry";
-import { exportChart, type ChartSpec } from "./chart-studio";
+import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { loadingContent, loadingDemo } from "./loading-export";
 import type { Timing } from "./loading-lab";
 import { loadingExample } from "./loading-code";
@@ -174,8 +174,9 @@ createRoot(document.getElementById("root")!).render(<App />);
 export async function projectFiles(
   ids: string[],
   theme: "light" | "dark",
-  settings?: ChartSpec | Timing,
+  settings?: ChartSpec | TableSpec | Timing,
 ) {
+  const table = settings && "rows" in settings ? settings : undefined;
   const chart = settings && "data" in settings ? settings : undefined;
   const timing = settings && "request" in settings ? settings : undefined;
   if (!ids.length) throw Error("Select at least one component");
@@ -187,6 +188,8 @@ export async function projectFiles(
   });
   if (chart && (items.length !== 1 || items[0].source !== "recharts"))
     throw Error("Choose a single chart");
+  if (table && (items.length !== 1 || items[0].id !== "tanstack-data-table"))
+    throw Error("Choose one data table");
   if (timing && items.length !== 1) throw Error("Choose a single indicator");
   const files: Record<string, string> = {
     "package.json": manifest(items),
@@ -285,7 +288,11 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
       if (!load) throw Error("Missing project file");
       const source = await load();
-      files[path] = chart ? exportChart(source, chart) : source;
+      files[path] = chart
+        ? exportChart(source, chart)
+        : table
+          ? exportTable(source, table)
+          : source;
     }),
   );
   return files;

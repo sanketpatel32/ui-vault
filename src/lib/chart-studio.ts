@@ -12,6 +12,26 @@ export interface ChartSpec {
   data: { label: string; value: number; other?: number }[];
 }
 
+export type TableSpec = ReturnType<typeof readSheet> & { title: string; pageSize: number };
+export const tableSizes = [5, 10, 25, 50];
+
+export function tableSpec(
+  sheet: ReturnType<typeof readSheet>,
+  selected: string[] | undefined,
+  title: string,
+  pageSize: number,
+): TableSpec {
+  if (!tableSizes.includes(pageSize)) throw Error("Choose a supported page size.");
+  const indices = sheet.headers.flatMap((h, i) => (!selected || selected.includes(h) ? [i] : []));
+  if (!indices.length) throw Error("Include at least one column.");
+  return {
+    title: title.trim() || "Data table",
+    pageSize,
+    headers: indices.map((i) => sheet.headers[i]),
+    rows: sheet.rows.map((row) => indices.map((i) => row[i])),
+  };
+}
+
 export interface Fields {
   label: number;
   primary: number;
@@ -60,6 +80,29 @@ export function singleSeries(id: string) {
   return id === "recharts-donut-chart" || id === "recharts-horizontal-bar-chart";
 }
 
+function chartNumber(text: string) {
+  const value = text.trim();
+  const amount = Number(value);
+  return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value) &&
+    Number.isFinite(amount) &&
+    Math.abs(amount) <= Number.MAX_SAFE_INTEGER
+    ? amount
+    : undefined;
+}
+
+export function suggestFields({ headers, rows }: ReturnType<typeof readSheet>): Fields {
+  const numbers = headers.flatMap((_, i) =>
+    rows.every((row) => chartNumber(row[i]) !== undefined) ? [i] : [],
+  );
+  const label = numbers.length === 1 && numbers[0] === 0 ? 1 : 0;
+  const values = numbers.filter((i) => i !== label);
+  return {
+    label,
+    primary: values[0] ?? 1,
+    comparison: headers.length === 3 ? (values[1] ?? -1) : -1,
+  };
+}
+
 export function chartSpec(
   id: string,
   sheet: ReturnType<typeof readSheet>,
@@ -87,13 +130,8 @@ export function chartSpec(
     const key = row[label].trim();
     if (!key) throw Error("Add a label to row " + (index + 2) + ".");
     function number(col: number) {
-      const value = row[col].trim();
-      const amount = Number(value);
-      if (
-        !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value) ||
-        !Number.isFinite(amount) ||
-        Math.abs(amount) > Number.MAX_SAFE_INTEGER
-      )
+      const amount = chartNumber(row[col]);
+      if (amount === undefined)
         throw Error("Row " + (index + 2) + " needs a number in “" + headers[col] + "”.");
       if (amount < 0 && (donut || radar || id === "recharts-stacked-bar-chart"))
         throw Error("Use nonnegative values for this chart.");
@@ -116,13 +154,26 @@ export function chartSpec(
   };
 }
 
-// Replace the example invocation only. Treat spreadsheet content as data, never as JSX.
+// Only emit the columns included in the preview. Serialize cell content as data, never JSX.
+function settingsJson(spec: ChartSpec | TableSpec) {
+  return JSON.stringify(spec, null, 2).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e");
+}
+
+export function exportTable(template: string, spec: TableSpec) {
+  const cut = template.indexOf("const sample: TableProps =");
+  if (cut < 0) throw Error("This example cannot be exported.");
+  return (
+    template.slice(0, cut) +
+    "const settings: TableProps = " +
+    settingsJson(spec) +
+    ";\n\nexport default function MyTable() {\n  return <DataTable {...settings} />;\n}\n"
+  );
+}
+
 export function exportChart(template: string, spec: ChartSpec) {
   const cut = template.indexOf("export default function Preview()");
   if (cut < 0) throw Error("This example cannot be exported.");
-  const config = JSON.stringify(spec, null, 2)
-    .replaceAll("<", "\\u003c")
-    .replaceAll(">", "\\u003e");
+  const config = settingsJson(spec);
   return (
     template.slice(0, cut) +
     "const settings: ChartProps = " +

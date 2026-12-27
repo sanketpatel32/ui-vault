@@ -544,6 +544,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add five original, downloadable TanStack Table demos with keyboard controls, responsive previews and individual covers.
 
+## Spreadsheet to React table (0.71.0)
+
+- [x] Switch Chart Studio between charts and a searchable TanStack table. Choose columns and page size, download TSX or a runnable ZIP, and avoid mapping notes as chart values.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
