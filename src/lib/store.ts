@@ -163,3 +163,29 @@ export function assignComponent(entryId: string, targets: Set<string>) {
     }),
   );
 }
+
+export function addToCollection(id: string, ids: string[]) {
+  const all = collections.getSnapshot();
+  const project = all.find((c) => c.id === id);
+  if (!project) throw Error("This collection no longer exists.");
+  const next = [...new Set([...project.ids, ...ids.filter(isKnownEntry)])];
+  if (next.length !== project.ids.length)
+    collections.replace(all.map((c) => (c === project ? { ...project, ids: next } : c)));
+}
+
+export function saveCollectionOrder(original: Collection, ids: string[]) {
+  const all = collections.getSnapshot();
+  const project = all.find((c) => c.id === original.id);
+  if (
+    !project ||
+    project.ids.length !== original.ids.length ||
+    project.ids.some((id, i) => original.ids[i] !== id)
+  )
+    throw Error(
+      "The collection changed in another window. Close and reopen Organize to see the latest list.",
+    );
+  const allowed = new Set(original.ids);
+  if (ids.some((id) => !allowed.delete(id)))
+    throw Error("This list contains an invalid component.");
+  collections.replace(all.map((c) => (c === project ? { ...project, ids: [...ids] } : c)));
+}

@@ -1,11 +1,18 @@
 import { useId, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Folder, FolderPlus, Pencil, Plus, Trash2 } from "lucide-react";
-import { collections, favorites, saveCollection, useStore, type Collection } from "@/lib/store";
+import {
+  addToCollection,
+  collections,
+  favorites,
+  saveCollection,
+  useStore,
+  type Collection,
+} from "@/lib/store";
 import { entryById } from "@/lib/registry";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/modal";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { LibraryBackup } from "@/components/library-backup";
 import { EmptyState } from "@/components/empty-state";
 
@@ -23,6 +30,10 @@ function Editor({
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
   const saved = useStore(favorites);
+  const projects = useStore(collections);
+  const [target, setTarget] = useState("");
+  const destination = projects.find((c) => c.id === target);
+  const additions = initialIds?.filter((id) => !destination?.ids.includes(id)).length ?? 0;
   const nameId = useId(),
     notesId = useId();
   const navigate = useNavigate();
@@ -52,13 +63,22 @@ function Editor({
       </Modal>
     );
   return (
-    <Modal title={project ? "Edit collection" : "New collection"} onClose={onClose}>
+    <Modal
+      title={project ? "Edit collection" : initialIds ? "Save to collection" : "New collection"}
+      onClose={onClose}
+    >
       <form
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
           const data = new FormData(e.currentTarget);
           try {
+            if (target && initialIds) {
+              addToCollection(target, initialIds);
+              onClose();
+              void navigate("/collections/" + target);
+              return;
+            }
             const item = saveCollection(
               data.get("name") as string,
               data.get("notes") as string,
@@ -72,45 +92,93 @@ function Editor({
           }
         }}
       >
-        <div className="space-y-2">
-          <label className="block font-medium" htmlFor={nameId}>
-            Collection name
+        {initialIds && (projects.length > 0 || target) && (
+          <label className="grid gap-2 font-medium">
+            Destination
+            <Select
+              aria-label="Destination"
+              className="h-10 min-w-0 w-full bg-bg font-normal"
+              value={target}
+              onChange={(e) => {
+                setTarget(e.target.value);
+                setError("");
+              }}
+            >
+              <option value="">New collection</option>
+              {target && !destination && (
+                <option value={target} disabled>
+                  Collection unavailable
+                </option>
+              )}
+              {projects.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </Select>
           </label>
-          <Input
-            name="name"
-            id={nameId}
-            data-initial-focus=""
-            defaultValue={project?.name ?? initialName}
-            placeholder="e.g. Portfolio redesign"
-            autoComplete="off"
-            maxLength={80}
-            required
-            aria-invalid={!!error}
-            aria-describedby={error ? nameId + "-error" : undefined}
-            onChange={() => setError("")}
-            className="h-10 bg-bg text-base sm:text-sm"
-          />
-          {error && (
-            <p role="alert" id={nameId + "-error"} className="text-red-700 dark:text-red-300">
-              {error}
-            </p>
-          )}
+        )}
+        <div hidden={!!target} className="space-y-4">
+          <div className="space-y-2">
+            <label className="block font-medium" htmlFor={nameId}>
+              Collection name
+            </label>
+            <Input
+              name="name"
+              id={nameId}
+              data-initial-focus=""
+              defaultValue={project?.name ?? initialName}
+              placeholder="e.g. Portfolio redesign"
+              autoComplete="off"
+              maxLength={80}
+              required={!target}
+              disabled={!!target}
+              aria-invalid={!!error}
+              aria-describedby={error ? nameId + "-error" : undefined}
+              onChange={() => setError("")}
+              className="h-10 bg-bg text-base sm:text-sm"
+            />
+            {error && (
+              <p role="alert" id={nameId + "-error"} className="text-red-700 dark:text-red-300">
+                {error}
+              </p>
+            )}
+          </div>
+          <div className="space-y-2">
+            <label className="block font-medium" htmlFor={notesId}>
+              Project notes <span className="font-normal text-faint-fg">(optional)</span>
+            </label>
+            <textarea
+              id={notesId}
+              name="notes"
+              rows={4}
+              maxLength={2000}
+              className="block w-full resize-y rounded-lg border border-border bg-bg px-3 py-2 text-base placeholder:text-faint-fg sm:text-sm"
+              placeholder="What are you building? Where will these components go?"
+              defaultValue={project?.notes}
+            />
+          </div>
         </div>
-        <div className="space-y-2">
-          <label className="block font-medium" htmlFor={notesId}>
-            Project notes <span className="font-normal text-faint-fg">(optional)</span>
-          </label>
-          <textarea
-            id={notesId}
-            name="notes"
-            rows={4}
-            maxLength={2000}
-            className="block w-full resize-y rounded-lg border border-border bg-bg px-3 py-2 text-base placeholder:text-faint-fg sm:text-sm"
-            placeholder="What are you building? Where will these components go?"
-            defaultValue={project?.notes}
-          />
-        </div>
-        {initialIds && (
+        {target && (
+          <p className="text-sm leading-relaxed text-muted-fg" role="status">
+            {!destination ? (
+              "Choose another collection."
+            ) : !additions ? (
+              "All selected components are already here."
+            ) : (
+              <>
+                Adding {additions} new {additions === 1 ? "component" : "components"} to the end of
+                this collection. Existing order and notes stay intact.
+              </>
+            )}
+          </p>
+        )}
+        {target && error && (
+          <p className="text-red-700 dark:text-red-300" role="alert">
+            {error}
+          </p>
+        )}
+        {initialIds && !target && (
           <p className="text-sm text-muted-fg">
             Includes {initialIds.length} selected{" "}
             {initialIds.length === 1 ? "component" : "components"}.
@@ -134,8 +202,13 @@ function Editor({
               Delete
             </Button>
           )}
-          <Button type="submit" size="md" className="ml-auto">
-            {project ? "Save changes" : "Create collection"}
+          <Button
+            type="submit"
+            size="md"
+            disabled={!!target && (!destination || !additions)}
+            className="ml-auto"
+          >
+            {project ? "Save changes" : target ? "Add components" : "Create collection"}
           </Button>
         </div>
       </form>
@@ -168,7 +241,7 @@ export function EditCollection({
       ) : (
         <Button type="button" aria-haspopup="dialog" size="md" onClick={() => setOpen(true)}>
           <Plus />
-          {initialIds ? "Save as collection" : "New collection"}
+          {initialIds ? "Save to collection" : "New collection"}
         </Button>
       )}
       {open && (

@@ -23,8 +23,16 @@ Object.defineProperty(globalThis, "localStorage", {
 });
 
 const { createLocalStore } = await import("./store");
-const { favorites, recents, collections, saveCollection, assignComponent, parseCollections } =
-  await import("./store");
+const {
+  favorites,
+  recents,
+  collections,
+  addToCollection,
+  saveCollectionOrder,
+  saveCollection,
+  assignComponent,
+  parseCollections,
+} = await import("./store");
 
 beforeEach(() => {
   storage.clear();
@@ -118,4 +126,35 @@ describe("project collections", () => {
       ]),
     ).toEqual([{ ...c, ids: ["shadcn-button"] }]);
   });
+});
+
+test("bulk adds preserve existing project order, notes and unique membership", () => {
+  collections.replace([]);
+  const c = saveCollection("Reports", "Scope", ["shadcn-input"]);
+  const ids = ["shadcn-button", "shadcn-input", "retired", "shadcn-calendar", "shadcn-calendar"];
+  addToCollection(c.id, ids);
+  addToCollection(c.id, ids);
+  expect(collections.getSnapshot()).toEqual([
+    { ...c, ids: ["shadcn-input", "shadcn-button", "shadcn-calendar"] },
+  ]);
+  expect(() => saveCollectionOrder(c, [])).toThrow(/changed/);
+  expect(() => addToCollection("gone", ids)).toThrow(/no longer/);
+});
+test("saving project order preserves edits to notes and rejects duplicates or stale lists", () => {
+  collections.replace([]);
+  const c = saveCollection("Portfolio", "Draft", [
+    "shadcn-calendar",
+    "shadcn-input",
+    "shadcn-button",
+  ]);
+  saveCollection(c.name, "Edited", [], c.id);
+  expect(() => saveCollectionOrder(c, ["shadcn-button", "shadcn-button"])).toThrow();
+  expect(() => saveCollectionOrder(c, ["unknown"])).toThrow();
+  saveCollectionOrder(c, ["shadcn-button", "shadcn-calendar"]);
+  expect(collections.getSnapshot()[0]).toEqual({
+    ...c,
+    notes: "Edited",
+    ids: ["shadcn-button", "shadcn-calendar"],
+  });
+  expect(() => saveCollectionOrder(c, c.ids)).toThrow(/changed/);
 });

@@ -352,6 +352,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Highlight JSX, TypeScript and CSS on demand. Search matching lines, toggle wrapping and download individual files.
 
+## Collection management (0.23.0)
+
+- [x] Merge selections into existing projects and arrange or remove items before sharing.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

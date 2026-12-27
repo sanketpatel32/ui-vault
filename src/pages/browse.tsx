@@ -20,6 +20,7 @@ import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/copy-button";
+import { OrganizeCollection } from "@/components/organize-collection";
 import { LibraryBackup } from "@/components/library-backup";
 import { ExportButton } from "@/components/export-button";
 import { readShortlist } from "@/lib/shortlist";
@@ -181,11 +182,12 @@ export function Browse({
         )}
         {personal && (
           <div className="flex flex-wrap gap-2">
-            {shared && !comparing && items.length > 0 && (
+            {(shared || saved) && !comparing && items.length > 0 && (
               <EditCollection initialIds={items.map((e) => e.id)} />
             )}
             {saved && !comparing && <LibraryBackup />}
             {project && !comparing && <EditCollection project={project} />}
+            {project && !comparing && !empty && <OrganizeCollection project={project} />}
             {items.length > 1 && (
               <button
                 type="button"
@@ -228,7 +230,15 @@ export function Browse({
           pool={pool}
           category={slug}
           source={sourceId}
-          defaultSort={shared ? "Shared order" : collection ? "Most recent" : "Curated"}
+          defaultSort={
+            shared
+              ? "Shared order"
+              : project
+                ? "Collection order"
+                : collection
+                  ? "Most recent"
+                  : "Curated"
+          }
         />
       )}
       {comparing ? (
