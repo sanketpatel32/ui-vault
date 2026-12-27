@@ -22,6 +22,19 @@ describe("browseResults", () => {
       results.filter((e) => e.source === src && e.previewKey),
     );
   });
+  test("project downloads intersect with tags, library, search and saved order", () => {
+    const results = browseResults(filters({ zip: true }));
+    expect(results).toEqual(entries.filter((item) => item.tags.includes("project-zip")));
+    expect(results).toEqual(browseResults(filters({ tag: "project-zip" })));
+    expect(
+      browseResults(filters({ zip: true, tag: "sorting", src: "tanstack", q: "data table" })).map(
+        (e) => e.id,
+      ),
+    ).toEqual(["tanstack-data-table"]);
+    const personal = [...entries].reverse();
+    expect(browseResults(filters({ zip: true }), personal)).toEqual([...results].reverse());
+    expect(browseResults(filters({ zip: true, src: "shadcn" }))).toEqual([]);
+  });
   test("ranks exact names and combines library and component terms", () => {
     expect(browseResults(filters({ q: "split text" }))[0].id).toBe("reactbits-split-text");
     expect(

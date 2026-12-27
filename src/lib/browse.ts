@@ -38,6 +38,7 @@ export interface BrowseFilters {
   cat: string;
   sort: string;
   live?: boolean;
+  zip?: boolean;
   stack?: string;
 }
 
@@ -104,7 +105,8 @@ export function browseResults(
       (!allowed || allowed.has(e.id)) &&
       (!src || src === e.source) &&
       matches(e, filters) &&
-      (!live || e.previewKey),
+      (!live || e.previewKey) &&
+      (!filters.zip || e.tags.includes("project-zip")),
   );
   if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   if (sort === "source")

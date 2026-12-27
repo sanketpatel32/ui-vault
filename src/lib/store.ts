@@ -258,7 +258,7 @@ export function saveCollectionOrder(original: Collection, ids: string[]) {
 // Keep only shareable catalog constraints. Ignore page numbers, shortlist IDs and unrelated query data.
 export function searchKey(input: URLSearchParams, category?: string, source?: string) {
   const fields = new URLSearchParams();
-  for (const key of ["q", "src", "cat", "tag", "lic", "stack", "live", "sort", "view"]) {
+  for (const key of ["q", "src", "cat", "tag", "lic", "stack", "live", "zip", "sort", "view"]) {
     const value =
       (key === "cat" ? category : key === "src" ? source : undefined) ?? input.get(key)?.trim();
     if (value) fields.set(key, value);

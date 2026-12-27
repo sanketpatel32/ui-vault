@@ -160,6 +160,7 @@ export function Browse({
         stack: get("stack"),
         sort: get("sort"),
         live: liveOnly(params),
+        zip: get("zip") === "1",
       },
       pool,
       project?.itemNotes,
@@ -271,6 +272,14 @@ export function Browse({
             </button>
           </div>
         )}
+        {!personal &&
+          !picking &&
+          items.length > 0 &&
+          (params.get("zip") === "1" || params.get("tag") === "project-zip") && (
+            <div className="max-sm:col-span-full">
+              <ProjectLink items={items} />
+            </div>
+          )}
         {!collection && !category && !source && !shared && !params.size && (
           <Link
             to="/kits"
@@ -446,6 +455,26 @@ export function Browse({
           action={
             <Button asChild>
               <Link to="/">Explore components</Link>
+            </Button>
+          }
+        />
+      ) : params.get("zip") === "1" || params.get("tag") === "project-zip" ? (
+        <EmptyState
+          icon={<SearchX />}
+          title="No downloadable projects match"
+          description="Remove the ZIP filter to see other components with your current search and filters."
+          action={
+            <Button
+              variant="outline"
+              onClick={() => {
+                const next = new URLSearchParams(params);
+                next.delete("zip");
+                if (next.get("tag") === "project-zip") next.delete("tag");
+                next.delete("page");
+                setParams(next, { replace: true });
+              }}
+            >
+              Remove ZIP filter
             </Button>
           }
         />

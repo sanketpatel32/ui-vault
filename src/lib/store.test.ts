@@ -194,6 +194,7 @@ test("saving project order preserves edits to notes and rejects duplicates or st
 
 test("pinned searches capture reusable filters without arbitrary page data", async () => {
   const { searchKey, parseSearches, pinSearch, pinnedSearches } = await import("./store");
+  expect(searchKey(new URLSearchParams("zip=1&tag=filter&page=2"))).toBe("tag=filter&zip=1");
   const query = searchKey(
     new URLSearchParams("page=4&tag=shine&view=list&q=button&pick=x&other=y&cat=wrong"),
     "buttons",

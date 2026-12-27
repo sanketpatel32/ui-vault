@@ -560,6 +560,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Keep spinner size, duration, color and loader speed or sample text in TSX and runnable ZIP downloads directly from the live editor.
 
+## Find runnable examples (0.75.0)
+
+- [x] Filter Explore and personal lists to project ZIPs, combine the filter with tags and library searches, pin the results or open the full matching set in Project builder.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

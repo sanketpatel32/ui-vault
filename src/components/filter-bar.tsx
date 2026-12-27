@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import {
   ArrowDownWideNarrow,
   ChevronDown,
+  FileArchive,
   Layers,
   LayoutGrid,
   List,
@@ -38,6 +39,7 @@ export function FilterBar({
   function set(key: string, value: string) {
     // A previous navigation may still be rendering when two filters change together.
     const next = new URLSearchParams(window.location.search);
+    if (key === "zip" && next.get("tag") === "project-zip") next.delete("tag");
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("page");
@@ -46,6 +48,7 @@ export function FilterBar({
   const interactive = get("view") === "live";
   const list = get("view") === "list";
   const live = get("live") === "1";
+  const zip = get("zip") === "1" || get("tag") === "project-zip";
   const sort = get("sort");
   const license = licenses.find((l) => l.license === get("lic"))?.license;
   const active = [
@@ -129,63 +132,78 @@ export function FilterBar({
             </span>
           </button>
         )}
-        <div className="ml-auto flex min-w-0 items-center gap-2 max-sm:w-full max-sm:justify-between sm:gap-3">
-          <label className="relative flex h-9 items-center gap-2 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg">
-            <ArrowDownWideNarrow className="hidden sm:block" size={16} />
-            {sort === "name"
-              ? "Name A–Z"
-              : sort === "source"
-                ? "Library"
-                : get("q")
-                  ? "Relevance"
-                  : defaultSort}
-            <ChevronDown size={14} />
-            <select
-              value={sort}
-              onChange={(e) => set("sort", e.target.value)}
-              aria-label="Sort results"
-              className="absolute inset-0 w-full cursor-pointer opacity-0"
-            >
-              <option value="">{get("q") ? "Relevance" : defaultSort}</option>
-              <option value="name">Name A–Z</option>
-              <option value="source">Library</option>
-            </select>
-          </label>
-          <div
-            role="group"
-            aria-label="View"
-            className="flex items-center rounded-[9px] border border-border p-[3px]"
+        <div className="flex min-w-0 flex-auto flex-wrap items-center justify-between gap-2 max-sm:w-full max-sm:basis-full sm:gap-3">
+          <button
+            type="button"
+            className="vault-control shrink-0 aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-label="Project ZIP only"
+            title="Show only components with a runnable React project"
+            aria-pressed={zip}
+            onClick={() => set("zip", zip ? "" : "1")}
           >
-            <button
-              type="button"
-              aria-label="Grid view"
-              title="Grid view"
-              aria-pressed={!list && !interactive}
-              className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
-              onClick={() => set("view", "")}
+            <FileArchive className="hidden min-[360px]:block" size={15} />
+            <span>
+              <span className="hidden min-[430px]:inline">Project </span>ZIP
+            </span>
+          </button>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+            <label className="relative flex h-9 items-center gap-2 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg">
+              <ArrowDownWideNarrow className="hidden sm:block" size={16} />
+              {sort === "name"
+                ? "Name A–Z"
+                : sort === "source"
+                  ? "Library"
+                  : get("q")
+                    ? "Relevance"
+                    : defaultSort}
+              <ChevronDown size={14} />
+              <select
+                value={sort}
+                onChange={(e) => set("sort", e.target.value)}
+                aria-label="Sort results"
+                className="absolute inset-0 w-full cursor-pointer opacity-0"
+              >
+                <option value="">{get("q") ? "Relevance" : defaultSort}</option>
+                <option value="name">Name A–Z</option>
+                <option value="source">Library</option>
+              </select>
+            </label>
+            <div
+              role="group"
+              aria-label="View"
+              className="flex items-center rounded-[9px] border border-border p-[3px]"
             >
-              <LayoutGrid size={15} />
-            </button>
-            <button
-              type="button"
-              title="List view"
-              aria-label="List view"
-              aria-pressed={list}
-              className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
-              onClick={() => set("view", "list")}
-            >
-              <List size={17} />
-            </button>
-            <button
-              type="button"
-              aria-label="Live view"
-              title="Try interactive demos on this page"
-              aria-pressed={interactive}
-              className="vault-icon h-7 w-auto gap-1.5 px-2 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
-              onClick={() => set("view", "live")}
-            >
-              <Play size={13} /> Live
-            </button>
+              <button
+                type="button"
+                aria-label="Grid view"
+                title="Grid view"
+                aria-pressed={!list && !interactive}
+                className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
+                onClick={() => set("view", "")}
+              >
+                <LayoutGrid size={15} />
+              </button>
+              <button
+                type="button"
+                title="List view"
+                aria-label="List view"
+                aria-pressed={list}
+                className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
+                onClick={() => set("view", "list")}
+              >
+                <List size={17} />
+              </button>
+              <button
+                type="button"
+                aria-label="Live view"
+                title="Try interactive demos on this page"
+                aria-pressed={interactive}
+                className="vault-icon h-7 w-auto gap-1.5 px-2 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+                onClick={() => set("view", "live")}
+              >
+                <Play size={13} /> Live
+              </button>
+            </div>
           </div>
         </div>
       </div>

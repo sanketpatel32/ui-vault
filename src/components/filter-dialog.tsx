@@ -73,6 +73,7 @@ export function FilterDialog({
           q: params.get("q") ?? "",
           src: source ?? params.get("src") ?? "",
           live: liveOnly(params),
+          zip: params.get("zip") === "1",
           sort: "",
           cat: category ?? "",
         },
