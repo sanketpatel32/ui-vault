@@ -24,6 +24,7 @@ const destinations: Destination[] = [
   { title: "Saved", path: "/favorites", kind: "Page" },
   { title: "Collections", path: "/collections", kind: "Page" },
   { title: "Starter kits", path: "/kits", kind: "Page" },
+  { title: "Compare libraries", path: "/libraries/compare", kind: "Page" },
   { title: "Libraries", path: "/libraries", kind: "Page" },
   { title: "Recently viewed", path: "/recent", kind: "Page" },
   ...sources.map((s) => ({ title: s.name, path: "/source/" + s.id, kind: "Library" as const })),

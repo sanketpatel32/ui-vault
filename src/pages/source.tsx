@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, Play, Eye } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Play, Eye, Columns2 } from "lucide-react";
 import { stackLabel } from "@/lib/browse";
 import { findLibraries, stacks, type Library } from "@/lib/libraries";
 import { QuickView } from "@/components/quick-view";
@@ -98,7 +98,13 @@ export function Libraries() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Libraries</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-semibold tracking-tight">Libraries</h1>
+          <Link to="/libraries/compare" className="vault-control">
+            <Columns2 size={16} />
+            Compare libraries
+          </Link>
+        </div>
         <p role="status" className="mt-1.5 text-sm leading-relaxed text-muted-fg">
           {results.length} {results.length === 1 ? "library" : "libraries"} ·{" "}
           {total.toLocaleString("en-US")} {total === 1 ? "component" : "components"} · {previews}{" "}

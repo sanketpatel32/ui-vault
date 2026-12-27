@@ -8,7 +8,10 @@ const demos = entries.filter((e) => e.previewKey);
 function SearchBox() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const global = pathname.startsWith("/component/") || pathname.startsWith("/kits/");
+  const global =
+    pathname === "/libraries/compare" ||
+    pathname.startsWith("/component/") ||
+    pathname.startsWith("/kits/");
   const current = new URLSearchParams(search).get("q") ?? "";
   const [value, setValue] = useState(current);
   const [old, setOld] = useState(current);

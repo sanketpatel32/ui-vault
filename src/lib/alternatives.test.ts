@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { alternativesFor } from "./alternatives";
+import { alternativesFor, liveMatches } from "./alternatives";
 import { entryById } from "./registry";
 
 test("alternatives prioritize live examples of the same control from another library", () => {
@@ -14,4 +14,21 @@ test("alternatives prioritize live examples of the same control from another lib
   expect(items.some((e) => e.id === "magicui-shimmer-button")).toBe(false);
   expect(alternativesFor({ ...button, name: "Button (Char)" })).toEqual([]);
   expect(alternativesFor({ ...button, name: "Button", category: "other" })).toEqual([]);
+});
+
+test("library comparisons offer symmetric, distinct, live pairs with matching categories", () => {
+  const matches = liveMatches();
+  expect(matches.get("baseui")?.get("radix")).toHaveLength(12);
+  for (const [source, others] of matches) {
+    expect(others.has(source)).toBe(false);
+    for (const [target, pairs] of others) {
+      expect(new Set(pairs.map(([item]) => item.id)).size).toBe(pairs.length);
+      expect(matches.get(target)?.get(source)).toHaveLength(pairs.length);
+      for (const [a, b] of pairs) {
+        expect(a.previewKey && b.previewKey).toBeTruthy();
+        expect(a.category).toBe(b.category);
+        expect(alternativesFor(a)).toContain(b);
+      }
+    }
+  }
 });

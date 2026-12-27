@@ -13,7 +13,7 @@ import { StarButton } from "./star-button";
 import { CollectionButton } from "./collection-button";
 import { CodeBlock } from "@/components/code-block";
 
-function Comparison({ item }: { item: EntrySummary }) {
+export function Comparison({ item }: { item: EntrySummary }) {
   const { entry, failed } = useFullEntry(item);
   return (
     <>

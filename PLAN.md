@@ -432,6 +432,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add 14 Base UI and 14 Radix Primitives demos with 12 matching interaction examples.
 
+## Compare libraries (0.43.0)
+
+- [x] Find matching live controls across libraries and run a blind test with a reviewable, exportable list of picks.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

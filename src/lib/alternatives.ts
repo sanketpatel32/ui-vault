@@ -29,3 +29,27 @@ export function alternativesFor(entry: EntrySummary) {
         Number(!!b.thumbnail) - Number(!!a.thumbnail),
     );
 }
+
+export type Match = [EntrySummary, EntrySummary];
+
+// Give each library one place per control, even when it offers several implementations.
+export function liveMatches() {
+  const result = new Map<string, Map<string, Match[]>>();
+  for (const group of families.values()) {
+    const live = new Map<string, EntrySummary>();
+    for (const item of group)
+      if (item.previewKey && !live.has(item.source)) live.set(item.source, item);
+    if (live.size < 2) continue;
+    for (const first of live.values()) {
+      const others = result.get(first.source) ?? new Map<string, Match[]>();
+      for (const second of live.values()) {
+        if (second === first) continue;
+        const matches = others.get(second.source) ?? [];
+        matches.push([first, second]);
+        others.set(second.source, matches);
+      }
+      result.set(first.source, others);
+    }
+  }
+  return result;
+}

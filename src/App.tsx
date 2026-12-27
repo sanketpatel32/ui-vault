@@ -12,6 +12,7 @@ import { Browse } from "@/pages/browse";
 import { NotFound } from "@/pages/not-found";
 import { Libraries } from "@/pages/source";
 
+const LibraryCompare = lazy(() => import("@/pages/library-compare"));
 const Playground = lazy(() => import("@/pages/playground"));
 const ComponentDetail = lazy(() =>
   import("@/pages/component-detail").then((m) => ({ default: m.ComponentDetail })),
@@ -47,6 +48,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:collectionId" element={<Browse collection="project" />} />
       <Route path="/recent" element={<Browse collection="recent" selection={selection} />} />
+      <Route path="/libraries/compare" element={<LibraryCompare />} />
       <Route path="/libraries" element={<Libraries />} />
       <Route path="/component/:id" element={<ComponentDetail key={location.pathname} />} />
       <Route path="*" element={<NotFound />} />
