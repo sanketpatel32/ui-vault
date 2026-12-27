@@ -388,6 +388,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Export filtered or selected icons as a ZIP with color and size settings, individual SVGs, sprite, usage examples and original license.
 
+## Collection imports (0.32.0)
+
+- [x] Match pasted links, IDs and installation commands to local catalog entries, review ambiguities and save the selection.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

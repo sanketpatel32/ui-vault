@@ -13,6 +13,7 @@ import { entryById } from "@/lib/registry";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/modal";
 import { Input, Select } from "@/components/ui/input";
+import { ImportComponents } from "@/components/import-components";
 import { LibraryBackup } from "@/components/library-backup";
 import { EmptyState } from "@/components/empty-state";
 
@@ -280,6 +281,7 @@ export function Collections() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <ImportComponents save={(ids) => <EditCollection initialIds={ids} />} />
           <LibraryBackup />
           <EditCollection />
         </div>
