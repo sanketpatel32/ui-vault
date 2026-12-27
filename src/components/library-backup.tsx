@@ -1,6 +1,15 @@
 import { useMemo, useState } from "react";
 import { Archive, Download, Upload, Check } from "lucide-react";
-import { collections, favorites, pinnedSearches, setups, useStore } from "@/lib/store";
+import {
+  collections,
+  favorites,
+  pinnedSearches,
+  setups,
+  useStore,
+  blindTests,
+  projectDraft,
+  draftSelection,
+} from "@/lib/store";
 import { backupFilename, createBackup, mergeBackup, readBackup } from "@/lib/backup";
 import { downloadText } from "@/lib/download";
 import { Modal } from "./modal";
@@ -11,17 +20,30 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
   const pins = useStore(pinnedSearches);
   const layouts = useStore(setups);
   const saved = useStore(favorites);
+  const draft = useStore(projectDraft);
+  const shortlist = useStore(draftSelection);
+  const tests = useStore(blindTests);
   const [file, setFile] = useState<ReturnType<typeof readBackup>>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const plan = useMemo(
-    () => (file ? mergeBackup(file, saved, projects, pins, layouts) : null),
-    [file, saved, projects, pins, layouts],
+    () =>
+      file ? mergeBackup(file, saved, projects, pins, layouts, { draft, shortlist, tests }) : null,
+    [file, saved, projects, pins, layouts, draft, shortlist, tests],
   );
-  const hasAdditions =
-    plan &&
-    plan.bookmarks.length + plan.additions.length + plan.searches.length + plan.setups.length > 0;
+  const counts = plan
+    ? [
+        ["Bookmarks", plan.bookmarks.length],
+        ["Collections", plan.additions.length],
+        ["Pinned searches", plan.searches.length],
+        ["Playground setups", plan.setups.length],
+        ["Draft examples", plan.draft.length],
+        ["Shortlist items", plan.shortlist.length],
+        ["Blind test answers", plan.comparisons.restored],
+      ].filter(([, count]) => count)
+    : [];
+  const hasAdditions = counts.length > 0;
   async function load(input: HTMLInputElement) {
     const chosen = input.files?.[0];
     if (!chosen) return;
@@ -45,6 +67,9 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
   }
   function restore() {
     if (!plan) return;
+    if (plan.draft.length) projectDraft.replace([...draft, ...plan.draft]);
+    if (plan.shortlist.length) draftSelection.replace([...shortlist, ...plan.shortlist]);
+    if (plan.comparisons.restored) blindTests.replace(plan.comparisons.tests);
     if (plan.setups.length) setups.replace([...layouts, ...plan.setups]);
     if (plan.searches.length) pinnedSearches.replace([...pins, ...plan.searches]);
     if (plan.additions.length) collections.replace([...plan.additions, ...projects]);
@@ -54,7 +79,10 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       collections.isTemporary() ||
       favorites.isTemporary() ||
       pinnedSearches.isTemporary() ||
-      setups.isTemporary()
+      setups.isTemporary() ||
+      projectDraft.isTemporary() ||
+      draftSelection.isTemporary() ||
+      blindTests.isTemporary()
     ) {
       setError(
         "Browser storage is full or unavailable. Some changes will only last until reload. Keep the backup file.",
@@ -66,8 +94,8 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       <div className="space-y-3">
         <h3 className="font-semibold">Download a backup</h3>
         <p className="leading-relaxed text-muted-fg">
-          Includes bookmarks, pinned searches, playground setups, collections and their project and
-          component notes in this browser. Keep the JSON file private.
+          Includes bookmarks, collections and notes, pinned searches, playground setups, your
+          project draft, shortlist and blind tests. Keep the JSON file private.
         </p>
         <Button
           type="button"
@@ -75,12 +103,20 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
           size="md"
           onClick={() =>
             downloadText(
-              createBackup(saved, projects, pins, layouts),
+              createBackup(saved, projects, pins, layouts, { draft, shortlist, tests }),
               backupFilename(),
               "application/json",
             )
           }
-          disabled={!saved.length && !projects.length && !pins.length && !layouts.length}
+          disabled={
+            !saved.length &&
+            !projects.length &&
+            !pins.length &&
+            !layouts.length &&
+            !draft.length &&
+            !shortlist.length &&
+            !tests.length
+          }
         >
           <Download />
           Download backup
@@ -117,18 +153,29 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
         {plan && file && (
           <div className="space-y-3 rounded-xl border border-border bg-bg p-4">
             <p className="font-medium" role="status">
-              {hasAdditions
-                ? "New bookmarks (" +
-                  plan.bookmarks.length +
-                  ") · New collections (" +
-                  plan.additions.length +
-                  ") · New searches (" +
-                  plan.searches.length +
-                  ") · New setups (" +
-                  plan.setups.length +
-                  ")"
-                : "No new items to add."}
+              {hasAdditions ? "Ready to import" : "No new items to add."}
             </p>
+            {hasAdditions && (
+              <dl className="space-y-1">
+                {counts.map(([label, count]) => (
+                  <div key={label} className="flex justify-between gap-3 text-sm">
+                    <dt>{label}</dt>
+                    <dd className="font-medium tabular-nums">{count}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {(plan.draft.length > 0 || plan.shortlist.length > 0) && (
+              <p className="text-xs leading-relaxed text-muted-fg">
+                New examples go after the current items, in backup order.
+              </p>
+            )}
+            {plan.comparisons.conflicts > 0 && (
+              <p className="text-xs leading-relaxed text-warning-text">
+                Keeping your current answers for {plan.comparisons.conflicts} conflicting{" "}
+                {plan.comparisons.conflicts === 1 ? "round" : "rounds"}.
+              </p>
+            )}
             {plan.additions.length > 0 && (
               <ul className="max-h-32 space-y-1 overflow-auto overscroll-contain text-muted-fg">
                 {plan.additions.map((c) => (

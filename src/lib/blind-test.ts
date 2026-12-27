@@ -56,6 +56,28 @@ export function parseBlindTests(values: unknown[]): BlindSession[] {
   return sessions;
 }
 
+export function mergeBlindTests(local: BlindSession[], incoming: BlindSession[]) {
+  const merged = new Map(local.map((test) => [test.key, test]));
+  let restored = 0,
+    conflicts = 0;
+  for (const test of incoming) {
+    const existing = merged.get(test.key);
+    const rounds = new Map(existing?.rounds.map((row) => [key(row.a, row.b), row]));
+    for (const row of test.rounds) {
+      const id = key(row.a, row.b);
+      const current = rounds.get(id);
+      if (row.pick !== undefined && current?.pick !== undefined) {
+        if (row.pick !== current.pick) conflicts++;
+      } else if (row.pick !== undefined) {
+        rounds.set(id, { ...(current ?? row), pick: row.pick });
+        restored++;
+      } else if (!current) rounds.set(id, row);
+    }
+    merged.set(test.key, { key: test.key, rounds: [...rounds.values()] });
+  }
+  return { tests: [...merged.values()], restored, conflicts };
+}
+
 export function shuffledRounds(pairs: Match[]): Round[] {
   return pairs.map(([a, b]) => (Math.random() < 0.5 ? { a: a.id, b: b.id } : { a: b.id, b: a.id }));
 }

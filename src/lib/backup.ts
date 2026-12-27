@@ -1,7 +1,9 @@
+import { parseBlindTests, mergeBlindTests, type BlindSession } from "./blind-test";
 import { entryById } from "./registry";
 import {
   itemNoteLimit,
   parseCollections,
+  parseProjectDraft,
   parseSearches,
   parseSetups,
   type NamedQuery,
@@ -16,17 +18,66 @@ export function backupFilename(date = new Date()) {
   return "ui-vault-" + day + ".json";
 }
 
+type Progress = { draft: string[]; shortlist: string[]; tests: BlindSession[] };
+const emptyProgress: Progress = { draft: [], shortlist: [], tests: [] };
+
 export function createBackup(
   saved: string[],
   collections: Collection[],
   searches?: SavedSearch[],
   setups?: NamedQuery[],
+  progress?: Progress,
 ) {
-  return JSON.stringify({ format: "ui-vault", version: 1, saved, collections, searches, setups });
+  return JSON.stringify({
+    format: "ui-vault",
+    version: 1,
+    saved,
+    collections,
+    searches,
+    setups,
+    progress,
+  });
 }
 
 function validIds(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((id) => typeof id === "string");
+}
+
+function readProgress(raw: unknown, unavailable: Set<string>): Progress {
+  if (raw === undefined) return emptyProgress;
+  if (
+    !raw ||
+    typeof raw !== "object" ||
+    !("draft" in raw) ||
+    !validIds(raw.draft) ||
+    !("shortlist" in raw) ||
+    !validIds(raw.shortlist) ||
+    !("tests" in raw) ||
+    !Array.isArray(raw.tests)
+  )
+    throw Error("The saved progress is invalid.");
+  const draft = parseProjectDraft(raw.draft);
+  const shortlist = [...new Set(raw.shortlist.filter((id) => entryById.has(id)))];
+  const available = new Set(draft);
+  for (const id of raw.draft) if (!available.has(id)) unavailable.add(id);
+  for (const id of raw.shortlist) if (!entryById.has(id)) unavailable.add(id);
+  const seen = new Set<string>();
+  for (const test of raw.tests as BlindSession[]) {
+    if (!test || typeof test.key !== "string" || seen.has(test.key) || !Array.isArray(test.rounds))
+      throw Error("The blind test list is invalid.");
+    seen.add(test.key);
+    for (const row of test.rounds) {
+      if (
+        !row ||
+        typeof row.a !== "string" ||
+        typeof row.b !== "string" ||
+        (row.pick != null && row.pick !== row.a && row.pick !== row.b)
+      )
+        throw Error("A comparison round is invalid.");
+      for (const id of [row.a, row.b]) if (!entryById.get(id)?.previewKey) unavailable.add(id);
+    }
+  }
+  return { draft, shortlist, tests: parseBlindTests(raw.tests) };
 }
 
 export function readBackup(text: string) {
@@ -95,6 +146,7 @@ export function readBackup(text: string) {
     collections: projects,
     searches,
     setups,
+    progress: readProgress("progress" in data ? data.progress : undefined, unavailable),
     unavailable: unavailable.size,
   };
 }
@@ -106,6 +158,7 @@ export function mergeBackup(
   projects: Collection[],
   pins: SavedSearch[] = [],
   layouts: NamedQuery[] = [],
+  progress: Progress = emptyProgress,
 ) {
   const existing = new Set(saved);
   const bookmarks = data.saved.filter((id) => !existing.has(id));
@@ -144,7 +197,12 @@ export function mergeBackup(
   }
   const searches = newQueries(data.searches, pins, renamed);
   const setups = newQueries(data.setups, layouts, renamed);
-  return { bookmarks, additions, renamed, searches, setups };
+  const drafts = new Set(progress.draft),
+    selected = new Set(progress.shortlist);
+  const draft = data.progress.draft.filter((id) => !drafts.has(id));
+  const shortlist = data.progress.shortlist.filter((id) => !selected.has(id));
+  const comparisons = mergeBlindTests(progress.tests, data.progress.tests);
+  return { bookmarks, additions, renamed, searches, setups, draft, shortlist, comparisons };
 }
 
 function newQueries(incoming: NamedQuery[], pins: NamedQuery[], renamed: string[]) {

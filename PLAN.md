@@ -600,6 +600,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Model loading, loaded, empty and error states with Skullet, retry a simulated request and download a reusable React file list.
 
+## Portable progress (0.85.0)
+
+- [x] Include the shortlist, project draft and blind tests in library backups. Preview additions and preserve local answers, list order and compatibility with earlier backups.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

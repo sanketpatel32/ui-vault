@@ -13,6 +13,7 @@ test("restores only local library fields, prunes retired IDs and preserves order
   expect(data).toEqual({
     saved: ["shadcn-button"],
     collections: [{ ...original, ids: ["shadcn-calendar", "shadcn-input"] }],
+    progress: { draft: [], shortlist: [], tests: [] },
     unavailable: 1,
     searches: [],
     setups: [],
@@ -91,4 +92,70 @@ test("backups round-trip playground setups without replacing local names or impo
 test("backups use the local calendar date near midnight", () => {
   expect(backupFilename(new Date(2026, 0, 2, 0, 5))).toBe("ui-vault-2026-01-02.json");
   expect(backupFilename(new Date(2026, 11, 28, 23, 59))).toBe("ui-vault-2026-12-28.json");
+});
+
+test("draft, selection and blind rounds round-trip while retaining local order and choices", () => {
+  const first = { a: "baseui-tabs", b: "radix-tabs", pick: "baseui-tabs" };
+  const other = { a: "radix-switch", b: "baseui-switch", pick: "radix-switch" };
+  const skip = { a: "baseui-accordion", b: "radix-accordion", pick: null };
+  const testKey = "baseui:radix";
+  const backup = readBackup(
+    createBackup([], [], [], [], {
+      draft: ["radix-switch", "radix-tabs", "retired"],
+      shortlist: ["baseui-tabs", "retired"],
+      tests: [{ key: testKey, rounds: [first, other, skip] }],
+    }),
+  );
+  expect(backup.unavailable).toBe(1);
+  const current = {
+    draft: ["baseui-tabs", "radix-tabs"],
+    shortlist: ["shadcn-input"],
+    tests: [
+      {
+        key: testKey,
+        rounds: [
+          { a: first.b, b: first.a, pick: first.b },
+          { a: other.b, b: other.a },
+        ],
+      },
+    ],
+  };
+  const plan = mergeBackup(backup, [], [], [], [], current);
+  expect(plan.draft).toEqual(["radix-switch"]);
+  expect(plan.shortlist).toEqual(["baseui-tabs"]);
+  expect(plan.comparisons).toMatchObject({ conflicts: 1, restored: 2 });
+  expect(plan.comparisons.tests[0].rounds).toEqual([
+    { a: first.b, b: first.a, pick: first.b },
+    { a: other.b, b: other.a, pick: other.pick },
+    skip,
+  ]);
+  expect(current.tests[0].rounds[1].pick).toBeUndefined();
+  const again = mergeBackup(backup, [], [], [], [], {
+    draft: [...current.draft, ...plan.draft],
+    shortlist: [...current.shortlist, ...plan.shortlist],
+    tests: plan.comparisons.tests,
+  });
+  expect(again.draft).toEqual([]);
+  expect(again.shortlist).toEqual([]);
+  expect(again.comparisons.restored).toBe(0);
+  expect(again.comparisons.tests).toEqual(plan.comparisons.tests);
+});
+test("new progress fields reject malformed entries and forged answers before any merge", () => {
+  const raw = JSON.parse(createBackup([], []));
+  for (const progress of [
+    null,
+    { draft: [], shortlist: [5], tests: [] },
+    { draft: [], shortlist: [], tests: [{}] },
+    {
+      draft: [],
+      shortlist: [],
+      tests: [
+        {
+          key: "baseui:radix",
+          rounds: [{ a: "baseui-tabs", b: "radix-tabs", pick: "shadcn-input" }],
+        },
+      ],
+    },
+  ])
+    expect(() => readBackup(JSON.stringify({ ...raw, progress }))).toThrow();
 });
