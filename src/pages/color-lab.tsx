@@ -12,7 +12,8 @@ import {
 import { entries } from "@/data";
 import { sourceById } from "@/lib/registry";
 import { accentPair, contrast, parseHex, type Hex } from "@/lib/accent";
-import { hexPixel, imagePalette, paletteCSS } from "@/lib/palette";
+import { ReadablePairs } from "@/components/readable-pairs";
+import { hexPixel, imagePalette, paletteCSS, paletteKey, readPalette } from "@/lib/palette";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
@@ -250,17 +251,20 @@ function ImageSampler({
 export default function ColorLab() {
   const [params, setParams] = useSearchParams();
   const entry = covers.find((e) => e.id === params.get("cover")) ?? covers[0];
+  const shared = readPalette(params.get("palette"));
   const [testing, setTesting] = useState(false);
   const [local, setLocal] = useState<string>();
   const [error, setError] = useState("");
-  const [palette, setPalette] = useState<Hex[]>([]);
-  const [bg, setBg] = useState<Hex>("#386bea");
-  const [ink, setInk] = useState<Hex>();
+  const [palette, setPalette] = useState<Hex[]>(shared?.colors ?? []);
+  const [bg, setBg] = useState<Hex>(shared?.bg ?? "#386bea");
+  const [ink, setInk] = useState<Hex | undefined>(shared?.fg);
   const [target, setTarget] = useState<"Background" | "Text">("Background");
   const fg = ink ?? readable(bg);
   const active = target === "Background" ? bg : fg;
   const ratio = contrast(fg, bg);
   const css = paletteCSS(palette, bg, fg);
+  const link = new URL(import.meta.env.BASE_URL + "colors", window.location.origin);
+  link.searchParams.set("palette", paletteKey(bg, fg, palette));
   const url = local ?? import.meta.env.BASE_URL + "covers/" + entry.id + ".webp";
   useEffect(
     () => () => {
@@ -307,7 +311,7 @@ export default function ColorLab() {
   }
   function chooseCover(id: string) {
     setError("");
-    if (local || entry.id !== id) setPalette([]);
+    if (shared || local || entry.id !== id) setPalette([]);
     setLocal(undefined);
     setParams({ cover: id }, { replace: true, state: { keepScroll: true } });
   }
@@ -336,6 +340,11 @@ export default function ColorLab() {
           />
         </label>
       </header>
+      {params.has("palette") && !shared && !local && (
+        <p className="text-sm text-warning-text" role="alert">
+          Invalid palette link. Showing a catalog preview instead.
+        </p>
+      )}
       {error && (
         <p className="text-sm text-warning-text" role="alert">
           {error}
@@ -347,9 +356,14 @@ export default function ColorLab() {
             <Select
               className="min-w-0 max-w-full flex-1 bg-bg"
               aria-label="Reference image"
-              value={local ? "local" : entry.id}
+              value={local ? "local" : shared ? "shared" : entry.id}
               onChange={(e) => chooseCover(e.target.value)}
             >
+              {shared && !local && (
+                <option value="shared" disabled>
+                  Shared palette
+                </option>
+              )}
               {local && (
                 <option value="local" disabled>
                   Local image
@@ -395,7 +409,13 @@ export default function ColorLab() {
               ))}
             </div>
           </div>
-          <ImageSampler key={url} url={url} pick={pick} onColors={loadColors} />
+          {shared && !local ? (
+            <p className="text-sm leading-relaxed text-muted-fg">
+              Shared colors only. Choose a catalog cover or open an image to start a new palette.
+            </p>
+          ) : (
+            <ImageSampler key={url} url={url} pick={pick} onColors={loadColors} />
+          )}
           {palette.length > 0 && (
             <div
               role="group"
@@ -426,6 +446,17 @@ export default function ColorLab() {
                 </button>
               ))}
             </div>
+          )}
+          {palette.length > 0 && (
+            <ReadablePairs
+              colors={palette}
+              selected={[bg, fg]}
+              choose={(bg, fg) => {
+                setBg(bg);
+                setInk(fg);
+                setTarget("Background");
+              }}
+            />
           )}
         </section>
         <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5">
@@ -498,6 +529,10 @@ export default function ColorLab() {
               <Download size={15} />
               Download CSS
             </button>
+            <CopyButton key={link.href} text={link.href} label="Copy palette link" showLabel />
+            <p className="w-full text-xs text-muted-fg">
+              Links include the swatches and selected colors only.
+            </p>
             {examples.length > 0 && (
               <Button
                 type="button"

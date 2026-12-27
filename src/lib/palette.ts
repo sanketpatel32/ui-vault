@@ -1,4 +1,4 @@
-import type { Hex } from "./accent";
+import { contrast, parseHex, type Hex } from "./accent";
 
 export function hexPixel(r: number, g: number, b: number): Hex {
   return `#${[r, g, b].map((channel) => Math.round(channel).toString(16).padStart(2, "0")).join("")}`;
@@ -51,4 +51,24 @@ export function paletteCSS(colors: Hex[], background: Hex, foreground: Hex) {
     "}",
     "",
   ].join("\n");
+}
+
+export function readablePairs(palette: Hex[], threshold: number) {
+  const colors = [...new Set(palette)];
+  return colors
+    .flatMap((bg, index) =>
+      colors.slice(index + 1).map((fg) => ({ bg, fg, ratio: contrast(bg, fg) })),
+    )
+    .filter((p) => p.ratio >= threshold)
+    .sort((a, b) => b.ratio - a.ratio);
+}
+
+export function paletteKey(background: Hex, foreground: Hex, colors: Hex[]) {
+  return [background, foreground, ...colors.slice(0, 6)].map((color) => color.slice(1)).join(".");
+}
+
+export function readPalette(raw: string | null) {
+  if (!raw || !/^[0-9a-f]{6}(?:\.[0-9a-f]{6}){1,7}$/i.test(raw)) return null;
+  const [bg, fg, ...colors] = raw.split(".").map((value) => parseHex(value)!);
+  return { bg, fg, colors: [...new Set(colors)] };
 }

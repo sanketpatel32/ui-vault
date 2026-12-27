@@ -460,6 +460,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Sample screenshots and preview covers, check a foreground and background pair, export CSS variables and try the accent in the playground.
 
+## Palette pairing and sharing (0.50.0)
+
+- [x] Suggest high-contrast foreground and background pairs and share only the colors in a link.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
