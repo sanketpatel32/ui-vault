@@ -7,6 +7,7 @@ import { sources } from "@/data/sources";
 import { showcaseLoaders } from "@/showcase";
 import {
   categoryBySlug,
+  comparisonPartner,
   entriesByCategory,
   installCommands,
   entriesBySource,
@@ -18,6 +19,18 @@ import {
 } from "./registry";
 
 describe("registry selectors", () => {
+  test("comparison links only accept distinct live registry entries", () => {
+    const id = "baseui-switch";
+    expect(comparisonPartner(id, "radix-switch")?.id).toBe("radix-switch");
+    for (const other of [
+      id,
+      null,
+      "unknown",
+      "https://example.com",
+      entries.find((e) => !e.previewKey)!.id,
+    ])
+      expect(comparisonPartner(id, other)).toBeUndefined();
+  });
   test("every entry id resolves in entryById", () => {
     expect(entryById.size).toBe(entries.length);
     expect(entryById.get(entries[0].id)?.id).toBe(entries[0].id);

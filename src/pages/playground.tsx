@@ -22,7 +22,8 @@ import {
   RectangleHorizontal,
   SquareDashed,
 } from "lucide-react";
-import { entryById, sourceById } from "@/lib/registry";
+import { comparisonPartner, entryById, sourceById } from "@/lib/registry";
+import type { EntrySummary } from "@/data";
 import { recents } from "@/lib/store";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,11 @@ import { CopyButton } from "@/components/copy-button";
 import { EmptyState } from "@/components/empty-state";
 
 const icons = [Smartphone, Tablet, Laptop, Monitor];
+
+function componentLabel(entry: EntrySummary) {
+  return entry.name + " · " + sourceById.get(entry.source)?.name;
+}
+
 function SizeField({
   label,
   value,
@@ -92,14 +98,14 @@ function Canvas({
   name,
   previewKey,
   revision,
-  device,
+  label,
   onExpand,
 }: {
   settings: Viewport;
   name: string;
   previewKey: string;
   revision: number;
-  device?: string;
+  label?: string;
   onExpand?: () => void;
 }) {
   const area = useRef<HTMLDivElement>(null);
@@ -115,20 +121,20 @@ function Canvas({
   const scale = fitScale(settings, available);
   return (
     <section
-      aria-label={(device ?? settings.theme) + " preview"}
+      aria-label={(label ?? settings.theme) + " preview"}
       className="relative flex min-h-0 min-w-0 flex-1 flex-col"
     >
-      {device && (
-        <h2 className="flex items-center justify-center pt-1 text-xs font-medium">
+      {label && (
+        <h2 className="flex min-w-0 items-center justify-center pt-1 text-xs font-medium">
           <button
             type="button"
-            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md px-3 hover:bg-muted"
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center gap-2 rounded-md px-3 hover:bg-muted"
             onClick={onExpand}
-            title={"Open " + device + " size"}
-            aria-label={"Open " + device + " size"}
+            title={"Open " + label + (settings.screens.length ? " size" : " alone")}
+            aria-label={"Open " + label + (settings.screens.length ? " size" : " alone")}
           >
-            {device}
-            <Maximize2 size={14} />
+            <span className="truncate">{label}</span>
+            <Maximize2 size={14} className="shrink-0" />
           </button>
         </h2>
       )}
@@ -140,7 +146,7 @@ function Canvas({
       )}
       <div
         className={
-          settings.split || device ? "min-h-0 flex-1 p-2 sm:p-4" : "min-h-0 flex-1 p-3 sm:p-6"
+          settings.split || label ? "min-h-0 flex-1 p-2 sm:p-4" : "min-h-0 flex-1 p-3 sm:p-6"
         }
       >
         <div ref={area} className="flex h-full w-full overflow-auto overscroll-contain">
@@ -150,7 +156,11 @@ function Canvas({
           >
             <DemoFrame
               key={previewKey + ":" + revision}
-              name={device || settings.split ? name + " — " + (device ?? settings.theme) : name}
+              name={
+                settings.screens.length || settings.split
+                  ? name + " — " + (label ?? settings.theme)
+                  : (label ?? name)
+              }
               previewKey={previewKey}
               theme={settings.theme}
               rtl={settings.rtl}
@@ -180,8 +190,10 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
   const nav = useNavigate();
   const location = useLocation();
   const theme = useTheme();
-  const state = viewportSettings(new URLSearchParams(location.search), theme);
+  const params = new URLSearchParams(location.search);
+  const state = viewportSettings(params, theme);
   const multiple = state.screens.length > 0;
+  const partner = multiple || state.split ? undefined : comparisonPartner(id, params.get("with"));
   const [primary, setPrimary] = useState(
     () =>
       devices.find((d) => d.width === state.width && d.height === state.height)?.name ?? "Laptop",
@@ -216,20 +228,26 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
     );
   function update(patch: Partial<Viewport>) {
     void nav(
-      { search: viewportQuery({ ...state, ...patch }) },
+      { search: viewportQuery({ ...state, ...patch }, partner?.id) },
       { replace: true, state: location.state },
     );
   }
   const next = state.theme === "dark" ? "light" : "dark";
   // Keep one keyed list in every mode so expanding a device doesn't reload its iframe.
-  const frames: { key: string; settings: Viewport }[] = multiple
+  const frames: { key: string; settings: Viewport; item: EntrySummary }[] = multiple
     ? devices
         .filter((d) => state.screens.includes(d.name))
-        .map(({ name, width, height }) => ({ key: name, settings: { ...state, width, height } }))
-    : [{ key: primary, settings: state }];
-  if (state.split) frames.push({ key: "second", settings: { ...state, theme: next } });
+        .map(({ name, width, height }) => ({
+          key: name,
+          item: entry,
+          settings: { ...state, width, height },
+        }))
+    : [{ key: primary, item: entry, settings: state }];
+  if (state.split) frames.push({ key: "second", item: entry, settings: { ...state, theme: next } });
+  if (partner) frames.push({ key: primary, item: partner, settings: state });
+  const query = viewportQuery(state, partner?.id);
   const link = new URL(
-    import.meta.env.BASE_URL + "playground/" + entry.id + "?" + viewportQuery(state),
+    import.meta.env.BASE_URL + "playground/" + entry.id + "?" + query,
     window.location.origin,
   ).href;
   return (
@@ -434,7 +452,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
       {tools && (
         <LayoutTools
           settings={state}
-          name={entry.name}
+          name={partner ? componentLabel(entry) + " / " + componentLabel(partner) : entry.name}
           update={update}
           workspace={workspace}
           link={link}
@@ -446,32 +464,38 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           ref={workspace}
           className={cn(
             "lab-canvas grid min-h-0 min-w-0 flex-1 grid-cols-1",
-            multiple || state.split
+            frames.length > 1
               ? "max-md:auto-rows-[max(20rem,76%)] max-md:overflow-y-auto max-md:divide-y md:grid-rows-1 md:divide-x divide-border"
               : "grid-rows-1",
-            multiple && (state.screens.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
-            state.split && "md:grid-cols-2",
+            frames.length > 1 && (frames.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"),
           )}
         >
-          {frames.map(({ key, settings }) => (
+          {frames.map(({ key, settings, item }) => (
             <Canvas
-              key={key}
+              key={item.id + ":" + key}
               settings={settings}
-              device={multiple ? key : undefined}
+              label={multiple ? key : partner ? componentLabel(item) : undefined}
               revision={revision}
-              previewKey={entry.previewKey!}
-              name={entry.name}
+              previewKey={item.previewKey!}
+              name={item.name}
               onExpand={() => {
-                setPrimary(key);
-                update({ screens: [], width: settings.width, height: settings.height });
+                if (partner) {
+                  void nav(
+                    { pathname: "/playground/" + item.id, search: viewportQuery(settings) },
+                    { replace: true, state: location.state },
+                  );
+                } else {
+                  setPrimary(key);
+                  update({ screens: [], width: settings.width, height: settings.height });
+                }
               }}
             />
           ))}
         </div>
         {inspecting && (
           <StyleInspector
-            key={id + ":" + revision + ":" + viewportQuery(state)}
-            name={entry.name + " · " + sourceById.get(entry.source)?.name}
+            key={id + ":" + revision + ":" + query}
+            name={partner ? "" : componentLabel(entry)}
             pinned={pinned}
             pin={setPinned}
             workspace={workspace}
@@ -591,8 +615,8 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             Reset
           </button>
           <CopyButton
-            entries={[entry]}
-            label="Copy install command"
+            entries={partner ? [entry, partner] : [entry]}
+            label={partner ? "Copy both install commands" : "Copy install command"}
             showLabel
             className="text-xs max-[440px]:w-9 max-[440px]:px-0 max-[440px]:[&>span]:sr-only"
           />

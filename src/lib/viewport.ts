@@ -51,7 +51,8 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
   };
 }
 export type Viewport = ReturnType<typeof viewportSettings>;
-export function viewportQuery(settings: Viewport) {
+// The optional comparison partner belongs to a link, not a reusable setup.
+export function viewportQuery(settings: Viewport, partner?: string) {
   const params = new URLSearchParams({
     w: String(settings.width),
     h: String(settings.height),
@@ -65,6 +66,7 @@ export function viewportQuery(settings: Viewport) {
     params.set("compare", "devices");
     params.set("screens", settings.screens.join(",").toLowerCase());
   } else if (settings.split) params.set("compare", "themes");
+  else if (partner) params.set("with", partner);
   if (settings.rtl) params.set("dir", "rtl");
   if (settings.text !== 100) params.set("text", String(settings.text));
   if (settings.dots) params.set("surface", "dots");

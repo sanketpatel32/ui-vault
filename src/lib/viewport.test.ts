@@ -48,6 +48,21 @@ test("custom text travels with the accent, never without it", () => {
   expect(viewportQuery({ ...custom, accent: "default" })).not.toContain("ink");
 });
 
+test("paired links retain styling and leave reusable setups and other comparison modes independent", () => {
+  const pair = viewportSettings(
+    new URLSearchParams("w=560&h=600&with=radix-switch&dir=rtl&theme=light"),
+    "dark",
+  );
+  const query = new URLSearchParams(viewportQuery(pair, "radix-switch"));
+  expect(query.get("with")).toBe("radix-switch");
+  expect(viewportSettings(query, "dark")).toEqual(pair);
+  expect(viewportQuery(pair)).not.toContain("with=");
+  expect(viewportQuery({ ...pair, split: true }, "radix-switch")).not.toContain("with=");
+  expect(viewportQuery({ ...pair, screens: defaultScreens }, "radix-switch")).not.toContain(
+    "with=",
+  );
+});
+
 test("only the explicit theme comparison setting opens a second frame and survives sharing", () => {
   const settings = viewportSettings(
     new URLSearchParams("compare=themes&theme=dark&w=390&h=844"),

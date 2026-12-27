@@ -18,6 +18,11 @@ export const sourceById = new Map<string, Source>(sources.map((s) => [s.id, s]))
 export const categoryBySlug = new Map<string, Category>(categories.map((c) => [c.slug, c]));
 export const entryById = new Map<string, EntrySummary>(entries.map((e) => [e.id, e]));
 
+export function comparisonPartner(id: string, requested: string | null) {
+  const match = requested && requested !== id ? entryById.get(requested) : undefined;
+  return match?.previewKey ? match : undefined;
+}
+
 export function entriesByCategory(slug: string): EntrySummary[] {
   return entries.filter((e) => e.category === slug);
 }

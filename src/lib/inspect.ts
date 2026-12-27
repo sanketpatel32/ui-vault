@@ -58,7 +58,9 @@ export type Measurement = ReturnType<typeof measureElement>;
 // Pins outlive a demo switch, so keep plain values and release the old frame.
 export function styleSample(pick: Measurement, name: string) {
   return {
-    title: name + " · <" + pick.tag + "> · " + pick.label + " · " + pick.frame.clientWidth + " px",
+    title: [name, "<" + pick.tag + ">", pick.label, pick.frame.clientWidth + " px"]
+      .filter(Boolean)
+      .join(" · "),
     size: pick.size,
     styles: pick.styles,
   };

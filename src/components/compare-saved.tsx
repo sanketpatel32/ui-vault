@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, PanelsTopLeft } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import { sourceById, useFullEntry } from "@/lib/registry";
 import { Select } from "@/components/ui/input";
@@ -72,6 +72,25 @@ export function CompareSaved({ items }: { items: EntrySummary[] }) {
   const link = shortlistLink(pair, true);
   return (
     <div className="grid gap-6 md:grid-cols-2">
+      {first.previewKey && second.previewKey && (
+        <div className="flex flex-wrap items-center gap-2 md:col-span-2">
+          <Link
+            className="vault-control"
+            state={{ fromVault: true }}
+            to={
+              "/playground/" +
+              first.id +
+              "?" +
+              new URLSearchParams({ with: second.id, w: "560", h: "600" })
+            }
+          >
+            <PanelsTopLeft size={16} /> Open both in playground
+          </Link>
+          <span className="text-xs text-muted-fg">
+            Match sizes and themes or inspect styles side by side.
+          </span>
+        </div>
+      )}
       {pair.map((item, i) => (
         <section key={i === 0 ? "first" : "second"} className="min-w-0 space-y-4">
           <Select

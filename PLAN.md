@@ -492,6 +492,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Narrow to exact component names and compare live examples from the matching libraries without building a shortlist.
 
+## Paired playground (0.58.0)
+
+- [x] Open two live components from a comparison in the same playground, sync their preview settings, inspect differences and share the pair.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
