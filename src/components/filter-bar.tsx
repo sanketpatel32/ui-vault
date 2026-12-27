@@ -33,7 +33,8 @@ export function FilterBar({
   const [open, setOpen] = useState(false);
   const get = (key: string) => params.get(key) ?? "";
   function set(key: string, value: string) {
-    const next = new URLSearchParams(params);
+    // A previous navigation may still be rendering when two filters change together.
+    const next = new URLSearchParams(window.location.search);
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("page");

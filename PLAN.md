@@ -360,6 +360,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Match names across libraries in the same category and offer direct side-by-side comparisons.
 
+## Library discovery (0.25.0)
+
+- [x] Preview examples directly in the directory. Filter libraries by stack and availability and sort by catalog or demo count.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

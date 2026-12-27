@@ -1,57 +1,181 @@
+import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
-import { sourcesWithCounts } from "@/lib/registry";
-import type { Source } from "@/data";
+import { ArrowUpRight, ChevronDown, Play, Eye } from "lucide-react";
+import { stackLabel } from "@/lib/browse";
+import { findLibraries, stacks, type Library } from "@/lib/libraries";
+import { QuickView } from "@/components/quick-view";
+import { Select } from "@/components/ui/input";
+import type { Source, EntrySummary } from "@/data";
 import { EmptyState } from "@/components/empty-state";
 import { CodeBlock } from "@/components/code-block";
 import { LicenseBadge } from "@/components/license-badge";
 import { SourceBadge } from "@/components/source-badge";
 
-const libraries = sourcesWithCounts().sort((a, b) => a.name.localeCompare(b.name));
+function LibraryCard({ item, onPreview }: { item: Library; onPreview: (i: number) => void }) {
+  const { source, count, examples, live } = item;
+  const to = "/source/" + source.id;
+  return (
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border bg-panel">
+      {examples.length > 0 && (
+        <div className="grid aspect-[2.75] grid-cols-[2fr_1fr] grid-rows-2 gap-1 bg-bg">
+          {examples.slice(0, 3).map((entry, i) => (
+            <button
+              key={entry.id}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => onPreview(i)}
+              title={"Quick view — " + entry.name}
+              aria-label={"Quick view — " + entry.name + " from " + source.name}
+              className={
+                "group relative min-h-0 cursor-pointer overflow-hidden focus-visible:-outline-offset-2 " +
+                (i === 0 ? "row-span-2" : "")
+              }
+            >
+              <img
+                className="size-full object-cover"
+                src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
+                width={840}
+                height={456}
+                alt=""
+                loading="lazy"
+              />
+              <span className="absolute inset-0 hidden place-content-center bg-black/40 text-white group-hover:grid group-focus-visible:grid">
+                <Eye size={18} />
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <Link to={to} className="group block flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="min-w-0">
+              <SourceBadge
+                source={source.id}
+                className="max-w-full text-base font-semibold text-fg group-hover:text-accent-text"
+              />
+            </h2>
+            <ArrowUpRight size={17} className="shrink-0 text-muted-fg group-hover:text-fg" />
+          </div>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-fg">{source.tagline}</p>
+        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-[.8125rem]">
+          <Link to={to} className="font-medium text-muted-fg hover:text-fg">
+            {count} {count === 1 ? "component" : "components"}
+          </Link>
+          {live > 0 ? (
+            <Link
+              to={to + "?live=1"}
+              aria-label={"Browse live previews from " + source.name}
+              className="inline-flex items-center gap-1.5 font-medium text-accent-text hover:underline"
+            >
+              <Play size={13} />
+              {live} live {live === 1 ? "preview" : "previews"}
+            </Link>
+          ) : (
+            <LicenseBadge license={source.license} />
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function Libraries() {
   const [params, setParams] = useSearchParams();
-  const q = params.get("q")?.trim().toLowerCase() ?? "";
-  const results = libraries.filter((s) =>
-    [s.id, s.name, s.tagline, ...s.stack].join(" ").toLowerCase().includes(q),
-  );
+  const [view, setView] = useState<{ items: EntrySummary[]; start: number }>();
+  const results = findLibraries(params);
+  const mode = params.get("mode") ?? "";
+  const total = results.reduce((sum, item) => sum + item.count, 0);
+  const previews = results.reduce((sum, item) => sum + item.live, 0);
+  function set(key: string, value: string) {
+    // A previous navigation may still be rendering when two filters change together.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  }
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Libraries</h1>
-        <p role="status" className="mt-1.5 text-sm text-muted-fg">
-          {results.length} {results.length === 1 ? "library" : "libraries"}
+        <p role="status" className="mt-1.5 text-sm leading-relaxed text-muted-fg">
+          {results.length} {results.length === 1 ? "library" : "libraries"} ·{" "}
+          {total.toLocaleString("en-US")} {total === 1 ? "component" : "components"} · {previews}{" "}
+          live {previews === 1 ? "preview" : "previews"}
         </p>
       </div>
-      {results.length === 0 ? (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="group"
+          aria-label="Preview availability"
+          className="flex flex-wrap items-center gap-0.5 rounded-[10px] border border-border p-1"
+        >
+          {[
+            ["", "All"],
+            ["live", "Live previews"],
+            ["docs", "Install only"],
+          ].map(([key, name]) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={mode === key}
+              className="h-8 cursor-pointer rounded-md px-2.5 text-[.8125rem] font-medium text-muted-fg hover:text-fg aria-pressed:bg-muted aria-pressed:text-fg sm:px-3.5"
+              onClick={() => set("mode", key)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="flex min-w-0 max-w-full items-center gap-3 max-sm:w-full max-sm:justify-between">
+          <Select
+            aria-label="Library stack"
+            className="min-w-0 max-w-full text-[.8125rem] font-medium"
+            value={params.get("stack") ?? ""}
+            onChange={(e) => set("stack", e.target.value)}
+          >
+            <option value="">All technologies</option>
+            {stacks.map((s) => (
+              <option value={s} key={s}>
+                {stackLabel(s)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label="Sort libraries"
+            className="min-w-0 max-w-full text-[.8125rem] font-medium"
+            value={params.get("sort") ?? ""}
+            onChange={(e) => set("sort", e.target.value)}
+          >
+            <option value="">Featured</option>
+            <option value="name">Name A–Z</option>
+            <option value="count">Most components</option>
+            <option value="live">Most demos</option>
+          </Select>
+        </div>
+      </div>
+      {!results.length ? (
         <EmptyState
           title="No matching libraries"
-          description="Try the library name or a technology it uses."
+          description="Try another library name or change the technology and preview filters."
           action={
             <button type="button" className="vault-control" onClick={() => setParams({})}>
-              Clear search
+              Clear search and filters
             </button>
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {results.map((s) => (
-            <Link
-              to={"/source/" + s.id}
-              key={s.id}
-              className="rounded-xl border border-border bg-panel p-5 hover:border-faint-fg"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <SourceBadge source={s.id} className="text-base font-semibold text-fg" />
-                <ChevronRight size={16} className="text-faint-fg" />
-              </div>
-              <p className="mt-2 text-sm text-muted-fg">{s.tagline}</p>
-              <p className="mt-4 text-xs text-faint-fg">
-                {s.count} {s.count === 1 ? "component" : "components"}
-              </p>
-            </Link>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-5">
+          {results.map((item) => (
+            <LibraryCard
+              key={item.source.id}
+              item={item}
+              onPreview={(start) => setView({ items: item.examples, start })}
+            />
           ))}
         </div>
       )}
+      {view && <QuickView {...view} onClose={() => setView(undefined)} />}
     </div>
   );
 }
@@ -66,7 +190,7 @@ export function SourceInfo({ source }: { source: Source }) {
       </summary>
       <div className="mt-4 grid max-w-3xl gap-3 text-muted-fg">
         <p>{source.description}</p>
-        <p>{source.stack.join(" · ")}</p>
+        <p>{source.stack.map(stackLabel).join(" · ")}</p>
         {source.install && (
           <>
             <h2 className="text-fg">{source.installLabel ?? "Install"}</h2>
