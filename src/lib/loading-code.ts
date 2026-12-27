@@ -2,7 +2,13 @@ export const defaultMessage = "Here’s what I found in your project.";
 
 export type LoaderKind = "text" | "inline" | "image";
 
-export function loaderCode(kind: LoaderKind, variant: string, speed = 1, text = defaultMessage) {
+export function loaderCode(
+  kind: LoaderKind,
+  variant: string,
+  speed = 1,
+  text = defaultMessage,
+  compact = false,
+) {
   if (!/^[a-z-]+$/.test(variant) || !(speed > 0 && speed <= 2))
     throw Error("Invalid loader settings");
   const name = kind === "inline" ? "InlineLoader" : kind === "text" ? "TextLoader" : "ImageLoader";
@@ -10,8 +16,12 @@ export function loaderCode(kind: LoaderKind, variant: string, speed = 1, text = 
     kind === "text"
       ? "text={" + JSON.stringify(text).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e") + "}"
       : kind === "image"
-        ? 'size={144} radius={16} label="Loading image"'
-        : 'size={36} label="Loading"';
+        ? compact
+          ? 'size={88} radius={12} label="Loading image"'
+          : 'size={144} radius={16} label="Loading image"'
+        : compact
+          ? 'size={42} label="Loading"'
+          : 'size={36} label="Loading"';
   return [
     "import { " + name + ' } from "generative-loaders";',
     'import "generative-loaders/styles.css";',
@@ -61,7 +71,8 @@ export function spinnerCode(name: string, size = 56, duration?: number, color = 
   ].join("\n");
 }
 
-export function loadingExample(id: string) {
+export function loadingExample(id: string, mode: "project" | "lab" = "project") {
+  const lab = mode === "lab";
   const spinner = id.match(/^loadingdev-([a-z0-9-]+)$/);
   if (spinner) {
     const name = spinner[1]
@@ -72,16 +83,16 @@ export function loadingExample(id: string) {
       "// https://loading.dev/spinners/" +
       spinner[1] +
       " · MIT\n" +
-      spinnerCode(name) +
-      "\n\nexport default LoadingIndicator;\n"
+      spinnerCode(name, lab ? 48 : 56) +
+      (lab ? "" : "\n\nexport default LoadingIndicator;\n")
     );
   }
   const loader = id.match(/^genloaders-(inline|text|image)-([a-z-]+)$/);
   if (loader)
     return (
       "// https://generativeloaders.com/#loaders · MIT\n" +
-      loaderCode(loader[1] as LoaderKind, loader[2]) +
-      "\n\nexport default LoadingState;\n"
+      loaderCode(loader[1] as LoaderKind, loader[2], 1, lab ? "Loading…" : defaultMessage, lab) +
+      (lab ? "" : "\n\nexport default LoadingState;\n")
     );
   throw Error("Unknown loading example");
 }

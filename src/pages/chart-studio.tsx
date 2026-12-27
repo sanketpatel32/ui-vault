@@ -129,7 +129,7 @@ function ChartOutput({ id, spec }: { id: string; spec: ChartSpec }) {
       )}
       <div className="flex flex-wrap justify-end gap-2 border-t border-border p-3">
         <CopyButton key={file} text={file} label="Copy TSX" showLabel />
-        <ProjectButton items={[charts.find((item) => item.id === id)!]} chart={spec} />
+        <ProjectButton items={[charts.find((item) => item.id === id)!]} settings={spec} />
         <Button type="button" onClick={() => downloadText(file, "MyChart.tsx", "text/plain")}>
           <Download />
           Download .tsx

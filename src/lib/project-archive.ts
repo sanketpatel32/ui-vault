@@ -1,6 +1,8 @@
 import { strToU8, zipSync } from "fflate";
 import { entryById, sourceById } from "./registry";
 import { exportChart, type ChartSpec } from "./chart-studio";
+import { loadingContent, loadingDemo } from "./loading-export";
+import type { Timing } from "./loading-lab";
 import { loadingExample } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
@@ -168,7 +170,13 @@ createRoot(document.getElementById("root")!).render(<App />);
 `;
 }
 
-export async function projectFiles(ids: string[], theme: "light" | "dark", chart?: ChartSpec) {
+export async function projectFiles(
+  ids: string[],
+  theme: "light" | "dark",
+  settings?: ChartSpec | Timing,
+) {
+  const chart = settings && "data" in settings ? settings : undefined;
+  const timing = settings && "request" in settings ? settings : undefined;
   if (!ids.length) throw Error("Select at least one component");
   const items = [...new Set(ids)].map((id) => {
     const item = entryById.get(id);
@@ -178,6 +186,7 @@ export async function projectFiles(ids: string[], theme: "light" | "dark", chart
   });
   if (chart && (items.length !== 1 || items[0].source !== "recharts"))
     throw Error("Choose a single chart");
+  if (timing && items.length !== 1) throw Error("Choose a single indicator");
   const files: Record<string, string> = {
     "package.json": manifest(items),
     "tsconfig.json": json({
@@ -246,6 +255,11 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "",
     ].join("\n"),
   };
+  if (timing) {
+    files["src/LoadingContent.tsx"] = loadingContent(items[0].id, timing);
+    files["README.md"] +=
+      "\n## Loading timing\n\nCopy `src/LoadingContent.tsx` into your app. Use `<LoadingContent pending={isFetching}>{results}</LoadingContent>`. Only this demo simulates a network request.\n";
+  }
   // Group examples as displayed. A separate dynamic import for each demo
   // generates dozens of tiny shared chunks even on the first screen.
   if (items.length > pageSize) {
@@ -264,7 +278,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
     items.map(async (item) => {
       const path = "src/examples/" + item.id + ".tsx";
       if (item.source === "loadingdev" || item.source === "genloaders") {
-        files[path] = loadingExample(item.id);
+        files[path] = timing ? loadingDemo(timing.request) : loadingExample(item.id);
         return;
       }
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];

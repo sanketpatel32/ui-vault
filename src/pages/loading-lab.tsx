@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Check, Play, RotateCcw, Square } from "lucide-react";
+import { ArrowUpRight, Check, Download, Play, RotateCcw, Square } from "lucide-react";
 import { SPINNERS } from "loading-dev";
 import {
   InlineLoader,
@@ -11,6 +11,10 @@ import {
   type TextLoaderVariant,
 } from "generative-loaders";
 import "generative-loaders/styles.css";
+import { CodeBlock } from "@/components/code-block";
+import { ProjectButton } from "@/components/project-button";
+import { downloadText } from "@/lib/download";
+import { loadingContent } from "@/lib/loading-export";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
 import { CopyButton } from "@/components/copy-button";
@@ -186,6 +190,7 @@ function Timeline({ timing }: { timing: Timing }) {
 export default function LoadingLab() {
   const [params, setParams] = useSearchParams();
   const { indicator, timing } = labSettings(params);
+  const code = loadingContent(indicator.id, timing);
   function adjust(key?: string, value?: string | number) {
     const next = new URLSearchParams(window.location.search);
     if (key && value !== undefined) next.set(key, String(value));
@@ -292,6 +297,46 @@ export default function LoadingLab() {
           </p>
         </section>
       </div>
+      <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="font-semibold tracking-tight">Use in React</h2>
+            <p className="text-sm leading-relaxed text-muted-fg">
+              Pass your request’s pending state to <code>LoadingContent</code>. Only the ZIP demo
+              simulates the request.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <CopyButton key={code} text={code} label="Copy TSX" showLabel />
+            <ProjectButton items={[indicator]} settings={timing} />
+            <Button
+              type="button"
+              onClick={() => downloadText(code, "LoadingContent.tsx", "text/plain")}
+            >
+              <Download />
+              Download .tsx
+            </Button>
+          </div>
+        </div>
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium text-accent-text">
+            Install and view code
+          </summary>
+          <div className="mt-3 space-y-3">
+            <CodeBlock code={sourceById.get(indicator.source)!.install!} />
+            <code className="block overflow-x-auto rounded-lg bg-muted p-3 text-xs">
+              {"<LoadingContent pending={isFetching}>{results}</LoadingContent>"}
+            </code>
+            <pre
+              tabIndex={0}
+              aria-label="LoadingContent.tsx"
+              className="max-h-96 overflow-auto overscroll-contain rounded-lg bg-[#0d1117] p-4 text-xs leading-relaxed text-zinc-100"
+            >
+              <code>{code}</code>
+            </pre>
+          </div>
+        </details>
+      </section>
     </div>
   );
 }

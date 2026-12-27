@@ -532,6 +532,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Simulate a request with 107 live indicators, compare immediate and delayed feedback, and share the exact timing settings.
 
+## Reusable loading states (0.68.0)
+
+- [x] Export the selected indicator and timing as a standalone pending-state wrapper and runnable project. Keep simulated duration out of application code.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

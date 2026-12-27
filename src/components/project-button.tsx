@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { projectPath } from "@/lib/project";
 import { Button } from "./ui/button";
 import type { EntrySummary } from "@/data";
+import type { Timing } from "@/lib/loading-lab";
 import type { ChartSpec } from "@/lib/chart-studio";
 import { downloadBlob } from "@/lib/download";
 import { useTheme } from "@/lib/theme";
@@ -25,11 +26,11 @@ export function ProjectLink({ items }: { items: EntrySummary[] }) {
 
 export function ProjectButton({
   items,
-  chart,
+  settings,
   primary = false,
 }: {
   items: EntrySummary[];
-  chart?: ChartSpec;
+  settings?: ChartSpec | Timing;
   primary?: boolean;
 }) {
   const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");
@@ -42,7 +43,7 @@ export function ProjectButton({
       const blob = await projectArchive(
         items.map((item) => item.id),
         theme,
-        chart,
+        settings,
       );
       downloadBlob(
         blob,
