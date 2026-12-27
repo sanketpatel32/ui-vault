@@ -268,3 +268,45 @@ label:has(select:focus-visible),
     height: clamp(210px, calc(90dvh - 27rem), 350px);
   }
 }
+
+.kit-art {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  aspect-ratio: 2.15;
+  background-image:
+    radial-gradient(ellipse at 50% 120%, #ffffff50, transparent 70%),
+    linear-gradient(130deg, #090b1380, transparent 65%, #0e091440);
+}
+.kit-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#fff3 0.6px, transparent 1px) 50% 50%/13px 13px;
+}
+.kit-art img {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  width: 62%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 10px 22px #08091152,
+    0 2px 5px #08091144;
+  outline: 1px solid #ffffff26;
+  outline-offset: -1px;
+}
+.kit-art img:first-child {
+  z-index: 1;
+}
+.kit-art img:nth-child(2) {
+  translate: -85% -39%;
+  rotate: -12deg;
+}
+.kit-art img:nth-child(3) {
+  translate: -15% -39%;
+  rotate: 12deg;
+}

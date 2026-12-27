@@ -8,7 +8,7 @@ const demos = entries.filter((e) => e.previewKey);
 function SearchBox() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const global = pathname.startsWith("/component/");
+  const global = pathname.startsWith("/component/") || pathname.startsWith("/kits/");
   const current = new URLSearchParams(search).get("q") ?? "";
   const [value, setValue] = useState(current);
   const [old, setOld] = useState(current);
@@ -36,17 +36,19 @@ function SearchBox() {
   }, [value, current, submit, global]);
   const placeholder = global
     ? "Search all components and press Enter…"
-    : pathname === "/collections"
-      ? "Search collections, notes, components…"
-      : pathname.startsWith("/collections/")
-        ? "Search this collection…"
-        : pathname === "/libraries"
-          ? "Search libraries…"
-          : pathname === "/favorites"
-            ? "Search saved components…"
-            : pathname === "/recent"
-              ? "Search recently viewed…"
-              : "Search components, libraries, tags…";
+    : pathname === "/kits"
+      ? "Search starter kits…"
+      : pathname === "/collections"
+        ? "Search collections, notes, components…"
+        : pathname.startsWith("/collections/")
+          ? "Search this collection…"
+          : pathname === "/libraries"
+            ? "Search libraries…"
+            : pathname === "/favorites"
+              ? "Search saved components…"
+              : pathname === "/recent"
+                ? "Search recently viewed…"
+                : "Search components, libraries, tags…";
   return (
     <form
       role="search"

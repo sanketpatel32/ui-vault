@@ -1,3 +1,4 @@
+import { kits } from "@/data/kits";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { categories } from "@/data/categories";
 import { entries } from "@/data";
@@ -85,4 +86,18 @@ describe("related/featured", () => {
   test("featured entries all carry the featured flag", () => {
     expect(featuredEntries().every((e) => e.featured)).toBe(true);
   });
+});
+
+test("starter kits contain distinct entries with thumbnails and demos", () => {
+  expect(new Set(kits.map((k) => k.slug)).size).toBe(kits.length);
+  for (const kit of kits) {
+    const ids = kit.picks.map(([id]) => id);
+    expect(ids.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      const entry = entryById.get(id);
+      expect(entry?.previewKey, id).toBeTruthy();
+      expect(entry?.thumbnail, id).toBe(true);
+    }
+  }
 });

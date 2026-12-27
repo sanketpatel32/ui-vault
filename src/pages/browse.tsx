@@ -1,6 +1,15 @@
 import { lazy, Suspense, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Bookmark, Clock3, SearchX, Columns2, FolderPlus, ArrowLeft } from "lucide-react";
+import {
+  Bookmark,
+  Clock3,
+  SearchX,
+  Columns2,
+  FolderPlus,
+  ArrowLeft,
+  ArrowUpRight,
+} from "lucide-react";
+import { kits } from "@/data/kits";
 import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 import { collections, favorites, recents, useStore } from "@/lib/store";
@@ -126,6 +135,27 @@ export function Browse({ collection }: { collection?: "saved" | "recent" | "proj
               " from " + libraries + (libraries === 1 ? " library" : " libraries")}
           </p>
         </div>
+        {!collection && !category && !source && !shared && !params.get("q") && (
+          <Link
+            to="/kits"
+            className="vault-control hidden h-11 gap-2.5 hover:bg-muted sm:inline-flex"
+          >
+            <span className="flex -space-x-2">
+              {kits.slice(0, 3).map((kit) => (
+                <img
+                  key={kit.slug}
+                  src={import.meta.env.BASE_URL + "covers/" + kit.picks[0][0] + ".webp"}
+                  alt=""
+                  width="32"
+                  height="26"
+                  className="h-[26px] w-8 rounded-md object-cover ring-2 ring-panel"
+                />
+              ))}
+            </span>
+            Starter kits
+            <ArrowUpRight size={15} className="text-muted-fg" />
+          </Link>
+        )}
         {personal && (
           <div className="flex flex-wrap gap-2">
             {shared && !comparing && items.length > 0 && (

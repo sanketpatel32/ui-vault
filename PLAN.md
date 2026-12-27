@@ -316,6 +316,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Browse filtered results in a dialog with keyboard navigation and preserve the underlying grid.
 
+## Starter kits (0.14.0)
+
+- [x] Add /kits and /kits/:slug with curated component checklists, previews, selection, saving and export.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

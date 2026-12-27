@@ -1,3 +1,4 @@
+import { kits } from "@/data/kits";
 import type { SourceId } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 
@@ -19,6 +20,9 @@ export function pageName(pathname: string): string {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return "Home";
   if (path === "/browse") return "Explore";
+  if (path === "/kits") return "Starter kits";
+  const kit = segment(path, "/kits/");
+  if (kit !== null) return kits.find((k) => k.slug === kit)?.name ?? "Unknown starter kit";
   if (path === "/favorites") return "Saved";
   if (path === "/collections") return "Collections";
   if (segment(path, "/collections/")) return "Collection";

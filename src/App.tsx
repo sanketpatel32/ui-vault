@@ -5,6 +5,7 @@ import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
 import { RouteFallback } from "@/components/route-fallback";
 import { pageTitle } from "@/lib/page-title";
+import { Kits, KitDetail } from "@/pages/kits";
 import { Collections } from "@/pages/collections";
 import { Browse } from "@/pages/browse";
 import { NotFound } from "@/pages/not-found";
@@ -35,6 +36,8 @@ function Page() {
       <Route path="/browse" element={<Browse />} />
       <Route path="/c/:slug" element={<Browse />} />
       <Route path="/source/:sourceId" element={<Browse />} />
+      <Route path="/kits" element={<Kits />} />
+      <Route path="/kits/:slug" element={<KitDetail />} />
       <Route path="/favorites" element={<Browse collection="saved" />} />
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:collectionId" element={<Browse collection="project" />} />

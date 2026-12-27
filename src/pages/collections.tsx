@@ -11,10 +11,12 @@ import { EmptyState } from "@/components/empty-state";
 function Editor({
   project,
   initialIds,
+  initialName,
   onClose,
 }: {
   project?: Collection;
   initialIds?: string[];
+  initialName?: string;
   onClose: () => void;
 }) {
   const [error, setError] = useState("");
@@ -77,7 +79,7 @@ function Editor({
             name="name"
             id={nameId}
             data-initial-focus=""
-            defaultValue={project?.name}
+            defaultValue={project?.name ?? initialName}
             placeholder="e.g. Portfolio redesign"
             autoComplete="off"
             maxLength={80}
@@ -143,9 +145,11 @@ function Editor({
 export function EditCollection({
   project,
   initialIds,
+  initialName,
 }: {
   project?: Collection;
   initialIds?: string[];
+  initialName?: string;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -166,7 +170,14 @@ export function EditCollection({
           {initialIds ? "Save as collection" : "New collection"}
         </Button>
       )}
-      {open && <Editor project={project} initialIds={initialIds} onClose={() => setOpen(false)} />}
+      {open && (
+        <Editor
+          initialName={initialName}
+          project={project}
+          initialIds={initialIds}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </>
   );
 }

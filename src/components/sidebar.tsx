@@ -10,6 +10,7 @@ import {
   Compass,
   FileText,
   Folders,
+  Layers,
   FormInput,
   Grid2X2,
   Images,
@@ -126,6 +127,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
       >
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
+          {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}
           {link("/favorites", Bookmark, "Saved", saved.length)}
           {link("/collections", Folders, "Collections", projects.length)}
