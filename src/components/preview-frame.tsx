@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState } from "react";
-import { Code2, Eye, Monitor, Moon, RotateCcw, Smartphone, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
+import { DemoFrame } from "./demo-frame";
+import { Code2, Eye, Monitor, Moon, RotateCcw, Smartphone, Sun, Maximize2 } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { RouteFallback } from "./route-fallback";
 
@@ -14,10 +16,6 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
   const canvas = forced ?? theme;
   const nextTheme = canvas === "dark" ? "light" : "dark";
   const toggleSize = mobile ? "Full width" : "Phone width";
-  const url =
-    import.meta.env.BASE_URL +
-    "?" +
-    new URLSearchParams({ preview: previewKey, theme: canvas }).toString();
   return (
     <section
       aria-label="Component example"
@@ -29,7 +27,7 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
             type="button"
             aria-pressed={!code}
             onClick={() => setCode(false)}
-            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @xs:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
+            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @min-[340px]:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
           >
             <Eye size={15} className="hidden @min-[340px]:block" />
             Preview
@@ -38,7 +36,7 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
             type="button"
             aria-pressed={code}
             onClick={() => setCode(true)}
-            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @xs:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
+            className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-1.5 @min-[340px]:px-2.5 aria-pressed:bg-muted aria-pressed:text-fg"
           >
             <Code2 size={15} className="hidden @min-[340px]:block" />
             Demo code
@@ -46,6 +44,16 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
         </div>
         {!code && (
           <div className="flex items-center">
+            <Link
+              to={"/playground/" + previewKey + "?theme=" + canvas + (mobile ? "&w=390&h=844" : "")}
+              state={{ fromVault: true }}
+              aria-label="Open playground"
+              title="Open playground"
+              className="vault-icon @min-[525px]:w-auto @min-[525px]:px-2 @min-[525px]:mr-1 text-xs font-medium"
+            >
+              <Maximize2 size={15} />
+              <span className="hidden @min-[525px]:inline">Playground</span>
+            </Link>
             <button
               type="button"
               className="vault-icon hidden @min-[400px]:inline-flex"
@@ -82,10 +90,11 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
           <DemoSource previewKey={previewKey} />
         </Suspense>
       ) : (
-        <iframe
-          title={name + " interactive preview"}
-          key={url + restart}
-          src={url}
+        <DemoFrame
+          name={name}
+          previewKey={previewKey}
+          theme={canvas}
+          key={previewKey + ":" + restart}
           className={
             "mx-auto block h-[clamp(345px,50dvh,560px)] w-full " +
             (mobile ? "max-w-[390px] border-x border-border" : "")

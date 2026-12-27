@@ -1,26 +1,41 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Search, Flame, X } from "lucide-react";
 import { searchEntries } from "@/lib/search";
 import { featuredEntries } from "@/lib/registry";
 import { SourceBadge } from "@/components/source-badge";
 import { cn } from "@/lib/utils";
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CommandPalette({
+  open,
+  onClose,
+  playground,
+}: {
+  open: boolean;
+  onClose: () => void;
+  playground?: boolean;
+}) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+  const placeholder = playground ? "Search live components" : "Search components, libraries, tags";
   const listboxId = useId();
   const optionId = (i: number) => `${listboxId}-option-${i}`;
 
   const results = useMemo(() => {
-    if (query.trim()) return searchEntries(query, 12);
+    if (query.trim())
+      return playground
+        ? searchEntries(query, Number.MAX_SAFE_INTEGER)
+            .filter((e) => e.previewKey)
+            .slice(0, 12)
+        : searchEntries(query, 12);
     return featuredEntries()
       .filter((e) => e.previewKey)
       .slice(0, 8);
-  }, [query]);
+  }, [query, playground]);
 
   // Reset transient state during render when the palette opens or the query changes.
   const [wasOpen, setWasOpen] = useState(open);
@@ -47,23 +62,15 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       ?.scrollIntoView({ block: "nearest" });
   }, [active, results]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setActive((i) => Math.min(i + 1, results.length - 1));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setActive((i) => Math.max(i - 1, 0));
-      } else if (e.key === "Enter" && results[active] && e.target instanceof HTMLInputElement) {
-        void navigate(`/component/${results[active].id}`);
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, results, active, navigate, onClose]);
+  function choose(id: string) {
+    if (playground)
+      void navigate(
+        { pathname: "/playground/" + id, search: location.search },
+        { replace: true, state: location.state },
+      );
+    else void navigate("/component/" + id);
+    onClose();
+  }
 
   return (
     <dialog
@@ -78,13 +85,26 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || !results.length) return;
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+              e.preventDefault();
+              setActive(
+                (i) => (i + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length,
+              );
+            }
+            if (e.key === "Enter" && results[active]) {
+              e.preventDefault();
+              choose(results[active].id);
+            }
+          }}
           role="combobox"
           aria-expanded={results.length > 0}
           aria-controls={listboxId}
           aria-autocomplete="list"
           aria-activedescendant={results[active] ? optionId(active) : undefined}
-          aria-label="Search components, libraries, tags"
-          placeholder="Search components, libraries, tags…"
+          aria-label={placeholder}
+          placeholder={placeholder + "…"}
           className="h-12 w-full bg-transparent text-base sm:text-sm text-fg outline-none placeholder:text-faint-fg"
         />
         <button
@@ -125,10 +145,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               )}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                void navigate(`/component/${entry.id}`);
-                onClose();
-              }}
+              onClick={() => choose(entry.id)}
             >
               <div className="min-w-0 flex-1">
                 <p

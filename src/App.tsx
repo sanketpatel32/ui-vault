@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
-import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { Route, Routes, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
@@ -11,6 +11,7 @@ import { Browse } from "@/pages/browse";
 import { NotFound } from "@/pages/not-found";
 import { Libraries } from "@/pages/source";
 
+const Playground = lazy(() => import("@/pages/playground"));
 const ComponentDetail = lazy(() =>
   import("@/pages/component-detail").then((m) => ({ default: m.ComponentDetail })),
 );
@@ -53,6 +54,7 @@ export default function App() {
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
   const { pathname, search } = useLocation();
+  const playground = useMatch("/playground/:id");
   const title =
     (pathname === "/" || pathname === "/browse") && new URLSearchParams(search).has("pick")
       ? "Shared shortlist · UI Vault"
@@ -79,7 +81,8 @@ export default function App() {
         )
       ) {
         e.preventDefault();
-        document.querySelector<HTMLInputElement>("#catalog-search")?.focus();
+        if (playground) setPalette(true);
+        else document.querySelector<HTMLInputElement>("#catalog-search")?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -87,7 +90,21 @@ export default function App() {
       history.scrollRestoration = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [palette]);
+  }, [palette, playground]);
+  if (playground)
+    return (
+      <main>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route
+              path="/playground/:id"
+              element={<Playground changeDemo={() => setPalette(true)} />}
+            />
+          </Routes>
+        </Suspense>
+        <CommandPalette open={palette} onClose={() => setPalette(false)} playground />
+      </main>
+    );
   return (
     <div className="min-h-dvh">
       <a

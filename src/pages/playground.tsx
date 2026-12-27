@@ -1,0 +1,356 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  ChevronsUpDown,
+  Grid2X2,
+  Laptop,
+  Monitor,
+  Moon,
+  Ratio,
+  RotateCcw,
+  Smartphone,
+  Sun,
+  Tablet,
+  RectangleHorizontal,
+  SquareDashed,
+} from "lucide-react";
+import { entryById, sourceById } from "@/lib/registry";
+import { recents } from "@/lib/store";
+import { useTheme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+import {
+  accents,
+  devices,
+  dimension,
+  fitScale,
+  maxDimension,
+  minDimension,
+  viewportQuery,
+  viewportSettings,
+  type Viewport,
+} from "@/lib/viewport";
+import { DemoFrame } from "@/components/demo-frame";
+import { StarButton } from "@/components/star-button";
+import { CollectionButton } from "@/components/collection-button";
+import { CopyButton } from "@/components/copy-button";
+import { EmptyState } from "@/components/empty-state";
+
+const icons = [Smartphone, Tablet, Laptop, Monitor];
+function SizeField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <input
+      type="number"
+      min={minDimension}
+      max={maxDimension}
+      inputMode="numeric"
+      defaultValue={value}
+      aria-label={"Viewport " + label}
+      title={label + " in pixels"}
+      onFocus={(e) => e.target.select()}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.currentTarget.value = String(value);
+          e.currentTarget.blur();
+        }
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
+      onBlur={(e) => {
+        const next = dimension(e.currentTarget.value, value);
+        e.currentTarget.value = String(next);
+        if (next !== value) onChange(next);
+      }}
+      className="h-8 w-14 rounded-md border border-border bg-bg px-1 text-center text-base sm:text-[.8125rem] tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+    />
+  );
+}
+
+function Canvas({
+  settings,
+  name,
+  previewKey,
+  revision,
+}: {
+  settings: Viewport;
+  name: string;
+  previewKey: string;
+  revision: number;
+}) {
+  const area = useRef<HTMLDivElement>(null);
+  const [available, setAvailable] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      setAvailable({ width: entry.contentRect.width, height: entry.contentRect.height }),
+    );
+    observer.observe(area.current!);
+    return () => observer.disconnect();
+  }, []);
+  const { width, height } = settings;
+  const scale = fitScale(settings, available);
+  return (
+    <div className="lab-canvas flex min-h-0 flex-1 flex-col">
+      <div className="min-h-0 flex-1 p-3 sm:p-6">
+        <div ref={area} className="flex h-full w-full overflow-auto overscroll-contain">
+          <div
+            className="relative m-auto shrink-0 overflow-clip rounded-md shadow-xl ring-1 ring-border"
+            style={{ width: width * scale, height: height * scale }}
+          >
+            <DemoFrame
+              key={previewKey + ":" + revision}
+              name={name}
+              previewKey={previewKey}
+              theme={settings.theme}
+              dots={settings.dots}
+              accent={settings.accent}
+              className="absolute left-0 top-0 origin-top-left bg-bg"
+              style={{ width, height, transform: "scale(" + scale + ")" }}
+            />
+          </div>
+        </div>
+      </div>
+      <p className="pb-3 text-center text-xs tabular-nums text-muted-fg" role="status">
+        {width} × {height} px · {Math.round(100 * scale)}%
+        {!settings.fit && (width > available.width || height > available.height)
+          ? " · Scroll to inspect"
+          : ""}
+      </p>
+    </div>
+  );
+}
+
+export default function Playground({ changeDemo }: { changeDemo: () => void }) {
+  const { id = "" } = useParams();
+  const entry = entryById.get(id);
+  const nav = useNavigate();
+  const location = useLocation();
+  const theme = useTheme();
+  const state = viewportSettings(new URLSearchParams(location.search), theme);
+  const [revision, replay] = useState(0);
+  useEffect(() => {
+    if (entry?.previewKey) recents.push(entry.id);
+  }, [entry]);
+  if (!entry?.previewKey)
+    return (
+      <div className="vault-width py-12">
+        <EmptyState
+          title="No playground for this component"
+          description="Choose a component with a local live preview."
+          action={
+            <Link className="vault-control" to="/?live=1">
+              Browse live components
+            </Link>
+          }
+        />
+      </div>
+    );
+  function update(patch: Partial<Viewport>) {
+    void nav(
+      { search: viewportQuery({ ...state, ...patch }) },
+      { replace: true, state: location.state },
+    );
+  }
+  const next = state.theme === "dark" ? "light" : "dark";
+  const link = new URL(
+    import.meta.env.BASE_URL + "playground/" + entry.id + "?" + viewportQuery(state),
+    window.location.origin,
+  ).href;
+  return (
+    <div className="flex h-dvh min-h-[32rem] flex-col">
+      <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border bg-panel px-2 sm:gap-4 sm:px-5">
+        <button
+          type="button"
+          aria-label="Exit playground"
+          title="Exit playground"
+          className="vault-icon"
+          onClick={() => (location.state?.fromVault ? void nav(-1) : void nav("/"))}
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <span className="hidden text-sm font-medium text-muted-fg md:block">Playground</span>
+        <span aria-hidden className="hidden h-5 w-px bg-border md:block" />
+        <h1 className="min-w-0">
+          <button
+            type="button"
+            onClick={changeDemo}
+            aria-label={"Switch component — " + entry.name}
+            aria-haspopup="dialog"
+            title="Switch component (Ctrl K)"
+            className="flex max-w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-left hover:bg-muted"
+          >
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold">{entry.name}</span>
+              <span className="block truncate text-xs text-muted-fg">
+                {sourceById.get(entry.source)?.name}
+              </span>
+            </span>
+            <ChevronsUpDown size={15} className="shrink-0 text-muted-fg" />
+          </button>
+        </h1>
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
+          <StarButton id={id} className="hidden sm:inline-flex" />
+          <CollectionButton entry={entry} />
+          <Link
+            to={"/component/" + id}
+            title="Component details"
+            aria-label="Component details"
+            className="vault-icon"
+          >
+            <ArrowUpRight size={18} />
+          </Link>
+          <CopyButton text={link} label="Copy link" showLabel className="text-xs max-sm:px-2" />
+        </div>
+      </header>
+      <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 border-b border-border bg-panel px-2 py-2 sm:flex sm:justify-between sm:px-5">
+        <div className="flex items-center gap-1" role="group" aria-label="Viewport presets">
+          {devices.map(({ name, width, height }, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-label={name}
+                title={name + " · " + width + " × " + height}
+                aria-pressed={state.width === width && state.height === height}
+                onClick={() => update({ width, height })}
+                className="vault-icon w-auto gap-2 px-2 sm:px-2.5 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+              >
+                <Icon size={16} />
+                <span className="hidden xl:inline">{name}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="col-span-2 row-start-1 flex items-center justify-center gap-1.5 text-xs text-muted-fg">
+          <SizeField
+            key={"w" + state.width}
+            label="width"
+            value={state.width}
+            onChange={(width) => update({ width })}
+          />
+          ×
+          <SizeField
+            key={"h" + state.height}
+            label="height"
+            value={state.height}
+            onChange={(height) => update({ height })}
+          />
+          <button
+            type="button"
+            className="vault-icon"
+            aria-label="Rotate viewport"
+            title="Rotate viewport"
+            onClick={() => update({ width: state.height, height: state.width })}
+          >
+            <RectangleHorizontal
+              size={16}
+              className={state.width < state.height ? "rotate-90" : ""}
+            />
+          </button>
+          <button
+            type="button"
+            className="vault-control h-8 min-h-8 px-2 text-xs"
+            title={state.fit ? "Show actual size" : "Fit to window"}
+            onClick={() => update({ fit: !state.fit })}
+          >
+            <Ratio size={15} />
+            {state.fit ? "100%" : "Fit"}
+          </button>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            className="vault-icon"
+            aria-label={state.dots ? "Plain background" : "Dotted background"}
+            title={state.dots ? "Plain background" : "Dotted background"}
+            onClick={() => update({ dots: !state.dots })}
+          >
+            {state.dots ? <SquareDashed size={17} /> : <Grid2X2 size={16} />}
+          </button>
+          <button
+            type="button"
+            className="vault-icon"
+            aria-label={"Preview in " + next + " mode"}
+            title={"Preview in " + next + " mode"}
+            onClick={() => update({ theme: next })}
+          >
+            {next === "light" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button
+            type="button"
+            className="vault-icon"
+            aria-label="Replay preview"
+            title="Replay preview"
+            onClick={() => replay((v) => v + 1)}
+          >
+            <RotateCcw size={16} />
+          </button>
+        </div>
+      </div>
+      <Canvas
+        settings={state}
+        revision={revision}
+        previewKey={entry.previewKey}
+        name={entry.name}
+      />
+      <footer className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-border bg-panel px-3 py-2 sm:justify-between sm:px-5">
+        <div role="group" aria-label="Accent color" className="flex items-center">
+          <span
+            className="mr-2 text-xs font-medium text-muted-fg"
+            title="Applies to components that use the shared accent token"
+          >
+            Accent
+          </span>
+          {(Object.keys(accents) as (keyof typeof accents)[]).map((key) => (
+            <button
+              type="button"
+              key={key}
+              title={key === "default" ? "Original accent" : "Use " + key + " accent"}
+              aria-label={key + " accent"}
+              aria-pressed={state.accent === key}
+              onClick={() => update({ accent: key })}
+              className="vault-icon rounded-full"
+            >
+              <span
+                style={{ backgroundColor: accents[key] || "var(--accent)" }}
+                className={cn(
+                  "grid size-5 place-items-center rounded-full",
+                  key === "default" || key === "amber" || key === "mint"
+                    ? "text-accent-fg"
+                    : "text-white",
+                  state.accent === key && "ring-1 ring-fg ring-offset-2 ring-offset-panel",
+                )}
+              >
+                {state.accent === key && <Check size={12} />}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className="cursor-pointer rounded-md px-1.5 py-2 text-xs font-medium text-muted-fg hover:text-fg"
+            onClick={() => update(viewportSettings(new URLSearchParams(), theme))}
+          >
+            Reset
+          </button>
+          <CopyButton
+            entries={[entry]}
+            label="Copy install command"
+            showLabel
+            className="text-xs"
+          />
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -29,6 +29,8 @@ export function pageName(pathname: string): string {
   if (path === "/recent") return "Recently viewed";
   if (path === "/libraries") return "Libraries";
 
+  const demoId = segment(path, "/playground/");
+  if (demoId) return (entryById.get(demoId)?.name ?? "Unknown component") + " · Playground";
   const entryId = segment(path, "/component/");
   if (entryId !== null) return entryById.get(entryId)?.name ?? "Unknown component";
 

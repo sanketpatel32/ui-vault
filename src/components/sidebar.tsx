@@ -38,9 +38,9 @@ import {
   Loader,
   type LucideIcon,
 } from "lucide-react";
-import { groupedCategories } from "@/lib/registry";
-import { sources } from "@/data";
-import { collections, favorites, useStore } from "@/lib/store";
+import { groupedCategories, entryById } from "@/lib/registry";
+import { sources, entries } from "@/data";
+import { collections, favorites, recents, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, LucideIcon> = {
@@ -75,6 +75,9 @@ const groups = groupedCategories();
 function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?: () => void }) {
   const saved = useStore(favorites);
   const projects = useStore(collections);
+  const lastDemo =
+    useStore(recents).find((id) => entryById.get(id)?.previewKey) ??
+    entries.find((e) => e.previewKey && e.featured && e.thumbnail)?.id;
   const { pathname } = useLocation();
   function link(to: string, Icon: LucideIcon, name: string, count?: number) {
     return (
@@ -127,6 +130,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
       >
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
+          {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
           {link("/kits", Layers, "Starter kits")}
           {link("/libraries", Library, "Libraries", sources.length)}
           {link("/favorites", Bookmark, "Saved", saved.length)}

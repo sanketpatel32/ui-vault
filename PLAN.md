@@ -320,6 +320,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add /kits and /kits/:slug with curated component checklists, previews, selection, saving and export.
 
+## Playground (0.15.0)
+
+- [x] Add /playground/:id with shareable viewport, appearance and zoom settings.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

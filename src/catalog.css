@@ -310,3 +310,16 @@ label:has(select:focus-visible),
   translate: -15% -39%;
   rotate: 12deg;
 }
+
+.lab-canvas {
+  background-color: var(--sidebar);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--fg) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+html[data-solid-preview] .preview-dots {
+  background-image: none;
+}
