@@ -576,6 +576,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Give the sidebar a real trigger, three navigable task lists, a desktop collapse control, mobile dismissal and keyboard focus return. Keep the upstream files intact.
 
+## Amicro entrance editor (0.79.0)
+
+- [x] Make all seven entrance effects interactive with editable duration and delay, replay, reduced-motion guards, JSX examples and dependency-free CSS export.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

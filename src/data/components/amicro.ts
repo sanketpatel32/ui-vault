@@ -4,6 +4,7 @@ import type { UIEntry } from "../types";
 export const amicro: UIEntry[] = [
   {
     id: "amicro-fade-in",
+    previewKey: "amicro-fade-in",
     name: "Fade In",
     description: "Basic fade entrance animation.",
     source: "amicro",
@@ -19,6 +20,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fade-up",
+    previewKey: "amicro-fade-up",
     name: "Fade Up",
     description: "Fade with upward translation.",
     source: "amicro",
@@ -34,6 +36,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fade-down",
+    previewKey: "amicro-fade-down",
     name: "Fade Down",
     description: "Fade with downward translation.",
     source: "amicro",
@@ -49,6 +52,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-slide-left",
+    previewKey: "amicro-slide-left",
     name: "Slide Left",
     description: "Slide in from right to left.",
     source: "amicro",
@@ -64,6 +68,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-slide-right",
+    previewKey: "amicro-slide-right",
     name: "Slide Right",
     description: "Slide in from left to right.",
     source: "amicro",
@@ -79,6 +84,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-scale-in",
+    previewKey: "amicro-scale-in",
     name: "Scale In",
     description: "Scale transition from small to actual size.",
     source: "amicro",
@@ -94,6 +100,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-zoom-in",
+    previewKey: "amicro-zoom-in",
     name: "Zoom In",
     description: "Scale transition combined with deep blur/depth effect.",
     source: "amicro",

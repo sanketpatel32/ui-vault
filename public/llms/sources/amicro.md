@@ -4,7 +4,7 @@
 - License: MIT — live-previewable
 - Stack: react, typescript, tailwind, shadcn, motion
 - Install: `npx shadcn@latest add https://raw.githubusercontent.com/Subhan-code/Amicro--Micro-transitions-/main/registry/ui/<name>.json`
-- Notes: MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.
+- Notes: MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Seven entrance previews include timing controls and JSX or CSS export. Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.
 - Cataloged in UI Vault: 174 entries
 ## Entries
 - **Fade In** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-in.tsx — Basic fade entrance animation. [MIT, live-previewable, category: micro-interactions]

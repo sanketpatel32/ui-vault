@@ -615,7 +615,7 @@ const data: unknown = {
     {"source":"loadingdev","sourceCategory":"Spinners","category":"feedback","tags":["loading-dev","spinner","grid","project-zip"],"license":"mit","previewMode":"live","previewKey":true},
     {"source":"loadingdev","sourceCategory":"Spinners","category":"feedback","tags":["loading-dev","spinner","shapes","project-zip"],"license":"mit","previewMode":"live","previewKey":true},
     {"source":"itshover","sourceCategory":"Icons","category":"micro-interactions","tags":["itshover","icon","hover","motion"],"license":"free","previewMode":"live","previewKey":true},
-    {"source":"amicro","sourceCategory":"Entrance","category":"micro-interactions","tags":["amicro","motion"],"license":"mit","previewMode":"live"},
+    {"source":"amicro","sourceCategory":"Entrance","category":"micro-interactions","tags":["amicro","motion"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"amicro","sourceCategory":"Text","category":"text-animation","tags":["amicro","motion"],"license":"mit","previewMode":"live"},
     {"source":"amicro","sourceCategory":"Hover","category":"cards","tags":["amicro","motion"],"license":"mit","previewMode":"live"},
     {"source":"amicro","sourceCategory":"Hover","category":"buttons","tags":["amicro","motion"],"license":"mit","previewMode":"live"},

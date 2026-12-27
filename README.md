@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3246 entries · 25 categories · 38 sources · 1038 live previews**
+**3246 entries · 25 categories · 38 sources · 1045 live previews**
 
 </div>
 
@@ -37,6 +37,7 @@ UI Vault groups free React components from 38 libraries by purpose. It keeps fav
 - **[Project builder](https://sanketpatel32.github.io/ui-vault/builder)** lets you search standalone examples, preview, select and reorder them, then share the selection or download one project. Filter examples by category, library, current selection, bookmarks, shortlist or collection. The builder preserves the order of personal lists. Your draft saves automatically in this browser. A shared link opens separately so you can add only new examples to the draft. Save named projects as collections to include them in library backups. Use Build project from Saved, a collection or a shortlist to bring compatible entries along. Your notes stay local.
 - In Explore, **[Project ZIP](https://sanketpatel32.github.io/ui-vault/?zip=1)** limits results to runnable examples. Combine it with a search, library, category or tag. Choose Build project to bring all matching examples into the builder.
 - **Download project ZIP** on a project-ready example, a compatible pair or a custom chart to get a runnable React and TypeScript project. Unzip the folder, run `npm install`, then `npm run dev`. For spinners and loaders, use TSX or ZIP inside the preview to keep your edits. Projects with more than six examples include search and load examples in groups of six. A chart project contains the plotted data.
+- **[Amicro transitions](https://sanketpatel32.github.io/ui-vault/source/amicro/?live=1)** let you tune duration and delay, replay the effect and export the exact timing as JSX or CSS. The CSS works without React and honors reduced motion.
 - **[Loading Lab](https://sanketpatel32.github.io/ui-vault/loaders/)** compares immediate and delayed indicators on simulated requests. Try 107 spinners and loaders, tune the minimum visible time and share a link to the settings. Export `LoadingContent.tsx` for real requests or download a project ZIP that includes a simulated request.
 - **Chart Studio** accepts pasted spreadsheet data and local CSV or TSV files with headers. Switch between eight Recharts examples and a searchable TanStack table. Choose which table columns to include and how many rows to display per page. TSX and project exports include only the selected columns. Data is held in memory and lost when you navigate away.
 - **Open both in playground** from a comparison to run two live examples with shared dimensions, theme, direction and accent. Each demo stays independently interactive. Inspect and pin to compare elements, copy the link or open just one preview by its heading. Comparing devices or themes switches back to the first component.

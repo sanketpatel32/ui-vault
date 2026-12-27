@@ -1260,3 +1260,17 @@ Original examples using the installed @tanstack/react-table 8.21.3 package.
 | `tanstack-inventory-filters` | https://tanstack.com/table/v8/docs/guide/column-filtering  | MIT     | 2026-12-28 | Inventory Filters |
 | `tanstack-column-chooser`    | https://tanstack.com/table/v8/docs/guide/column-visibility | MIT     | 2026-12-28 | Column Chooser    |
 | `tanstack-expandable-orders` | https://tanstack.com/table/v8/docs/guide/expanding         | MIT     | 2026-12-28 | Expandable Orders |
+
+## Amicro entrance transitions
+
+MIT components by SYED SUBHAN UDDIN. Each effect file includes the upstream license. UI Vault provides the timing controls and CSS export.
+
+| Preview              | Source                                                                                                   | License | Copied     |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ------- | ---------- |
+| `amicro-fade-in`     | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-in.tsx     | MIT     | 2026-12-28 |
+| `amicro-fade-up`     | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-up.tsx     | MIT     | 2026-12-28 |
+| `amicro-fade-down`   | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-down.tsx   | MIT     | 2026-12-28 |
+| `amicro-slide-left`  | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/slide-left.tsx  | MIT     | 2026-12-28 |
+| `amicro-slide-right` | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/slide-right.tsx | MIT     | 2026-12-28 |
+| `amicro-scale-in`    | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/scale-in.tsx    | MIT     | 2026-12-28 |
+| `amicro-zoom-in`     | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/zoom-in.tsx     | MIT     | 2026-12-28 |
