@@ -548,6 +548,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Switch Chart Studio between charts and a searchable TanStack table. Choose columns and page size, download TSX or a runnable ZIP, and avoid mapping notes as chart values.
 
+## Resumable projects (0.72.0)
+
+- [x] Save an ordered local draft, isolate shared and imported projects, merge new examples without duplication, undo changes and save named projects as collections.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

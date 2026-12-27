@@ -104,6 +104,19 @@ export const draftSelection = localList("ui-vault:selection", (values) => [
   ...new Set(values.filter((id): id is string => typeof id === "string" && isKnownEntry(id))),
 ]);
 
+export function parseProjectDraft(values: unknown[]) {
+  return [
+    ...new Set(
+      values.filter(
+        (id): id is string =>
+          typeof id === "string" && entryById.get(id)?.tags.includes("project-zip") === true,
+      ),
+    ),
+  ];
+}
+
+export const projectDraft = localList("ui-vault:project-draft", parseProjectDraft);
+
 export function selectItems(ids: string[], checked: boolean) {
   const next = new Set(draftSelection.getSnapshot());
   for (const id of ids) {

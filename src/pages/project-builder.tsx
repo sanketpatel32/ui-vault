@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronUp, ChevronDown, Eye, FolderCode, Search, X } from "lucide-react";
 import { sources, type EntrySummary } from "@/data";
-import { projectExamples, projectPath, readProject, moveExample } from "@/lib/project";
+import { EditCollection } from "./collections";
+import { useStore, projectDraft } from "@/lib/store";
+import { projectExamples, projectPath, builderProject, moveExample } from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
 import { ProjectButton } from "@/components/project-button";
@@ -22,12 +24,20 @@ export default function ProjectBuilder() {
   const location = useLocation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { items, missing } = readProject(params.get("pick"));
+  const draft = useStore(projectDraft);
+  const {
+    items,
+    missing,
+    linked,
+    local,
+    additions: incoming,
+  } = builderProject(params.get("pick"), draft);
   const skipped = missing + (Number(location.state?.skipped) || 0);
   const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
   const [preview, setPreview] = useState<number>();
-  const [undo, setUndo] = useState<EntrySummary[]>([]);
+  const [undo, setUndo] = useState<{ previous: EntrySummary[]; after: string; linked: boolean }>();
+  const canUndo = undo && linked === undo.linked && undo.after === projectPath(items);
   const summary = useRef<HTMLElement>(null);
   const [offscreen, setOffscreen] = useState(false);
   useEffect(() => {
@@ -53,9 +63,23 @@ export default function ProjectBuilder() {
     new URL(import.meta.env.BASE_URL, window.location.origin),
   ).href;
 
+  function apply(next: EntrySummary[]) {
+    if (linked)
+      void navigate(next.length ? projectPath(next) : "/builder?pick=", {
+        replace: true,
+        state: { keepScroll: true },
+      });
+    else projectDraft.replace(next.map((item) => item.id));
+  }
   function update(next: EntrySummary[]) {
-    setUndo(next.length ? [] : items);
-    void navigate(projectPath(next), { replace: true, state: { keepScroll: true } });
+    setUndo({ previous: items, after: projectPath(next), linked });
+    apply(next);
+  }
+  function merge() {
+    const next = [...local, ...incoming];
+    setUndo({ previous: local, after: projectPath(next), linked: false });
+    projectDraft.replace(next.map((item) => item.id));
+    void navigate("/builder", { state: { keepScroll: true } });
   }
   function toggle(item: EntrySummary) {
     update(picked.has(item.id) ? items.filter((e) => e.id !== item.id) : [...items, item]);
@@ -69,6 +93,32 @@ export default function ProjectBuilder() {
           Choose examples for a React project with TypeScript, Vite and Tailwind CSS.
         </p>
       </header>
+      {linked && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-panel p-4 text-sm">
+          <p className="min-w-0 flex-1 basis-60 text-muted-fg">
+            You’re editing a linked selection.{" "}
+            {local.length
+              ? incoming.length
+                ? "Only new examples will be added to the end of your draft."
+                : items.length
+                  ? "Your draft already contains these examples."
+                  : "Your saved draft is unchanged."
+              : items.length
+                ? "Save it as a draft to resume in this browser."
+                : "Choose examples to create a project."}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link className="vault-control" to="/builder">
+              Open draft ({local.length})
+            </Link>
+            {incoming.length > 0 && (
+              <button type="button" className="vault-control" onClick={merge}>
+                {local.length ? "Add " + incoming.length + " to draft" : "Save as draft"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       {skipped > 0 && (
         <p role="status" className="rounded-lg border border-border p-3 text-sm text-warning-text">
           Skipped {skipped} {skipped === 1 ? "item" : "items"} without a standalone example. Your
@@ -200,22 +250,41 @@ export default function ProjectBuilder() {
           tabIndex={-1}
           className="min-w-0 scroll-mt-20 space-y-4 rounded-2xl border border-border bg-panel p-4 order-first @min-[800px]:order-none @min-[800px]:sticky @min-[800px]:top-24 sm:p-5"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <FolderCode size={18} className="text-accent-text" />
             <h2 className="mr-auto font-semibold" aria-live="polite">
-              Your project ({items.length})
+              {linked ? "Linked project" : "Your draft"} ({items.length})
             </h2>
             {!!items.length && (
               <button type="button" className="vault-control" onClick={() => update([])}>
                 Clear
               </button>
             )}
-            {!items.length && !!undo.length && (
-              <button type="button" className="vault-control" onClick={() => update(undo)}>
+            {canUndo && (
+              <button
+                type="button"
+                className="vault-control"
+                onClick={() => {
+                  apply(undo.previous);
+                  setUndo(undefined);
+                }}
+              >
                 Undo
               </button>
             )}
           </div>
+          {!linked && (
+            <p
+              className={
+                projectDraft.isTemporary() ? "text-xs text-warning-text" : "text-xs text-muted-fg"
+              }
+              role="status"
+            >
+              {projectDraft.isTemporary()
+                ? "Storage unavailable. Copy a link before reloading."
+                : "Changes save automatically in this browser."}
+            </p>
+          )}
           {items.length ? (
             <ol className="max-h-[min(36dvh,23rem)] divide-y divide-border overflow-y-auto overscroll-contain border-y border-border">
               {items.map((item, i) => (
@@ -261,7 +330,10 @@ export default function ProjectBuilder() {
           <div className="grid gap-2">
             <ProjectButton primary items={items} />
             {!!items.length && (
-              <CopyButton key={link} label="Copy project link" text={link} showLabel />
+              <>
+                <EditCollection initialIds={items.map((item) => item.id)} variant="outline" />
+                <CopyButton key={link} label="Copy project link" text={link} showLabel />
+              </>
             )}
           </div>
           <p className="text-xs leading-relaxed text-muted-fg">

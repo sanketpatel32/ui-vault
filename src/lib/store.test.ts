@@ -25,6 +25,7 @@ Object.defineProperty(globalThis, "localStorage", {
 const { createLocalStore } = await import("./store");
 const {
   draftSelection,
+  parseProjectDraft,
   selectItems,
   favorites,
   recents,
@@ -39,6 +40,20 @@ const {
 
 beforeEach(() => {
   storage.clear();
+});
+
+test("project drafts keep only distinct downloadable components in selection order", () => {
+  expect(
+    parseProjectDraft([
+      null,
+      "radix-switch",
+      false,
+      "shadcn-button",
+      "baseui-switch",
+      "radix-switch",
+      "unknown",
+    ]),
+  ).toEqual(["radix-switch", "baseui-switch"]);
 });
 
 describe("createLocalStore", () => {

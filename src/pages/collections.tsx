@@ -218,10 +218,12 @@ function Editor({
 }
 
 export function EditCollection({
+  variant = "default",
   project,
   initialIds,
   initialName,
 }: {
+  variant?: "default" | "outline";
   project?: Collection;
   initialIds?: string[];
   initialName?: string;
@@ -240,7 +242,13 @@ export function EditCollection({
           Edit collection
         </button>
       ) : (
-        <Button type="button" aria-haspopup="dialog" size="md" onClick={() => setOpen(true)}>
+        <Button
+          type="button"
+          aria-haspopup="dialog"
+          size="md"
+          variant={variant}
+          onClick={() => setOpen(true)}
+        >
           <Plus />
           {initialIds ? "Save to collection" : "New collection"}
         </Button>

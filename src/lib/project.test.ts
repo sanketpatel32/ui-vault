@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { moveExample, projectExamples, projectPath, readProject } from "./project";
+import { builderProject, moveExample, projectExamples, projectPath, readProject } from "./project";
 
 test("projects keep ordered, distinct standalone examples and flag incompatible links", () => {
   const { items, missing } = readProject(
@@ -18,4 +18,26 @@ test("projects keep ordered, distinct standalone examples and flag incompatible 
   expect(projectPath([])).toBe("/builder");
   expect(readProject(null)).toEqual({ items: [], missing: 0 });
   expect(projectExamples.every((item) => item.previewKey && item.license === "mit")).toBe(true);
+});
+
+test("linked projects stay separate even when empty and only append new examples", () => {
+  const local = ["baseui-switch", "radix-dialog"];
+  expect(builderProject(null, local).items.map((item) => item.id)).toEqual(local);
+  for (const empty of ["", "unknown", "shadcn-button"]) {
+    const link = builderProject(empty, local);
+    expect(link.linked).toBe(true);
+    expect(link.items).toEqual([]);
+    expect(link.local.map((item) => item.id)).toEqual(local);
+  }
+  const data = builderProject(
+    "radix-dialog,tanstack-data-table,unknown,baseui-switch,radix-tabs",
+    local,
+  );
+  expect(data.missing).toBe(1);
+  expect([...data.local, ...data.additions].map((item) => item.id)).toEqual([
+    ...local,
+    "tanstack-data-table",
+    "radix-tabs",
+  ]);
+  expect(local).toEqual(["baseui-switch", "radix-dialog"]);
 });
