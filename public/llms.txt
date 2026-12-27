@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3157 entries, 33 sources, 25 categories).
+> lives in TypeScript files under src/data (3158 entries, 33 sources, 25 categories).
 
 ## Sources
 
@@ -24,7 +24,7 @@
 - [Cult UI](https://cult-ui.com) — Animated, modern components designed for effortless integration. (MIT, live-previewable, 77 cataloged)
 - [Kibo UI](https://www.kibo-ui.com) — The shadcn registry for everything that doesn't exist yet. (MIT, live-previewable, 40 cataloged)
 - [Streamdown](https://streamdown.ai) — A drop-in replacement for react-markdown, designed for AI-powered streaming. (Free, live-previewable, 5 cataloged)
-- [Generative Loaders](https://generativeloaders.com) — React loaders for generative UI. (MIT, live-previewable, 46 cataloged)
+- [Generative Loaders](https://generativeloaders.com) — React loaders for generative UI. (MIT, live-previewable, 47 cataloged)
 - [UI SDK](https://ui-sdk.dev) — A library of behaviors to build your components. (Free, live-previewable, 55 cataloged)
 - [wterm](https://wterm.dev) — A terminal emulator for the web. (Free, live-previewable, 1 cataloged)
 - [Skullet](https://skullet.lochie.me) — Smart skeleton states for React, Vue, Svelte, and vanilla JavaScript. (MIT, live-previewable, 1 cataloged)
@@ -55,7 +55,7 @@
 - `overlays` Overlays (130) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
 - `numbers` Numbers & Counters (21) — Animated numbers, tickers and odometers.
 - `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
-- `feedback` Feedback & Status (287) — Spinners, progress, skeletons, empty states and notifications.
+- `feedback` Feedback & Status (288) — Spinners, progress, skeletons, empty states and notifications.
 - `data-display` Data Display (174) — Tables, charts, stats, badges and avatars for showing data.
 - `chat` Chat & AI (223) — Chat and AI conversation UI — bubbles, message streams, attachments.
 - `pdf` PDF Documents (44) — Components and templates that render PDF documents (invoices, reports, tickets).

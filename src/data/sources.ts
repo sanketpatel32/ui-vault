@@ -259,7 +259,7 @@ export const sources: Source[] = [
     url: "https://generativeloaders.com",
     tagline: "React loaders for generative UI.",
     description:
-      "46 accessible loading states for AI interfaces from 3 primitives: 16 append-aware TextLoader reveals for streaming responses, 18 compact InlineLoader activity indicators and 12 ImageLoader image-generation placeholders. All reduced-motion aware and SSR-safe.",
+      "Preview 16 text reveals, 14 inline indicators and 9 image placeholders. The eight catalog variants absent from version 0.1.1 are marked in their descriptions.",
     license: "mit",
     previewMode: "live",
     stack: ["react", "typescript", "css"],

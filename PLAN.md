@@ -344,6 +344,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Render the 36 loading.dev indicators and let the user copy a customized React component.
 
+## Generative loader previews (0.21.0)
+
+- [x] Preview all 39 variants in the published package, keep existing links and flag the eight unsupported variants.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

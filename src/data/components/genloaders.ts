@@ -1,11 +1,12 @@
 // https://generativeloaders.com — MIT (github.com/kasturibuilds/generative-loaders). Cataloged 2026-11-22.
-// 46 variants of 3 primitives (16 TextLoader, 18 InlineLoader, 12 ImageLoader); one entry per variant.
-// Every variant ships in the single npm package — import the component and "generative-loaders/styles.css".
+// 39 live variants use generative-loaders 0.1.1. Eight original catalog IDs remain for saved links.
+// The package omits those variants, so keep their compatibility warnings and do not load a substitute.
 import type { UIEntry } from "../types";
 
 export const genloaders: UIEntry[] = [
   {
     id: "genloaders-text-decode",
+    previewKey: "genloaders-text-decode",
     name: "Text Loader: Decode",
     description:
       'TextLoader variant="decode" — scrambles glyphs and resolves them into the real characters. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -20,6 +21,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-typewriter",
+    previewKey: "genloaders-text-typewriter",
     name: "Text Loader: Typewriter",
     description:
       'TextLoader variant="typewriter" — types new characters out one at a time with a caret. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -34,6 +36,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-skeleton",
+    previewKey: "genloaders-text-skeleton",
     name: "Text Loader: Skeleton",
     description:
       'TextLoader variant="skeleton" — shows shimmering skeleton bars that resolve into words. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -48,6 +51,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-cascade",
+    previewKey: "genloaders-text-cascade",
     name: "Text Loader: Cascade",
     description:
       'TextLoader variant="cascade" — cascades each new word in with a staggered fade. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -62,6 +66,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-focus",
+    previewKey: "genloaders-text-focus",
     name: "Text Loader: Focus",
     description:
       'TextLoader variant="focus" — pulls new text from blurred into focus. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -76,6 +81,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-wipe",
+    previewKey: "genloaders-text-wipe",
     name: "Text Loader: Wipe",
     description:
       'TextLoader variant="wipe" — wipes new text in behind a moving edge. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -90,6 +96,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-flip",
+    previewKey: "genloaders-text-flip",
     name: "Text Loader: Flip",
     description:
       'TextLoader variant="flip" — flips new characters into place. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -104,6 +111,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-redact",
+    previewKey: "genloaders-text-redact",
     name: "Text Loader: Redact",
     description:
       'TextLoader variant="redact" — reveals text from under redaction bars. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -118,6 +126,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-line",
+    previewKey: "genloaders-text-line",
     name: "Text Loader: Line",
     description:
       'TextLoader variant="line" — reveals text line by line. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -132,6 +141,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-terminal",
+    previewKey: "genloaders-text-terminal",
     name: "Text Loader: Terminal",
     description:
       'TextLoader variant="terminal" — prints text in a terminal-style monospace stream. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -146,6 +156,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-wave",
+    previewKey: "genloaders-text-wave",
     name: "Text Loader: Wave",
     description:
       'TextLoader variant="wave" — ripples new characters in on a wave. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -160,6 +171,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-dissolve",
+    previewKey: "genloaders-text-dissolve",
     name: "Text Loader: Dissolve",
     description:
       'TextLoader variant="dissolve" — dissolves new text in from noise. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -174,6 +186,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-slice",
+    previewKey: "genloaders-text-slice",
     name: "Text Loader: Slice",
     description:
       'TextLoader variant="slice" — slides sliced fragments of each glyph together. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -188,6 +201,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-tracking",
+    previewKey: "genloaders-text-tracking",
     name: "Text Loader: Tracking",
     description:
       'TextLoader variant="tracking" — animates letter-spacing from wide to settled. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -202,6 +216,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-coalesce",
+    previewKey: "genloaders-text-coalesce",
     name: "Text Loader: Coalesce",
     description:
       'TextLoader variant="coalesce" — coalesces scattered characters into words. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -216,6 +231,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-text-fragments",
+    previewKey: "genloaders-text-fragments",
     name: "Text Loader: Fragments",
     description:
       'TextLoader variant="fragments" — assembles text from drifting fragments. Append-aware streaming reveal for AI responses: pass the full text received so far and only the new suffix animates; polite live region, reduced-motion safe.',
@@ -230,6 +246,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-glyph",
+    previewKey: "genloaders-inline-glyph",
     name: "Inline Loader: Glyph",
     description:
       'InlineLoader variant="glyph" — compact "glyph" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -244,6 +261,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-matrix",
+    previewKey: "genloaders-inline-matrix",
     name: "Inline Loader: Matrix",
     description:
       'InlineLoader variant="matrix" — compact "matrix" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -258,6 +276,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-orbit",
+    previewKey: "genloaders-inline-orbit",
     name: "Inline Loader: Orbit",
     description:
       'InlineLoader variant="orbit" — compact "orbit" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -272,6 +291,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-ripple",
+    previewKey: "genloaders-inline-ripple",
     name: "Inline Loader: Ripple",
     description:
       'InlineLoader variant="ripple" — compact "ripple" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -286,6 +306,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-signal",
+    previewKey: "genloaders-inline-signal",
     name: "Inline Loader: Signal",
     description:
       'InlineLoader variant="signal" — compact "signal" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -300,6 +321,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-spark",
+    previewKey: "genloaders-inline-spark",
     name: "Inline Loader: Spark",
     description:
       'InlineLoader variant="spark" — compact "spark" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -314,6 +336,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-rotor",
+    previewKey: "genloaders-inline-rotor",
     name: "Inline Loader: Rotor",
     description:
       'InlineLoader variant="rotor" — compact "rotor" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -328,6 +351,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-pixel-drift",
+    previewKey: "genloaders-inline-pixel-drift",
     name: "Inline Loader: Pixel Drift",
     description:
       'InlineLoader variant="pixel-drift" — compact "pixel drift" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -342,6 +366,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-chomp",
+    previewKey: "genloaders-inline-chomp",
     name: "Inline Loader: Chomp",
     description:
       'InlineLoader variant="chomp" — compact "chomp" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -356,6 +381,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-snake",
+    previewKey: "genloaders-inline-snake",
     name: "Inline Loader: Snake",
     description:
       'InlineLoader variant="snake" — compact "snake" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -370,6 +396,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-fold",
+    previewKey: "genloaders-inline-fold",
     name: "Inline Loader: Fold",
     description:
       'InlineLoader variant="fold" — compact "fold" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -384,6 +411,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-gravity",
+    previewKey: "genloaders-inline-gravity",
     name: "Inline Loader: Gravity",
     description:
       'InlineLoader variant="gravity" — compact "gravity" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -398,6 +426,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-domino",
+    previewKey: "genloaders-inline-domino",
     name: "Inline Loader: Domino",
     description:
       'InlineLoader variant="domino" — compact "domino" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -412,6 +441,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-inline-aperture",
+    previewKey: "genloaders-inline-aperture",
     name: "Inline Loader: Aperture",
     description:
       'InlineLoader variant="aperture" — compact "aperture" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
@@ -428,7 +458,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-inline-dot-pulse",
     name: "Inline Loader: Dot Pulse",
     description:
-      'InlineLoader variant="dot-pulse" — compact "dot pulse" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
+      "This inline variant (dot-pulse) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Inline",
@@ -442,7 +472,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-inline-vortex",
     name: "Inline Loader: Vortex",
     description:
-      'InlineLoader variant="vortex" — compact "vortex" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
+      "This inline variant (vortex) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Inline",
@@ -456,7 +486,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-inline-halo",
     name: "Inline Loader: Halo",
     description:
-      'InlineLoader variant="halo" — compact "halo" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
+      "This inline variant (halo) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Inline",
@@ -470,7 +500,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-inline-count-up",
     name: "Inline Loader: Count Up",
     description:
-      'InlineLoader variant="count-up" — compact "count up" activity indicator for buttons, status rows and the wait before streamed text arrives. Sized/colored via props, optional accessible label, reduced-motion safe.',
+      "This inline variant (count-up) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Inline",
@@ -482,6 +512,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-skeleton",
+    previewKey: "genloaders-image-skeleton",
     name: "Image Loader: Skeleton",
     description:
       'ImageLoader variant="skeleton" — image-generation placeholder animating a classic shimmering skeleton frame inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -496,6 +527,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-bands",
+    previewKey: "genloaders-image-bands",
     name: "Image Loader: Bands",
     description:
       'ImageLoader variant="bands" — image-generation placeholder animating sweeping horizontal bands inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -510,6 +542,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-tiles",
+    previewKey: "genloaders-image-tiles",
     name: "Image Loader: Tiles",
     description:
       'ImageLoader variant="tiles" — image-generation placeholder animating tiles that fill in across the frame inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -524,6 +557,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-scan",
+    previewKey: "genloaders-image-scan",
     name: "Image Loader: Scan",
     description:
       'ImageLoader variant="scan" — image-generation placeholder animating a scan line sweeping the frame inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -538,6 +572,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-pixel-grid",
+    previewKey: "genloaders-image-pixel-grid",
     name: "Image Loader: Pixel Grid",
     description:
       'ImageLoader variant="pixel-grid" — image-generation placeholder animating a pixel grid that lights up progressively inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -552,6 +587,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-resolution",
+    previewKey: "genloaders-image-resolution",
     name: "Image Loader: Resolution",
     description:
       'ImageLoader variant="resolution" — image-generation placeholder animating a progressive low-to-high resolution reveal inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -568,7 +604,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-image-coalesce",
     name: "Image Loader: Coalesce",
     description:
-      'ImageLoader variant="coalesce" — image-generation placeholder animating particles coalescing into the frame inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
+      "This image variant (coalesce) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Image",
@@ -582,7 +618,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-image-diffusion",
     name: "Image Loader: Diffusion",
     description:
-      'ImageLoader variant="diffusion" — image-generation placeholder animating diffusion-style noise denoising inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
+      "This image variant (diffusion) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Image",
@@ -596,7 +632,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-image-raster",
     name: "Image Loader: Raster",
     description:
-      'ImageLoader variant="raster" — image-generation placeholder animating raster lines drawing down the frame inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
+      "This image variant (raster) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Image",
@@ -610,7 +646,7 @@ export const genloaders: UIEntry[] = [
     id: "genloaders-image-bloom",
     name: "Image Loader: Bloom",
     description:
-      'ImageLoader variant="bloom" — image-generation placeholder animating a soft bloom of light inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
+      "This image variant (bloom) is missing from generative-loaders 0.1.1. The install command adds the package only. Choose a live variant for working JSX.",
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Image",
@@ -622,6 +658,7 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-focus",
+    previewKey: "genloaders-image-focus",
     name: "Image Loader: Focus",
     description:
       'ImageLoader variant="focus" — image-generation placeholder animating a blur-to-focus pull inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
@@ -636,9 +673,25 @@ export const genloaders: UIEntry[] = [
   },
   {
     id: "genloaders-image-shutter",
+    previewKey: "genloaders-image-shutter",
     name: "Image Loader: Shutter",
     description:
       'ImageLoader variant="shutter" — image-generation placeholder animating camera-shutter blades inside a reserved frame (size/radius props, default label "Generating image"). Reduced-motion safe.',
+    source: "genloaders",
+    sourceUrl: "https://generativeloaders.com/#loaders",
+    sourceCategory: "Image",
+    category: "feedback",
+    tags: ["genloaders", "loader", "image", "ai"],
+    license: "mit",
+    previewMode: "live",
+    install: "npm install generative-loaders",
+  },
+  {
+    id: "genloaders-image-contour",
+    previewKey: "genloaders-image-contour",
+    name: "Image Loader: Contour",
+    description:
+      'ImageLoader variant="contour" — layered contour lines inside a square image placeholder. Reserve space while a generated image loads.',
     source: "genloaders",
     sourceUrl: "https://generativeloaders.com/#loaders",
     sourceCategory: "Image",
