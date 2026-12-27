@@ -1,3 +1,4 @@
+import { spinnerCode } from "@/lib/loading-code";
 import { useId, useState, type ComponentType } from "react";
 import type { SpinnerProps } from "loading-dev";
 import { RotateCcw, Pause, Play } from "lucide-react";
@@ -23,25 +24,7 @@ export function SpinnerEditor({
     setPaused(false);
     setColor("");
   }
-  const jsx = [
-    "import { " + name + ' } from "loading-dev";',
-    "",
-    "export function LoadingIndicator() {",
-    "  return (",
-    '    <span role="status" aria-label="Loading">',
-    "      <" +
-      name +
-      " size={" +
-      size +
-      "} duration={" +
-      duration +
-      "}" +
-      (color ? ' color="' + color + '"' : "") +
-      " />",
-    "    </span>",
-    "  );",
-    "}",
-  ].join("\n");
+  const jsx = spinnerCode(name, size, duration, color);
   return (
     <div className="w-full max-w-[22rem] space-y-4 text-[.8125rem]">
       <div className="relative grid h-24 place-items-center">

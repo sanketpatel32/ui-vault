@@ -520,6 +520,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add 75 checked demo captures, validate WebP files and show a description when a cover fails to load.
 
+## Portable loading states (0.65.0)
+
+- [x] Package all 36 current loading.dev spinners and 39 supported Generative Loaders as standalone examples.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -66,7 +66,7 @@ UI Vault groups free React components from 37 libraries by purpose. It keeps fav
 
 [Recharts](https://recharts.github.io/) has eight live chart examples with standalone TSX files.
 
-[Headless UI](https://headlessui.com/) adds 15 original examples using the [MIT package](https://github.com/tailwindlabs/headlessui/blob/main/LICENSE). All 51 examples from these four libraries work in Project builder.
+[Headless UI](https://headlessui.com/) adds 15 original examples using the [MIT package](https://github.com/tailwindlabs/headlessui/blob/main/LICENSE). These four libraries, loading.dev and the working Generative Loaders examples are available in Project builder.
 
 All vendorable (free code + install command): [React Bits](https://reactbits.dev) ·
 [Motion Primitives](https://motion-primitives.com) ·

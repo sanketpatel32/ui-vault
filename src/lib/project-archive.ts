@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from "fflate";
 import { entryById, sourceById } from "./registry";
 import { exportChart, type ChartSpec } from "./chart-studio";
+import { loadingExample } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
@@ -15,6 +16,8 @@ const react = "19.2.8";
 const packages = {
   baseui: { "@base-ui/react": "1.7.0" },
   headlessui: { "@headlessui/react": "2.2.10" },
+  loadingdev: { "loading-dev": "0.6.2" },
+  genloaders: { "generative-loaders": "0.1.1" },
   radix: { "radix-ui": "1.6.7" },
   recharts: { recharts: "3.10.1", "react-is": react },
 };
@@ -259,10 +262,15 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
   }
   await Promise.all(
     items.map(async (item) => {
+      const path = "src/examples/" + item.id + ".tsx";
+      if (item.source === "loadingdev" || item.source === "genloaders") {
+        files[path] = loadingExample(item.id);
+        return;
+      }
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
       if (!load) throw Error("Missing project file");
       const source = await load();
-      files["src/examples/" + item.id + ".tsx"] = chart ? exportChart(source, chart) : source;
+      files[path] = chart ? exportChart(source, chart) : source;
     }),
   );
   return files;

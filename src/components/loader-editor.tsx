@@ -1,3 +1,4 @@
+import { loaderCode, defaultMessage } from "@/lib/loading-code";
 import { useState } from "react";
 import {
   InlineLoader,
@@ -18,39 +19,12 @@ type Loader =
   | { kind: "image"; variant: ImageLoaderVariant }
   | { kind: "text"; variant: TextLoaderVariant };
 
-function snippet(props: Loader, speed: number, text: string) {
-  const name =
-    props.kind === "inline" ? "InlineLoader" : props.kind === "text" ? "TextLoader" : "ImageLoader";
-  const attributes =
-    props.kind === "text"
-      ? "text={" + JSON.stringify(text) + "}"
-      : props.kind === "image"
-        ? "size={144} radius={16}"
-        : 'size={36} label="Loading"';
-  return [
-    "import { " + name + ' } from "generative-loaders";',
-    'import "generative-loaders/styles.css";',
-    "",
-    "export function LoadingState() {",
-    "  return <" +
-      name +
-      ' variant="' +
-      props.variant +
-      '" speed={' +
-      speed +
-      '} color="currentColor" ' +
-      attributes +
-      " />;",
-    "}",
-  ].join("\n");
-}
-
 export function LoaderEditor(props: Loader) {
   const reduced = usePrefersReducedMotion();
   const [speed, setSpeed] = useState(1);
-  const [text, setText] = useState("Here’s what I found in your project.");
+  const [text, setText] = useState(defaultMessage);
   const [pass, replay] = useState(0);
-  const code = snippet(props, speed, text);
+  const code = loaderCode(props.kind, props.variant, speed, text);
   return (
     <div className="w-full max-w-[23rem] space-y-4 text-sm">
       <div
