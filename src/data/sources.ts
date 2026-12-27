@@ -355,7 +355,7 @@ export const sources: Source[] = [
     url: "https://loading.dev",
     tagline: "Beautiful loading indicators for React.",
     description:
-      "36 lightweight spinner and loading-indicator components (Arc, Atom, Blocks \u2026 Wave) shipped as one npm package. Every indicator takes size, color and duration props, exposes playState and respects reduced motion \u2014 pure CSS/SVG, no Tailwind needed.",
+      "68 lightweight spinner and loading-indicator components (Arc, Atom, Blocks \u2026 Wave) shipped as one npm package. Every indicator takes size, color and duration props, exposes playState and respects reduced motion \u2014 pure CSS/SVG, no Tailwind needed.",
     license: "mit",
     previewMode: "live",
     stack: ["react", "typescript", "css", "svg"],

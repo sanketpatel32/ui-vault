@@ -141,7 +141,11 @@ test("starter kits contain distinct entries with thumbnails and demos", () => {
 });
 
 test("every loading.dev tile references an installed indicator and a real preview", () => {
-  for (const item of entriesBySource("loadingdev")) {
+  const indicators = entriesBySource("loadingdev");
+  expect(indicators.map((item) => item.id.slice("loadingdev-".length)).sort()).toEqual(
+    Object.keys(SPINNERS).sort(),
+  );
+  for (const item of indicators) {
     const slug = item.id.slice("loadingdev-".length);
     expect(Object.hasOwn(SPINNERS, slug), slug).toBe(true);
     expect(item.previewKey).toBe(item.id);

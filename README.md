@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3209 entries · 25 categories · 37 sources · 1001 live previews**
+**3241 entries · 25 categories · 37 sources · 1033 live previews**
 
 </div>
 
@@ -48,7 +48,7 @@ UI Vault groups free React components from 37 libraries by purpose. It keeps fav
   Each entry also links to the original documentation and includes a copyable install command.
 - **Generative Loaders** previews 39 effects. Try your own text, adjust playback speed and copy a working React component with the required CSS import. Eight older entries explain which variants are unavailable in version 0.1.1.
 - **Its Hover** has 263 animated icons with adjustable size and color. Use Play on a touch screen, or copy or download a static SVG with attribution. Icon-only grids also offer direct SVG copying. Use Export icons on a filtered library, selection or collection to download the SVG files, sprite, usage guide and license in a ZIP. Demo code includes the upstream component and its types.
-- **Spinner previews** let you adjust size, duration and color on all 36 loading.dev indicators and copy a React component with those settings.
+- **Spinner previews** let you adjust size, duration and color on all 68 loading.dev indicators and copy a React component with those settings.
 - **Package manager** in the sidebar or an install snippet sets the command format for this browser. Choose Original, npm, pnpm, Yarn 2+ or Bun. This also applies to batch copies and Markdown.
 - **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
   copy distinct install commands for the current selection. Recently viewed keeps the last

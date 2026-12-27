@@ -524,6 +524,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Package all 36 current loading.dev spinners and 39 supported Generative Loaders as standalone examples.
 
+## Complete loading.dev catalog (0.66.0)
+
+- [x] Cover all 68 indicators in loading-dev 0.6.2 with verified live demos, style tags and standalone project support.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
