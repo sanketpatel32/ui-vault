@@ -1,19 +1,25 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { EntrySummary } from "@/data";
-// Keep an in-progress selection across searches, categories and detail pages in this tab.
+import { entryById } from "./registry";
+import { draftSelection, selectItems, useStore } from "./store";
+
 export function useSelection() {
-  const [items, setItems] = useState<EntrySummary[] | null>(null);
+  const [active, setActive] = useState(false);
+  const draft = useStore(draftSelection);
+  const ids = useMemo(() => new Set(draft), [draft]);
+  const items = useMemo(
+    () => (active ? draft.map((id) => entryById.get(id)!) : null),
+    [active, draft],
+  );
   return {
     items,
-    start: () => setItems([]),
-    stop: () => setItems(null),
-    toggle: (item: EntrySummary) =>
-      setItems((prev) => {
-        if (!prev) return prev;
-        return prev.some((v) => v.id === item.id)
-          ? prev.filter((v) => v.id !== item.id)
-          : [...prev, item];
-      }),
+    ids,
+    count: draft.length,
+    temporary: draftSelection.isTemporary(),
+    start: () => setActive(true),
+    stop: () => setActive(false),
+    toggle: (item: EntrySummary) => selectItems([item.id], !ids.has(item.id)),
+    selectItems,
   };
 }
 

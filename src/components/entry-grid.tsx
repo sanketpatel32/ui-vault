@@ -30,6 +30,8 @@ export function EntryGrid({
   const page = Math.min(total, Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
   const start = (page - 1) * pageSize;
   const visible = items.slice(start, start + pageSize);
+  const pageIds = visible.map((entry) => entry.id);
+  const picked = selection ? pageIds.filter((id) => selection.ids.has(id)).length : 0;
   const compact =
     !live && !list && visible.every((item) => item.source === "itshover" && item.previewKey);
   const Card = compact ? IconCard : EntryCard;
@@ -42,6 +44,33 @@ export function EntryGrid({
   }
   return (
     <div>
+      {selection && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 text-[.8125rem]">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 font-medium">
+            <input
+              type="checkbox"
+              className="size-4 cursor-pointer accent-accent-solid"
+              checked={picked === visible.length}
+              ref={(input) => {
+                if (input) input.indeterminate = picked > 0 && picked < visible.length;
+              }}
+              onChange={(event) => selection.selectItems(pageIds, event.target.checked)}
+            />
+            Select this page
+            <span className="text-muted-fg tabular-nums">
+              ({picked} of {visible.length})
+            </span>
+          </label>
+          {selection.count > 0 &&
+            (selection.temporary ? (
+              <span role="alert" className="text-warning-text">
+                Storage unavailable. Picks last until reload.
+              </span>
+            ) : (
+              <span className="text-muted-fg">Selection saved in this browser</span>
+            ))}
+        </div>
+      )}
       <div
         className={
           live
@@ -58,7 +87,7 @@ export function EntryGrid({
             key={entry.id}
             entry={entry}
             project={project}
-            selected={selection?.items?.some((item) => item.id === entry.id)}
+            selected={selection?.ids.has(entry.id)}
             onSelect={selection ? () => selection.toggle(entry) : undefined}
             list={list}
             live={live}

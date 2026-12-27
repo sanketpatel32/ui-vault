@@ -3,7 +3,7 @@ import { Bookmark, Check, Columns2, ListChecks, X } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import type { Selection } from "@/lib/use-selection";
 import { sourceById } from "@/lib/registry";
-import { favorites, useStore } from "@/lib/store";
+import { favorites, selectItems, useStore } from "@/lib/store";
 import { EditCollection } from "@/pages/collections";
 import { Modal } from "./modal";
 import { CopyButton } from "./copy-button";
@@ -23,6 +23,7 @@ function Review({
   onClose: () => void;
 }) {
   const saved = useStore(favorites);
+  const [clearing, setClearing] = useState<EntrySummary[]>();
   const ids = items.map((item) => item.id);
   const additions = ids.filter((id) => !saved.includes(id));
   return (
@@ -103,6 +104,29 @@ function Review({
         <IconPackButton items={items} />
         <ExportButton items={items} />
       </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+        {clearing === items ? (
+          <>
+            <span className="mr-auto text-muted-fg">Clear all {items.length} picks?</span>
+            <button type="button" className="vault-control" onClick={() => setClearing(undefined)}>
+              Keep
+            </button>
+            <Button
+              type="button"
+              onClick={() => {
+                selectItems(ids, false);
+                onClose();
+              }}
+            >
+              Clear all
+            </Button>
+          </>
+        ) : (
+          <button type="button" className="vault-control" onClick={() => setClearing(items)}>
+            Clear selection
+          </button>
+        )}
+      </div>
       {favorites.isTemporary() && (
         <p role="alert" className="mt-3 text-warning-text">
           Storage unavailable. Bookmarks will only last until reload.
@@ -117,6 +141,8 @@ export function SelectionTray({ selection }: { selection: Selection }) {
   const { items, toggle, stop } = selection;
   if (!items) return null;
   const close = () => setDialog(undefined);
+  // Another tab can remove the last pick while a dialog is open.
+  if (dialog && items.length < (dialog === "compare" ? 2 : 1)) close();
   return (
     <div
       role="group"
@@ -151,15 +177,19 @@ export function SelectionTray({ selection }: { selection: Selection }) {
       )}
       <button
         type="button"
-        aria-label="Exit selection"
-        title="Exit selection"
+        aria-label="Done selecting"
+        title="Done selecting"
         className="vault-icon"
         onClick={stop}
       >
         <X size={17} />
       </button>
-      {dialog === "review" && <Review items={items} toggle={toggle} onClose={close} />}
-      {dialog === "compare" && <ComparisonDialog items={items} onClose={close} />}
+      {dialog === "review" && items.length > 0 && (
+        <Review items={items} toggle={toggle} onClose={close} />
+      )}
+      {dialog === "compare" && items.length > 1 && (
+        <ComparisonDialog items={items} onClose={close} />
+      )}
     </div>
   );
 }

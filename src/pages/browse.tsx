@@ -177,7 +177,7 @@ export function Browse({
               onClick={picking ? selection.stop : selection.start}
             >
               <ListChecks size={16} />
-              {picking ? "Cancel" : "Select"}
+              {picking ? "Done" : selection.count ? "Resume (" + selection.count + ")" : "Select"}
             </button>
           </div>
         )}

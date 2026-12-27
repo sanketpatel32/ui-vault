@@ -98,6 +98,20 @@ const isKnownEntry = (id: string) => entryById.has(id);
 export const favorites = createLocalStore("ui-vault:favorites", { isValid: isKnownEntry });
 export const recents = createLocalStore("ui-vault:recents", { cap: 12, isValid: isKnownEntry });
 
+// Persist the picks independently of whether a tab is currently in selection mode.
+export const draftSelection = localList("ui-vault:selection", (values) => [
+  ...new Set(values.filter((id): id is string => typeof id === "string" && isKnownEntry(id))),
+]);
+
+export function selectItems(ids: string[], checked: boolean) {
+  const next = new Set(draftSelection.getSnapshot());
+  for (const id of ids) {
+    if (checked && isKnownEntry(id)) next.add(id);
+    else next.delete(id);
+  }
+  draftSelection.replace([...next]);
+}
+
 export interface Collection {
   id: string;
   name: string;

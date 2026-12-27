@@ -408,6 +408,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Try up to four interactive demos at a time directly inside filtered catalog results and personal collections.
 
+## Resumable selection (0.37.0)
+
+- [x] Keep a working shortlist in this browser and select a page without losing picks from other searches.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -24,6 +24,8 @@ Object.defineProperty(globalThis, "localStorage", {
 
 const { createLocalStore } = await import("./store");
 const {
+  draftSelection,
+  selectItems,
   favorites,
   recents,
   collections,
@@ -95,6 +97,21 @@ describe("registry-backed stores", () => {
     expect(favorites.has("definitely-not-an-entry")).toBe(false);
     expect(recents.has("definitely-not-an-entry")).toBe(false);
   });
+});
+
+test("page selection keeps earlier picks in order and only removes the requested items", () => {
+  const key = "ui-vault:selection";
+  selectItems(["shadcn-calendar", "shadcn-button"], true);
+  selectItems(["shadcn-input", "shadcn-button", "missing"], true);
+  expect(draftSelection.getSnapshot()).toEqual([
+    "shadcn-calendar",
+    "shadcn-button",
+    "shadcn-input",
+  ]);
+  selectItems(["shadcn-input", "shadcn-button"], false);
+  expect(JSON.parse(storage.getItem(key)!)).toEqual(["shadcn-calendar"]);
+  draftSelection.replace([]);
+  expect(JSON.parse(storage.getItem(key)!)).toEqual([]);
 });
 
 describe("project collections", () => {
