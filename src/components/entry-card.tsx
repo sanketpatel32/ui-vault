@@ -7,6 +7,7 @@ import { SourceBadge } from "./source-badge";
 import { CollectionButton } from "./collection-button";
 import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
+import { iconUrl } from "@/lib/icon-svg";
 import { cn } from "@/lib/utils";
 
 const SpinnerCover = lazy(() => import("./spinner-cover"));
@@ -76,12 +77,7 @@ export function EntryCard({
                 width="56"
                 height="56"
                 loading="lazy"
-                src={
-                  import.meta.env.BASE_URL +
-                  "itshover/" +
-                  entry.id.slice("itshover-".length) +
-                  ".svg"
-                }
+                src={iconUrl(entry.id.slice("itshover-".length), import.meta.env.BASE_URL)}
               />
             </span>
           ) : entry.source === "loadingdev" && entry.previewKey ? (

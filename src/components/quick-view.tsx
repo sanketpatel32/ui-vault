@@ -97,7 +97,11 @@ export function QuickView({
           <StarButton id={summary.id} />
         </div>
       </div>
-      <p className="my-3 text-sm leading-relaxed text-muted-fg">{summary.description}</p>
+      <p className="my-3 text-sm leading-relaxed text-muted-fg">
+        {summary.source === "itshover" && summary.previewKey
+          ? "Choose a size and color, then copy or download the static SVG."
+          : summary.description}
+      </p>
       {summary.previewKey ? (
         <PreviewFrame key={summary.id} name={summary.name} previewKey={summary.previewKey} />
       ) : (

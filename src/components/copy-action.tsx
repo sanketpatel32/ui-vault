@@ -38,7 +38,7 @@ export function CopyAction({
   }
   const message =
     state === "error"
-      ? "Couldn’t load commands. Try again."
+      ? "Couldn’t load content. Try again."
       : state === "copied"
         ? "Copied"
         : state === "loading"

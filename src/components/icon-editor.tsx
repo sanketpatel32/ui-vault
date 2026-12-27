@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ComponentType, type RefAttributes } f
 import { Download, Play } from "lucide-react";
 import { usePrefersReducedMotion } from "@/showcase/reduced-motion";
 import type { AnimatedIconHandle, AnimatedIconProps } from "@/showcase/itshover/_icons/types";
+import { loadIcon, customizeSvg } from "@/lib/icon-svg";
 import { CopyAction } from "./copy-action";
 import { downloadText } from "@/lib/download";
 
@@ -21,12 +22,8 @@ export function IconEditor({
   const timer = useRef<number>(undefined);
   useEffect(() => {
     const abort = new AbortController();
-    fetch("itshover/" + slug + ".svg", { signal: abort.signal })
-      .then(async (response) => {
-        if (!response.ok) throw Error("Icon unavailable");
-        const text = await response.text();
-        if (!text.includes("<svg ") || !text.trimEnd().endsWith("</svg>"))
-          throw Error("Invalid SVG");
+    loadIcon(slug, { signal: abort.signal })
+      .then((text) => {
         if (!abort.signal.aborted) setArt(text);
       })
       .catch(() => {
@@ -35,10 +32,7 @@ export function IconEditor({
     return () => abort.abort();
   }, [slug, attempt]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const svg = art
-    ?.replace('width="48"', 'width="' + size + '"')
-    .replace('height="48"', 'height="' + size + '"')
-    .replaceAll("currentColor", color || "currentColor");
+  const svg = art && customizeSvg(art, size, color);
   function play() {
     window.clearTimeout(timer.current);
     ref.current?.startAnimation();

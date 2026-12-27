@@ -69,6 +69,17 @@
     opacity: 0.45;
     cursor: default;
   }
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr));
+    gap: 0.875rem;
+  }
+  @media (max-width: 40rem) {
+    .icon-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+      gap: 0.625rem;
+    }
+  }
   .entry-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));

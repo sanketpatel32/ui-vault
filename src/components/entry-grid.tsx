@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { EntrySummary } from "@/data";
 import type { Selection } from "@/lib/use-selection";
+import { IconCard } from "./icon-card";
 import { EntryCard } from "./entry-card";
 
 const PAGE_SIZE = 24;
@@ -22,6 +23,9 @@ export function EntryGrid({
   const total = Math.ceil(items.length / PAGE_SIZE);
   const page = Math.min(total, Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
   const start = (page - 1) * PAGE_SIZE;
+  const visible = items.slice(start, start + PAGE_SIZE);
+  const compact = !list && visible.every((item) => item.source === "itshover" && item.previewKey);
+  const Card = compact ? IconCard : EntryCard;
   function go(next: number) {
     const p = new URLSearchParams(params);
     if (next === 1) p.delete("page");
@@ -31,9 +35,9 @@ export function EntryGrid({
   }
   return (
     <div>
-      <div className={list ? "entry-list" : "entry-grid"}>
-        {items.slice(start, start + PAGE_SIZE).map((entry, i) => (
-          <EntryCard
+      <div className={list ? "entry-list" : compact ? "icon-grid" : "entry-grid"}>
+        {visible.map((entry, i) => (
+          <Card
             key={entry.id}
             entry={entry}
             selected={selection?.items?.some((item) => item.id === entry.id)}

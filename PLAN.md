@@ -376,6 +376,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Preview 89 interface icons and export customized static SVGs with attribution.
 
+## Compact icon gallery (0.29.0)
+
+- [x] Browse icon-only pages in a denser grid and copy SVGs without opening a modal.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
