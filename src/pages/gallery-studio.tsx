@@ -5,6 +5,7 @@ import {
   Download,
   FileArchive,
   ImagePlus,
+  FolderOpen,
   RotateCcw,
   Trash2,
 } from "lucide-react";
@@ -27,6 +28,7 @@ import { sourceById } from "@/lib/registry";
 import { useTheme } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
+import { GalleryDrafts } from "@/components/gallery-drafts";
 import { CodeBlock } from "@/components/code-block";
 
 type Photo = GalleryImage & { key: string };
@@ -43,6 +45,7 @@ export default function GalleryStudio() {
   const [title, setTitle] = useState(sampleGallery.title);
   const [fit, setFit] = useState(sampleGallery.fit);
   const [shape, setShape] = useState(sampleGallery.shape);
+  const [drafts, setDrafts] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [undo, setUndo] = useState<Photo[]>();
@@ -110,8 +113,7 @@ export default function GalleryStudio() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Gallery Studio</h1>
           <p className="mt-1.5 text-sm text-muted-fg">
-            Build an Embla gallery with your photos. Images stay in this tab and clear when you
-            leave.
+            Images stay in this tab. Save a draft before leaving to keep your edits.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -133,6 +135,16 @@ export default function GalleryStudio() {
           </label>
           <button
             type="button"
+            className="vault-control min-h-10"
+            disabled={busy}
+            aria-haspopup="dialog"
+            onClick={() => setDrafts(true)}
+          >
+            <FolderOpen size={16} />
+            Drafts
+          </button>
+          <button
+            type="button"
             className="vault-control @min-[840px]:hidden"
             onClick={() => jump("gallery-edit")}
           >
@@ -140,6 +152,22 @@ export default function GalleryStudio() {
           </button>
         </div>
       </header>
+      {drafts && (
+        <GalleryDrafts
+          spec={{ ...spec, title }}
+          samples={sampleGallery.slides}
+          onClose={() => setDrafts(false)}
+          onRestore={(next) => {
+            setTitle(next.title);
+            setShape(next.shape);
+            setFit(next.fit);
+            setPhotos(next.slides.map((slide) => ({ ...slide, key: crypto.randomUUID() })));
+            setUndo(undefined);
+            setError("");
+            setDrafts(false);
+          }}
+        />
+      )}
       {error && (
         <p
           role="alert"

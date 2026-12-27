@@ -632,6 +632,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Limit the initial Tailwind scan to the catalog and Gallery Studio. Compile showcase utilities with the shared theme and load them inside demo frames so browsing avoids the full preview stylesheet.
 
+## Reopen gallery work (0.93.0)
+
+- [x] Save partially captioned galleries as private local drafts. Reopen drafts and previous standalone TSX exports without running code. Check all images and confirm replacement before changing the active gallery.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

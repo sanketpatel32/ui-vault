@@ -7,7 +7,12 @@ export function galleryIssue(slides: GallerySpec["slides"]) {
   if (!slides.length) return "Add an image to start your gallery.";
   if (slides.length > maxPhotos) return "Use up to " + maxPhotos + " images.";
   const missing = slides.findIndex((slide) => !slide.alt.trim());
-  if (missing !== -1) return "Add alt text for image " + (missing + 1) + " to enable downloads.";
+  if (missing !== -1)
+    return (
+      "Add alt text for image " +
+      (missing + 1) +
+      " to export TSX or ZIP. You can still save a draft."
+    );
   return "";
 }
 
