@@ -24,6 +24,12 @@ export function stackLabel(key: string) {
   return technologyNames.get(key) ?? key.charAt(0).toUpperCase() + key.slice(1);
 }
 
+export const livePageSize = 4;
+
+export function liveOnly(params: URLSearchParams) {
+  return params.get("live") === "1" || params.get("view") === "live";
+}
+
 export interface BrowseFilters {
   q: string;
   src: string;

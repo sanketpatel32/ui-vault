@@ -14,7 +14,7 @@ import { kits } from "@/data/kits";
 import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 import { collections, favorites, recents, useStore } from "@/lib/store";
-import { browseResults } from "@/lib/browse";
+import { browseResults, liveOnly } from "@/lib/browse";
 import { FilterBar } from "@/components/filter-bar";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
@@ -76,7 +76,7 @@ export function Browse({
         tag: get("tag"),
         stack: get("stack"),
         sort: get("sort"),
-        live: get("live") === "1",
+        live: liveOnly(params),
       },
       pool,
       project?.itemNotes,
@@ -287,6 +287,7 @@ export function Browse({
           selection={picking}
           items={items}
           list={params.get("view") === "list"}
+          live={params.get("view") === "live"}
         />
       ) : empty ? (
         <EmptyState
@@ -308,6 +309,24 @@ export function Browse({
           action={
             <Button asChild>
               <Link to="/">Explore components</Link>
+            </Button>
+          }
+        />
+      ) : params.get("view") === "live" ? (
+        <EmptyState
+          icon={<SearchX />}
+          title="No live demos in these results"
+          description="Switch to the grid to include components with install instructions only."
+          action={
+            <Button
+              variant="outline"
+              onClick={() => {
+                const next = new URLSearchParams(params);
+                for (const key of ["live", "view", "page"]) next.delete(key);
+                setParams(next, { replace: true });
+              }}
+            >
+              Show all matching components
             </Button>
           }
         />

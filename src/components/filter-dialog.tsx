@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Check, Search, X } from "lucide-react";
 import { categories, type EntrySummary, type License } from "@/data";
-import { browseResults, filterCounts, stackLabel, type Facets } from "@/lib/browse";
+import { browseResults, liveOnly, filterCounts, stackLabel, type Facets } from "@/lib/browse";
 import { LICENSE_LABEL } from "@/lib/license";
 import { Input, Select } from "./ui/input";
 import { Modal } from "./modal";
@@ -72,7 +72,7 @@ export function FilterDialog({
           ...blank,
           q: params.get("q") ?? "",
           src: source ?? params.get("src") ?? "",
-          live: params.get("live") === "1",
+          live: liveOnly(params),
           sort: "",
           cat: category ?? "",
         },

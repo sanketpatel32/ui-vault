@@ -7,7 +7,15 @@ import { RouteFallback } from "./route-fallback";
 
 const DemoSource = lazy(() => import("./demo-source"));
 
-export function PreviewFrame({ name, previewKey }: { name: string; previewKey: string }) {
+export function PreviewFrame({
+  name,
+  previewKey,
+  inline = false,
+}: {
+  name: string;
+  previewKey: string;
+  inline?: boolean;
+}) {
   const theme = useTheme();
   const [code, setCode] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -18,8 +26,11 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
   const toggleSize = mobile ? "Full width" : "Phone width";
   return (
     <section
-      aria-label="Component example"
-      className="@container min-w-0 overflow-clip rounded-2xl border border-border bg-panel"
+      aria-label={inline ? name + " example" : "Component example"}
+      className={
+        "@container relative min-w-0 overflow-clip border-border bg-panel " +
+        (inline ? "mt-auto rounded-b-[13px] border-t" : "rounded-2xl border")
+      }
     >
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-1 border-b border-border px-1.5 py-2 @sm:px-3">
         <div className="flex items-center gap-1 text-[.8125rem] font-medium text-muted-fg">
@@ -85,22 +96,25 @@ export function PreviewFrame({ name, previewKey }: { name: string; previewKey: s
           </div>
         )}
       </div>
-      {code ? (
+      {code && (
         <Suspense fallback={<RouteFallback />}>
           <DemoSource previewKey={previewKey} />
         </Suspense>
-      ) : (
+      )}
+      <div hidden={code}>
         <DemoFrame
           name={name}
+          lazy={inline}
           previewKey={previewKey}
           theme={canvas}
           key={previewKey + ":" + restart}
           className={
-            "mx-auto block h-[clamp(345px,50dvh,560px)] w-full " +
+            "mx-auto block w-full " +
+            (inline ? "h-[320px] " : "h-[clamp(345px,50dvh,560px)] ") +
             (mobile ? "max-w-[390px] border-x border-border" : "")
           }
         />
-      )}
+      </div>
     </section>
   );
 }

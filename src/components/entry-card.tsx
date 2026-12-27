@@ -9,6 +9,7 @@ import { SourceBadge } from "./source-badge";
 import { CollectionButton } from "./collection-button";
 import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
+import { PreviewFrame } from "./preview-frame";
 import { iconUrl } from "@/lib/icon-svg";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ export function EntryCard({
   entry,
   project,
   list = false,
+  live = false,
   onView,
   selected,
   onSelect,
@@ -25,6 +27,7 @@ export function EntryCard({
   entry: EntrySummary;
   project?: Collection;
   list?: boolean;
+  live?: boolean;
   onView: () => void;
   selected?: boolean;
   onSelect?: () => void;
@@ -64,7 +67,7 @@ export function EntryCard({
         selected && "ring-2 ring-accent-solid z-[2]",
       )}
     >
-      {!list && (
+      {!list && !live && (
         <button
           type="button"
           className="entry-preview"
@@ -118,7 +121,7 @@ export function EntryCard({
         </button>
       )}
       <div className="entry-footer">
-        {list && onSelect && (
+        {(list || live) && onSelect && (
           <button
             className="vault-icon relative z-10"
             type="button"
@@ -163,7 +166,7 @@ export function EntryCard({
           </>
         )}
         <div className="relative flex shrink-0 items-center">
-          {(list || onSelect) && (
+          {(list || (onSelect && !live)) && (
             <button
               className="vault-icon"
               type="button"
@@ -184,6 +187,9 @@ export function EntryCard({
           )}
         </div>
       </div>
+      {live && entry.previewKey && (
+        <PreviewFrame name={entry.name} previewKey={entry.previewKey} inline />
+      )}
       {project && <CollectionNote key={project.id} project={project} entry={entry} />}
     </article>
   );

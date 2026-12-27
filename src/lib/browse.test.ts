@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { browseResults, filterCounts, type BrowseFilters } from "./browse";
+import { liveOnly, browseResults, filterCounts, type BrowseFilters } from "./browse";
 
 const filters = (patch: Partial<BrowseFilters> = {}): BrowseFilters => ({
   q: "",
@@ -64,4 +64,15 @@ test("a note can find the right item inside a collection, respecting filters and
   expect(browseResults(query, pool, notes)).toEqual([pool[3]]);
   expect(browseResults({ ...query, src: "other" }, pool, notes)).toEqual([]);
   expect(browseResults(query, pool)).toEqual([]);
+});
+
+test("Live view implies live-only results without replacing previous filters", () => {
+  const params = new URLSearchParams("view=live&q=button");
+  const list = browseResults(filters({ q: "button", live: liveOnly(params) }));
+  expect(list.length).toBeGreaterThan(4);
+  expect(list.every((e) => !!e.previewKey)).toBe(true);
+  params.set("view", "grid");
+  expect(liveOnly(params)).toBe(false);
+  params.set("live", "1");
+  expect(liveOnly(params)).toBe(true);
 });

@@ -404,6 +404,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Attach searchable, project-specific notes to components, back them up and export them to Markdown on request.
 
+## Live view (0.36.0)
+
+- [x] Try up to four interactive demos at a time directly inside filtered catalog results and personal collections.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -6,12 +6,13 @@ import {
   Layers,
   LayoutGrid,
   List,
+  Play,
   SlidersHorizontal,
   X,
 } from "lucide-react";
 import { sources, type EntrySummary } from "@/data";
 import { categoryBySlug, licensesWithCounts, sourceById } from "@/lib/registry";
-import { stackLabel } from "@/lib/browse";
+import { stackLabel, livePageSize } from "@/lib/browse";
 import { LICENSE_LABEL } from "@/lib/license";
 import { FilterDialog } from "./filter-dialog";
 
@@ -42,6 +43,7 @@ export function FilterBar({
     next.delete("page");
     setParams(next, { replace: true });
   }
+  const interactive = get("view") === "live";
   const list = get("view") === "list";
   const live = get("live") === "1";
   const sort = get("sort");
@@ -100,26 +102,30 @@ export function FilterBar({
           />
         )}
         <span className="mx-1 hidden h-5 w-px bg-border sm:block" />
-        <button
-          type="button"
-          role="switch"
-          aria-label="Live preview only"
-          aria-checked={live}
-          className="flex h-9 cursor-pointer items-center gap-2.5 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg aria-checked:text-fg"
-          onClick={() => set("live", live ? "" : "1")}
-        >
-          <span
-            className={
-              "inline-flex h-[18px] w-8 items-center rounded-full px-[3px] " +
-              (live ? "justify-end bg-accent-solid" : "bg-faint-fg/45")
-            }
+        {interactive ? (
+          <span className="text-[.8125rem] text-muted-fg">{livePageSize} demos per page</span>
+        ) : (
+          <button
+            type="button"
+            role="switch"
+            aria-label="Live preview only"
+            aria-checked={live}
+            className="flex h-9 cursor-pointer items-center gap-2.5 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg aria-checked:text-fg"
+            onClick={() => set("live", live ? "" : "1")}
           >
-            <span className={"size-3 rounded-full " + (live ? "bg-accent-fg" : "bg-white")} />
-          </span>
-          <span>
-            Live <span className="hidden sm:inline">preview </span>only
-          </span>
-        </button>
+            <span
+              className={
+                "inline-flex h-[18px] w-8 items-center rounded-full px-[3px] " +
+                (live ? "justify-end bg-accent-solid" : "bg-faint-fg/45")
+              }
+            >
+              <span className={"size-3 rounded-full " + (live ? "bg-accent-fg" : "bg-white")} />
+            </span>
+            <span>
+              Live <span className="hidden sm:inline">preview </span>only
+            </span>
+          </button>
+        )}
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <label className="relative flex h-9 items-center gap-2 rounded-md text-[.8125rem] font-medium text-muted-fg hover:text-fg">
             <ArrowDownWideNarrow className="hidden sm:block" size={16} />
@@ -150,7 +156,8 @@ export function FilterBar({
             <button
               type="button"
               aria-label="Grid view"
-              aria-pressed={!list}
+              title="Grid view"
+              aria-pressed={!list && !interactive}
               className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
               onClick={() => set("view", "")}
             >
@@ -158,12 +165,23 @@ export function FilterBar({
             </button>
             <button
               type="button"
+              title="List view"
               aria-label="List view"
               aria-pressed={list}
               className="vault-icon h-7 w-8 aria-pressed:bg-muted aria-pressed:text-fg"
               onClick={() => set("view", "list")}
             >
               <List size={17} />
+            </button>
+            <button
+              type="button"
+              aria-label="Live view"
+              title="Try interactive demos on this page"
+              aria-pressed={interactive}
+              className="vault-icon h-7 w-auto gap-1.5 px-2 text-xs font-medium aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+              onClick={() => set("view", "live")}
+            >
+              <Play size={13} /> Live
             </button>
           </div>
         </div>

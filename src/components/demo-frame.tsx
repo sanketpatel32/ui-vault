@@ -6,6 +6,7 @@ interface Props {
   previewKey: string;
   theme: "light" | "dark";
   dots?: boolean;
+  lazy?: boolean;
   accent?: Accent;
   className?: string;
   style?: CSSProperties;
@@ -18,6 +19,7 @@ export function DemoFrame({
   previewKey,
   theme,
   dots = true,
+  lazy = false,
   accent = "default",
   className,
   style,
@@ -43,6 +45,7 @@ export function DemoFrame({
   return (
     <iframe
       ref={frame}
+      loading={lazy ? "lazy" : "eager"}
       title={name + " interactive preview"}
       onLoad={apply}
       src={url}
