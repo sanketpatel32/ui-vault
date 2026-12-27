@@ -17,11 +17,11 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-lg border border-border bg-black/60",
+        "relative overflow-hidden rounded-lg border border-border bg-[#101115]",
         className,
       )}
     >
-      <pre className="overflow-x-auto p-3.5 pr-12 font-mono text-[13px] leading-relaxed text-zinc-200">
+      <pre className="overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] p-3.5 pr-12 font-mono text-[13px] leading-relaxed text-zinc-200">
         <code>
           {highlightShell(code).map((token, i) =>
             tokenClass[token.kind] ? (
@@ -34,7 +34,10 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
           )}
         </code>
       </pre>
-      <CopyButton text={code} className="absolute top-2 right-2 hover:bg-white/10" />
+      <CopyButton
+        text={code}
+        className="absolute top-2 right-2 text-zinc-300 hover:bg-white/10 hover:text-white"
+      />
     </div>
   );
 }

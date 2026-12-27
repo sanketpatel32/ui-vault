@@ -1,86 +1,89 @@
-import { useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
-import type { SourceId } from "@/data";
-import { entriesBySource, sourceById } from "@/lib/registry";
-import { LicenseBadge } from "@/components/license-badge";
-import { EntryGrid } from "@/components/entry-grid";
-import { CodeBlock } from "@/components/code-block";
+import { useSearchParams, Link } from "react-router-dom";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
+import { sourcesWithCounts } from "@/lib/registry";
+import type { Source } from "@/data";
 import { EmptyState } from "@/components/empty-state";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { CodeBlock } from "@/components/code-block";
+import { LicenseBadge } from "@/components/license-badge";
+import { SourceBadge } from "@/components/source-badge";
 
-export function SourcePage() {
-  const { id = "" } = useParams();
-  const source = sourceById.get(id as SourceId);
-  // Stable identity across unrelated re-renders so EntryGrid keeps its page window.
-  const items = useMemo(() => (source ? entriesBySource(source.id) : []), [source]);
-
-  if (!source) {
-    return <EmptyState title="Unknown source" description={`No source named “${id}” exists.`} />;
-  }
-
+const libraries = sourcesWithCounts().sort((a, b) => a.name.localeCompare(b.name));
+export function Libraries() {
+  const [params, setParams] = useSearchParams();
+  const q = params.get("q")?.trim().toLowerCase() ?? "";
+  const results = libraries.filter((s) =>
+    [s.id, s.name, s.tagline, ...s.stack].join(" ").toLowerCase().includes(q),
+  );
   return (
     <div className="space-y-6">
-      <Link
-        to="/browse"
-        className="inline-flex items-center gap-1 text-xs text-muted-fg transition-colors hover:text-accent-text"
-      >
-        <ArrowLeft size={12} /> All components
-      </Link>
-
-      <header className="rounded-2xl border border-border bg-panel p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <span
-              className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white"
-              style={{ backgroundColor: source.color }}
-            >
-              {source.name.slice(0, 1)}
-            </span>
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight">{source.name}</h1>
-              <p className="mt-0.5 text-sm text-muted-fg">{source.tagline}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <LicenseBadge license={source.license} />
-                {source.stack.map((tech) => (
-                  <Badge key={tech}>{tech}</Badge>
-                ))}
-              </div>
-            </div>
-          </div>
-          <Button variant="outline" size="sm" asChild>
-            <a href={source.url} target="_blank" rel="noopener noreferrer">
-              Visit site <ExternalLink size={12} />
-            </a>
-          </Button>
-        </div>
-
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-fg">{source.description}</p>
-
-        {source.install && (
-          <div className="mt-4 max-w-xl">
-            <p className="mb-1.5 text-[11px] font-semibold tracking-[0.14em] text-faint-fg uppercase">
-              {source.installLabel ?? "Install"}
-            </p>
-            <CodeBlock code={source.install} />
-          </div>
-        )}
-
-        {source.notes && (
-          <p className="mt-4 flex max-w-2xl items-start gap-2 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-warning-text">
-            <ShieldCheck size={14} className="mt-0.5 shrink-0" />
-            {source.notes}
-          </p>
-        )}
-      </header>
-
       <div>
-        <h2 className="mb-4 text-lg font-semibold tracking-tight">
-          {items.length} cataloged from {source.name}
-        </h2>
-        <EntryGrid items={items} />
+        <h1 className="text-3xl font-semibold tracking-tight">Libraries</h1>
+        <p role="status" className="mt-1.5 text-sm text-muted-fg">
+          {results.length} {results.length === 1 ? "library" : "libraries"}
+        </p>
       </div>
+      {results.length === 0 ? (
+        <EmptyState
+          title="No matching libraries"
+          description="Try the library name or a technology it uses."
+          action={
+            <button type="button" className="vault-control" onClick={() => setParams({})}>
+              Clear search
+            </button>
+          }
+        />
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {results.map((s) => (
+            <Link
+              to={"/source/" + s.id}
+              key={s.id}
+              className="rounded-xl border border-border bg-panel p-5 hover:border-faint-fg"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <SourceBadge source={s.id} className="text-base font-semibold text-fg" />
+                <ChevronRight size={16} className="text-faint-fg" />
+              </div>
+              <p className="mt-2 text-sm text-muted-fg">{s.tagline}</p>
+              <p className="mt-4 text-xs text-faint-fg">
+                {s.count} {s.count === 1 ? "component" : "components"}
+              </p>
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
+  );
+}
+
+export function SourceInfo({ source }: { source: Source }) {
+  return (
+    <details className="nav-group rounded-xl border border-border bg-panel p-4 text-sm">
+      <summary className="flex cursor-pointer list-none items-center gap-3 font-medium">
+        <ChevronDown className="group-chevron" size={16} />
+        About this library
+        <LicenseBadge license={source.license} />
+      </summary>
+      <div className="mt-4 grid max-w-3xl gap-3 text-muted-fg">
+        <p>{source.description}</p>
+        <p>{source.stack.join(" · ")}</p>
+        {source.install && (
+          <>
+            <h2 className="text-fg">{source.installLabel ?? "Install"}</h2>
+            <CodeBlock code={source.install} />
+          </>
+        )}
+        {source.notes && <p>{source.notes}</p>}
+        <a
+          className="inline-flex items-center gap-1 text-accent-text"
+          href={source.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Visit {source.name}
+          <ArrowUpRight size={15} />
+        </a>
+      </div>
+    </details>
   );
 }

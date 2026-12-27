@@ -18,8 +18,10 @@ function segment(pathname: string, prefix: string): string | null {
 export function pageName(pathname: string): string {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return "Home";
-  if (path === "/browse") return "Browse";
-  if (path === "/favorites") return "Favorites";
+  if (path === "/browse") return "Explore";
+  if (path === "/favorites") return "Saved";
+  if (path === "/recent") return "Recently viewed";
+  if (path === "/libraries") return "Libraries";
 
   const entryId = segment(path, "/component/");
   if (entryId !== null) return entryById.get(entryId)?.name ?? "Unknown component";

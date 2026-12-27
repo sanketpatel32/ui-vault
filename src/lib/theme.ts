@@ -34,7 +34,7 @@ export function toggleTheme() {
   const root = document.documentElement;
   root.classList.add("theme-anim");
   root.classList.toggle("dark", current === "dark");
-  window.setTimeout(() => root.classList.remove("theme-anim"), 400);
+  window.setTimeout(() => root.classList.remove("theme-anim"), 100);
   try {
     localStorage.setItem(THEME_KEY, current);
   } catch {

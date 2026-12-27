@@ -1,62 +1,166 @@
-import { Link } from "react-router-dom";
-import { Heart, Menu, Moon, Search, Sun } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Command, Menu, Moon, PanelLeftOpen, Search, Shuffle, Sun, X } from "lucide-react";
+import { entries } from "@/data";
 import { toggleTheme, useTheme } from "@/lib/theme";
-import { favorites, useStore } from "@/lib/store";
+
+const demos = entries.filter((e) => e.previewKey);
+function SearchBox() {
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const global = pathname.startsWith("/component/");
+  const current = new URLSearchParams(search).get("q") ?? "";
+  const [value, setValue] = useState(current);
+  const [old, setOld] = useState(current);
+  if (old !== current) {
+    setOld(current);
+    setValue(current);
+  }
+  const submit = useCallback(
+    (q: string) => {
+      const p = new URLSearchParams(global ? "" : search);
+      if (q) p.set("q", q);
+      else p.delete("q");
+      p.delete("page");
+      void navigate(
+        { pathname: global ? "/" : pathname, search: p.toString() },
+        { replace: !global },
+      );
+    },
+    [global, search, navigate, pathname],
+  );
+  useEffect(() => {
+    if (current === value || global) return;
+    const id = setTimeout(() => submit(value), 130);
+    return () => clearTimeout(id);
+  }, [value, current, submit, global]);
+  const placeholder = global
+    ? "Search all components and press Enter…"
+    : pathname === "/libraries"
+      ? "Search libraries…"
+      : pathname === "/favorites"
+        ? "Search saved components…"
+        : pathname === "/recent"
+          ? "Search recently viewed…"
+          : "Search components, libraries, tags…";
+  return (
+    <form
+      role="search"
+      className="relative flex h-10 min-w-0 max-w-[560px] flex-1 items-center gap-2.5 rounded-[10px] border border-border bg-panel pl-3.5 pr-2 focus-within:border-ring"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit(value);
+      }}
+    >
+      <Search size={17} className="shrink-0 text-muted-fg" />
+      <input
+        id="catalog-search"
+        type="search"
+        autoComplete="off"
+        aria-label={placeholder.slice(0, -1)}
+        placeholder="Search…"
+        className="peer h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-faint-fg sm:text-sm sm:placeholder:text-transparent [&::-webkit-search-cancel-button]:hidden"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-10 right-10 hidden truncate text-sm text-faint-fg sm:peer-placeholder-shown:block"
+      >
+        {placeholder}
+      </span>
+      {value ? (
+        <button
+          type="button"
+          aria-label="Clear search"
+          className="vault-icon"
+          onClick={() => {
+            setValue("");
+            document.getElementById("catalog-search")?.focus();
+          }}
+        >
+          <X size={16} />
+        </button>
+      ) : (
+        <kbd className="hidden h-5 min-w-5 place-items-center rounded border border-border px-1 font-sans text-xs text-faint-fg sm:grid">
+          /
+        </kbd>
+      )}
+    </form>
+  );
+}
 
 export function Topbar({
+  collapsed,
+  onExpand,
   onOpenMenu,
   onOpenPalette,
 }: {
+  collapsed: boolean;
+  onExpand: () => void;
   onOpenMenu: () => void;
   onOpenPalette: () => void;
 }) {
   const theme = useTheme();
-  const favCount = useStore(favorites).length;
-
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  function surprise() {
+    const pool = demos.filter((e) => pathname !== "/component/" + e.id);
+    void navigate("/component/" + pool[Math.floor(Math.random() * pool.length)].id);
+  }
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border/80 bg-bg/75 px-4 backdrop-blur-xl lg:px-8">
-      <button
-        type="button"
-        aria-label="Open menu"
-        className="shrink-0 cursor-pointer rounded-lg p-2 text-muted-fg hover:bg-muted hover:text-fg lg:hidden"
-        onClick={onOpenMenu}
-      >
-        <Menu size={18} />
-      </button>
-
-      <button
-        type="button"
-        onClick={onOpenPalette}
-        className="flex h-9 max-w-md min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-muted/40 px-3 text-sm text-faint-fg transition-all hover:border-accent/40 hover:bg-muted hover:text-fg hover:shadow-sm hover:shadow-accent/10"
-      >
-        <Search size={15} className="shrink-0" />
-        <span className="flex-1 truncate text-left">Search components, sources, tags…</span>
-        <kbd className="hidden shrink-0 rounded border border-border bg-bg px-1.5 py-0.5 font-mono text-[10px] text-faint-fg shadow-sm sm:block">
-          Ctrl K
-        </kbd>
-      </button>
-
-      <div className="ml-auto flex shrink-0 items-center gap-1">
-        {favCount > 0 && (
-          <Link
-            to="/favorites"
-            aria-label={`Favorites (${favCount})`}
-            className="relative rounded-lg p-2 text-muted-fg transition-colors hover:bg-muted hover:text-amber-400"
-          >
-            <Heart size={17} />
-            <span className="absolute top-1 right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-accent-solid px-0.5 text-[9px] font-semibold text-accent-fg tabular-nums">
-              {favCount}
-            </span>
-          </Link>
-        )}
+    <header className="sticky top-0 z-30 border-b border-border bg-bg">
+      <div className="vault-width flex h-16 items-center gap-2 sm:h-[72px] sm:gap-4">
         <button
           type="button"
-          aria-label="Toggle theme"
-          className="cursor-pointer rounded-lg p-2 text-muted-fg transition-colors hover:bg-muted hover:text-fg"
-          onClick={toggleTheme}
+          aria-label="Open menu"
+          className="vault-icon -ml-1 lg:hidden"
+          onClick={onOpenMenu}
         >
-          {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          <Menu size={20} />
         </button>
+        {collapsed && (
+          <button
+            type="button"
+            aria-label="Expand sidebar"
+            className="vault-icon hidden lg:inline-flex"
+            onClick={onExpand}
+          >
+            <PanelLeftOpen size={18} />
+          </button>
+        )}
+        <SearchBox key={pathname} />
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            aria-label="Surprise me"
+            title="Open a random live preview"
+            onClick={surprise}
+            className="vault-control max-sm:size-9 max-sm:border-none max-sm:bg-transparent max-sm:p-0"
+          >
+            <Shuffle size={15} />
+            <span className="hidden sm:block">Surprise me</span>
+          </button>
+          <span aria-hidden className="mx-2 hidden h-5 w-px bg-border sm:block" />
+          <button
+            type="button"
+            aria-label="Quick jump"
+            title="Quick jump (Ctrl K)"
+            onClick={onOpenPalette}
+            className="vault-icon hidden sm:inline-flex"
+          >
+            <Command size={17} />
+          </button>
+          <button
+            type="button"
+            aria-label="Toggle theme"
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            className="vault-icon"
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={18} />}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -1,50 +1,103 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play, Terminal } from "lucide-react";
 import type { EntrySummary } from "@/data";
-import { categoryBySlug } from "@/lib/registry";
-import { SourceBadge } from "@/components/source-badge";
-import { LicenseBadge, PreviewBadge } from "@/components/license-badge";
-import { StarButton } from "@/components/star-button";
+import { categoryBySlug, sourceById } from "@/lib/registry";
+import { SourceBadge } from "./source-badge";
+import { StarButton } from "./star-button";
+import { CopyButton } from "./copy-button";
+import { cn } from "@/lib/utils";
 
-export function EntryCard({ entry }: { entry: EntrySummary }) {
+export function EntryCard({ entry, list = false }: { entry: EntrySummary; list?: boolean }) {
   const category = categoryBySlug.get(entry.category);
+  const label = entry.name + " from " + sourceById.get(entry.source)?.name;
+  const art = entry.thumbnail && !list;
   return (
-    <div className="relative transition-transform duration-200 hover:-translate-y-0.5">
-      <Link
-        to={`/component/${entry.id}`}
-        className="group relative flex h-full flex-col gap-3 rounded-xl border border-border bg-panel p-4 transition-all duration-200 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <SourceBadge source={entry.source} />
-            <LicenseBadge license={entry.license} />
-            <PreviewBadge entry={entry} />
-          </div>
-          <span aria-hidden="true" className="-mt-1 -mr-1 h-7 w-7 shrink-0" />
-        </div>
-
-        <div>
-          <h3 className="font-semibold leading-tight text-fg transition-colors group-hover:text-accent-text">
-            {entry.name}
-          </h3>
-          <p className="mt-1 line-clamp-2 text-sm leading-snug text-muted-fg">
-            {entry.description}
-          </p>
-        </div>
-
-        {category && (
-          <div className="mt-auto flex items-center justify-between pt-1">
-            <span className="rounded-md border border-border bg-muted/60 px-1.5 py-0.5 text-[11px] text-muted-fg">
-              {category.name}
+    <article className={cn("entry-card min-w-0", list && "entry-row")}>
+      {art ? (
+        <img
+          src={import.meta.env.BASE_URL + "covers/" + entry.id + ".webp"}
+          width="840"
+          height="456"
+          loading={entry.cover && entry.cover <= 6 ? "eager" : "lazy"}
+          alt=""
+          className="entry-cover"
+        />
+      ) : (
+        !list && (
+          <div className="flex flex-1 flex-col items-start gap-4 border-b border-border p-5">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-fg">
+              {entry.previewKey ? (
+                <>
+                  <Play size={14} className="text-accent-text" />
+                  Live preview
+                </>
+              ) : (
+                <>
+                  <Terminal size={15} />
+                  Install & docs
+                </>
+              )}
             </span>
-            <ArrowUpRight
-              size={14}
-              className="text-accent-text opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-            />
+            <p className="line-clamp-4 text-sm leading-relaxed text-muted-fg">
+              {entry.description}
+            </p>
           </div>
+        )
+      )}
+      <div className="entry-footer mt-auto">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-[.9375rem] font-semibold tracking-[-.02em]">
+            <Link
+              to={"/component/" + entry.id}
+              state={{ fromCatalog: true }}
+              className="entry-link"
+              title={label}
+              aria-label={label}
+            >
+              <span className="line-clamp-2 [overflow-wrap:anywhere]">{entry.name}</span>
+              {art && (
+                <span className="entry-open" aria-hidden>
+                  <ArrowUpRight size={16} />
+                </span>
+              )}
+            </Link>
+          </h2>
+          <div className="entry-meta mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-fg">
+            <SourceBadge
+              source={entry.source}
+              className="max-w-[70%] shrink-0 truncate text-xs font-normal"
+            />
+            <span aria-hidden className="text-faint-fg">
+              ·
+            </span>
+            <span className="truncate">{category?.name}</span>
+          </div>
+        </div>
+        {list && (
+          <>
+            <p className="hidden min-w-0 flex-[1.5] truncate text-sm text-muted-fg xl:block">
+              {entry.description}
+            </p>
+            <span className="hidden items-center gap-1.5 text-xs text-muted-fg sm:flex">
+              {entry.previewKey ? (
+                <>
+                  <Play className="text-accent-text" size={13} />
+                  Live preview
+                </>
+              ) : (
+                <>
+                  <Terminal size={14} />
+                  Install & docs
+                </>
+              )}
+            </span>
+          </>
         )}
-      </Link>
-      <StarButton id={entry.id} className="absolute top-3 right-3" />
-    </div>
+        <div className="relative flex shrink-0 items-center">
+          <CopyButton entries={[entry]} label={"Copy install command for " + label} />
+          <StarButton id={entry.id} />
+        </div>
+      </div>
+    </article>
   );
 }

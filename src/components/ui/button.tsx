@@ -11,10 +11,9 @@ const buttonVariants = cva(
         default: "bg-accent-solid text-accent-fg shadow-sm hover:bg-accent-solid/90",
         destructive:
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 bg-red-600 text-white",
-        outline:
-          "border border-border bg-transparent shadow-xs hover:bg-muted hover:text-accent-foreground",
+        outline: "border border-border bg-transparent shadow-xs hover:bg-muted hover:text-fg",
         secondary: "bg-muted text-fg shadow-xs hover:bg-muted/80",
-        ghost: "hover:bg-muted hover:text-accent-foreground",
+        ghost: "hover:bg-muted hover:text-fg",
         link: "text-accent-text underline-offset-4 hover:underline",
         subtle: "bg-muted text-fg hover:bg-accent-soft hover:text-accent-text",
       },

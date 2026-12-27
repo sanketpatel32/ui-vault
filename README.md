@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3157 entries · 25 categories · 33 sources · 766 live previews**
+**3157 entries · 25 categories · 33 sources · 612 live previews**
 
 </div>
 
@@ -19,12 +19,17 @@ UI Vault brings vendorable components from thirty-three open-source libraries in
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
   entries (v0.3.0 policy).
-- **Live previews** — components are vendored into `src/showcase/` and render live on
-  their detail page (lazy-loaded, reduced-motion aware); the rest show their install
-  command and source link.
-- **Search & filter** — fuzzy search (⌘K / Ctrl-K palette), filter by source, license and tag;
-  filter state lives in the URL so views are shareable.
-- **Favorites & recents** — star anything; stored in localStorage. There is no backend.
+- **Explore** opens directly to the catalog. The first 18 cards have illustrations. Other
+  images are captures of local demos. Open the card to try the actual example.
+- **Search** with a component name, tags or a library and a name together. Press / to search
+  this view, or Ctrl/⌘ K to jump directly to a component. Filter by library, category, license,
+  tag or live preview availability. The URL keeps the query, filters, layout and page.
+- **Try a component** at phone width or full width, change its theme, replay animations
+  and inspect or copy the local demo files. These examples may use project-specific imports.
+  Each entry also links to the original documentation and includes a copyable install command.
+- **Saved** keeps bookmarks in the browser. Compare two saved components side by side or
+  copy distinct install commands for the current selection. Recently viewed keeps the last
+  twelve components you opened.
 - **llms.txt for everything** — `/llms.txt`, `/llms-full.txt`, `/llms/sources/*`, `/llms/categories/*`
   are generated from the registry on every `npm run llms` (runs automatically before dev/build).
 

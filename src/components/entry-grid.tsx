@@ -1,51 +1,68 @@
-import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { EntrySummary } from "@/data";
-import { EntryCard } from "@/components/entry-card";
-import { cn } from "@/lib/utils";
+import { EntryCard } from "./entry-card";
 
-const PAGE_SIZE = 60;
-
-/**
- * Renders an entry list in growing pages instead of mounting every card at once —
- * the full registry is ~64k DOM nodes when unfiltered. More cards mount as the
- * sentinel scrolls into view.
- */
-export function EntryGrid({ items, className }: { items: EntrySummary[]; className?: string }) {
-  const [visible, setVisible] = useState(PAGE_SIZE);
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const [prevItems, setPrevItems] = useState(items);
-  if (items !== prevItems) {
-    // New result set — reset the window during render, not in an effect.
-    setPrevItems(items);
-    setVisible(PAGE_SIZE);
+const PAGE_SIZE = 24;
+export function EntryGrid({ items, list = false }: { items: EntrySummary[]; list?: boolean }) {
+  const [params, setParams] = useSearchParams();
+  const total = Math.ceil(items.length / PAGE_SIZE);
+  const page = Math.min(total, Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1));
+  const start = (page - 1) * PAGE_SIZE;
+  function go(next: number) {
+    const p = new URLSearchParams(params);
+    if (next === 1) p.delete("page");
+    else p.set("page", String(next));
+    setParams(p);
+    document.getElementById("main")?.focus({ preventScroll: true });
   }
-
-  useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el || visible >= items.length) return;
-    const io = new IntersectionObserver(
-      (observed) => {
-        if (observed.some((e) => e.isIntersecting)) {
-          setVisible((v) => Math.min(v + PAGE_SIZE, items.length));
-        }
-      },
-      { rootMargin: "800px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [items.length, visible]);
-
   return (
     <div>
-      <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-3", className)}>
-        {items.slice(0, visible).map((entry) => (
-          <EntryCard key={entry.id} entry={entry} />
+      <div className={list ? "entry-list" : "entry-grid"}>
+        {items.slice(start, start + PAGE_SIZE).map((entry) => (
+          <EntryCard key={entry.id} entry={entry} list={list} />
         ))}
       </div>
-      {visible < items.length && (
-        <div ref={sentinelRef} className="py-6 text-center text-xs text-faint-fg">
-          Showing {visible.toLocaleString()} of {items.length.toLocaleString()} — scroll for more
-        </div>
+      {total > 1 && (
+        <nav
+          aria-label="Results pages"
+          className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm text-muted-fg"
+        >
+          <button
+            type="button"
+            className="vault-control"
+            disabled={page === 1}
+            onClick={() => go(page - 1)}
+          >
+            <ChevronLeft size={15} />
+            <span className="max-sm:sr-only">Previous</span>
+          </button>
+          <label>
+            Page{" "}
+            <select
+              value={page}
+              aria-label="Page"
+              className="cursor-pointer rounded-md bg-panel px-2 py-1"
+              onChange={(e) => go(Number(e.target.value))}
+            >
+              {Array.from({ length: total }, (_, i) => (
+                <option key={i} value={i + 1}>
+                  {i + 1}
+                </option>
+              ))}
+            </select>{" "}
+            of {total}
+          </label>
+          <button
+            type="button"
+            className="vault-control"
+            disabled={page === total}
+            onClick={() => go(page + 1)}
+          >
+            <span className="max-sm:sr-only">Next</span>
+            <ChevronRight size={15} />
+          </button>
+        </nav>
       )}
     </div>
   );

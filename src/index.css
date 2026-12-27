@@ -1,65 +1,27 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "./showcase/_shared/animata/theme.css";
+@import "./catalog.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  color-scheme: light;
-  --bg: #f4f4f6;
-  --panel: #ffffff;
-  --border: #d9d9de;
-  --fg: #18181b;
-  --muted: #ededf0;
-  --muted-fg: #66666e;
-  --faint-fg: #6a6a72;
-  --accent: #7c3aed;
-  --accent-fg: #ffffff;
-  --accent-soft: #f1ecfd;
-  --accent-text: #7c3aed;
-  --accent-solid: #7c3aed;
-  --ring: #7c3aed;
-  --destructive: #dc2626;
-  --destructive-fg: #ffffff;
-  --info: #0284c7;
-  --info-fg: #ffffff;
-  --success: #16a34a;
-  --success-fg: #ffffff;
-  --warning: #d97706;
-  --warning-fg: #ffffff;
-  --warning-text: #b45309;
-  --chart-1: #7c3aed;
-  --chart-2: #0891b2;
-  --chart-3: #f59e0b;
-  --chart-4: #ef4444;
-  --chart-5: #10b981;
-  --border-100: #ececf1;
-  --border-700: #3f3f46;
-  --brand-300: #c4b5fd;
-  --brand-400: #a78bfa;
-  --backdrop: #0a0a0c;
-  --grad-from: #7c3aed;
-  --grad-to: #0891b2;
-  --glow-1: color-mix(in oklab, var(--accent) 9%, transparent);
-  --glow-2: color-mix(in oklab, #0891b2 7%, transparent);
-}
-
-/* scoped light surface — lets the preview canvas force light mode inside a dark app */
+:root,
 .light {
   color-scheme: light;
-  --bg: #f4f4f6;
+  --sidebar: #f4f5f6;
+  --bg: #fbfbfc;
   --panel: #ffffff;
   --border: #d9d9de;
   --fg: #18181b;
   --muted: #ededf0;
   --muted-fg: #66666e;
   --faint-fg: #6a6a72;
-  --accent: #7c3aed;
+  --accent: #087659;
   --accent-fg: #ffffff;
-  --accent-soft: #f1ecfd;
-  --accent-text: #7c3aed;
-  --accent-solid: #7c3aed;
-  --ring: #7c3aed;
+  --accent-soft: #dcf7ed;
+  --accent-text: #087659;
+  --accent-solid: #087659;
+  --ring: #087659;
   --destructive: #dc2626;
   --destructive-fg: #ffffff;
   --info: #0284c7;
@@ -69,7 +31,7 @@
   --warning: #d97706;
   --warning-fg: #ffffff;
   --warning-text: #b45309;
-  --chart-1: #7c3aed;
+  --chart-1: #087659;
   --chart-2: #0891b2;
   --chart-3: #f59e0b;
   --chart-4: #ef4444;
@@ -79,7 +41,7 @@
   --brand-300: #c4b5fd;
   --brand-400: #a78bfa;
   --backdrop: #0a0a0c;
-  --grad-from: #7c3aed;
+  --grad-from: #087659;
   --grad-to: #0891b2;
   --glow-1: color-mix(in oklab, var(--accent) 9%, transparent);
   --glow-2: color-mix(in oklab, #0891b2 7%, transparent);
@@ -87,19 +49,20 @@
 
 .dark {
   color-scheme: dark;
-  --bg: #09090b;
-  --panel: #101013;
-  --border: #26262b;
+  --sidebar: #121316;
+  --bg: #0e0f11;
+  --panel: #17181b;
+  --border: #2a2b2f;
   --fg: #fafafa;
-  --muted: #18181b;
+  --muted: #26272b;
   --muted-fg: #a1a1aa;
-  --faint-fg: #8b8b94;
-  --accent: #8b5cf6;
-  --accent-fg: #ffffff;
-  --accent-soft: #1a1523;
-  --accent-text: #9373f8;
-  --accent-solid: #7c3aed;
-  --ring: #8b5cf6;
+  --faint-fg: #93959f;
+  --accent: #61deac;
+  --accent-fg: #10201a;
+  --accent-soft: #173029;
+  --accent-text: #78edbc;
+  --accent-solid: #78edbc;
+  --ring: #61deac;
   --destructive: #ef4444;
   --destructive-fg: #ffffff;
   --info: #38bdf8;
@@ -109,7 +72,7 @@
   --warning: #f59e0b;
   --warning-fg: #451a03;
   --warning-text: #fde68a;
-  --chart-1: #8b5cf6;
+  --chart-1: #61deac;
   --chart-2: #22d3ee;
   --chart-3: #fbbf24;
   --chart-4: #f87171;
@@ -119,7 +82,7 @@
   --brand-300: #d8b4fe;
   --brand-400: #c4b5fd;
   --backdrop: #000000;
-  --grad-from: #8b5cf6;
+  --grad-from: #61deac;
   --grad-to: #22d3ee;
   --glow-1: color-mix(in oklab, var(--accent) 20%, transparent);
   --glow-2: color-mix(in oklab, #22d3ee 13%, transparent);
@@ -584,34 +547,9 @@ body {
 
 /* ---- hub motion & atmosphere ---- */
 
-/* brief cross-fade of surfaces while switching themes (class added by toggleTheme) */
-.theme-anim,
-.theme-anim *,
-.theme-anim *::before,
-.theme-anim *::after {
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    fill 0.3s ease,
-    stroke 0.3s ease,
-    box-shadow 0.3s ease !important;
+.theme-anim * {
+  transition: none !important;
 }
-
-@keyframes vault-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.animate-rise {
-  animation: vault-rise 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-in,
@@ -633,25 +571,7 @@ body {
   }
 }
 
-/* home hero — quiet dot grid, fading toward the fold */
-.vault-grid {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--border) 80%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black 20%, transparent 78%);
-}
-
-/* home hero — accent/cyan glow bleeding from the top edge (tuned per theme) */
-.vault-glow {
-  background:
-    radial-gradient(42rem 20rem at 18% -8%, var(--glow-1), transparent 65%),
-    radial-gradient(36rem 18rem at 82% -12%, var(--glow-2), transparent 65%);
-}
-
-/* gradient display text (headline accent phrase, 404) */
+/* 404 headline */
 .text-gradient {
   background: linear-gradient(100deg, var(--grad-from) 0%, var(--grad-to) 100%);
   -webkit-background-clip: text;

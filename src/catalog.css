@@ -1,0 +1,227 @@
+@layer components {
+  .vault-width {
+    width: 100%;
+    max-width: 1580px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.65vw, 2.75rem);
+  }
+  .vault-sidebar {
+    background-color: var(--sidebar);
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.68rem;
+    padding: 0.58rem 0.75rem;
+    font-size: 0.84375rem;
+    font-weight: 450;
+    letter-spacing: -0.012em;
+    color: var(--muted-fg);
+    border-radius: 0.5rem;
+  }
+  .nav-group:not([open]) .group-chevron {
+    transform: rotate(-90deg);
+  }
+  .nav-item svg {
+    flex-shrink: 0;
+  }
+  :is(.nav-item.nav-current, .nav-item.nav-current:hover) {
+    color: var(--accent-text);
+    background-color: var(--accent-soft);
+    font-weight: 550;
+  }
+  .vault-icon,
+  .vault-control {
+    display: inline-flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transition:
+      color 120ms ease-out,
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+  .vault-icon {
+    width: 2.125rem;
+    height: 2.125rem;
+    color: var(--muted-fg);
+  }
+  .vault-icon svg,
+  .vault-control svg {
+    stroke-width: 1.8;
+    flex-shrink: 0;
+  }
+  .vault-control {
+    padding-inline: 0.8125rem;
+    min-height: 2.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    background-color: var(--panel);
+  }
+  .vault-control:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+  }
+  .entry-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 140ms ease-out;
+  }
+  .entry-footer {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.94rem 0.7rem 0.94rem 1.05rem;
+  }
+  @container (width < 17.5rem) {
+    .entry-meta > span:not(:first-child) {
+      display: none;
+    }
+    .entry-meta > span:first-child {
+      max-width: 100%;
+    }
+  }
+  .entry-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 840/456;
+    object-fit: cover;
+    border-radius: 13px 13px 0 0;
+    border-bottom: 1px solid var(--border);
+    background-color: #101114;
+  }
+  .entry-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .entry-open {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6rem;
+    background: #111a;
+    color: white;
+    opacity: 0;
+    transition: opacity 140ms ease-out;
+  }
+  .entry-link:focus-visible .entry-open {
+    opacity: 1;
+  }
+  .entry-list {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .entry-row {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .entry-row + .entry-row {
+    border-block-start: 1px solid var(--border);
+  }
+  .entry-row .entry-footer {
+    column-gap: 1.25rem;
+  }
+  .vault-notice {
+    position: fixed;
+    z-index: 80;
+    inset-block-end: 2rem;
+    inset-inline: 0;
+    margin: auto;
+    width: fit-content;
+    max-width: 90%;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 0.875rem;
+    box-shadow: 0 5px 20px #0002;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vault-icon:hover,
+    .nav-item:hover,
+    .vault-control:enabled:hover {
+      background: var(--muted);
+      color: var(--fg);
+    }
+    .entry-card:hover {
+      border-color: color-mix(in srgb, var(--fg) 30%, var(--border));
+    }
+    .entry-row:hover {
+      background: var(--panel);
+    }
+    .entry-link:hover .entry-open {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 40rem) {
+    .entry-grid {
+      gap: 1rem;
+    }
+
+    .vault-control {
+      padding-inline: 0.625rem;
+    }
+    .entry-footer {
+      gap: 0.25rem;
+      padding-inline: 0.875rem 0.5rem;
+    }
+    .entry-row .entry-footer {
+      column-gap: 0.3rem;
+    }
+    .vault-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    input,
+    select {
+      font-size: 1rem;
+    }
+  }
+}
+.vault-sidebar nav {
+  scrollbar-width: none;
+}
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-block-start: 5rem;
+}
+html:has(.preview-dots) {
+  scrollbar-gutter: auto;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+:where(a, button, summary, select, textarea):focus-visible,
+label:has(select:focus-visible),
+.entry-card:has(.entry-link:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.entry-link:focus-visible {
+  outline: none;
+}

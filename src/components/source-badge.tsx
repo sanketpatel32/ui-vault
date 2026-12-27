@@ -20,8 +20,11 @@ export function SourceBadge({
         className,
       )}
     >
-      <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-      {showName && s.name}
+      <span
+        className="h-2 w-2 shrink-0 rounded-full ring-1 ring-fg/10"
+        style={{ backgroundColor: s.color }}
+      />
+      {showName && <span className="truncate">{s.name}</span>}
     </span>
   );
 }

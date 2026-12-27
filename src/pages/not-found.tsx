@@ -8,10 +8,10 @@ export function NotFound() {
         404<span className="sr-only"> — Page not found</span>
       </h1>
       <p className="max-w-sm text-sm leading-relaxed text-muted-fg">
-        This page fell into a WebGL background and never came back.
+        We couldn’t find this page in UI Vault.
       </p>
       <Button asChild variant="outline">
-        <Link to="/">Back to safety</Link>
+        <Link to="/">Explore components</Link>
       </Button>
     </div>
   );

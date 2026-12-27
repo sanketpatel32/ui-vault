@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ExternalLink, Tag } from "lucide-react";
-import type { UIEntry } from "@/data";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, Terminal } from "lucide-react";
 import {
   categoryBySlug,
   entryById,
@@ -11,7 +10,7 @@ import {
 } from "@/lib/registry";
 import { recents } from "@/lib/store";
 import { SourceBadge } from "@/components/source-badge";
-import { LicenseBadge, PreviewBadge } from "@/components/license-badge";
+import { LicenseBadge } from "@/components/license-badge";
 import { StarButton } from "@/components/star-button";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
@@ -21,116 +20,153 @@ import { Button } from "@/components/ui/button";
 
 export function ComponentDetail() {
   const { id = "" } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const summary = entryById.get(id);
-  // Full record (install command + deep link) loads from public/registry/<source>.json.
-  const { entry: fullEntry, failed } = useFullEntry(summary);
-
+  const { entry, failed } = useFullEntry(summary);
   useEffect(() => {
     if (summary) recents.push(summary.id);
   }, [summary]);
-
-  if (!summary) {
+  if (!summary)
     return (
-      <EmptyState title="Unknown component" description={`No component with id “${id}” exists.`} />
+      <EmptyState
+        title="Unknown component"
+        description="This component isn’t in the library."
+        action={
+          <Link className="vault-control" to="/">
+            Explore components
+          </Link>
+        }
+      />
     );
-  }
-
-  const source = sourceById.get(summary.source);
-  const category = categoryBySlug.get(summary.category);
+  const source = sourceById.get(summary.source)!;
+  const category = categoryBySlug.get(summary.category)!;
   const related = relatedEntries(summary);
-  // Until the per-source JSON arrives, fall back to the source's own URL for links.
-  const entry: UIEntry = fullEntry ?? { ...summary, sourceUrl: source?.url ?? "" };
-
-  return (
-    <div className="space-y-8">
-      {/* breadcrumb */}
-      <nav className="flex flex-wrap items-center gap-1.5 text-xs text-muted-fg">
-        <Link to="/browse" className="transition-colors hover:text-accent-text">
-          Browse
-        </Link>
-        <span>/</span>
-        {category && (
-          <>
-            <Link to={`/c/${category.slug}`} className="transition-colors hover:text-accent-text">
-              {category.name}
-            </Link>
-            <span>/</span>
-          </>
-        )}
-        <span className="text-fg">{entry.name}</span>
-      </nav>
-
-      {/* header */}
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{entry.name}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Link to={`/source/${entry.source}`}>
-              <SourceBadge source={entry.source} className="text-xs hover:text-accent-text" />
-            </Link>
-            <LicenseBadge license={entry.license} />
-            <PreviewBadge entry={entry} />
-            <span className="text-[11px] text-faint-fg">in “{entry.sourceCategory}” at source</span>
-          </div>
-        </div>
-        <StarButton id={entry.id} className="h-10 w-10 rounded-lg hover:bg-muted" />
-      </header>
-
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <PreviewFrame entry={entry} />
-
-        <aside className="space-y-4">
-          <div className="rounded-xl border border-border bg-panel p-4">
-            <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-faint-fg uppercase">
-              About
-            </p>
-            <p className="text-sm leading-relaxed text-muted-fg">{entry.description}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {entry.tags.map((tag) => (
-                <Link
-                  key={tag}
-                  to={`/browse?tag=${encodeURIComponent(tag)}`}
-                  className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-fg transition-colors hover:bg-accent-soft hover:text-accent-text"
-                >
-                  <Tag size={9} />
-                  {tag}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {entry.install ? (
-            <div className="rounded-xl border border-border bg-panel p-4">
-              <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-faint-fg uppercase">
-                Install
-              </p>
-              <CodeBlock code={entry.install} />
-            </div>
-          ) : failed ? (
-            <div className="rounded-xl border border-border bg-panel p-4">
-              <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-faint-fg uppercase">
-                Install
-              </p>
-              <p className="text-xs text-muted-fg">
-                Couldn&rsquo;t load the install command — refresh to retry.
-              </p>
-            </div>
-          ) : null}
-
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={() => window.open(entry.sourceUrl, "_blank")}
+  const install = (
+    <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-5">
+      <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
+        <Terminal size={18} />
+        Install
+      </h2>
+      {entry?.install ? (
+        <CodeBlock code={entry.install} />
+      ) : failed || entry ? (
+        <p role="alert" className="text-sm text-muted-fg">
+          Couldn’t load this command.{" "}
+          <button
+            type="button"
+            className="cursor-pointer text-accent-text"
+            onClick={() => window.location.reload()}
           >
-            View at {source?.name} <ExternalLink size={13} />
-          </Button>
-        </aside>
+            Retry
+          </button>
+        </p>
+      ) : (
+        <p role="status" className="text-sm text-muted-fg">
+          Loading install command…
+        </p>
+      )}
+      {entry && (
+        <Button asChild size="md" className="w-full">
+          <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
+            Open at {source.name}
+            <ArrowUpRight size={15} />
+          </a>
+        </Button>
+      )}
+      {!summary.previewKey && (
+        <p className="text-sm leading-relaxed text-muted-fg">
+          This component has no local demo. Open the original documentation to see how it works.
+        </p>
+      )}
+    </section>
+  );
+  const about = (
+    <section className="min-w-0 space-y-3 rounded-2xl border border-border bg-panel p-5">
+      <h2 className="text-base font-semibold tracking-tight">Library</h2>
+      <Link
+        to={"/source/" + source.id}
+        className="inline-flex items-center gap-2 text-sm text-muted-fg hover:text-accent-text"
+      >
+        <SourceBadge source={summary.source} className="text-sm text-inherit" />{" "}
+        <ArrowUpRight size={14} />
+      </Link>
+      <p className="text-sm leading-relaxed text-muted-fg">{source.tagline}</p>
+      {source.notes && (
+        <details>
+          <summary className="cursor-pointer text-sm font-medium text-muted-fg">
+            Setup and license notes
+          </summary>
+          <p className="mt-2 text-sm leading-relaxed text-muted-fg">{source.notes}</p>
+        </details>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {summary.tags.map((tag) => (
+          <Link
+            key={tag}
+            to={"/browse?tag=" + encodeURIComponent(tag)}
+            className="rounded-md bg-muted px-2 py-1 text-xs text-muted-fg hover:text-fg"
+          >
+            #{tag}
+          </Link>
+        ))}
       </div>
-
+    </section>
+  );
+  return (
+    <div className="space-y-6">
+      <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-fg">
+        {location.state?.fromCatalog ? (
+          <button
+            type="button"
+            className="flex cursor-pointer items-center gap-1 hover:text-fg"
+            onClick={() => void navigate(-1)}
+          >
+            <ArrowLeft size={15} />
+            Back
+          </button>
+        ) : (
+          <Link to="/" className="hover:text-fg">
+            Explore
+          </Link>
+        )}
+        <span>/</span>
+        <Link to={"/c/" + category.slug} className="hover:text-fg">
+          {category.name}
+        </Link>
+      </nav>
+      <header className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-semibold tracking-tight [overflow-wrap:anywhere]">
+              {summary.name}
+            </h1>
+            <LicenseBadge license={summary.license} />
+          </div>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-fg">
+            {summary.description}
+          </p>
+        </div>
+        <StarButton id={id} className="border border-border bg-panel" />
+      </header>
+      {summary.previewKey ? (
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <PreviewFrame name={summary.name} previewKey={summary.previewKey} />
+          <aside className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-1">
+            {install}
+            {about}
+          </aside>
+        </div>
+      ) : (
+        <div className="grid items-start gap-5 md:grid-cols-2">
+          {install}
+          {about}
+        </div>
+      )}
       {related.length > 0 && (
-        <section>
-          <h2 className="mb-4 text-lg font-semibold tracking-tight">Related</h2>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <section className="pt-3">
+          <h2 className="mb-4 text-xl font-semibold tracking-tight">Related components</h2>
+          <div className="entry-grid">
             {related.map((e) => (
               <EntryCard key={e.id} entry={e} />
             ))}

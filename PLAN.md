@@ -296,6 +296,14 @@ Machine-readable docs for the whole site, **generated — never hand-edited** �
 - **Don't scrape builds a crawler** — the registry is hand-curated from research/docs, not auto-scraped.
 - **Vendored components are frozen snapshots** — we don't maintain forks; we record origin + date.
 
+## Catalog update (0.10.0)
+
+- [x] Open directly to the searchable grid on both / and /browse. Keep filters and pagination in the URL.
+- [x] Add /libraries and /recent. Keep /favorites for saved components, comparison and batch install commands.
+- [x] Isolate local demos in their own viewport and expose local example files on demand.
+- [x] Keep 3,157 entries across 33 libraries and 25 categories. Exclude generic Animate UI placeholders from the 612 available local demos.
+- [x] Associate static thumbnails by registry ID in public/covers. The optional cover field orders the illustrated picks.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

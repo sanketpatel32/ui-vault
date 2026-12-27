@@ -1,103 +1,114 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
-import { Home } from "@/pages/home";
 import { RouteFallback } from "@/components/route-fallback";
-import { pageName, pageTitle } from "@/lib/page-title";
+import { pageTitle } from "@/lib/page-title";
+import { Browse } from "@/pages/browse";
+import { NotFound } from "@/pages/not-found";
+import { Libraries } from "@/pages/source";
 
-const Browse = lazy(() => import("@/pages/browse").then((m) => ({ default: m.Browse })));
-const CategoryPage = lazy(() =>
-  import("@/pages/category").then((m) => ({ default: m.CategoryPage })),
-);
-const SourcePage = lazy(() => import("@/pages/source").then((m) => ({ default: m.SourcePage })));
 const ComponentDetail = lazy(() =>
   import("@/pages/component-detail").then((m) => ({ default: m.ComponentDetail })),
 );
-const Favorites = lazy(() => import("@/pages/favorites").then((m) => ({ default: m.Favorites })));
-const NotFound = lazy(() => import("@/pages/not-found").then((m) => ({ default: m.NotFound })));
 
-export default function App() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [announcement, setAnnouncement] = useState("");
-  const lastPathname = useRef<string | null>(null);
+const positions = new Map<string, number>();
+function Page() {
   const location = useLocation();
-
-  const [prevPathname, setPrevPathname] = useState(location.pathname);
-  if (location.pathname !== prevPathname) {
-    setPrevPathname(location.pathname);
-    setMobileNavOpen(false);
-  }
-
+  const navigation = useNavigationType();
+  useLayoutEffect(() => {
+    window.scrollTo(0, navigation === "POP" ? (positions.get(location.key) ?? 0) : 0);
+    // Record while the outgoing page is still tall enough. After React replaces
+    // the grid, the browser may already have clamped scrollY to the detail page.
+    function remember() {
+      positions.set(location.key, window.scrollY);
+      if (positions.size > 60) positions.delete(positions.keys().next().value!);
+    }
+    window.addEventListener("scroll", remember, { passive: true });
+    return () => window.removeEventListener("scroll", remember);
+  }, [location.key, navigation]);
+  return (
+    <Routes>
+      <Route path="/" element={<Browse />} />
+      <Route path="/browse" element={<Browse />} />
+      <Route path="/c/:slug" element={<Browse />} />
+      <Route path="/source/:sourceId" element={<Browse />} />
+      <Route path="/favorites" element={<Browse collection="saved" />} />
+      <Route path="/recent" element={<Browse collection="recent" />} />
+      <Route path="/libraries" element={<Libraries />} />
+      <Route path="/component/:id" element={<ComponentDetail key={location.pathname} />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+export default function App() {
+  const [mobile, setMobile] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const { pathname } = useLocation();
+  const title = pageTitle(pathname);
   useEffect(() => {
+    document.title = title;
+  }, [title]);
+  useEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || (!palette && document.querySelector("dialog[open]"))) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPaletteOpen((open) => !open);
+        setPalette((v) => !v);
+      } else if (
+        !palette &&
+        e.key === "/" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !(
+          e.target instanceof HTMLElement &&
+          (e.target.matches("input,textarea,select") || e.target.isContentEditable)
+        )
+      ) {
+        e.preventDefault();
+        document.querySelector<HTMLInputElement>("#catalog-search")?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.title = pageTitle(location.pathname);
-    const isNavigation =
-      lastPathname.current !== null && lastPathname.current !== location.pathname;
-    lastPathname.current = location.pathname;
-    if (!isNavigation) return;
-    // clear first so repeated identical messages (e.g. two "Accordion" pages) are re-announced
-    setAnnouncement("");
-    const id = window.setTimeout(
-      () => setAnnouncement(`Navigated to ${pageName(location.pathname)}`),
-      100,
-    );
-    return () => window.clearTimeout(id);
-  }, [location.pathname]);
-
+    return () => {
+      history.scrollRestoration = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [palette]);
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-panel focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-fg focus:shadow-lg focus:ring-1 focus:ring-ring focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-panel focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <Sidebar mobileOpen={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
-
-      <div className="lg:pl-64">
+      <Sidebar
+        mobile={mobile}
+        collapsed={collapsed}
+        onClose={() => setMobile(false)}
+        onCollapse={() => setCollapsed(true)}
+      />
+      <div className={collapsed ? "" : "lg:pl-[246px]"}>
         <Topbar
-          onOpenMenu={() => setMobileNavOpen(true)}
-          onOpenPalette={() => setPaletteOpen(true)}
+          collapsed={collapsed}
+          onExpand={() => setCollapsed(false)}
+          onOpenMenu={() => setMobile(true)}
+          onOpenPalette={() => setPalette(true)}
         />
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mx-auto max-w-6xl px-4 py-8 focus:outline-none lg:px-8"
-        >
-          <div key={location.pathname} className="animate-rise">
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/browse" element={<Browse />} />
-                <Route path="/c/:slug" element={<CategoryPage />} />
-                <Route path="/source/:id" element={<SourcePage />} />
-                <Route path="/component/:id" element={<ComponentDetail />} />
-                <Route path="/favorites" element={<Favorites />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </div>
+        <main id="main" tabIndex={-1} className="vault-width pb-14 pt-6 sm:pt-8 focus:outline-none">
+          <Suspense fallback={<RouteFallback />}>
+            <Page />
+          </Suspense>
         </main>
       </div>
-
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
-
+      <CommandPalette open={palette} onClose={() => setPalette(false)} />
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {announcement}
+        {title}
       </div>
     </div>
   );

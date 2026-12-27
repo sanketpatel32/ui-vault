@@ -1,130 +1,141 @@
-import { useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
-import { X } from "lucide-react";
-import { sourceById, categoryBySlug } from "@/lib/registry";
+import { lazy, Suspense, useMemo } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Bookmark, Clock3, SearchX, Columns2 } from "lucide-react";
+import { entries, type EntrySummary } from "@/data";
+import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
+import { favorites, recents, useStore } from "@/lib/store";
 import { browseResults } from "@/lib/browse";
-import { FilterBar, type Filters } from "@/components/filter-bar";
+import { FilterBar } from "@/components/filter-bar";
 import { EntryGrid } from "@/components/entry-grid";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/input";
+import { CopyButton } from "@/components/copy-button";
+import { SourceInfo } from "./source";
 
-export function Browse() {
+const CompareSaved = lazy(() =>
+  import("@/components/compare-saved").then((m) => ({ default: m.CompareSaved })),
+);
+const curated = [...entries].sort(
+  (a, b) =>
+    (a.cover ?? Infinity) - (b.cover ?? Infinity) ||
+    Number(!!b.thumbnail) - Number(!!a.thumbnail) ||
+    Number(!!b.previewKey) - Number(!!a.previewKey) ||
+    Number(!!b.featured) - Number(!!a.featured),
+);
+
+export function Browse({ collection }: { collection?: "saved" | "recent" }) {
+  const { slug, sourceId } = useParams();
   const [params, setParams] = useSearchParams();
-
-  const q = params.get("q") ?? "";
-  const src = params.get("src") ?? "";
-  const lic = params.get("lic") ?? "";
-  const tag = params.get("tag") ?? "";
-  const cat = params.get("cat") ?? "";
-  const sort = params.get("sort") ?? "default";
-
-  const filters: Filters = useMemo(() => ({ q, src, lic, tag }), [q, src, lic, tag]);
-
-  const onChange = (next: Filters) => {
-    const p = new URLSearchParams(params);
-    for (const [key, value] of Object.entries(next)) {
-      if (value) p.set(key, value);
-      else p.delete(key);
-    }
-    setParams(p, { replace: true });
-  };
-
-  const setParam = (key: string, value: string) => {
-    const p = new URLSearchParams(params);
-    if (value) p.set(key, value);
-    else p.delete(key);
-    setParams(p, { replace: true });
-  };
-
-  const results = useMemo(() => browseResults({ ...filters, cat, sort }), [cat, filters, sort]);
-
-  const activeFilters: { key: keyof Filters | "cat"; label: string }[] = [];
-  if (cat) {
-    const c = categoryBySlug.get(cat);
-    activeFilters.push({ key: "cat", label: c ? c.name : cat });
+  const category = categoryBySlug.get(slug ?? "");
+  const source = sourceById.get(sourceId ?? "");
+  const saved = collection === "saved";
+  const ids = useStore(saved ? favorites : recents);
+  const items = useMemo(() => {
+    const pool = collection
+      ? ids.map((id) => entryById.get(id)).filter((e): e is EntrySummary => !!e)
+      : curated;
+    if (saved) pool.reverse();
+    const get = (key: string) => params.get(key) ?? "";
+    return browseResults(
+      {
+        q: get("q"),
+        src: sourceId ?? get("src"),
+        cat: slug ?? get("cat"),
+        lic: get("lic"),
+        tag: get("tag"),
+        sort: get("sort"),
+        live: get("live") === "1",
+      },
+      pool,
+    );
+  }, [collection, ids, params, saved, slug, sourceId]);
+  if ((slug && !category) || (sourceId && !source))
+    return (
+      <EmptyState
+        title={slug ? "Unknown category" : "Unknown library"}
+        description="This link doesn’t match anything in the catalog."
+        action={<Link to="/">Explore components</Link>}
+      />
+    );
+  const libraries = new Set(items.map((e) => e.source)).size;
+  const empty = collection && ids.length === 0;
+  const comparing = saved && items.length > 1 && params.get("compare") === "1";
+  function toggleCompare() {
+    const next = new URLSearchParams(params);
+    if (comparing) next.delete("compare");
+    else next.set("compare", "1");
+    setParams(next);
   }
-  if (filters.q) activeFilters.push({ key: "q", label: `“${filters.q}”` });
-  if (filters.src) {
-    const s = sourceById.get(filters.src);
-    activeFilters.push({ key: "src", label: s ? s.name : filters.src });
-  }
-  if (filters.lic) activeFilters.push({ key: "lic", label: filters.lic.toUpperCase() });
-  if (filters.tag) activeFilters.push({ key: "tag", label: `#${filters.tag}` });
-
+  const title =
+    category?.name ??
+    source?.name ??
+    (saved ? "Saved" : collection ? "Recently viewed" : "Explore");
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Browse</h1>
-          <p className="mt-1 text-sm text-muted-fg">
-            <span className="font-medium text-fg tabular-nums">{results.length}</span> component
-            {results.length === 1 ? "" : "s"}
-            {cat && " in this category"} · filters are saved in the URL
+          <h1 className="text-[1.875rem] font-semibold leading-tight tracking-[-.04em]">{title}</h1>
+          <p role="status" className="mt-1.5 text-sm text-muted-fg">
+            {items.length.toLocaleString("en-US")} {items.length === 1 ? "component" : "components"}
+            {libraries > 0 &&
+              !source &&
+              " from " + libraries + (libraries === 1 ? " library" : " libraries")}
           </p>
         </div>
-        <Select
-          value={sort}
-          onChange={(e) => setParam("sort", e.target.value === "default" ? "" : e.target.value)}
-          aria-label="Sort results"
-          className="w-40"
-        >
-          <option value="default">{q.trim() ? "Relevance" : "Curated order"}</option>
-          <option value="name">Name A–Z</option>
-          <option value="source">By source</option>
-        </Select>
+        {saved && items.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {items.length > 1 && (
+              <button
+                type="button"
+                className="vault-control"
+                aria-pressed={comparing}
+                onClick={toggleCompare}
+              >
+                <Columns2 size={16} />
+                {comparing ? "End comparison" : "Compare"}
+              </button>
+            )}
+            {!comparing && <CopyButton entries={items} label="Copy install commands" showLabel />}
+          </div>
+        )}
       </div>
-
-      <FilterBar filters={filters} onChange={onChange} />
-
-      {activeFilters.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {activeFilters.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() =>
-                f.key === "cat" ? setParam("cat", "") : onChange({ ...filters, [f.key]: "" })
-              }
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2.5 py-1 text-[11px] font-medium text-accent-text transition-colors hover:border-accent/60"
-            >
-              {f.label}
-              <X size={11} className="opacity-70" />
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              const p = new URLSearchParams(params);
-              p.delete("q");
-              p.delete("src");
-              p.delete("lic");
-              p.delete("tag");
-              p.delete("cat");
-              setParams(p, { replace: true });
-            }}
-            className="ml-1 cursor-pointer px-1.5 text-[11px] text-faint-fg transition-colors hover:text-fg"
-          >
-            Clear all
-          </button>
-        </div>
+      {source && <SourceInfo source={source} />}
+      {!empty && !comparing && (
+        <FilterBar
+          category={slug}
+          source={sourceId}
+          defaultSort={collection ? "Most recent" : "Curated"}
+        />
       )}
-
-      {results.length > 0 ? (
-        <div className="animate-rise">
-          <EntryGrid items={results} />
-        </div>
+      {comparing ? (
+        <Suspense fallback={<p role="status">Loading comparison…</p>}>
+          <CompareSaved items={items} />
+        </Suspense>
+      ) : items.length > 0 ? (
+        <EntryGrid items={items} list={params.get("view") === "list"} />
+      ) : empty ? (
+        <EmptyState
+          title={saved ? "No saved components" : "No recent components"}
+          icon={saved ? <Bookmark /> : <Clock3 />}
+          description={
+            saved
+              ? "Use the bookmark on a component to save it in this browser."
+              : "Open a component and it’ll appear here for easy access."
+          }
+          action={
+            <Button asChild>
+              <Link to="/">Explore components</Link>
+            </Button>
+          }
+        />
       ) : (
         <EmptyState
-          title="No components match"
-          description="Try clearing a filter or two — or search for something broader."
+          icon={<SearchX />}
+          title="No matching components"
+          description="Try a different search or remove a filter."
           action={
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onChange({ q: "", src: "", lic: "", tag: "" })}
-            >
-              Clear all filters
+            <Button variant="outline" onClick={() => setParams({}, { replace: true })}>
+              Clear search and filters
             </Button>
           }
         />
