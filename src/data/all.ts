@@ -38,6 +38,7 @@ import { baseui } from "./components/baseui";
 import { radix } from "./components/radix";
 
 import { recharts } from "./components/recharts";
+import { headlessui } from "./components/headlessui";
 
 // The complete registry with every field. Imported ONLY by scripts and
 // scripts/generate-registry.ts — the app bundles the EntrySummary projection
@@ -83,4 +84,5 @@ export const fullEntries: UIEntry[] = [
   ...baseui,
   ...radix,
   ...recharts,
+  ...headlessui,
 ];

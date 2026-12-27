@@ -104,3 +104,4 @@
 - **Theme Toggle** https://beui.dev/components/motion/theme-toggle — Theme toggle button that repaints the whole page through the View Transition API: a rectangle or circle clip-path reveal, or slats that open across the screen like a shutter. [MIT, live-previewable, category: buttons]
 - **Expandable Action Bar** https://beui.dev/components/blocks/expandable-action-bar — Compact icon actions that expand into labeled controls on hover or focus with shared layout motion. [MIT, live-previewable, category: buttons]
 - **Overflow Actions** https://beui.dev/components/blocks/overflow-actions — Connected pill rail for primary actions that springs open to reveal extra controls. [MIT, live-previewable, category: buttons]
+- **Button** https://headlessui.com/react/button — Star a repository and update its count without leaving the page. [MIT, live-previewable, category: buttons]

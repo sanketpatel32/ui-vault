@@ -19,6 +19,15 @@ import {
 } from "./registry";
 
 describe("registry selectors", () => {
+  test("Headless UI demos have covers, working loaders and project downloads", () => {
+    const demos = entriesBySource("headlessui");
+    expect(demos.length).toBeGreaterThanOrEqual(15);
+    for (const item of demos) {
+      expect(item.thumbnail).toBe(true);
+      expect(item.tags).toContain("project-zip");
+      expect(showcaseLoaders[item.id]).toBeTypeOf("function");
+    }
+  });
   test("comparison links only accept distinct live registry entries", () => {
     const id = "baseui-switch";
     expect(comparisonPartner(id, "radix-switch")?.id).toBe("radix-switch");

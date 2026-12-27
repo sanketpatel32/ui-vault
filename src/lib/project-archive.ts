@@ -3,14 +3,18 @@ import { entryById, sourceById } from "./registry";
 import { exportChart, type ChartSpec } from "./chart-studio";
 import type { EntrySummary } from "@/data";
 
-const templates = import.meta.glob<string>("../showcase/{baseui,radix,recharts}/*/preview.tsx", {
-  query: "?raw",
-  import: "default",
-});
+const templates = import.meta.glob<string>(
+  "../showcase/{baseui,radix,recharts,headlessui}/*/preview.tsx",
+  {
+    query: "?raw",
+    import: "default",
+  },
+);
 
 const react = "19.2.8";
 const packages = {
   baseui: { "@base-ui/react": "1.7.0" },
+  headlessui: { "@headlessui/react": "2.2.10" },
   radix: { "radix-ui": "1.6.7" },
   recharts: { recharts: "3.10.1", "react-is": react },
 };

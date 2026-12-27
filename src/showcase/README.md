@@ -1194,3 +1194,25 @@ Original UI Vault examples using Recharts 3.10.1 (MIT). The component implementa
 | `recharts-stacked-bar-chart`    | https://recharts.github.io/en-US/api/BarChart/      | MIT     | 2026-12-28 | Stacked Bar Chart    |
 | `recharts-composed-chart`       | https://recharts.github.io/en-US/api/ComposedChart/ | MIT     | 2026-12-28 | Composed Chart       |
 | `recharts-radar-chart`          | https://recharts.github.io/en-US/api/RadarChart/    | MIT     | 2026-12-28 | Radar Chart          |
+
+## Headless UI
+
+Original UI Vault examples using @headlessui/react 2.2.10. The upstream components load from the installed MIT package.
+
+| Preview                  | Documentation                            | License | Added      | Example       |
+| ------------------------ | ---------------------------------------- | ------- | ---------- | ------------- |
+| `headlessui-switch`      | https://headlessui.com/react/switch      | MIT     | 2026-12-28 | Switch        |
+| `headlessui-checkbox`    | https://headlessui.com/react/checkbox    | MIT     | 2026-12-28 | Checkbox      |
+| `headlessui-radio-group` | https://headlessui.com/react/radio-group | MIT     | 2026-12-28 | Radio Group   |
+| `headlessui-tabs`        | https://headlessui.com/react/tabs        | MIT     | 2026-12-28 | Tabs          |
+| `headlessui-dialog`      | https://headlessui.com/react/dialog      | MIT     | 2026-12-28 | Dialog        |
+| `headlessui-popover`     | https://headlessui.com/react/popover     | MIT     | 2026-12-28 | Popover       |
+| `headlessui-disclosure`  | https://headlessui.com/react/disclosure  | MIT     | 2026-12-28 | Collapsible   |
+| `headlessui-select`      | https://headlessui.com/react/select      | MIT     | 2026-12-28 | Select        |
+| `headlessui-combobox`    | https://headlessui.com/react/combobox    | MIT     | 2026-12-28 | Combobox      |
+| `headlessui-menu`        | https://headlessui.com/react/menu        | MIT     | 2026-12-28 | Dropdown Menu |
+| `headlessui-input`       | https://headlessui.com/react/input       | MIT     | 2026-12-28 | Input         |
+| `headlessui-textarea`    | https://headlessui.com/react/textarea    | MIT     | 2026-12-28 | Textarea      |
+| `headlessui-fieldset`    | https://headlessui.com/react/fieldset    | MIT     | 2026-12-28 | Fieldset      |
+| `headlessui-button`      | https://headlessui.com/react/button      | MIT     | 2026-12-28 | Button        |
+| `headlessui-listbox`     | https://headlessui.com/react/listbox     | MIT     | 2026-12-28 | Listbox       |

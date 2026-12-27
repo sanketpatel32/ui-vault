@@ -504,6 +504,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Build and share an ordered project from compatible search results, saved components, collections or a shortlist.
 
+## Headless UI (0.61.0)
+
+- [x] Add 15 interactive Headless UI examples, with captured previews, cross-library comparison and project ZIP support.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

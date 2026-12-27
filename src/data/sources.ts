@@ -574,4 +574,20 @@ export const sources: Source[] = [
       "Original UI Vault examples using Recharts 3.10.1 (MIT). Install recharts and a version of react-is matching your React major version. Each demo is a standalone TSX file. Its parent needs a nonzero width.",
     color: "#22b8a7",
   },
+  {
+    id: "headlessui",
+    name: "Headless UI",
+    url: "https://headlessui.com/",
+    tagline: "Unstyled React controls from Tailwind Labs.",
+    description:
+      "Try search, selection, form fields and overlays in independent React examples. Compare equivalent controls with Base UI and Radix Primitives.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "tailwind", "headless"],
+    install: "npm install @headlessui/react",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples built with @headlessui/react 2.2.10 and Tailwind CSS v4. Each example exports as a standalone TSX file or in a runnable project.",
+    color: "#14b8a6",
+  },
 ];

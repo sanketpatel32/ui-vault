@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3194 entries, 36 sources, 25 categories).
+> lives in TypeScript files under src/data (3209 entries, 37 sources, 25 categories).
 
 ## Sources
 
@@ -44,6 +44,7 @@
 - [Base UI](https://base-ui.com) — Unstyled form controls and overlays for React. (MIT, live-previewable, 14 cataloged)
 - [Radix Primitives](https://www.radix-ui.com/primitives) — Headless React primitives with keyboard and focus management. (MIT, live-previewable, 14 cataloged)
 - [Recharts](https://recharts.github.io) — Responsive charts built from composable React components. (MIT, live-previewable, 8 cataloged)
+- [Headless UI](https://headlessui.com/) — Unstyled React controls from Tailwind Labs. (MIT, live-previewable, 15 cataloged)
 
 ## Categories
 
@@ -51,11 +52,11 @@
 - `text-animation` Text & Typography (163) — Animated text reveals, scrambles, gradients and typographic effects.
 - `backgrounds` Backgrounds (80) — Shader, gradient and generative backgrounds for heroes and panels.
 - `3d-webgl` 3D & WebGL (7) — Globes, physics and Three.js scenes that drop into a page.
-- `buttons` Buttons & Actions (100) — Buttons with borders, magnets and sparks — actions that feel alive.
+- `buttons` Buttons & Actions (101) — Buttons with borders, magnets and sparks — actions that feel alive.
 - `cards` Cards & Bento (83) — Spotlight, tilt, bento and stacking card treatments.
-- `navigation` Navigation (88) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
-- `forms` Forms & Inputs (262) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
-- `overlays` Overlays (137) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
+- `navigation` Navigation (89) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
+- `forms` Forms & Inputs (271) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
+- `overlays` Overlays (141) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
 - `numbers` Numbers & Counters (21) — Animated numbers, tickers and odometers.
 - `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
 - `feedback` Feedback & Status (291) — Spinners, progress, skeletons, empty states and notifications.

@@ -141,3 +141,7 @@
 - **Popover** https://www.radix-ui.com/primitives/docs/components/popover — Change a calendar label color from an anchored palette and see the tag update. [MIT, live-previewable, category: overlays]
 - **Collapsible** https://www.radix-ui.com/primitives/docs/components/collapsible — Expand a cost breakdown to inspect the subtotal, discount and tax behind a price. [MIT, live-previewable, category: overlays]
 - **Hover Card** https://www.radix-ui.com/primitives/docs/components/hover-card — Preview a contributor profile on hover or focus while keeping the full bio available on tap. [MIT, live-previewable, category: overlays]
+- **Dialog** https://headlessui.com/react/dialog — Rename a project in a modal with validation and a cancel action. [MIT, live-previewable, category: overlays]
+- **Popover** https://headlessui.com/react/popover — Set a color for a calendar event from a floating palette. [MIT, live-previewable, category: overlays]
+- **Collapsible** https://headlessui.com/react/disclosure — Expand an invoice to review the discount and sales tax. [MIT, live-previewable, category: overlays]
+- **Dropdown Menu** https://headlessui.com/react/menu — Duplicate a page, pin a document or archive and restore it. [MIT, live-previewable, category: overlays]

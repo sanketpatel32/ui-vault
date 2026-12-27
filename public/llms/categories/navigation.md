@@ -92,3 +92,4 @@
 - **Bloom Menu** https://beui.dev/components/blocks/bloom-menu — A button that morphs open into a menu and blooms iris-out from the center, the grid revealing in every direction with radially staggered items. [MIT, live-previewable, category: navigation]
 - **Tabs** https://base-ui.com/react/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]
 - **Tabs** https://www.radix-ui.com/primitives/docs/components/tabs — Switch reporting periods on a compact activity chart without leaving the dashboard. [MIT, live-previewable, category: navigation]
+- **Tabs** https://headlessui.com/react/tabs — Compare signups across time periods with a compact bar chart. [MIT, live-previewable, category: navigation]

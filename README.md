@@ -6,15 +6,15 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3194 entries · 25 categories · 36 sources · 986 live previews**
+**3209 entries · 25 categories · 37 sources · 1001 live previews**
 
 </div>
 
-UI Vault groups free React components from 36 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 37 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 
-- **One registry** — every component from the 36 vendorable sources, categorized into a
+- **One registry** — every component from the 37 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
@@ -65,6 +65,8 @@ UI Vault groups free React components from 36 libraries by purpose. It keeps fav
 [Base UI](https://base-ui.com/react/overview/quick-start) and [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/getting-started) each have 14 live examples with standalone React and Tailwind CSS files. The first 12 examples cover the same interactions in both libraries.
 
 [Recharts](https://recharts.github.io/) has eight live chart examples with standalone TSX files.
+
+[Headless UI](https://headlessui.com/) adds 15 original examples using the [MIT package](https://github.com/tailwindlabs/headlessui/blob/main/LICENSE). All 51 examples from these four libraries work in Project builder.
 
 All vendorable (free code + install command): [React Bits](https://reactbits.dev) ·
 [Motion Primitives](https://motion-primitives.com) ·
