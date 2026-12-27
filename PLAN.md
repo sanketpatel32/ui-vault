@@ -484,6 +484,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Pin a measurement across demo changes and copy the differences in size, typography, appearance and layout.
 
+## Library search (0.56.0)
+
+- [x] Filter search with one or more @library names, autocomplete them in Quick jump and prioritize exact library and component names.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

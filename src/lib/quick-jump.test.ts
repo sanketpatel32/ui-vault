@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { jumpResults } from "./quick-jump";
+import { applyLibrary, jumpResults } from "./quick-jump";
 
 const projects = [{ name: "Design system", id: "mine", notes: "Personal note", ids: [] }];
 const pins = [{ name: "Buttons to try", query: "cat=buttons&live=1" }];
@@ -25,4 +25,19 @@ test("the playground only suggests real demos and handles outdated recents", () 
   expect(search("button", true).every((r) => r.entry?.previewKey)).toBe(true);
   expect(search("design system", true).every((r) => r.entry?.previewKey)).toBe(true);
   expect(search("zzxqyy999991111")).toEqual([]);
+});
+
+test("library completion preserves the component query and accepts a second scope", () => {
+  expect(search("switch @bas", true)[0].filter).toBe("baseui");
+  const query = applyLibrary("switch @bas", "baseui");
+  expect(query).toBe("switch @baseui ");
+  expect(search(query, true)[0].entry?.id).toBe("baseui-switch");
+  expect(search(query + "@").some((d) => d.filter === "baseui")).toBe(false);
+  expect(search("@", true).some((d) => d.filter === "wterm")).toBe(false);
+  expect(
+    search(applyLibrary(query + "@rad", "radix"), true)
+      .slice(0, 2)
+      .map((d) => d.entry!.source)
+      .sort(),
+  ).toEqual(["baseui", "radix"]);
 });

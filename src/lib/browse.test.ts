@@ -76,3 +76,11 @@ test("Live view implies live-only results without replacing previous filters", (
   params.set("live", "1");
   expect(liveOnly(params)).toBe(true);
 });
+
+test("library scopes also restrict private note matches", () => {
+  const pool = entries.filter((e) => ["radix-switch", "baseui-switch"].includes(e.id));
+  const notes = Object.fromEntries(pool.map((e) => [e.id, "Morning review"]));
+  expect(browseResults(filters({ q: "morning @baseui" }), pool, notes).map((e) => e.id)).toEqual([
+    "baseui-switch",
+  ]);
+});

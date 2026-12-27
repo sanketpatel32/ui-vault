@@ -55,7 +55,7 @@ function SearchBox() {
                 ? "Search saved components…"
                 : pathname === "/recent"
                   ? "Search recently viewed…"
-                  : "Search components, libraries, tags…";
+                  : "Search components, tags or @library…";
   return (
     <form
       role="search"

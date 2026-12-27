@@ -24,6 +24,29 @@ describe("searchEntries", () => {
     expect(searchEntries("shimer button")[0].name).toBe("Shimmer Button");
   });
 
+  test("a named library wins over mentions in other libraries' metadata", () => {
+    expect(searchEntries("base ui switch")[0].id).toBe("baseui-switch");
+    expect(searchEntries("switch base ui")[0].id).toBe("baseui-switch");
+    expect(searchEntries("radix switch")[0].id).toBe("radix-switch");
+    expect(searchEntries("shadcn/ui button")[0].id).toBe("shadcn-button");
+  });
+
+  test("library scopes combine, accept aliases and never leak fuzzy results", () => {
+    const both = searchEntries("switch @base-ui @radix");
+    expect(
+      both
+        .slice(0, 2)
+        .map((e) => e.id)
+        .sort(),
+    ).toEqual(["baseui-switch", "radix-switch"]);
+    expect(both.every((entry) => ["baseui", "radix"].includes(entry.source))).toBe(true);
+    expect(searchEntries("@shadcn/ui", 2)).toHaveLength(2);
+    expect(searchEntries("@baseui", 3).every((e) => e.source === "baseui")).toBe(true);
+    expect(searchEntries("@magicui shimer button", 1)[0].name).toBe("Shimmer Button");
+    expect(searchEntries("@unknown switch")).toEqual([]);
+    expect(searchEntries("@baseui @unknown switch")).toEqual([]);
+  });
+
   test("respects the limit", () => {
     expect(searchEntries("button", 5).length).toBeLessThanOrEqual(5);
   });

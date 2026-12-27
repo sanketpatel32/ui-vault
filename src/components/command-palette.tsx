@@ -9,11 +9,12 @@ import {
   Folder,
   Library,
   ArrowUpRight,
+  AtSign,
   Shapes,
   Component,
 } from "lucide-react";
 import { collections, pinnedSearches, recents, useStore } from "@/lib/store";
-import { jumpResults, type Destination } from "@/lib/quick-jump";
+import { applyLibrary, jumpResults, type Destination } from "@/lib/quick-jump";
 import { SourceBadge } from "@/components/source-badge";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,7 @@ export function CommandPalette({
   const [active, setActive] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const placeholder = playground ? "Search live components" : "Search UI Vault";
@@ -79,6 +81,11 @@ export function CommandPalette({
   }, [active, results]);
 
   function choose(choice: Destination, tryDemo = false) {
+    if (choice.filter) {
+      setQuery(applyLibrary(query, choice.filter));
+      input.current?.focus();
+      return;
+    }
     if (playground && choice.entry)
       void navigate(
         { pathname: "/playground/" + choice.entry.id, search: location.search },
@@ -91,7 +98,10 @@ export function CommandPalette({
   }
 
   function searchAll() {
-    void navigate("/?" + new URLSearchParams({ q: query.trim() }));
+    const filter = results[active]?.filter;
+    void navigate(
+      "/?" + new URLSearchParams({ q: (filter ? applyLibrary(query, filter) : query).trim() }),
+    );
     onClose();
   }
 
@@ -106,6 +116,7 @@ export function CommandPalette({
       <div className="flex items-center gap-2.5 border-b border-border px-4">
         <Search size={16} className="shrink-0 text-muted-fg" />
         <input
+          ref={input}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -138,6 +149,19 @@ export function CommandPalette({
         />
         <button
           type="button"
+          className="vault-control shrink-0 text-xs"
+          aria-label="Filter by library"
+          title="Filter by library"
+          onClick={() => {
+            if (!/(?:^|\s)@\S*$/.test(query)) setQuery(query.trim() ? query.trim() + " @" : "@");
+            input.current?.focus();
+          }}
+        >
+          <AtSign size={14} />
+          <span className="hidden sm:inline">Library</span>
+        </button>
+        <button
+          type="button"
           aria-label="Close quick jump"
           className="vault-icon"
           onClick={onClose}
@@ -157,6 +181,11 @@ export function CommandPalette({
           <p className="flex items-center gap-1.5 px-2 pb-1.5 text-[11px] font-medium text-faint-fg">
             <Clock3 size={12} />{" "}
             {playground ? "Recent and featured demos" : "Recent components and shortcuts"}
+          </p>
+        )}
+        {results[0]?.filter && (
+          <p className="px-2 py-1 text-xs text-muted-fg">
+            Choose a library. Type @ again to include another.
           </p>
         )}
         {results.length === 0 && (
@@ -210,7 +239,9 @@ export function CommandPalette({
                 {entry ? (
                   <SourceBadge source={entry.source} className="max-w-[28%] shrink-0" />
                 ) : (
-                  <span className="shrink-0 text-xs text-muted-fg">{kind}</span>
+                  <span className="shrink-0 text-xs text-muted-fg">
+                    {choice.filter ? "@" + choice.filter : kind}
+                  </span>
                 )}
               </div>
             );
@@ -220,7 +251,7 @@ export function CommandPalette({
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-2 text-[11px] text-faint-fg">
         <span>↑↓ navigate</span>
-        <span>↵ open</span>
+        <span>{results[active]?.filter ? "↵ add library" : "↵ open"}</span>
         <span>esc close</span>
         {!playground && results[active]?.entry?.previewKey && (
           <span className="hidden sm:inline">alt ↵ playground</span>

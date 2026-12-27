@@ -1,5 +1,5 @@
 import { entries, type EntrySummary } from "@/data";
-import { searchEntries } from "@/lib/search";
+import { libraryQuery, searchEntries } from "@/lib/search";
 import { sourceById } from "@/lib/registry";
 
 const technologyNames = new Map(
@@ -88,10 +88,16 @@ export function browseResults(
   const candidates = searching ? searchEntries(q, entries.length) : pool;
   if (searching && itemNotes) {
     const ranked = new Set(candidates.map((e) => e.id));
-    const term = q.trim().toLowerCase();
-    for (const entry of pool)
-      if (!ranked.has(entry.id) && itemNotes[entry.id]?.toLowerCase().includes(term))
-        candidates.push(entry);
+    const { text, libraries, unknown } = libraryQuery(q);
+    const term = text.toLowerCase();
+    if (!unknown && term)
+      for (const entry of pool)
+        if (
+          (!libraries.size || libraries.has(entry.source)) &&
+          !ranked.has(entry.id) &&
+          itemNotes[entry.id]?.toLowerCase().includes(term)
+        )
+          candidates.push(entry);
   }
   const list = candidates.filter(
     (e) =>

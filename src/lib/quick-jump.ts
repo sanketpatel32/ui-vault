@@ -1,8 +1,8 @@
 import { sections } from "@/data/sections";
-import { categories, sources, type EntrySummary } from "@/data";
+import { categories, entries, sources, type EntrySummary, type SourceId } from "@/data";
 import { kits } from "@/data/kits";
 import { entryById, featuredEntries } from "./registry";
-import { searchEntries } from "./search";
+import { libraryQuery, searchEntries } from "./search";
 import type { Collection, SavedSearch } from "./store";
 
 export type Destination = {
@@ -17,6 +17,7 @@ export type Destination = {
     | "Starter kit"
     | "Component";
   entry?: EntrySummary;
+  filter?: SourceId;
 };
 
 const destinations: Destination[] = [
@@ -38,6 +39,13 @@ function normalize(s: string) {
   return s.toLowerCase().replace(/[-./_&\s]+/g, "");
 }
 
+const liveSources = new Set(entries.filter((e) => e.previewKey).map((e) => e.source));
+
+export function applyLibrary(query: string, id: SourceId) {
+  const prefix = query.replace(/(^|\s)@\S*$/, "").trimEnd();
+  return (prefix ? prefix + " " : "") + "@" + id + " ";
+}
+
 export function jumpResults(
   query: string,
   playground: boolean,
@@ -46,6 +54,24 @@ export function jumpResults(
   pins: SavedSearch[],
 ): Destination[] {
   const q = query.trim();
+  const scope = query.match(/(?:^|\s)@(\S*)$/);
+  if (scope) {
+    const term = normalize(scope[1]);
+    const { libraries } = libraryQuery(query.slice(0, scope.index));
+    return sources
+      .filter(
+        (s) =>
+          !libraries.has(s.id) &&
+          (!playground || liveSources.has(s.id)) &&
+          (normalize(s.name).includes(term) || s.id.includes(term)),
+      )
+      .sort(
+        (a, b) =>
+          Number(!a.id.startsWith(term)) - Number(!b.id.startsWith(term)) ||
+          a.name.localeCompare(b.name),
+      )
+      .map((s) => ({ title: s.name, path: "/source/" + s.id, kind: "Library", filter: s.id }));
+  }
   const recentItems = recent.flatMap((id) => {
     const entry = entryById.get(id);
     return entry ? [entry] : [];
