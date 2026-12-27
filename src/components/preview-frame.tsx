@@ -98,7 +98,7 @@ export function PreviewFrame({
       </div>
       {code && (
         <Suspense fallback={<RouteFallback />}>
-          <DemoSource previewKey={previewKey} />
+          <DemoSource key={previewKey} previewKey={previewKey} />
         </Suspense>
       )}
       <div hidden={code}>

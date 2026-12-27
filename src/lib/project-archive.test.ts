@@ -1,7 +1,7 @@
 import { strFromU8, unzipSync } from "fflate";
 import { expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { projectArchive, projectFiles } from "./project-archive";
+import { projectArchive, projectFiles, projectSource } from "./project-archive";
 
 test("every project-ready entry resolves to a self-contained React example", async () => {
   const items = entries.filter((e) => e.tags.includes("project-zip"));
@@ -23,6 +23,25 @@ test("every project-ready entry resolves to a self-contained React example", asy
       "Example" + i + ' } from "./examples/' + id + '"',
     );
   }
+});
+
+test("every portable demo shows its ZIP source and pinned runtime libraries without the app shell", async () => {
+  for (const entry of entries.filter((e) => e.tags.includes("project-zip"))) {
+    expect(entry.previewKey).toBe(entry.id);
+    const { install, snippets } = await projectSource(entry.id);
+    const path = "src/examples/" + entry.id + ".tsx";
+    expect(snippets[path]).toContain("export default");
+    expect(install).toMatch(/^npm install (?:\S+@\d+\.\d+\.\d+)(?: \S+@\d+\.\d+\.\d+)*$/);
+    expect(install).not.toMatch(/ react(?:-dom)?@/);
+    expect(Object.keys(snippets)).toHaveLength(entry.source === "amicro" ? 2 : 1);
+    if (entry.source === "amicro")
+      expect(snippets["src/effects/" + entry.id.slice(7) + ".css"]).toContain(
+        "prefers-reduced-motion",
+      );
+  }
+  const chart = await projectSource("recharts-line-chart");
+  expect(chart.install).toMatch(/recharts@.+ react-is@/);
+  await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
 test("a comparison ZIP contains both examples, the requested theme and only required libraries", async () => {

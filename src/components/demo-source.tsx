@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ChevronDown, ChevronUp, Download, WrapText } from "lucide-react";
+import { entryById } from "@/lib/registry";
+import { CodeBlock } from "./code-block";
 import { demoSamples } from "@/lib/demo-media";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "./copy-button";
@@ -203,7 +205,55 @@ function FileViewer({ code, path }: { code: string; path: string }) {
   );
 }
 
+type ProjectSource = Awaited<ReturnType<typeof import("@/lib/project-archive").projectSource>>;
+
+function Setup({ path, install }: { path: string; install: string }) {
+  const name = path
+    .split("/")
+    .at(-1)!
+    .replace(/\.tsx$/, "");
+  const usage =
+    'import Example from "./' +
+    name +
+    '";\n\nexport default function App() {\n  return <Example />;\n}';
+  return (
+    <details className="border-b border-border px-4 py-3 text-[.8125rem]">
+      <summary className="cursor-pointer font-medium text-accent-text">
+        Install and use in a React app
+      </summary>
+      <div className="mt-3 space-y-3 text-muted-fg">
+        <p>Start with React 19 and Tailwind CSS 4. Install the same packages as the project ZIP.</p>
+        <CodeBlock code={install} />
+        <p>Download the TSX file next to your app file. Import it as a default export.</p>
+        <div className="flex items-start justify-between gap-2 rounded-lg border border-border bg-bg p-3">
+          <pre className="min-w-0 whitespace-pre-wrap text-xs leading-relaxed text-fg [overflow-wrap:anywhere]">
+            {usage}
+          </pre>
+          <CopyButton text={usage} label="Copy usage" />
+        </div>
+      </div>
+    </details>
+  );
+}
+
 export default function DemoSource({ previewKey }: { previewKey: string }) {
+  const portable = entryById.get(previewKey)?.tags.includes("project-zip");
+  const [project, setProject] = useState<ProjectSource | null>();
+  useEffect(() => {
+    if (!portable) return;
+    let active = true;
+    import("@/lib/project-archive")
+      .then((m) => m.projectSource(previewKey))
+      .then((value) => {
+        if (active) setProject(value);
+      })
+      .catch(() => {
+        if (active) setProject(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [portable, previewKey]);
   const folder = "../showcase/" + previewKey.replace("-", "/") + "/";
   const paths = Object.keys(files)
     .filter((path) => path.startsWith(folder))
@@ -212,37 +262,68 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
     const icons = "../showcase/itshover/_icons/";
     paths.push(icons + previewKey.slice("itshover-".length) + ".tsx", icons + "types.ts");
   }
-  const [selected, setSelected] = useState(
-    previewKey.startsWith("itshover-")
+  const [choice, setChoice] = useState("");
+  if (portable && project === undefined) return <RouteFallback />;
+  const standalone = Object.keys(project?.snippets ?? {});
+  const selected =
+    choice ||
+    standalone[0] ||
+    (previewKey.startsWith("itshover-")
       ? paths[1]
       : paths.includes(folder + "interactive.tsx")
         ? folder + "interactive.tsx"
-        : folder + "preview.tsx",
-  );
-  if (!paths.includes(selected) || !Object.hasOwn(files, selected))
+        : folder + "preview.tsx");
+  const code =
+    project && Object.hasOwn(project.snippets, selected) ? project.snippets[selected] : undefined;
+  if (!code && (!paths.includes(selected) || !Object.hasOwn(files, selected)))
     return <p className="p-6 text-sm">No demo file available. Open the component at its source.</p>;
+  const css = selected.endsWith(".css");
+  function options(list: string[]) {
+    return list.map((path) => (
+      <option key={path} value={path}>
+        {path.split("/").at(-1)}
+      </option>
+    ));
+  }
   return (
     <div>
+      {portable && project === null && (
+        <p role="alert" className="px-4 pt-3 text-xs text-warning-text">
+          Couldn’t load the standalone example. Showing local files. Reopen Demo code to retry.
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3">
         <Select
           aria-label="Demo file"
           className="min-w-0 max-w-full font-mono text-xs"
           value={selected}
-          onChange={(e) => setSelected(e.target.value)}
+          onChange={(e) => setChoice(e.target.value)}
         >
-          {paths.map((path) => (
-            <option key={path} value={path}>
-              {path.split("/").at(-1)}
-            </option>
-          ))}
+          {project ? (
+            <>
+              <optgroup label="Standalone">{options(standalone)}</optgroup>
+              <optgroup label="Local preview">{options(paths)}</optgroup>
+            </>
+          ) : (
+            options(paths)
+          )}
         </Select>
         <p className="flex-1 basis-60 text-xs leading-relaxed text-muted-fg">
-          {Object.hasOwn(demoSamples, previewKey)
-            ? "The preview uses local artwork if sample images fail to load. These files keep the original URLs."
-            : "Local demo files may import shared styles and utilities. Use the install command for your project."}
+          {code
+            ? css
+              ? "Standalone CSS. Apply the class in the first line to your element."
+              : "Standalone TSX from the project ZIP. Uses the original settings."
+            : Object.hasOwn(demoSamples, previewKey)
+              ? "The preview uses local artwork if sample images fail to load. These files keep the original URLs."
+              : "Local demo files may import shared styles and utilities. Use the install command for your project."}
         </p>
       </div>
-      <SourceFile key={selected} path={selected} />
+      {code && project && !css && <Setup install={project.install} path={selected} />}
+      {code ? (
+        <FileViewer key={selected} path={selected} code={code} />
+      ) : (
+        <SourceFile key={selected} path={selected} />
+      )}
     </div>
   );
 }

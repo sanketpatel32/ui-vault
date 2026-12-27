@@ -1,4 +1,3 @@
-import { strToU8, zipSync } from "fflate";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
@@ -329,6 +328,26 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
   return files;
 }
 
+// Use the same generated example files and dependencies as a default project ZIP.
+export async function projectSource(id: string) {
+  const files = await projectFiles([id], "light");
+  const { dependencies } = JSON.parse(files["package.json"]) as {
+    dependencies: Record<string, string>;
+  };
+  const install =
+    "npm install " +
+    Object.entries(dependencies)
+      .filter(([name]) => name !== "react" && name !== "react-dom")
+      .map(([name, version]) => name + "@" + version)
+      .join(" ");
+  const snippets = Object.fromEntries(
+    Object.entries(files).filter(
+      ([path]) => path.startsWith("src/examples/") || path.startsWith("src/effects/"),
+    ),
+  );
+  return { snippets, install };
+}
+
 export async function projectArchive(...options: Parameters<typeof projectFiles>) {
   return zipProject(await projectFiles(...options));
 }
@@ -349,7 +368,8 @@ export async function galleryArchive(
   return zipProject({ ...files, ...assets });
 }
 
-function zipProject(files: Record<string, string | Uint8Array>) {
+async function zipProject(files: Record<string, string | Uint8Array>) {
+  const { strToU8, zipSync } = await import("fflate");
   const zip = zipSync(
     Object.fromEntries(
       Object.entries(files).map(([key, value]) => [
