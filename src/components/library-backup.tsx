@@ -58,8 +58,8 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       <div className="space-y-3">
         <h3 className="font-semibold">Download a backup</h3>
         <p className="leading-relaxed text-muted-fg">
-          Includes bookmarks, pinned searches, collections and project notes in this browser. Keep
-          the JSON file private.
+          Includes bookmarks, pinned searches, collections and their project and component notes in
+          this browser. Keep the JSON file private.
         </p>
         <Button
           type="button"

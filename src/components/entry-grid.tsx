@@ -1,3 +1,4 @@
+import type { Collection } from "@/lib/store";
 import { useState } from "react";
 import { QuickView } from "./quick-view";
 import { useSearchParams } from "react-router-dom";
@@ -10,10 +11,12 @@ import { EntryCard } from "./entry-card";
 const PAGE_SIZE = 24;
 export function EntryGrid({
   items,
+  project,
   list = false,
   selection,
 }: {
   items: EntrySummary[];
+  project?: Collection;
   selection?: Selection;
   list?: boolean;
 }) {
@@ -40,6 +43,7 @@ export function EntryGrid({
           <Card
             key={entry.id}
             entry={entry}
+            project={project}
             selected={selection?.items?.some((item) => item.id === entry.id)}
             onSelect={selection ? () => selection.toggle(entry) : undefined}
             list={list}

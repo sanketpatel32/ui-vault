@@ -102,7 +102,30 @@ export interface Collection {
   id: string;
   name: string;
   notes: string;
+  itemNotes?: Record<string, string>;
   ids: string[];
+}
+
+export const itemNoteLimit = 1000;
+function memberNotes(ids: string[], input?: Record<string, string>) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return undefined;
+  const notes: Record<string, string> = {};
+  for (const id of ids) {
+    const text = input[id];
+    if (typeof text === "string" && text.trim()) notes[id] = text.trim().slice(0, itemNoteLimit);
+  }
+  return Object.keys(notes).length ? notes : undefined;
+}
+export function saveItemNote(projectId: string, entryId: string, previous: string, text: string) {
+  const all = collections.getSnapshot();
+  const project = all.find((row) => row.id === projectId);
+  if (!project?.ids.includes(entryId))
+    throw Error("This component is no longer in this collection.");
+  if ((project.itemNotes?.[entryId] ?? "") !== previous)
+    throw Error("This note was edited in another window. Copy your changes and reopen the note.");
+  if (text.length > itemNoteLimit) throw Error("The note is too long.");
+  const itemNotes = memberNotes(project.ids, { ...project.itemNotes, [entryId]: text });
+  collections.replace(all.map((row) => (row === project ? { ...row, itemNotes } : row)));
 }
 
 export function parseCollections(data: unknown[]): Collection[] {
@@ -110,7 +133,7 @@ export function parseCollections(data: unknown[]): Collection[] {
   const result: Collection[] = [];
   for (const row of data) {
     if (!row || typeof row !== "object") continue;
-    const { id, name, notes, ids } = row as Partial<Collection>;
+    const { id, name, notes, ids, itemNotes } = row as Partial<Collection>;
     if (
       typeof id !== "string" ||
       !/^[a-z0-9-]+$/i.test(id) ||
@@ -121,11 +144,13 @@ export function parseCollections(data: unknown[]): Collection[] {
     )
       continue;
     seen.add(id);
+    const members = [...new Set(ids.filter(isKnownEntry))];
     result.push({
       id,
       name: name.trim(),
       notes: typeof notes === "string" ? notes : "",
-      ids: [...new Set(ids.filter(isKnownEntry))],
+      ids: members,
+      itemNotes: memberNotes(members, itemNotes),
     });
   }
   return result;
@@ -146,6 +171,7 @@ export function saveCollection(name: string, notes: string, ids: string[], id?: 
     id: id ?? crypto.randomUUID(),
     name: title,
     notes: notes.trim(),
+    itemNotes: current?.itemNotes,
     ids: current?.ids ?? [...new Set(ids.filter(isKnownEntry))],
   };
   collections.replace(current ? list.map((c) => (c.id === id ? next : c)) : [next, ...list]);
@@ -159,7 +185,8 @@ export function assignComponent(entryId: string, targets: Set<string>) {
     list.map((c) => {
       const add = targets.has(c.id);
       if (c.ids.includes(entryId) === add) return c;
-      return { ...c, ids: add ? [entryId, ...c.ids] : c.ids.filter((id) => id !== entryId) };
+      const ids = add ? [entryId, ...c.ids] : c.ids.filter((id) => id !== entryId);
+      return { ...c, ids, itemNotes: memberNotes(ids, c.itemNotes) };
     }),
   );
 }
@@ -187,7 +214,17 @@ export function saveCollectionOrder(original: Collection, ids: string[]) {
   const allowed = new Set(original.ids);
   if (ids.some((id) => !allowed.delete(id)))
     throw Error("This list contains an invalid component.");
-  collections.replace(all.map((c) => (c === project ? { ...project, ids: [...ids] } : c)));
+  if ([...allowed].some((id) => project.itemNotes?.[id] !== original.itemNotes?.[id]))
+    throw Error(
+      "A note changed while you were organizing. Reopen to review it before removing this component.",
+    );
+  collections.replace(
+    all.map((c) =>
+      c === project
+        ? { ...project, ids: [...ids], itemNotes: memberNotes(ids, project.itemNotes) }
+        : c,
+    ),
+  );
 }
 
 // Keep only shareable catalog constraints. Ignore page numbers, shortlist IDs and unrelated query data.

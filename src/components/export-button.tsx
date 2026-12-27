@@ -13,10 +13,12 @@ import { Button } from "./ui/button";
 function ExportDialog({
   items,
   notes,
+  itemNotes,
   onClose,
 }: {
   items: EntrySummary[];
   notes?: string;
+  itemNotes?: Record<string, string>;
   onClose: () => void;
 }) {
   const [include, setInclude] = useState(false);
@@ -42,7 +44,10 @@ function ExportDialog({
   }, [items, attempt]);
   const rows = result?.items === items && result.attempt === attempt ? result.rows : undefined;
   const manager = useManager();
-  const markdown = rows ? toMarkdown(rows, include ? notes : "", manager) : "";
+  const hasNotes = notes || items.some((item) => itemNotes?.[item.id]);
+  const markdown = rows
+    ? toMarkdown(rows, include ? notes : "", manager, include ? itemNotes : undefined)
+    : "";
   function download() {
     downloadText(markdown, "ui-vault-shortlist.md", "text/markdown");
   }
@@ -93,7 +98,7 @@ function ExportDialog({
         <p className="leading-relaxed text-muted-fg">
           Includes descriptions, original docs, licenses, setup notes and unique install commands.
         </p>
-        {notes && (
+        {hasNotes && (
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
@@ -101,7 +106,7 @@ function ExportDialog({
               checked={include}
               onChange={(e) => setInclude(e.target.checked)}
             />
-            Include project notes in Markdown
+            Include project and component notes in Markdown
           </label>
         )}
         {rows === undefined ? (
@@ -138,7 +143,15 @@ function ExportDialog({
   );
 }
 
-export function ExportButton({ items, notes }: { items: EntrySummary[]; notes?: string }) {
+export function ExportButton({
+  items,
+  notes,
+  itemNotes,
+}: {
+  items: EntrySummary[];
+  notes?: string;
+  itemNotes?: Record<string, string>;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -151,7 +164,14 @@ export function ExportButton({ items, notes }: { items: EntrySummary[]; notes?: 
         <Share2 size={15} />
         Share & export
       </button>
-      {open && <ExportDialog items={items} notes={notes} onClose={() => setOpen(false)} />}
+      {open && (
+        <ExportDialog
+          items={items}
+          notes={notes}
+          itemNotes={itemNotes}
+          onClose={() => setOpen(false)}
+        />
+      )}
     </>
   );
 }

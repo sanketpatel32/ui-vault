@@ -39,3 +39,12 @@ test("exports source details and one copy of each command, with optional literal
   expect(text).not.toContain("Project notes");
   expect(toMarkdown(items, "<private>")).toContain("\\<private\\>");
 });
+
+test("Markdown includes only opted-in notes matching the current export", () => {
+  const item = { ...entries[0], install: "npm install demo", sourceUrl: "https://example.org" };
+  const notes = { [item.id]: "Private #1", [entries[1].id]: "Other note" };
+  expect(toMarkdown([item])).not.toContain("Private");
+  const output = toMarkdown([item], "", "npm", notes);
+  expect(output).toContain("Private \\#1");
+  expect(output).not.toContain("Other note");
+});

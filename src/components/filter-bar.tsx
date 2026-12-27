@@ -20,11 +20,13 @@ const libraries = [...sources].sort((a, b) => a.name.localeCompare(b.name));
 
 export function FilterBar({
   pool,
+  itemNotes,
   category,
   source,
   defaultSort,
 }: {
   pool: EntrySummary[];
+  itemNotes?: Record<string, string>;
   category?: string;
   source?: string;
   defaultSort: string;
@@ -93,6 +95,7 @@ export function FilterBar({
             category={category}
             source={source}
             pool={pool}
+            itemNotes={itemNotes}
             onClose={() => setOpen(false)}
           />
         )}

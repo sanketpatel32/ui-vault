@@ -1,5 +1,11 @@
 import { entryById } from "./registry";
-import { parseCollections, parseSearches, type SavedSearch, type Collection } from "./store";
+import {
+  itemNoteLimit,
+  parseCollections,
+  parseSearches,
+  type SavedSearch,
+  type Collection,
+} from "./store";
 
 export function createBackup(saved: string[], collections: Collection[], searches?: SavedSearch[]) {
   return JSON.stringify({ format: "ui-vault", version: 1, saved, collections, searches });
@@ -47,6 +53,18 @@ export function readBackup(text: string) {
       row.id.length > 100
     )
       throw Error("A collection in this backup is invalid.");
+    if (row.itemNotes !== undefined) {
+      const ids = new Set(row.ids);
+      if (
+        !row.itemNotes ||
+        typeof row.itemNotes !== "object" ||
+        Array.isArray(row.itemNotes) ||
+        Object.entries(row.itemNotes).some(
+          ([id, note]) => !ids.has(id) || typeof note !== "string" || note.length > itemNoteLimit,
+        )
+      )
+        throw Error("A component note in this backup is invalid.");
+    }
     for (const id of row.ids) if (!entryById.has(id)) unavailable.add(id);
   }
   for (const id of data.saved) if (!entryById.has(id)) unavailable.add(id);
@@ -91,7 +109,9 @@ export function mergeBackup(
       if (
         match.notes === incoming.notes &&
         match.ids.length === incoming.ids.length &&
-        match.ids.every((id, i) => id === incoming.ids[i])
+        match.ids.every(
+          (id, i) => id === incoming.ids[i] && match.itemNotes?.[id] === incoming.itemNotes?.[id],
+        )
       )
         break;
       const suffix = " (" + ++n + ")";

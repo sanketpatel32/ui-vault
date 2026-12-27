@@ -86,7 +86,14 @@ function Picker({ entry, onClose }: { entry: EntrySummary; onClose: () => void }
                   defaultChecked={c.ids.includes(entry.id)}
                   className="size-4 shrink-0 accent-accent-solid"
                 />
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{c.name}</span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  {c.name}
+                  {c.itemNotes?.[entry.id] && (
+                    <span className="block text-xs text-muted-fg">
+                      Removing this component also deletes its note.
+                    </span>
+                  )}
+                </span>
                 <span className="text-xs text-muted-fg">{c.ids.length}</span>
               </label>
             ))}

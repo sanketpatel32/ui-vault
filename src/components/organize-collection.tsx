@@ -53,6 +53,9 @@ function OrderEditor({ project, onClose }: { project: Collection; onClose: () =>
               <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <div className="font-medium">{entry.name}</div>
                 <div className="text-xs text-muted-fg">{source}</div>
+                {original.itemNotes?.[id] && (
+                  <p className="line-clamp-2 text-xs text-muted-fg">{original.itemNotes[id]}</p>
+                )}
               </div>
               <div className="flex items-center">
                 <button
@@ -98,6 +101,11 @@ function OrderEditor({ project, onClose }: { project: Collection; onClose: () =>
             {ids.length === 0
               ? "Saving will empty this collection."
               : removed + " " + (removed === 1 ? "component" : "components") + " will be removed."}
+          </p>
+        )}
+        {original.ids.some((id) => original.itemNotes?.[id] && !ids.includes(id)) && (
+          <p role="alert" className="mb-3 text-xs text-warning-text">
+            Removed components will lose their notes in this collection.
           </p>
         )}
         {error && (

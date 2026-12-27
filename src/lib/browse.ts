@@ -73,12 +73,20 @@ export function filterCounts(candidates: EntrySummary[], filters: Facets) {
 export function browseResults(
   filters: BrowseFilters,
   pool: EntrySummary[] = entries,
+  itemNotes?: Record<string, string>,
 ): EntrySummary[] {
   const { q, src, sort, live } = filters;
   const searching = q.trim().length > 0;
   const allowed = searching && pool !== entries ? new Set(pool.map((e) => e.id)) : null;
   // Paginate only after all filters so a library's matches cannot be cut off.
   const candidates = searching ? searchEntries(q, entries.length) : pool;
+  if (searching && itemNotes) {
+    const ranked = new Set(candidates.map((e) => e.id));
+    const term = q.trim().toLowerCase();
+    for (const entry of pool)
+      if (!ranked.has(entry.id) && itemNotes[entry.id]?.toLowerCase().includes(term))
+        candidates.push(entry);
+  }
   const list = candidates.filter(
     (e) =>
       (!allowed || allowed.has(e.id)) &&

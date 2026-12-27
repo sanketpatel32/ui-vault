@@ -55,3 +55,13 @@ test("facet counts match the results of changing just that filter within the cur
   expect(browseResults({ ...selected, stack: "unknown" }, pool)).toEqual([]);
   expect(filterCounts([], selected).results).toBe(0);
 });
+
+test("a note can find the right item inside a collection, respecting filters and membership", () => {
+  const pool = entries.slice(0, 5);
+  const marker = "ZXQStaging445589";
+  const notes = { [pool[3].id]: marker, [entries[8].id]: marker };
+  const query = filters({ q: marker.toLowerCase() });
+  expect(browseResults(query, pool, notes)).toEqual([pool[3]]);
+  expect(browseResults({ ...query, src: "other" }, pool, notes)).toEqual([]);
+  expect(browseResults(query, pool)).toEqual([]);
+});

@@ -1,3 +1,5 @@
+import type { Collection } from "@/lib/store";
+import { CollectionNote } from "./collection-note";
 import type { EntrySummary } from "@/data";
 import { Link } from "react-router-dom";
 import { Check, Eye } from "lucide-react";
@@ -9,11 +11,13 @@ import { CollectionButton } from "./collection-button";
 
 export function IconCard({
   entry,
+  project,
   selected,
   onSelect,
   onView,
 }: {
   entry: EntrySummary;
+  project?: Collection;
   selected?: boolean;
   onSelect?: () => void;
   onView: () => void;
@@ -83,6 +87,7 @@ export function IconCard({
           </>
         )}
       </div>
+      {project && <CollectionNote key={project.id} project={project} entry={entry} />}
     </article>
   );
 }

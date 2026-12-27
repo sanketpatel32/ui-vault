@@ -48,11 +48,13 @@ export function FilterDialog({
   category,
   source,
   pool,
+  itemNotes,
   onClose,
 }: {
   category?: string;
   source?: string;
   pool: EntrySummary[];
+  itemNotes?: Record<string, string>;
   onClose: () => void;
 }) {
   const [params, setParams] = useSearchParams();
@@ -75,8 +77,9 @@ export function FilterDialog({
           cat: category ?? "",
         },
         pool,
+        itemNotes,
       ),
-    [params, source, category, pool],
+    [params, source, category, pool, itemNotes],
   );
   const counts = useMemo(() => filterCounts(candidates, draft), [candidates, draft]);
   const tags = Array.from(counts.tag)

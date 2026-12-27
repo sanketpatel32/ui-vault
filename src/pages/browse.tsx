@@ -79,8 +79,9 @@ export function Browse({
         live: get("live") === "1",
       },
       pool,
+      project?.itemNotes,
     );
-  }, [pool, params, slug, sourceId]);
+  }, [pool, params, slug, sourceId, project?.itemNotes]);
   if (shared && !ids.length)
     return (
       <EmptyState
@@ -224,7 +225,7 @@ export function Browse({
               <>
                 <CopyButton entries={items} label="Copy install commands" showLabel />
                 <IconPackButton items={items} />
-                <ExportButton items={items} notes={project?.notes} />
+                <ExportButton items={items} notes={project?.notes} itemNotes={project?.itemNotes} />
               </>
             )}
           </div>
@@ -262,6 +263,7 @@ export function Browse({
       {!empty && !comparing && (
         <FilterBar
           pool={pool}
+          itemNotes={project?.itemNotes}
           category={slug}
           source={sourceId}
           defaultSort={
@@ -280,7 +282,12 @@ export function Browse({
           <CompareSaved items={items} />
         </Suspense>
       ) : items.length > 0 ? (
-        <EntryGrid selection={picking} items={items} list={params.get("view") === "list"} />
+        <EntryGrid
+          project={project}
+          selection={picking}
+          items={items}
+          list={params.get("view") === "list"}
+        />
       ) : empty ? (
         <EmptyState
           title={

@@ -400,6 +400,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Accept custom accent colors, choose contrasting text automatically, and export the CSS variables.
 
+## Component notes (0.35.0)
+
+- [x] Attach searchable, project-specific notes to components, back them up and export them to Markdown on request.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

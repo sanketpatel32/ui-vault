@@ -1,3 +1,5 @@
+import type { Collection } from "@/lib/store";
+import { CollectionNote } from "./collection-note";
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Play, Terminal, Check } from "lucide-react";
@@ -14,12 +16,14 @@ const SpinnerCover = lazy(() => import("./spinner-cover"));
 
 export function EntryCard({
   entry,
+  project,
   list = false,
   onView,
   selected,
   onSelect,
 }: {
   entry: EntrySummary;
+  project?: Collection;
   list?: boolean;
   onView: () => void;
   selected?: boolean;
@@ -180,6 +184,7 @@ export function EntryCard({
           )}
         </div>
       </div>
+      {project && <CollectionNote key={project.id} project={project} entry={entry} />}
     </article>
   );
 }

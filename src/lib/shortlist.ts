@@ -20,7 +20,12 @@ function plainText(value: string) {
   return value.replace(/[\\`*_{}[\]<>#!|~]/g, "\\$&");
 }
 
-export function toMarkdown(items: UIEntry[], notes = "", manager?: PackageManager) {
+export function toMarkdown(
+  items: UIEntry[],
+  notes = "",
+  manager?: PackageManager,
+  itemNotes?: Record<string, string>,
+) {
   const lines = ["# UI Vault component shortlist", ""];
   if (notes.trim()) lines.push("## Project notes", "", plainText(notes.trim()), "");
   lines.push("## Components", "");
@@ -39,6 +44,8 @@ export function toMarkdown(items: UIEntry[], notes = "", manager?: PackageManage
       plainText(row.description),
       "",
     );
+    const note = itemNotes?.[row.id];
+    if (note) lines.push("**Component note**", "", plainText(note), "");
   }
   lines.push("## Install commands", "", "```sh", ...commandList(items, manager), "```", "");
   const sources = [...new Set(items.map((e) => e.source))].map((id) => sourceById.get(id)!);

@@ -41,7 +41,7 @@ function SearchBox() {
       : pathname === "/collections"
         ? "Search collections, notes, components…"
         : pathname.startsWith("/collections/")
-          ? "Search this collection…"
+          ? "Search components and notes…"
           : pathname === "/libraries"
             ? "Search libraries…"
             : pathname === "/favorites"

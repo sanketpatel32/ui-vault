@@ -55,3 +55,19 @@ test("pinned searches restore from new backups, skip duplicates and preserve exi
   expect(mergeBackup(file, [], [], [...merged.searches, other]).searches).toEqual([]);
   expect(() => readBackup(createBackup([], [], [{ name: "link", query: "pick=x" }]))).toThrow();
 });
+
+test("note-only conflicts survive a backup round trip without overwriting the current project", () => {
+  const note = { "shadcn-input": "Private" };
+  const file = readBackup(createBackup([], [{ ...original, itemNotes: note }]));
+  const merged = mergeBackup(file, [], [original]);
+  expect(merged.additions[0]).toMatchObject({ name: "Project (2)", itemNotes: note });
+  expect(mergeBackup(file, [], [original, ...merged.additions]).additions).toHaveLength(0);
+  expect(() =>
+    readBackup(createBackup([], [{ ...original, itemNotes: { other: "Missing" } }])),
+  ).toThrow(/note/);
+  expect(() =>
+    readBackup(
+      createBackup([], [{ ...original, itemNotes: { "shadcn-input": "x".repeat(1001) } }]),
+    ),
+  ).toThrow(/note/);
+});

@@ -29,6 +29,7 @@ const {
   collections,
   addToCollection,
   saveCollectionOrder,
+  saveItemNote,
   saveCollection,
   assignComponent,
   parseCollections,
@@ -178,4 +179,25 @@ test("pinned searches capture reusable filters without arbitrary page data", asy
   pinSearch(query, " Motion buttons ");
   expect(pinnedSearches.getSnapshot()).toEqual([{ name: "Motion buttons", query }]);
   expect(() => pinSearch("live=1", "MOTION BUTTONS")).toThrow(/different name/);
+});
+
+test("component notes belong to one project and survive renaming, ordering and reload", () => {
+  collections.replace([]);
+  const id = "shadcn-button";
+  const a = saveCollection("One", "", [id, "shadcn-input"]);
+  const b = saveCollection("Two", "", [id]);
+  saveItemNote(a.id, id, "", " First project ");
+  saveItemNote(b.id, id, "", "Second project");
+  saveCollection("Updated", "Summary", [], a.id);
+  saveCollectionOrder(a, ["shadcn-input", id]);
+  const rows = parseCollections(JSON.parse(storage.getItem("ui-vault:collections")!));
+  expect(rows.find((c) => c.id === a.id)?.itemNotes?.[id]).toBe("First project");
+  expect(rows.find((c) => c.id === b.id)?.itemNotes?.[id]).toBe("Second project");
+  expect(() => saveItemNote(b.id, id, "", "stale text")).toThrow(/another window/);
+  expect(() => saveCollectionOrder(b, [])).toThrow(/note changed/);
+  assignComponent(id, new Set([b.id]));
+  expect(collections.getSnapshot().find((c) => c.id === a.id)?.itemNotes).toBeUndefined();
+  expect(() => saveItemNote(a.id, id, "", "gone")).toThrow(/no longer/);
+  saveItemNote(b.id, id, "Second project", "");
+  expect(collections.getSnapshot().find((c) => c.id === b.id)?.itemNotes).toBeUndefined();
 });

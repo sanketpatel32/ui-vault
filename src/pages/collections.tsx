@@ -264,9 +264,12 @@ export function Collections() {
   const shown = list.filter(
     (c) =>
       !query ||
-      [c.name, c.notes, ...c.ids.map((id) => entryById.get(id)?.name)].some((text) =>
-        text?.toLowerCase().includes(query),
-      ),
+      [
+        c.name,
+        c.notes,
+        ...Object.values(c.itemNotes ?? {}),
+        ...c.ids.map((id) => entryById.get(id)?.name),
+      ].some((text) => text?.toLowerCase().includes(query)),
   );
   return (
     <div className="space-y-6">
