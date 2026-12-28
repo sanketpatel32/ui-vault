@@ -692,6 +692,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Open a demo directly at a file and line range. Use text selection, a search match or line numbers to copy reusable code and share a link without any private context.
 
+## Inspect project packages (0.108.0)
+
+- [x] Show exact runtime packages before download, including shared dependencies and the optional resizable workspace. Copy one command or the dependencies as JSON and download the full starter manifest.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

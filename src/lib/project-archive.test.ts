@@ -1,7 +1,34 @@
 import { strFromU8, unzipSync } from "fflate";
 import { expect, test } from "vite-plus/test";
 import { entries } from "@/data";
+import { projectManifest, projectPackages, installLine } from "./project-packages";
 import { projectArchive, projectFiles, projectSource } from "./project-archive";
+
+test("package inspector matches both ZIP layouts and only installs shared packages once", async () => {
+  const ids = ["radix-switch", "radix-tabs", "streamdown-math", "streamdown-code"];
+  const items = ids.map((id) => entries.find((item) => item.id === id)!);
+  for (const split of [false, true]) {
+    const files = await projectFiles(
+      ids,
+      "dark",
+      split ? { split: { first: 0, second: 1, percent: 50, stacked: false } } : undefined,
+    );
+    const manifest = projectManifest(items, split);
+    expect(JSON.stringify(manifest, null, 2) + "\n").toBe(files["package.json"]);
+    const deps = projectPackages(items, split);
+    expect(Object.keys(deps)).toEqual([
+      "radix-ui",
+      "streamdown",
+      "@streamdown/math",
+      "katex",
+      "@streamdown/code",
+      ...(split ? ["react-resizable-panels"] : []),
+    ]);
+    expect(installLine(deps)).toBe(installLine(manifest.dependencies));
+    expect(installLine(deps).split(" radix-ui@")).toHaveLength(2);
+  }
+  expect(installLine({})).toBe("");
+});
 
 test("every project-ready entry resolves to a self-contained React example", async () => {
   const items = entries.filter((e) => e.tags.includes("project-zip"));

@@ -14,6 +14,7 @@ import {
 } from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
+import { ProjectPackages } from "@/components/project-packages";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
 import { useCompactLink } from "@/lib/packed-picks";
 import { PhoneLink } from "@/components/phone-link";
@@ -436,6 +437,7 @@ export default function ProjectBuilder() {
           )}
           <div className="grid gap-2">
             <ProjectButton primary items={items} />
+            <ProjectPackages items={items} />
             <WorkspaceButton
               key={params.get("split")}
               items={items}

@@ -1,4 +1,5 @@
 import type { SplitLayout } from "@/components/split-view";
+import { installLine, projectManifest } from "./project-packages";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
@@ -19,32 +20,6 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
   query: "?raw",
   import: "default",
 });
-
-const react = "19.2.8";
-const packages = {
-  amicro: { "framer-motion": "13.1.1" },
-  skullet: { skullet: "0.0.3" },
-  streamdown: { streamdown: "2.8.4" },
-  numberflow: { "@number-flow/react": "0.6.2" },
-  panels: { "react-resizable-panels": "4.12.3" },
-  daypicker: { "@daypicker/react": "10.0.1" },
-  embla: { "embla-carousel-react": "8.6.0" },
-  baseui: { "@base-ui/react": "1.7.0" },
-  tanstack: { "@tanstack/react-table": "8.21.3" },
-  headlessui: { "@headlessui/react": "2.2.10" },
-  loadingdev: { "loading-dev": "0.6.2" },
-  genloaders: { "generative-loaders": "0.1.1" },
-  radix: { "radix-ui": "1.6.7" },
-  recharts: { recharts: "3.10.1", "react-is": react },
-};
-
-const streamPlugins: Record<string, Record<string, string>> = {
-  "streamdown-markdown": {},
-  "streamdown-code": { "@streamdown/code": "2.0.2" },
-  "streamdown-math": { "@streamdown/math": "1.1.0", katex: "0.19.4" },
-  "streamdown-cjk": { "@streamdown/cjk": "1.0.8" },
-  "streamdown-mermaid": { "@streamdown/mermaid": "2.0.0" },
-};
 
 function streamStyles(dependencies: Record<string, string>) {
   if (!dependencies.streamdown) return "";
@@ -72,36 +47,6 @@ function streamStyles(dependencies: Record<string, string>) {
 
 function json(value: unknown) {
   return JSON.stringify(value, null, 2) + "\n";
-}
-
-function manifest(items: EntrySummary[], split?: SplitLayout) {
-  const dependencies: Record<string, string> = { react, "react-dom": react };
-  for (const item of items) {
-    if (!Object.hasOwn(packages, item.source)) throw Error("Missing project dependencies");
-    Object.assign(dependencies, packages[item.source as keyof typeof packages]);
-    if (item.source === "streamdown") {
-      if (!Object.hasOwn(streamPlugins, item.id)) throw Error("Unsupported Streamdown plugin");
-      Object.assign(dependencies, streamPlugins[item.id]);
-    }
-  }
-  if (split) Object.assign(dependencies, packages.panels);
-  return json({
-    name: "ui-vault-starter",
-    private: true,
-    type: "module",
-    engines: { node: "^20.19.0 || >=22.12.0" },
-    scripts: { dev: "vite", build: "tsc --noEmit && vite build", preview: "vite preview" },
-    dependencies,
-    devDependencies: {
-      "@tailwindcss/vite": "4.3.3",
-      "@types/react": "19.2.18",
-      "@types/react-dom": "19.2.5",
-      "@vitejs/plugin-react": "6.1.1",
-      tailwindcss: "4.3.3",
-      typescript: "6.0.3",
-      vite: "8.4.6",
-    },
-  });
 }
 
 const pageSize = 6;
@@ -302,7 +247,7 @@ export async function projectFiles(
       throw Error("Invalid workspace selection");
   }
   const files: Record<string, string> = {
-    "package.json": manifest(items, split),
+    "package.json": json(projectManifest(items, !!split)),
     "tsconfig.json": json({
       compilerOptions: {
         target: "ES2022",
@@ -440,12 +385,7 @@ export async function projectSource(id: string) {
   const { dependencies } = JSON.parse(files["package.json"]) as {
     dependencies: Record<string, string>;
   };
-  const install =
-    "npm install " +
-    Object.entries(dependencies)
-      .filter(([name]) => name !== "react" && name !== "react-dom")
-      .map(([name, version]) => name + "@" + version)
-      .join(" ");
+  const install = installLine(dependencies);
   const snippets = Object.fromEntries(
     Object.entries(files).filter(
       ([path]) => path.startsWith("src/examples/") || path.startsWith("src/effects/"),

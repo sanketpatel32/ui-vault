@@ -7,6 +7,7 @@ import { useTheme } from "@/lib/theme";
 import { PhoneLink } from "./phone-link";
 import { DemoFrame } from "./demo-frame";
 import { Modal } from "./modal";
+import { ProjectPackages } from "./project-packages";
 import { ProjectDownload } from "./project-download";
 import { SplitView, type SplitLayout } from "./split-view";
 
@@ -63,6 +64,7 @@ export default function ProjectWorkspace({
           showLabel
           className="max-sm:px-2 max-sm:text-xs"
         />
+        <ProjectPackages items={items} split />
         <ProjectDownload
           theme={theme}
           ids={items.map((item) => item.id)}
