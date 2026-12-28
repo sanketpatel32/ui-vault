@@ -8,6 +8,10 @@ export async function svgPNG(svg: string, width: number, height: number) {
   const context = canvas.getContext("2d");
   if (!context) throw Error("Canvas unavailable");
   context.drawImage(image, 0, 0);
+  return canvasPNG(canvas);
+}
+
+export function canvasPNG(canvas: HTMLCanvasElement) {
   return new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (blob) => (blob ? resolve(blob) : reject(Error("PNG encoding failed"))),

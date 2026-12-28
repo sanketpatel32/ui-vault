@@ -832,6 +832,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Replace the external side panel video and dock thumbnails with local art, keep the dock in view on phones, support keyboard toggling in Family Button, improve feedback and canvas contrast, and add 14 checked covers.
 
+## Local image crops for avatars and cards (0.143.0)
+
+- [x] Use the Origin UI cropper with local images, five exact export sizes, arrow key and touch positioning, a zoom control, transparent avatar masking and a warning for upscaling.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

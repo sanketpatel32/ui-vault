@@ -729,7 +729,7 @@ License: MIT. Install: npm install embla-carousel-react@8.
 - **Switch (Headless UI, Primitives)** https://animate-ui.com/docs/primitives/headless/switch — Switches are a pleasant interface for toggling a value between two states, and offer the same semantics and keyboard navigation as native checkbox elements. [MIT + Commons Clause, live-previewable, category: forms]
 - **Calendar & Date picker** https://coss.com/origin/calendar-date-picker — Date selection UIs from inline month calendars to popover and range pickers. 28 variants. [MIT, live-previewable, category: forms]
 - **Checkbox** https://coss.com/origin/checkbox — Binary and multi-select checkboxes including group, indeterminate, and card styles. 20 variants. [MIT, live-previewable, category: forms]
-- **Image Cropper** https://coss.com/origin/image-cropper — In-app image cropping with zoom, rotation, and aspect-ratio controls. 11 variants. [MIT, live-previewable, category: forms]
+- **Image Cropper** https://coss.com/origin/image-cropper — Crop a local image with zoom, drag or arrow keys. Export a circular avatar with transparent corners, a square, a social card, a wide banner or a portrait as PNG. [MIT, live-previewable, category: forms]
 - **File upload** https://coss.com/origin/file-upload — Drag-and-drop zones and file lists for uploading single or multiple files. 14 variants. [MIT, live-previewable, category: forms]
 - **Input** https://coss.com/origin/input — Text, password, OTP, number, and search fields with labels, icons, and validation states. 59 variants. [MIT, live-previewable, category: forms]
 - **Radio** https://coss.com/origin/radio — Single-choice radio buttons and radio cards for mutually exclusive options. 20 variants. [MIT, live-previewable, category: forms]

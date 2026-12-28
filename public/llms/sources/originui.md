@@ -16,7 +16,7 @@
 - **Button** https://coss.com/origin/button — Largest family: primary, secondary, ghost, and icon buttons in every style, size, and state. 54 variants. [MIT, live-previewable, category: buttons]
 - **Calendar & Date picker** https://coss.com/origin/calendar-date-picker — Date selection UIs from inline month calendars to popover and range pickers. 28 variants. [MIT, live-previewable, category: forms]
 - **Checkbox** https://coss.com/origin/checkbox — Binary and multi-select checkboxes including group, indeterminate, and card styles. 20 variants. [MIT, live-previewable, category: forms]
-- **Image Cropper** https://coss.com/origin/image-cropper — In-app image cropping with zoom, rotation, and aspect-ratio controls. 11 variants. [MIT, live-previewable, category: forms]
+- **Image Cropper** https://coss.com/origin/image-cropper — Crop a local image with zoom, drag or arrow keys. Export a circular avatar with transparent corners, a square, a social card, a wide banner or a portrait as PNG. [MIT, live-previewable, category: forms]
 - **Dialog** https://coss.com/origin/dialog — Modal overlays for focused tasks, confirmations, and forms requiring user attention. 21 variants. [MIT, live-previewable, category: overlays]
 - **Dropdown** https://coss.com/origin/dropdown — Menu panels triggered by controls, for actions, navigation, and option lists. 15 variants. [MIT, live-previewable, category: overlays]
 - **File upload** https://coss.com/origin/file-upload — Drag-and-drop zones and file lists for uploading single or multiple files. 14 variants. [MIT, live-previewable, category: forms]
