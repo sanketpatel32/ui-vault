@@ -660,6 +660,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Open two project examples together. Swap and resize panes, switch between side-by-side and stacked views, and download the chosen layout with the full example list and keyboard controls.
 
+## Share a resizable pair (0.100.0)
+
+- [x] Copy the visible workspace pair and its dimensions without exposing the rest of a project. Reopen it from a link or a compatible library comparison. Keep the existing draft untouched.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

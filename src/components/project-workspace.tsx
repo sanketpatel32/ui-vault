@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { EntrySummary } from "@/data";
 import { sourceById } from "@/lib/registry";
+import { splitPath } from "@/lib/project";
+import { CopyButton } from "./copy-button";
 import { useTheme } from "@/lib/theme";
 import { DemoFrame } from "./demo-frame";
 import { Modal } from "./modal";
@@ -9,18 +11,24 @@ import { SplitView, type SplitLayout } from "./split-view";
 
 export default function ProjectWorkspace({
   items,
+  initial,
   onClose,
 }: {
   items: EntrySummary[];
+  initial?: SplitLayout;
   onClose: () => void;
 }) {
   const theme = useTheme();
   const [layout, setLayout] = useState<SplitLayout>(() => ({
     first: 0,
     second: 1,
-    stacked: window.innerWidth < 720,
-    percent: 50,
+    stacked: !!initial?.stacked || window.innerWidth < 720,
+    percent: initial?.percent ?? 50,
   }));
+  const href = new URL(
+    splitPath(items, layout).slice(1),
+    new URL(import.meta.env.BASE_URL, window.location.origin),
+  ).href;
   const titles = items.map((item) => item.name + " · " + sourceById.get(item.source)!.name);
   return (
     <Modal
@@ -41,11 +49,18 @@ export default function ProjectWorkspace({
           />
         )}
       />
-      <div className="mt-3 flex flex-wrap items-center justify-end gap-3">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
         <p className="mr-auto flex-1 basis-60 text-xs leading-relaxed text-muted-fg">
-          The ZIP opens this pair and layout. All {items.length} examples are included with their
-          original settings.
+          The link shares this pair and layout. The ZIP includes all {items.length} examples. Edits
+          inside demos stay here.
         </p>
+        <CopyButton
+          key={href}
+          text={href}
+          label="Copy pair link"
+          showLabel
+          className="max-sm:px-2 max-sm:text-xs"
+        />
         <ProjectDownload
           theme={theme}
           ids={items.map((item) => item.id)}

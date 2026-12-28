@@ -8,6 +8,7 @@ import { blindTests, useStore } from "@/lib/store";
 import { libraryPair } from "@/lib/blind-test";
 import { sourceById } from "@/lib/registry";
 import { Comparison } from "@/components/compare-saved";
+import { WorkspaceButton } from "@/components/project-button";
 import { CopyButton } from "@/components/copy-button";
 import { SourceBadge } from "@/components/source-badge";
 import { Button } from "@/components/ui/button";
@@ -96,6 +97,7 @@ export default function LibraryCompare() {
                 })}
             </Select>
           )}
+          <WorkspaceButton items={pair} />
           <CopyButton text={url.href} label="Copy link" showLabel key={url.href} />
           <Button onClick={() => setBlind(true)} aria-haspopup="dialog">
             <EyeOff />

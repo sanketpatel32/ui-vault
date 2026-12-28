@@ -1,3 +1,4 @@
+import type { SplitLayout } from "@/components/split-view";
 import { entries, type EntrySummary } from "@/data";
 
 // Give every library a place near the top. Preserve curation within each one.
@@ -53,6 +54,20 @@ export function builderProject(pick: string | null, draft: string[]) {
 export function projectPath(items: EntrySummary[]) {
   if (!items.length) return "/builder";
   return "/builder?" + new URLSearchParams({ pick: items.map((item) => item.id).join(",") });
+}
+
+// Only the visible pair crosses the sharing boundary. Keep the rest of a draft private.
+export function splitPath(items: EntrySummary[], { first, second, stacked, percent }: SplitLayout) {
+  const pair = [items[first], items[second]];
+  return projectPath(pair) + "&split=" + (stacked ? "stack" : "row") + "-" + percent;
+}
+
+export function sharedSplit(params: URLSearchParams): SplitLayout | undefined {
+  const match = /^(stack|row)-([2-7]\d|80)$/.exec(params.get("split") ?? "");
+  if (!match) return;
+  const { items, missing } = readProject(params.get("pick"));
+  if (items.length !== 2 || missing) return;
+  return { first: 0, second: 1, stacked: match[1] === "stack", percent: Number(match[2]) };
 }
 
 export function moveExample(items: EntrySummary[], index: number, delta: -1 | 1) {

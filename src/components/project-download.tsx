@@ -62,7 +62,7 @@ export function ProjectDownload({
           : compact
             ? "ZIP"
             : workspace
-              ? "Download workspace ZIP"
+              ? "Download ZIP"
               : "Download project ZIP"}
       </Button>
       {status === "error" && (

@@ -1,3 +1,4 @@
+import type { SplitLayout } from "./split-view";
 import { lazy, Suspense, useState } from "react";
 import { ProjectDownload } from "./project-download";
 import { projectDraft, setDraftExample, useStore } from "@/lib/store";
@@ -78,7 +79,15 @@ export function ProjectLink({ items }: { items: EntrySummary[] }) {
 
 const ProjectWorkspace = lazy(() => import("./project-workspace"));
 
-export function WorkspaceButton({ items }: { items: EntrySummary[] }) {
+export function WorkspaceButton({
+  items,
+  initial,
+  onDismiss,
+}: {
+  items: EntrySummary[];
+  initial?: SplitLayout;
+  onDismiss?: () => void;
+}) {
   const [selection, setSelection] = useState<EntrySummary[]>();
   if (items.length < 2 || items.some((item) => !item.tags.includes("project-zip"))) return null;
   return (
@@ -92,7 +101,7 @@ export function WorkspaceButton({ items }: { items: EntrySummary[] }) {
         <Columns2 size={15} />
         Split workspace
       </button>
-      {selection && (
+      {(selection || initial) && (
         <Suspense
           fallback={
             <span role="status" className="text-xs">
@@ -100,7 +109,14 @@ export function WorkspaceButton({ items }: { items: EntrySummary[] }) {
             </span>
           }
         >
-          <ProjectWorkspace items={selection} onClose={() => setSelection(undefined)} />
+          <ProjectWorkspace
+            items={selection ?? items}
+            initial={initial}
+            onClose={() => {
+              setSelection(undefined);
+              if (initial) onDismiss?.();
+            }}
+          />
         </Suspense>
       )}
     </>

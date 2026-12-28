@@ -8,6 +8,7 @@ import {
   projectResults,
   projectExamples,
   projectPath,
+  sharedSplit,
   builderProject,
   moveExample,
 } from "@/lib/project";
@@ -34,7 +35,8 @@ function label(item: EntrySummary) {
 export default function ProjectBuilder() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const split = sharedSplit(params);
   const draft = useStore(projectDraft);
   const {
     items,
@@ -143,6 +145,11 @@ export default function ProjectBuilder() {
             )}
           </div>
         </div>
+      )}
+      {linked && params.has("split") && !split && (
+        <p role="status" className="text-sm text-warning-text">
+          Couldn’t open the shared split. You can still use the available examples below.
+        </p>
       )}
       {skipped > 0 && (
         <p role="status" className="rounded-lg border border-border p-3 text-sm text-warning-text">
@@ -344,6 +351,7 @@ export default function ProjectBuilder() {
         </section>
         <section
           ref={summary}
+          aria-label={linked ? "Linked project" : "Project draft"}
           tabIndex={-1}
           className="min-w-0 scroll-mt-20 space-y-4 rounded-2xl border border-border bg-panel p-4 order-first @min-[800px]:order-none @min-[800px]:sticky @min-[800px]:top-24 sm:p-5"
         >
@@ -426,7 +434,17 @@ export default function ProjectBuilder() {
           )}
           <div className="grid gap-2">
             <ProjectButton primary items={items} />
-            <WorkspaceButton items={items} />
+            <WorkspaceButton
+              key={params.get("split")}
+              items={items}
+              initial={split}
+              onDismiss={() => {
+                const next = new URLSearchParams(params);
+                next.delete("split");
+                summary.current?.focus();
+                setParams(next, { replace: true, state: { keepScroll: true } });
+              }}
+            />
             {!!items.length && (
               <>
                 <EditCollection initialIds={items.map((item) => item.id)} variant="outline" />

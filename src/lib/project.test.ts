@@ -6,6 +6,8 @@ import {
   projectExamples,
   projectPath,
   readProject,
+  splitPath,
+  sharedSplit,
 } from "./project";
 
 test("projects keep ordered, distinct standalone examples and flag incompatible links", () => {
@@ -47,6 +49,32 @@ test("linked projects stay separate even when empty and only append new examples
     "radix-tabs",
   ]);
   expect(local).toEqual(["baseui-switch", "radix-dialog"]);
+});
+
+test("split links reopen only the visible pair and reject invalid or missing components", () => {
+  const { items } = readProject("radix-tabs,radix-switch,baseui-tabs,baseui-switch");
+  const url = new URL(
+    splitPath(items, { first: 3, second: 1, stacked: true, percent: 61 }),
+    "https://example.com",
+  );
+  const params = url.searchParams;
+  expect(params.get("pick")).toBe("baseui-switch,radix-switch");
+  expect(sharedSplit(params)).toEqual({ first: 0, second: 1, stacked: true, percent: 61 });
+  for (const value of ["", "stack-19", "row-81", "x-50", "row-4.5", "row-50bad"]) {
+    params.set("split", value);
+    expect(sharedSplit(params)).toBeUndefined();
+  }
+  params.set("split", "row-20");
+  expect(sharedSplit(params)?.stacked).toBe(false);
+  for (const pick of [
+    "",
+    "radix-tabs,missing",
+    "radix-tabs,radix-tabs",
+    "radix-tabs,baseui-switch,radix-switch",
+  ]) {
+    params.set("pick", pick);
+    expect(sharedSplit(params)).toBeUndefined();
+  }
 });
 
 test("the first set of builder results represents every installable library exactly once", () => {
