@@ -1,7 +1,8 @@
 import { sources, type UIEntry } from "@/data";
 import { kits } from "@/data/kits";
+import { packedPicks, unpackPicks } from "./packed-picks";
 import { readKit } from "./kit-builder";
-import { loadSourceEntries } from "./registry";
+import { entryById, loadSourceEntries } from "./registry";
 
 function linkKey(url: URL) {
   return url.host.replace(/^www\./, "") + url.pathname.replace(/\/+$/, "");
@@ -14,6 +15,41 @@ function parseLink(text: string) {
   } catch {
     return;
   }
+}
+
+function isVaultLink(url: URL) {
+  return (
+    (url.hostname === "sanketpatel32.github.io" && url.pathname.startsWith("/ui-vault/")) ||
+    url.origin === globalThis.location?.origin
+  );
+}
+
+// Keep insertion order, and only expand links for routes that actually share selections.
+// Deduplicate before matching so overlapping ranges stay bounded by the catalog size.
+export async function expandReferences(text: string) {
+  const lines = new Set<string>();
+  const processed = new Set<string>();
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || processed.has(line)) continue;
+    processed.add(line);
+    const url = parseLink(line);
+    if (url && isVaultLink(url)) {
+      const path = url.pathname.replace(/^\/ui-vault(?=\/|$)/, "").replace(/\/$/, "");
+      const code = packedPicks(url.searchParams);
+      if (code !== null && ["", "/browse", "/builder"].includes(path)) {
+        try {
+          const ids = await unpackPicks(code);
+          for (const id of ids.split(",")) lines.add(id);
+          continue;
+        } catch {
+          // Preserve invalid references for the unmatched list below.
+        }
+      }
+    }
+    lines.add(line);
+  }
+  return [...lines].join("\n");
 }
 
 function commandKey(line: string) {
@@ -75,10 +111,7 @@ export function indexReferences(rows: UIEntry[]) {
           add(precise.length ? precise : matches);
           continue;
         }
-        if (
-          (url.hostname === "sanketpatel32.github.io" && url.pathname.startsWith("/ui-vault/")) ||
-          url.origin === globalThis.location?.origin
-        ) {
+        if (isVaultLink(url)) {
           const id = url.pathname.match(/\/(?:component|playground)\/([a-z0-9-]+)\/?$/i)?.[1];
           if (id) {
             lookupId(id);
@@ -90,6 +123,10 @@ export function indexReferences(rows: UIEntry[]) {
             const view = kit && readKit(kit, url.searchParams);
             if (!view || view.invalid || !view.selected.length) missing.add(line);
             view?.selected.forEach((item) => lookupId(item.id));
+            continue;
+          }
+          if (packedPicks(url.searchParams) !== null) {
+            missing.add(line);
             continue;
           }
           const ids = url.searchParams.get("pick")?.split(",").filter(Boolean);
@@ -127,6 +164,12 @@ export function indexReferences(rows: UIEntry[]) {
 }
 
 export async function matchReferences(text: string) {
+  const expanded = await expandReferences(text);
+  // Shared lists already contain everything the review UI needs. No library JSON needed.
+  const known = expanded.split("\n").map((id) => entryById.get(id));
+  if (known.every((item) => item !== undefined)) {
+    return { choices: known.map((item) => ({ item, exact: true })), missing: [] as string[] };
+  }
   const catalog = await Promise.all(sources.map((s) => loadSourceEntries(s.id)));
-  return indexReferences(catalog.flat())(text);
+  return indexReferences(catalog.flat())(expanded);
 }

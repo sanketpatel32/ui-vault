@@ -52,9 +52,11 @@ export function builderProject(pick: string | null, draft: string[]) {
   return { linked, items, missing, local, additions };
 }
 
-export function projectPath(items: EntrySummary[]) {
+export function projectPath(items: EntrySummary[], encode?: (ids: string) => string | undefined) {
   if (!items.length) return "/builder";
-  return "/builder?" + new URLSearchParams({ pick: items.map((item) => item.id).join(",") });
+  const ids = items.map((item) => item.id).join(",");
+  const pick = ids.length >= 160 ? (encode?.(ids) ?? ids) : ids;
+  return "/builder?" + new URLSearchParams({ pick });
 }
 
 // Only the visible pair crosses the sharing boundary. Keep the rest of a draft private.
@@ -63,10 +65,10 @@ export function splitPath(items: EntrySummary[], { first, second, stacked, perce
   return projectPath(pair) + "&split=" + (stacked ? "stack" : "row") + "-" + percent;
 }
 
-export function sharedSplit(params: URLSearchParams): SplitLayout | undefined {
+export function sharedSplit(params: URLSearchParams, sharedPick?: string): SplitLayout | undefined {
   const match = /^(stack|row)-([2-7]\d|80)$/.exec(params.get("split") ?? "");
   if (!match) return;
-  const { items, missing } = readProject(params.get("pick"));
+  const { items, missing } = readProject(sharedPick ?? params.get("pick"));
   if (items.length !== 2 || missing) return;
   return { first: 0, second: 1, stacked: match[1] === "stack", percent: Number(match[2]) };
 }

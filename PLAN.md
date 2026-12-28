@@ -732,6 +732,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Keep the project summary manageable with eight rows per page. Find an example by library or name and move it directly to any position, with keyboard controls and Undo.
 
+## Compact selection links that stay compact (0.118.0)
+
+- [x] Keep large lists out of the address bar, even after reordering a linked project. Shorten selections before enforcing the share limit and accept shared links in Import without requesting pasted URLs.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

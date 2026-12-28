@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vite-plus/test";
 import { fullEntries } from "@/data/all";
 import { formatInstall, managers } from "./install";
-import { indexReferences } from "./import-list";
+import { expandReferences, indexReferences, matchReferences } from "./import-list";
 
 const lookup = indexReferences(fullEntries);
 
@@ -80,6 +80,42 @@ test("UI Vault links restore known component IDs and ignore unrelated origins or
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+test("a selection-only import needs no network or source records", async () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  try {
+    const result = await matchReferences(
+      "https://sanketpatel32.github.io/ui-vault/builder?pick=i.2.1-0\nreactbits-split-text",
+    );
+    expect(result.choices.map((c) => c.item.id)).toEqual([
+      "reactbits-blur-text",
+      "reactbits-split-text",
+    ]);
+    expect(result.choices.every((c) => c.exact)).toBe(true);
+    expect(fetch).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test("import compact links in order and keep broken or foreign links unmatched", async () => {
+  const root = "https://sanketpatel32.github.io/ui-vault/";
+  const bad = [
+    root + "?pick=i.2.0",
+    "https://example.com/?pick=i.2.0-1",
+    root + "builder?pick=z.bad!",
+  ];
+  const input = ["shadcn-button", root + "builder?pick=i.2.1-0", root + "?pick=i.2.1-2", ...bad];
+  const result = lookup(await expandReferences(input.join("\n")));
+  expect(result.choices.map((c) => c.item.id)).toEqual([
+    "shadcn-button",
+    "reactbits-blur-text",
+    "reactbits-split-text",
+    "reactbits-glitch-text",
+  ]);
+  expect(result.missing).toEqual(bad);
 });
 
 test("starter kit links import only the selected components, including replacements", () => {

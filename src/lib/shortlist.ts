@@ -8,7 +8,8 @@ export function shortlistLink(items: EntrySummary[], compare = false) {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin);
   url.searchParams.set("pick", items.map((e) => e.id).join(","));
   if (compare) url.searchParams.set("compare", "1");
-  return url.href.length <= 7200 ? url.href : null;
+  // Apply the URL limit only after trying the indexed form.
+  return url.href;
 }
 export function readShortlist(value: string) {
   const ids = [...new Set(value.split(",").filter(Boolean))];

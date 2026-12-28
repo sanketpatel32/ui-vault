@@ -6,6 +6,7 @@ import { projectDraft, setDraftExample, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { FolderCode, Check, Plus, Columns2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useCompactLink } from "@/lib/packed-picks";
 import { projectPath } from "@/lib/project";
 import type { EntrySummary } from "@/data";
 import type { Timing } from "@/lib/loading-lab";
@@ -65,11 +66,12 @@ export function ProjectToggle({
 
 export function ProjectLink({ items }: { items: EntrySummary[] }) {
   const ready = items.filter((item) => item.tags.includes("project-zip"));
+  const link = useCompactLink(new URL(projectPath(ready), window.location.origin).href);
   if (!ready.length) return null;
   return (
     <Link
       className="vault-control"
-      to={projectPath(ready)}
+      to={"/builder" + new URL(link).search}
       state={{ skipped: items.length - ready.length }}
     >
       <FolderCode size={15} /> Build project ({ready.length}

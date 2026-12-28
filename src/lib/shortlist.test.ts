@@ -1,8 +1,9 @@
 import { expect, test, vi } from "vite-plus/test";
+import { compactPicks, packedPicks, unpackPicks } from "./packed-picks";
 import { entries } from "@/data";
 import { readShortlist, shortlistLink, toMarkdown } from "./shortlist";
 
-test("sharing includes only requested IDs, in order, without modifying a collection", () => {
+test("sharing includes only requested IDs, in order, without modifying a collection", async () => {
   vi.stubGlobal("window", { location: { origin: "https://example.org" } });
   try {
     const items = [entries[9], entries[0]];
@@ -16,7 +17,11 @@ test("sharing includes only requested IDs, in order, without modifying a collect
       ids: items.map((e) => e.id),
       missing: 1,
     });
-    expect(shortlistLink(entries)).toBeNull();
+    const full = new URL(await compactPicks(shortlistLink(entries)));
+    expect(full.href.length).toBeLessThan(500);
+    expect(await unpackPicks(packedPicks(full.searchParams)!)).toEqual(
+      entries.map((item) => item.id).join(","),
+    );
     expect(readShortlist("missing,,unknown")).toEqual({ ids: [], missing: 2 });
   } finally {
     vi.unstubAllGlobals();

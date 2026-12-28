@@ -8,7 +8,7 @@ import { useManager } from "@/lib/store";
 import { CommandPicker } from "./command-picker";
 import { ManagerSelect } from "./manager-select";
 import { Modal } from "./modal";
-import { useCompactLink } from "@/lib/packed-picks";
+import { useCompactLink, maxLinkLength } from "@/lib/packed-picks";
 import { PhoneLink } from "./phone-link";
 import { CopyButton } from "./copy-button";
 import { Button } from "./ui/button";
@@ -42,7 +42,7 @@ function ExportDialog({
     attempt: number;
     rows: UIEntry[] | null;
   }>();
-  const url = useCompactLink(kitLink ?? shortlistLink(items) ?? "");
+  const url = useCompactLink(kitLink ?? shortlistLink(items));
   useEffect(() => {
     if (link) return;
     let active = true;
@@ -107,7 +107,7 @@ function ExportDialog({
           <h3 className="flex items-center gap-2 font-semibold">
             {kitLink ? "Starter kit link" : "Read-only link"}
           </h3>
-          {url ? (
+          {url.length <= maxLinkLength ? (
             <>
               <p className="text-sm leading-relaxed text-muted-fg">
                 {kitLink

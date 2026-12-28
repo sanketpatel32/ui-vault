@@ -1,8 +1,24 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 // Only compress the ordered IDs. All other URL settings keep their normal form.
 const marker = "z.";
-const maxLength = 7200;
+export const maxLinkLength = 7200;
+let dictionary: Promise<typeof import("./pick-index")> | undefined;
+function loadDictionary() {
+  return (dictionary ??= import("./pick-index"));
+}
+
+// Resolve indexed links in memory. The router keeps the original, refreshable URL.
+// Reuse a single promise so editing a selection doesn't remount its controls.
+export function useIndexedPicks(code: string | null) {
+  if (!code?.startsWith("i.") || code.length > maxLinkLength) return;
+  const index = use(loadDictionary());
+  try {
+    return index.expandIndexedPicks(code);
+  } catch {
+    return;
+  }
+}
 const validIds = /^[a-z0-9-]+(?:,[a-z0-9-]+)*$/;
 export function packedPicks(params: URLSearchParams) {
   const value = params.get("pick");
@@ -13,13 +29,14 @@ export function packedPicks(params: URLSearchParams) {
 export async function compactPicks(href: string) {
   const url = new URL(href);
   const ids = url.searchParams.get("pick");
-  if (!ids || ids.length < 160 || ids.length > maxLength || !validIds.test(ids)) return href;
-  const index = await import("./pick-index").catch(() => null);
+  if (!ids || ids.length < 160 || !validIds.test(ids)) return href;
+  const index = await loadDictionary().catch(() => null);
   const code = index?.indexedPicks(ids);
-  if (code) {
+  if (code && code.length <= maxLinkLength) {
     url.searchParams.set("pick", code);
     return url.href.length < href.length ? url.href : href;
   }
+  if (ids.length > maxLinkLength) return href;
   if (typeof CompressionStream === "undefined" || typeof DecompressionStream === "undefined")
     return href;
   const compressed = new Blob([ids]).stream().pipeThrough(new CompressionStream("deflate"));
@@ -53,9 +70,9 @@ export function useCompactLink(href: string) {
 }
 
 export async function unpackPicks(code: string) {
-  if (code.startsWith("i.") && code.length <= maxLength)
-    return (await import("./pick-index")).expandIndexedPicks(code, maxLength);
-  if (code.length > maxLength || !/^[a-z0-9_-]+$/i.test(code))
+  if (code.startsWith("i.") && code.length <= maxLinkLength)
+    return (await loadDictionary()).expandIndexedPicks(code);
+  if (code.length > maxLinkLength || !/^[a-z0-9_-]+$/i.test(code))
     throw Error("Invalid component list.");
   const bytes = Uint8Array.from(atob(code.replaceAll("-", "+").replaceAll("_", "/")), (c) =>
     c.charCodeAt(0),
@@ -67,7 +84,7 @@ export async function unpackPicks(code: string) {
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
-    if (ids.length + value.byteLength > maxLength) {
+    if (ids.length + value.byteLength > maxLinkLength) {
       await reader.cancel();
       throw Error("This list is too large.");
     }

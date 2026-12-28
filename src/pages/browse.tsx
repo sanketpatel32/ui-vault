@@ -120,9 +120,11 @@ function ResultActions({ children }: { children: ReactNode }) {
 }
 
 export function Browse({
+  sharedPick,
   collection,
   selection,
 }: {
+  sharedPick?: string;
   selection?: Selection;
   collection?: "saved" | "recent" | "project" | "shortlist";
 }) {
@@ -137,7 +139,7 @@ export function Browse({
   const shortlist = collection === "shortlist";
   const library = useStore(shortlist ? draftSelection : saved ? favorites : recents);
   const project = useStore(collections).find((c) => c.id === collectionId);
-  const pick = !collection && !slug && !sourceId ? params.get("pick") : null;
+  const pick = !collection && !slug && !sourceId ? (sharedPick ?? params.get("pick")) : null;
   const shared = useMemo(() => (pick !== null ? readShortlist(pick) : null), [pick]);
   const ids = shared?.ids ?? project?.ids ?? library;
   const personal = shortlist || saved || !!project || !!shared;

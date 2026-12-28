@@ -64,7 +64,9 @@ test("reject incomplete, unknown or oversized position ranges", async () => {
     "i.0.",
     "i.1.-1",
     "i.1.0!",
-    "i.rs.0-rr",
+    "i.1000.0-zzz",
+    "i.4.0-1.1-2",
+    "i.2.0.0",
     "i.1.0.".repeat(1100),
   ])
     await expect(unpackPicks(code)).rejects.toThrow();

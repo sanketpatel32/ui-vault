@@ -18,7 +18,7 @@ import { exampleStatus, packageLabels, type PackageCheck } from "@/lib/package-c
 import { ProjectOrder } from "@/components/project-order";
 import { ProjectPackages } from "@/components/project-packages";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
-import { useCompactLink } from "@/lib/packed-picks";
+import { indexedPicks } from "@/lib/pick-index";
 import { PhoneLink } from "@/components/phone-link";
 import { CopyButton } from "@/components/copy-button";
 import { QuickView } from "@/components/quick-view";
@@ -37,11 +37,11 @@ function label(item: EntrySummary) {
   return item.name + " from " + sourceById.get(item.source)!.name;
 }
 
-export default function ProjectBuilder() {
+export default function ProjectBuilder({ sharedPick }: { sharedPick?: string }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const split = sharedSplit(params);
+  const split = sharedSplit(params, sharedPick);
   const draft = useStore(projectDraft);
   const {
     items,
@@ -49,7 +49,7 @@ export default function ProjectBuilder() {
     linked,
     local,
     additions: incoming,
-  } = builderProject(params.get("pick"), draft);
+  } = builderProject(sharedPick ?? params.get("pick"), draft);
   const skipped = missing + (Number(location.state?.skipped) || 0);
   const [check, setCheck] = useState<PackageCheck>();
   const [filter, setFilter] = useState("");
@@ -99,14 +99,14 @@ export default function ProjectBuilder() {
   const compatible = ids ? projectResults(projectExamples, "", "", ids).length : 0;
   const visible = shown.slice(0, limit);
   const additions = shown.filter((item) => !picked.has(item.id));
-  const link = useCompactLink(
-    new URL(projectPath(items).slice(1), new URL(import.meta.env.BASE_URL, window.location.origin))
-      .href,
-  );
+  const link = new URL(
+    projectPath(items, indexedPicks).slice(1),
+    new URL(import.meta.env.BASE_URL, window.location.origin),
+  ).href;
 
   function apply(next: EntrySummary[]) {
     if (linked)
-      void navigate(next.length ? projectPath(next) : "/builder?pick=", {
+      void navigate(next.length ? projectPath(next, indexedPicks) : "/builder?pick=", {
         replace: true,
         state: { keepScroll: true },
       });

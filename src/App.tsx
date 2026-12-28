@@ -5,7 +5,7 @@ import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
 import { OpenSelection } from "@/components/open-selection";
-import { packedPicks } from "@/lib/packed-picks";
+import { packedPicks, useIndexedPicks } from "@/lib/packed-picks";
 import { RouteFallback } from "@/components/route-fallback";
 import { pageTitle } from "@/lib/page-title";
 import { Kits, KitDetail } from "@/pages/kits";
@@ -28,7 +28,6 @@ const ComponentDetail = lazy(() =>
 
 const positions = new Map<string, number>();
 function Page({ selection }: { selection: Selection }) {
-  const catalog = <Browse selection={selection} />;
   const location = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
@@ -43,10 +42,12 @@ function Page({ selection }: { selection: Selection }) {
     window.addEventListener("scroll", remember, { passive: true });
     return () => window.removeEventListener("scroll", remember);
   }, [location.key, location.state, navigation]);
-  if (["/", "/browse", "/builder"].includes(location.pathname)) {
-    const code = packedPicks(new URLSearchParams(location.search));
-    if (code !== null) return <OpenSelection key={code} code={code} />;
-  }
+  const code = ["/", "/browse", "/builder"].includes(location.pathname)
+    ? packedPicks(new URLSearchParams(location.search))
+    : null;
+  const sharedPick = useIndexedPicks(code);
+  if (code !== null && !sharedPick) return <OpenSelection key={code} code={code} />;
+  const catalog = <Browse selection={selection} sharedPick={sharedPick} />;
   return (
     <Routes>
       <Route path="/" element={catalog} />
@@ -56,7 +57,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/kits" element={<Kits />} />
       <Route path="/kits/:slug" element={<KitDetail />} />
       <Route path="/colors" element={<ColorLab />} />
-      <Route path="/builder" element={<ProjectBuilder />} />
+      <Route path="/builder" element={<ProjectBuilder sharedPick={sharedPick} />} />
       <Route path="/loaders" element={<LoadingLab />} />
       <Route path="/gallery" element={<GalleryStudio />} />
       <Route path="/charts" element={<ChartStudio />} />
