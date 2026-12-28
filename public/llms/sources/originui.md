@@ -9,7 +9,7 @@
 ## Entries
 - **Accordion** https://coss.com/origin/accordion — Vertically collapsible content panels for grouping and revealing related information. 20 variants. [MIT, live-previewable, category: faq]
 - **Alert** https://coss.com/origin/alert — Attention-grabbing callout banners for inline status messages, warnings, and confirmations. 12 variants. [MIT, live-previewable, category: feedback]
-- **Avatar** https://coss.com/origin/avatar — User identity images with fallbacks and status indicators for profiles, lists, and comments. 23 variants. [MIT, live-previewable, category: data-display]
+- **Avatar** https://coss.com/origin/avatar — Test a profile photo and initials at three sizes. Switch between circular, rounded and square avatars and copy JSX for a 48 px avatar. [MIT, live-previewable, category: data-display]
 - **Badge** https://coss.com/origin/badge — Small status labels and counters for tagging, categorizing, and highlighting states. 13 variants. [MIT, live-previewable, category: data-display]
 - **Banner** https://coss.com/origin/banner — Top-of-page strips for site-wide announcements, consent notices, and persistent alerts. 12 variants. [MIT, live-previewable, category: sections-misc]
 - **Breadcrumb** https://coss.com/origin/breadcrumb — Hierarchical navigation trail showing the user's location within nested routes. 8 variants. [MIT, live-previewable, category: navigation]

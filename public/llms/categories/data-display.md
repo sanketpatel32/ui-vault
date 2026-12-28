@@ -32,7 +32,7 @@
 - **Avatar Group (Animate UI, Primitives)** https://animate-ui.com/docs/primitives/animate/avatar-group — An animated avatar group that displays overlapping user images and smoothly shifts each avatar forward on hover to highlight it. [MIT + Commons Clause, live-previewable, category: data-display]
 - **Pinned List (Animate UI)** https://animate-ui.com/docs/primitives/animate/pinned-list — A pin list component that allows you to pin items to the top of the list. [MIT + Commons Clause, live-previewable, category: data-display]
 - **Badge** https://www.launchuicomponents.com/docs/components/badge — A versatile badge component with multiple variants and sizes built with shadcn/ui and Tailwind CSS. [MIT, live-previewable, category: data-display]
-- **Avatar** https://coss.com/origin/avatar — User identity images with fallbacks and status indicators for profiles, lists, and comments. 23 variants. [MIT, live-previewable, category: data-display]
+- **Avatar** https://coss.com/origin/avatar — Test a profile photo and initials at three sizes. Switch between circular, rounded and square avatars and copy JSX for a 48 px avatar. [MIT, live-previewable, category: data-display]
 - **Badge** https://coss.com/origin/badge — Small status labels and counters for tagging, categorizing, and highlighting states. 13 variants. [MIT, live-previewable, category: data-display]
 - **Event calendar** https://coss.com/origin/event-calendar — Full month/week/day event calendar with drag-and-drop scheduling (dnd-kit based). 1 variants. [MIT, live-previewable, category: data-display]
 - **Table** https://coss.com/origin/table — Data tables for structured information with sortable, empty, and loading states. 20 variants. [MIT, live-previewable, category: data-display]

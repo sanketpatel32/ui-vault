@@ -39,7 +39,7 @@ export const originui: UIEntry[] = [
     id: "originui-avatar",
     name: "Avatar",
     description:
-      "User identity images with fallbacks and status indicators for profiles, lists, and comments. 23 variants.",
+      "Test a profile photo and initials at three sizes. Switch between circular, rounded and square avatars and copy JSX for a 48 px avatar.",
     source: "originui",
     sourceUrl: "https://coss.com/origin/avatar",
     sourceCategory: "Avatar",

@@ -840,6 +840,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Edit a scrolling label strip, reverse its direction, tune speed, pause playback and copy matching TSX. Keep the labels in a static list for reduced motion.
 
+## Avatar sizing and responsive block previews (0.145.0)
+
+- [x] Try local profile images at three sizes, switch shapes, test initials and copy 48 px avatar JSX. Improve narrow Watermelon blocks, label demo quotes and finish the Origin UI and Watermelon covers.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
