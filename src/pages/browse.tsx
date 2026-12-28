@@ -5,6 +5,7 @@ import {
   Bookmark,
   Clock3,
   SearchX,
+  Wrench,
   Columns2,
   ChevronDown,
   FolderPlus,
@@ -316,6 +317,12 @@ export function Browse({
         </div>
         {selectable && (!empty || picking) && (
           <div className="flex items-center gap-2">
+            {!collection && !category && !source && !params.size && !picking && (
+              <Link to="/tools" className="vault-control max-[370px]:hidden sm:h-11 hover:bg-muted">
+                <Wrench size={15} />
+                Tools
+              </Link>
+            )}
             {!collection && <PinSearch category={slug} source={sourceId} />}
             <button
               type="button"

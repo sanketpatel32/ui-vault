@@ -5,6 +5,12 @@ export const sections = [
     description: "Browse free React components, try live examples and copy install commands.",
   },
   {
+    path: "tools",
+    title: "Tools",
+    description:
+      "Compare screenshots, crop images, make device mockups, generate QR codes and customize effects.",
+  },
+  {
     path: "shortlist",
     title: "Shortlist",
     description: "Review the components you selected in this browser.",

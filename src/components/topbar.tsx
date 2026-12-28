@@ -21,6 +21,7 @@ function SearchBox() {
       "/libraries/compare",
       "/libraries/match",
     ].includes(pathname.replace(/\/+$/, "")) ||
+    pathname.startsWith("/tools/") ||
     pathname.startsWith("/component/") ||
     pathname.startsWith("/kits/");
   const current = new URLSearchParams(search).get("q") ?? "";
@@ -72,23 +73,25 @@ function SearchBox() {
     ? "Search all components and press Enter…"
     : pathname.startsWith("/source/")
       ? "Search this library…"
-      : pathname === "/kits"
-        ? "Search starter kits…"
-        : pathname === "/colors/saved"
-          ? "Search names or hex colors…"
-          : pathname === "/collections"
-            ? "Search collections, notes, components…"
-            : pathname.startsWith("/collections/")
-              ? "Search components and notes…"
-              : pathname === "/libraries"
-                ? "Search libraries…"
-                : pathname === "/shortlist"
-                  ? "Search shortlisted components…"
-                  : pathname === "/favorites"
-                    ? "Search saved components…"
-                    : pathname === "/recent"
-                      ? "Search recently viewed…"
-                      : "Search components, tags or @library…";
+      : pathname === "/tools"
+        ? "Search tools, tasks or @library…"
+        : pathname === "/kits"
+          ? "Search starter kits…"
+          : pathname === "/colors/saved"
+            ? "Search names or hex colors…"
+            : pathname === "/collections"
+              ? "Search collections, notes, components…"
+              : pathname.startsWith("/collections/")
+                ? "Search components and notes…"
+                : pathname === "/libraries"
+                  ? "Search libraries…"
+                  : pathname === "/shortlist"
+                    ? "Search shortlisted components…"
+                    : pathname === "/favorites"
+                      ? "Search saved components…"
+                      : pathname === "/recent"
+                        ? "Search recently viewed…"
+                        : "Search components, tags or @library…";
   return (
     <form
       role="search"

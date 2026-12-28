@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   Box,
+  Wrench,
   ChartNoAxesCombined,
   ChartSpline,
   Timer,
@@ -154,6 +155,7 @@ function Navigation({ onClose, onCollapse }: { onClose: () => void; onCollapse?:
       >
         <div className="grid gap-1">
           {link("/", Compass, "Explore")}
+          {link("/tools", Wrench, "Tools")}
           {lastDemo && link("/playground/" + lastDemo, PanelsTopLeft, "Playground")}
           {link("/builder", FolderCode, "Project builder", draft.length || undefined)}
           {link("/charts", ChartSpline, "Chart Studio")}

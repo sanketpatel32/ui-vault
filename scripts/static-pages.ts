@@ -1,5 +1,6 @@
 import { categories, entries, sources } from "../src/data";
 import { kits } from "../src/data/kits";
+import { tools } from "../src/data/tools";
 import { sections } from "../src/data/sections";
 
 export interface StaticPage {
@@ -13,6 +14,13 @@ export interface StaticPage {
 // URLs still use the client-side fallback, which reads from the visitor's browser.
 export function* staticPages(): Generator<StaticPage> {
   yield* sections;
+  for (const tool of tools)
+    yield {
+      path: "tools/" + tool.id,
+      title: tool.title,
+      description: tool.detail,
+      image: "covers/" + tool.id + ".webp",
+    };
   for (const category of categories)
     yield { path: "c/" + category.slug, title: category.name, description: category.description };
   for (const source of sources)

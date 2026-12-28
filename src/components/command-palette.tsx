@@ -12,6 +12,7 @@ import {
   AtSign,
   Shapes,
   Component,
+  Wrench,
 } from "lucide-react";
 import { collections, pinnedSearches, recents, useStore } from "@/lib/store";
 import { applyLibrary, jumpResults, type Destination } from "@/lib/quick-jump";
@@ -20,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 const icons = {
   Page: ArrowUpRight,
+  Tool: Wrench,
   Library,
   Collection: Folder,
   "Pinned search": Pin,

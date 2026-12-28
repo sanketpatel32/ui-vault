@@ -1,3 +1,4 @@
+import { tools } from "@/data/tools";
 import { sections } from "@/data/sections";
 import { categories, entries, sources, type EntrySummary, type SourceId } from "@/data";
 import { kits } from "@/data/kits";
@@ -13,6 +14,7 @@ export type Destination = {
     | "Collection"
     | "Pinned search"
     | "Page"
+    | "Tool"
     | "Category"
     | "Starter kit"
     | "Component";
@@ -26,6 +28,7 @@ const destinations: Destination[] = [
     path: path === "browse" ? "/" : "/" + path,
     kind: "Page" as const,
   })),
+  ...tools.map((tool) => ({ title: tool.title, path: "/tools/" + tool.id, kind: "Tool" as const })),
   ...sources.map((s) => ({ title: s.name, path: "/source/" + s.id, kind: "Library" as const })),
   ...categories.map((s) => ({ title: s.name, path: "/c/" + s.slug, kind: "Category" as const })),
   ...kits.map((s) => ({ title: s.name, path: "/kits/" + s.slug, kind: "Starter kit" as const })),

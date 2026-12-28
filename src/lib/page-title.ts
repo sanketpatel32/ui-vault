@@ -1,3 +1,4 @@
+import { toolById } from "@/data/tools";
 import { sections } from "@/data/sections";
 import { kits } from "@/data/kits";
 import type { SourceId } from "@/data";
@@ -22,6 +23,8 @@ export function pageName(pathname: string): string {
   if (path === "/") return "Home";
   const section = sections.find((item) => "/" + item.path === path);
   if (section) return section.title;
+  const tool = segment(path, "/tools/");
+  if (tool !== null) return toolById.get(tool)?.title ?? "Unknown tool";
   const kit = segment(path, "/kits/");
   if (kit !== null) return kits.find((k) => k.slug === kit)?.name ?? "Unknown starter kit";
   if (segment(path, "/collections/")) return "Collection";

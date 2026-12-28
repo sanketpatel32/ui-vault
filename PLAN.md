@@ -848,6 +848,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Set up a sized canvas for Shine Border, Light Rays, Noise Texture and Glyph Matrix. Tune parameters, toggle the layer and copy matching JSX. Preserve existing preview hosts during upstream refreshes.
 
+## Searchable tools (0.147.0)
+
+- [x] Open 16 tools at full size from Explore, Quick jump or a direct link. Find a task by name, filter by group and keep frequent tools in Saved.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

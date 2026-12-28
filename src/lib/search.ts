@@ -1,3 +1,4 @@
+import { toolById } from "@/data/tools";
 import Fuse from "fuse.js";
 import { entries, sources, type EntrySummary, type SourceId } from "@/data";
 import { categoryBySlug, sourceById } from "@/lib/registry";
@@ -41,7 +42,12 @@ function indexEntries() {
   return entries.map((entry) => {
     const name = normalize(entry.name);
     const source = normalize(sourceById.get(entry.source)?.name ?? "");
+    const tool = toolById.get(entry.id);
     const fields = [
+      tool?.title,
+      tool?.keywords,
+      tool?.detail,
+      tool?.group,
       entry.id,
       source,
       entry.source,
@@ -53,6 +59,7 @@ function indexEntries() {
     return {
       entry,
       name,
+      task: tool && normalize(tool.title).replaceAll(" ", ""),
       compact: name.replaceAll(" ", ""),
       source,
       library: source.replaceAll(" ", ""),
@@ -97,7 +104,7 @@ export function searchEntries(query: string, limit = 24): EntrySummary[] {
   const tokens = q.split(/\s+/);
   const compact = tokens.join("");
   const ranked: EntrySummary[][] = [[], [], [], [], []];
-  for (const { entry, name, compact: title, text, library } of pool) {
+  for (const { entry, name, compact: title, task, text, library } of pool) {
     if (
       title === compact ||
       compact === library + title ||
@@ -106,7 +113,7 @@ export function searchEntries(query: string, limit = 24): EntrySummary[] {
       compact === title + entry.source
     )
       ranked[0].push(entry);
-    else if (title.startsWith(compact)) ranked[1].push(entry);
+    else if (task === compact || title.startsWith(compact)) ranked[1].push(entry);
     else if (title.includes(compact)) ranked[2].push(entry);
     else if (tokens.every((token) => name.includes(token) || text.includes(token))) {
       ranked[tokens.some((token) => name.includes(token)) ? 3 : 4].push(entry);
