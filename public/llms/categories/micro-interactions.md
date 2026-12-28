@@ -26,7 +26,7 @@
 - **Progressive Blur** https://magicui.design/docs/components/progressive-blur — Progressively blurs content as it scrolls under an edge, similar to iOS bars. [MIT, live-previewable, category: micro-interactions]
 - **Animated Beam** https://magicui.design/docs/components/animated-beam — Animated beam of light travelling along an SVG path; ideal for visualizing integrations or data flow between UI elements. [MIT, live-previewable, category: micro-interactions]
 - **Border Beam** https://magicui.design/docs/components/border-beam — Beam of light that travels along the border of its container. [MIT, live-previewable, category: micro-interactions]
-- **Shine Border** https://magicui.design/docs/components/shine-border — Animated colored border glow effect for containers. [MIT, live-previewable, category: micro-interactions]
+- **Shine Border** https://magicui.design/docs/components/shine-border — Tune the width and color of an animated border, compare it against the plain card and copy the JSX. [MIT, live-previewable, category: micro-interactions]
 - **Glare Hover** https://magicui.design/docs/components/glare-hover — Diagonal light glare that tracks the cursor on hover, implemented purely with CSS gradients. [MIT, live-previewable, category: micro-interactions]
 - **Confetti** https://magicui.design/docs/components/confetti — Confetti burst animation to delight users on special actions; wraps canvas-confetti. [MIT, live-previewable, category: micro-interactions]
 - **Theme Toggler** https://magicui.design/docs/components/animated-theme-toggler — Dark/light theme toggle animated with the View Transitions API and configurable clip-path shapes. [MIT, live-previewable, category: micro-interactions]

@@ -844,6 +844,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Try local profile images at three sizes, switch shapes, test initials and copy 48 px avatar JSX. Improve narrow Watermelon blocks, label demo quotes and finish the Origin UI and Watermelon covers.
 
+## Editable Magic UI effects (0.146.0)
+
+- [x] Set up a sized canvas for Shine Border, Light Rays, Noise Texture and Glyph Matrix. Tune parameters, toggle the layer and copy matching JSX. Preserve existing preview hosts during upstream refreshes.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

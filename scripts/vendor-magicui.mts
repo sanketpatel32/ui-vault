@@ -45,9 +45,11 @@ export async function vendorMagicUI() {
       console.warn(`Could not fetch registry for magicui/${slug}: ${e.message}`);
     }
 
-    // Write real preview.tsx
-    const previewCode = getMagicPreview(slug, mainComponentFile);
-    fs.writeFileSync(path.join(dir, "preview.tsx"), previewCode, "utf8");
+    // Seed new demos only. Existing preview hosts contain UI Vault controls
+    // and local sample assets that are independent of the upstream snapshot.
+    const host = path.join(dir, "preview.tsx");
+    if (!fs.existsSync(host))
+      fs.writeFileSync(host, getMagicPreview(slug, mainComponentFile), "utf8");
     console.log(`✓ magicui: ${slug}`);
   }
 

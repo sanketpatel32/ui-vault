@@ -268,7 +268,8 @@ export const magicui: UIEntry[] = [
     previewKey: "magicui-shine-border",
     id: "magicui-shine-border",
     name: "Shine Border",
-    description: "Animated colored border glow effect for containers.",
+    description:
+      "Tune the width and color of an animated border, compare it against the plain card and copy the JSX.",
     source: "magicui",
     sourceUrl: "https://magicui.design/docs/components/shine-border",
     sourceCategory: "Special Effects",
@@ -852,7 +853,8 @@ export const magicui: UIEntry[] = [
     previewKey: "magicui-light-rays",
     id: "magicui-light-rays",
     name: "Light Rays",
-    description: "Animated rays of light shining down from above.",
+    description:
+      "Adjust ray count, blur and color for a backlit surface. Compare with the plain background and copy the JSX.",
     source: "magicui",
     sourceUrl: "https://magicui.design/docs/components/light-rays",
     sourceCategory: "Backgrounds",
@@ -866,7 +868,8 @@ export const magicui: UIEntry[] = [
     previewKey: "magicui-noise-texture",
     id: "magicui-noise-texture",
     name: "Noise Texture",
-    description: "SVG fractal noise (feTurbulence) overlay for subtle texture backgrounds.",
+    description:
+      "Adjust the frequency, contrast and opacity of an SVG grain overlay on a gradient, then copy the JSX.",
     source: "magicui",
     sourceUrl: "https://magicui.design/docs/components/noise-texture",
     sourceCategory: "Backgrounds",
@@ -1077,7 +1080,8 @@ export const magicui: UIEntry[] = [
     previewKey: "magicui-glyph-matrix",
     id: "magicui-glyph-matrix",
     name: "Glyph Matrix",
-    description: "Canvas grid of subtly shifting glyphs with theme-aware colors.",
+    description:
+      "Tune the color, cell size and update interval of a canvas glyph grid and copy the JSX.",
     source: "magicui",
     sourceUrl: "https://magicui.design/docs/components/glyph-matrix",
     sourceCategory: "Community",
