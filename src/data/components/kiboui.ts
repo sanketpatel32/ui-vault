@@ -391,7 +391,7 @@ export const kiboui: UIEntry[] = [
     id: "kiboui-comparison",
     name: "Comparison",
     description:
-      "Compare before and after screenshots with a draggable divider or the arrow keys. Swap sides, fit or fill, or use one image to check grayscale.",
+      "Compare before and after screenshots with a draggable divider or the arrow keys. Highlight pixel changes, adjust tolerance and export a difference map for matching image sizes.",
     source: "kiboui",
     sourceUrl: "https://www.kibo-ui.com/components/comparison",
     sourceCategory: "Other",

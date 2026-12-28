@@ -1797,7 +1797,7 @@ const data: unknown = {
     [547,"kiboui-announcement","Announcement","A compound badge designed to display an announcement."],
     [547,"kiboui-banner","Banner","A banner is a full-width component that can be used to show a message and action to the user."],
     [548,"kiboui-color-picker","Color Picker","Allows users to select a color. Modeled after the color picker in Figma."],
-    [549,"kiboui-comparison","Comparison","Compare before and after screenshots with a draggable divider or the arrow keys. Swap sides, fit or fill, or use one image to check grayscale."],
+    [549,"kiboui-comparison","Comparison","Compare before and after screenshots with a draggable divider or the arrow keys. Highlight pixel changes, adjust tolerance and export a difference map for matching image sizes."],
     [550,"kiboui-deck","Deck","A Tinder-like swipeable card stack component with smooth animations."],
     [551,"kiboui-dialog-stack","Dialog Stack","Composable stacked dialogs, useful for creating a wizard, nested form or multi-step process. It provides a consistent layout and styling for each dialog, and includes navigation components to move between them."],
     [552,"kiboui-editor","Editor","The Editor component is a powerful and flexible text editor that allows you to create and edit rich text content."],

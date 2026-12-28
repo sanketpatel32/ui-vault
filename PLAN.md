@@ -816,6 +816,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compare local images, reverse them, fit the complete canvas or fill the viewport. Keep the divider keyboard and touch accessible. Zoom into local screenshots and release object URLs on reset or close.
 
+## Screenshot differences (0.139.0)
+
+- [x] Compare local screenshots in a worker and count pixels that exceed an adjustable RGBA threshold. Export the marked pixels at their original dimensions. Keep the slider available when dimensions differ.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

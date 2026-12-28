@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { decodePhoto } from "@/lib/gallery";
 
-export type Photo = { src: string; width: number; height: number };
+export type Photo = { file: File; src: string; width: number; height: number };
 
 // Each picker owns its URL. Reversing the comparison only changes the order of
 // the images on screen, so both original files continue to work after a swap.
@@ -30,7 +30,8 @@ export function useLocalPhoto() {
       const image = await decodePhoto(file);
       const { width, height } = image;
       image.close();
-      if (ticket === request.current) setPhoto({ src: URL.createObjectURL(file), width, height });
+      if (ticket === request.current)
+        setPhoto({ file, src: URL.createObjectURL(file), width, height });
     } catch (err) {
       if (ticket === request.current) setError((err as Error).message);
     } finally {
