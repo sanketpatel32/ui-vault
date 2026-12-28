@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vite-plus/test";
 import { fullEntries } from "@/data/all";
 import { formatInstall, managers } from "./install";
-import { expandReferences, indexReferences, matchReferences } from "./import-list";
+import { expandReferences, indexReferences, matchReferences, reviewMatches } from "./import-list";
 
 const lookup = indexReferences(fullEntries);
 
@@ -50,6 +50,21 @@ test("a shared package needs a choice and explicit matches stay selected", () =>
   const shared = lookup("https://generativeloaders.com/#loaders");
   expect(shared.choices.length).toBeGreaterThan(1);
   expect(shared.choices.every((c) => !c.exact)).toBe(true);
+});
+
+test("review filters distinguish explicit references from shared package variants", () => {
+  const { choices } = lookup("shadcn-button\nnpm install loading-dev\nloadingdev-orbit");
+  expect(reviewMatches(choices, "", "exact").map((c) => c.item.id)).toEqual([
+    "shadcn-button",
+    "loadingdev-orbit",
+  ]);
+  const ambiguous = reviewMatches(choices, "", "multiple");
+  expect(ambiguous).toHaveLength(choices.length - 2);
+  expect(reviewMatches(choices, "ORBIT loading.dev", "multiple")).toEqual([]);
+  expect(reviewMatches(choices, " ORBIT  loading.dev ", "").map((c) => c.item.id)).toEqual([
+    "loadingdev-orbit",
+  ]);
+  expect(reviewMatches(choices, "", "")).toEqual(choices);
 });
 
 test("UI Vault links restore known component IDs and ignore unrelated origins or shell syntax", () => {

@@ -736,6 +736,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Keep large lists out of the address bar, even after reordering a linked project. Shorten selections before enforcing the share limit and accept shared links in Import without requesting pasted URLs.
 
+## Review imported selections in batches (0.119.0)
+
+- [x] Find imported examples by name and library, distinguish exact from multiple matches, and change only filtered results across pages. Preserve overrides when editing a list.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

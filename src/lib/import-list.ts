@@ -1,8 +1,8 @@
-import { sources, type UIEntry } from "@/data";
+import { sources, type EntrySummary, type UIEntry } from "@/data";
 import { kits } from "@/data/kits";
 import { packedPicks, unpackPicks } from "./packed-picks";
 import { readKit } from "./kit-builder";
-import { entryById, loadSourceEntries } from "./registry";
+import { entryById, loadSourceEntries, sourceById } from "./registry";
 
 function linkKey(url: URL) {
   return url.host.replace(/^www\./, "") + url.pathname.replace(/\/+$/, "");
@@ -63,6 +63,19 @@ function commandKey(line: string) {
 }
 
 type Result = { item: UIEntry; exact: boolean };
+
+export function reviewMatches(
+  choices: { item: EntrySummary; exact: boolean }[],
+  query: string,
+  kind: string,
+) {
+  const words = query.toLowerCase().trim().split(/\s+/);
+  return choices.filter(({ item, exact }) => {
+    if ((kind === "multiple" && exact) || (kind === "exact" && !exact)) return false;
+    const text = [item.name, sourceById.get(item.source)?.name, item.id].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
 
 export function indexReferences(rows: UIEntry[]) {
   const byId = new Map(rows.map((row) => [row.id, row]));

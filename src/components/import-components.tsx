@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ClipboardList, ArrowLeft } from "lucide-react";
-import { matchReferences } from "@/lib/import-list";
+import { ClipboardList, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { Input, Select } from "./ui/input";
+import { matchReferences, reviewMatches } from "@/lib/import-list";
 import { SourceBadge } from "./source-badge";
 import { Modal } from "./modal";
 import { Button } from "./ui/button";
 
+const pageSize = 24;
 type Matches = Awaited<ReturnType<typeof matchReferences>>;
 type Props = { save: (ids: string[]) => ReactNode };
 
@@ -21,10 +23,31 @@ function ImportDialog({ save, onClose }: Props & { onClose: () => void }) {
     if (matches) edit.current?.focus();
     else field.current?.focus();
   }, [matches]);
-  function selectAll(checked: boolean) {
-    const rows = matches?.choices ?? [];
-    for (const { item } of rows) overrides.current.set(item.id, checked);
-    setSelected(new Set(checked ? rows.map((row) => row.item.id) : []));
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("");
+  const [start, setStart] = useState(0);
+  const search = useRef<HTMLInputElement>(null);
+  const choices = matches?.choices ?? [];
+  const multiple = choices.filter((row) => !row.exact).length;
+  const results = reviewMatches(choices, query, kind);
+  const shown = results.slice(start, start + pageSize);
+  const picked = results.filter((row) => selected.has(row.item.id));
+  const allSelected = picked.length === results.length;
+  const bulk = useRef<HTMLButtonElement>(null);
+  function select(ids: string[], checked: boolean) {
+    const next = new Set(selected);
+    for (const id of ids) {
+      overrides.current.set(id, checked);
+      if (checked) next.add(id);
+      else next.delete(id);
+    }
+    setSelected(next);
+  }
+  function resetFilters() {
+    setQuery("");
+    setKind("");
+    setStart(0);
+    search.current?.focus();
   }
   async function review() {
     setBusy(true);
@@ -38,6 +61,7 @@ function ImportDialog({ save, onClose }: Props & { onClose: () => void }) {
             .map((row) => row.item.id),
         ),
       );
+      resetFilters();
       setMatches(result);
     } catch {
       setError(true);
@@ -51,10 +75,10 @@ function ImportDialog({ save, onClose }: Props & { onClose: () => void }) {
     <Modal
       title={matches ? "Review components" : "Import components"}
       onClose={onClose}
-      className="w-[min(94vw,34rem)]"
+      className="w-[min(94vw,34rem)] max-sm:p-4"
     >
       {matches ? (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between gap-2">
             <button
               className="inline-flex gap-1 items-center cursor-pointer text-muted-fg hover:text-fg"
@@ -83,32 +107,126 @@ function ImportDialog({ save, onClose }: Props & { onClose: () => void }) {
               </ul>
             </details>
           )}
-          {matches.choices.some((row) => !row.exact) && (
+          {multiple > 0 && (
             <p className="text-sm leading-relaxed text-muted-fg">
               Some references match multiple components. Choose which of those to include.
             </p>
           )}
           {matches.choices.length ? (
             <>
-              <div className="flex justify-end gap-4 text-[.8125rem]">
-                <button
-                  type="button"
-                  className="text-accent-text cursor-pointer"
-                  onClick={() => selectAll(true)}
-                >
-                  Select all
-                </button>
-                <button
-                  type="button"
-                  className="text-muted-fg cursor-pointer"
-                  onClick={() => selectAll(false)}
-                >
-                  Clear selection
-                </button>
+              {(choices.length > 6 || multiple > 0) && (
+                <div className="flex flex-wrap gap-2">
+                  <Input
+                    type="search"
+                    ref={search}
+                    value={query}
+                    placeholder="Find by name or library"
+                    aria-label="Filter imported components"
+                    className="min-w-0 flex-1 basis-44 text-base sm:text-sm"
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setStart(0);
+                    }}
+                  />
+                  {multiple > 0 && (
+                    <Select
+                      aria-label="Match type"
+                      value={kind}
+                      onChange={(e) => {
+                        setKind(e.target.value);
+                        setStart(0);
+                      }}
+                      className="max-w-full max-sm:w-full"
+                    >
+                      <option value="">All matches ({choices.length})</option>
+                      <option value="multiple">Multiple matches ({multiple})</option>
+                      <option value="exact">Exact matches ({choices.length - multiple})</option>
+                    </Select>
+                  )}
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[.8125rem]">
+                <div className="flex items-center gap-1">
+                  <span role="status" className="tabular-nums text-muted-fg">
+                    {!results.length ? (
+                      "No matches"
+                    ) : results.length > pageSize ? (
+                      <>
+                        {start + 1}–{start + shown.length} of {results.length}
+                      </>
+                    ) : results.length === 1 ? (
+                      "1 match"
+                    ) : (
+                      results.length + " matches"
+                    )}
+                  </span>
+                  {results.length > pageSize && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Previous matches"
+                        className="vault-icon disabled:opacity-30"
+                        disabled={!start}
+                        onClick={() => setStart(start - pageSize)}
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next matches"
+                        className="vault-icon disabled:opacity-30"
+                        disabled={start + pageSize >= results.length}
+                        onClick={() => setStart(start + pageSize)}
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </>
+                  )}
+                </div>
+                {results.length ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {!allSelected && picked.length > 0 && (
+                      <button
+                        type="button"
+                        className="vault-control"
+                        onClick={() => {
+                          select(
+                            picked.map((row) => row.item.id),
+                            false,
+                          );
+                          bulk.current?.focus();
+                        }}
+                      >
+                        Clear ({picked.length})
+                      </button>
+                    )}
+                    <button
+                      ref={bulk}
+                      type="button"
+                      className="vault-control"
+                      onClick={() =>
+                        select(
+                          results.map((row) => row.item.id),
+                          !allSelected,
+                        )
+                      }
+                    >
+                      {allSelected ? "Clear" : "Select"}{" "}
+                      {results.length === choices.length ? "all" : "matches"} ({results.length})
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="vault-control" onClick={resetFilters}>
+                    Clear filters
+                  </button>
+                )}
               </div>
-              <fieldset className="max-h-[38dvh] min-w-0 overflow-y-auto overscroll-contain border-y border-border divide-y divide-border">
+              <fieldset
+                key={start + "-" + kind + "-" + query}
+                className="max-h-[min(31dvh,22rem)] sm:max-h-[min(38dvh,22rem)] min-w-0 overflow-y-auto overscroll-contain border-y border-border divide-y divide-border"
+              >
                 <legend className="sr-only">Matched components</legend>
-                {matches.choices.map(({ item, exact }) => (
+                {shown.map(({ item, exact }) => (
                   <label
                     key={item.id}
                     className="flex cursor-pointer gap-3 items-center p-2.5 hover:bg-muted"
@@ -116,13 +234,7 @@ function ImportDialog({ save, onClose }: Props & { onClose: () => void }) {
                     <input
                       type="checkbox"
                       checked={selected.has(item.id)}
-                      onChange={(e) => {
-                        overrides.current.set(item.id, e.target.checked);
-                        const next = new Set(selected);
-                        if (e.target.checked) next.add(item.id);
-                        else next.delete(item.id);
-                        setSelected(next);
-                      }}
+                      onChange={(e) => select([item.id], e.target.checked)}
                       className="size-4 shrink-0 accent-accent-solid"
                     />
                     <span className="flex-1 min-w-0 [overflow-wrap:anywhere]">
