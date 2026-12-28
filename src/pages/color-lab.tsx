@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRightLeft,
@@ -12,6 +12,8 @@ import {
 import { entries } from "@/data";
 import { sourceById } from "@/lib/registry";
 import { accentPair, contrast, formatContrast, parseHex, type Hex } from "@/lib/accent";
+import { ColorField } from "@/components/color-field";
+import { gradientImage, readGradient, type Gradient } from "@/lib/gradient";
 import { ReadablePairs } from "@/components/readable-pairs";
 import {
   contrastFixes,
@@ -28,6 +30,8 @@ import { Modal } from "@/components/modal";
 import { DemoFrame } from "@/components/demo-frame";
 import { useTheme } from "@/lib/theme";
 import { Select } from "@/components/ui/input";
+
+const GradientEditor = lazy(() => import("@/components/gradient-editor"));
 
 const covers = entries
   .filter((e) => e.thumbnail && e.previewKey)
@@ -82,66 +86,6 @@ function AccentPreview({ bg, fg, close }: { bg: Hex; fg: Hex; close: () => void 
 
 function readable(hex: Hex) {
   return parseHex(accentPair(hex)!.ink)!;
-}
-
-function ColorField({
-  name,
-  color,
-  change,
-}: {
-  name: string;
-  color: Hex;
-  change: (value: Hex) => void;
-}) {
-  const [draft, setDraft] = useState<string>();
-  const parsed = parseHex(draft ?? color);
-  function commit() {
-    if (draft !== undefined && parsed && parsed !== color) change(parsed);
-    setDraft(undefined);
-  }
-  return (
-    <div className="min-w-0 flex-1 space-y-1.5">
-      <div className="text-xs font-medium text-muted-fg">{name}</div>
-      <div className="flex min-w-0 items-center gap-1.5 rounded-lg border border-border bg-bg p-1.5 focus-within:border-ring">
-        <input
-          type="color"
-          aria-label={name + " color"}
-          value={color}
-          className="size-7 shrink-0 cursor-pointer rounded-md bg-transparent"
-          onChange={(e) => {
-            setDraft(undefined);
-            change(parseHex(e.target.value)!);
-          }}
-        />
-        <input
-          aria-label={name + " hex"}
-          maxLength={7}
-          autoComplete="off"
-          spellCheck={false}
-          value={draft ?? color}
-          aria-invalid={!parsed}
-          onChange={(e) => setDraft(e.target.value)}
-          onBlur={commit}
-          onFocus={(e) => e.target.select()}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur();
-            if (e.key === "Escape") setDraft(undefined);
-          }}
-          className="min-w-0 flex-1 bg-transparent font-mono text-xs outline-none aria-invalid:text-warning-text"
-        />
-        <CopyButton
-          label={"Copy " + name.toLowerCase() + " hex"}
-          text={color}
-          className="size-7 max-[440px]:hidden"
-        />
-      </div>
-      {!parsed && (
-        <p className="text-xs text-warning-text" role="alert">
-          Use 3 or 6 hex digits.
-        </p>
-      )}
-    </div>
-  );
 }
 
 function ImageSampler({
@@ -259,6 +203,10 @@ export default function ColorLab() {
   const [params, setParams] = useSearchParams();
   const entry = covers.find((e) => e.id === params.get("cover")) ?? covers[0];
   const shared = readPalette(params.get("palette"));
+  const [gradient, setGradient] = useState(() =>
+    shared ? readGradient(params.get("gradient")) : undefined,
+  );
+  const [editing, setEditing] = useState(!!gradient);
   const [testing, setTesting] = useState(false);
   const [local, setLocal] = useState<string>();
   const [error, setError] = useState("");
@@ -276,6 +224,13 @@ export default function ColorLab() {
   const css = paletteCSS(palette, bg, fg);
   const link = new URL(import.meta.env.BASE_URL + "colors", window.location.origin);
   link.searchParams.set("palette", paletteKey(bg, fg, palette));
+  const starter: Gradient = {
+    shape: "linear",
+    angle: 115,
+    text: fg,
+    target: goal,
+    colors: palette.length > 1 ? palette : [bg, fg],
+  };
   const url = local ?? import.meta.env.BASE_URL + "covers/" + entry.id + ".webp";
   useEffect(
     () => () => {
@@ -294,10 +249,13 @@ export default function ColorLab() {
     }
     setError("");
     setPalette([]);
+    setGradient(undefined);
+    setEditing(false);
     setLocal(URL.createObjectURL(file));
   }
   useEffect(() => {
     function paste(e: ClipboardEvent) {
+      if (document.querySelector("dialog[open]")) return;
       const file = e.clipboardData?.files[0];
       if (file?.type.startsWith("image/")) {
         e.preventDefault();
@@ -327,6 +285,7 @@ export default function ColorLab() {
   function chooseCover(id: string) {
     setError("");
     if (shared || local || entry.id !== id) setPalette([]);
+    setGradient(undefined);
     setLocal(undefined);
     setParams({ cover: id }, { replace: true, state: { keepScroll: true } });
   }
@@ -461,6 +420,43 @@ export default function ColorLab() {
                 </button>
               ))}
             </div>
+          )}
+          <button
+            type="button"
+            className="vault-control w-full min-h-11"
+            aria-haspopup="dialog"
+            onClick={() => setEditing(true)}
+          >
+            <span
+              aria-hidden="true"
+              className="h-5 w-14 rounded-md ring-1 ring-border"
+              style={{ backgroundImage: gradientImage(gradient ?? starter) }}
+            />
+            {gradient ? "Edit gradient" : "Create gradient"} <ArrowUpRight size={15} />
+          </button>
+          {editing && (
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-muted-fg">
+                  Opening gradient editor…
+                </p>
+              }
+            >
+              <GradientEditor
+                initial={gradient ?? starter}
+                starter={starter}
+                paletteLink={link.href}
+                close={(draft) => {
+                  setGradient(draft);
+                  setEditing(false);
+                  if (params.has("gradient")) {
+                    const next = new URLSearchParams(params);
+                    next.delete("gradient");
+                    setParams(next, { replace: true, state: { keepScroll: true } });
+                  }
+                }}
+              />
+            </Suspense>
           )}
           {palette.length > 0 && (
             <ReadablePairs

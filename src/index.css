@@ -14,6 +14,7 @@
 @source "./showcase/embla/thumbnail-gallery";
 @source "./showcase/tanstack/data-table";
 @source "./showcase/recharts";
+@source "./showcase/dndkit/reorder-list.tsx";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

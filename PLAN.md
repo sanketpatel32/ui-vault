@@ -760,6 +760,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add a task priority list, configurable table columns and a CSS gradient editor. Provide drag handles, keyboard sorting and direct move buttons, and keep each React export standalone.
 
+## Palette gradients in Color Lab (0.125.0)
+
+- [x] Build linear and radial gradients using extracted swatches, reorder up to six stops, sample text contrast between stops and undo adjustments. Export CSS and share a palette and gradient without the input image.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
