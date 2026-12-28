@@ -680,6 +680,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Use permanent catalog numbers and consecutive ranges to shorten copied project links, shortlist links and dense QR codes. Keep older links working with bounded decoding.
 
+## Working NumberFlow examples (0.105.0)
+
+- [x] Separate activity counters from the countdown, keep existing IDs, and add timer controls and locale-aware currency formatting with portable code and ZIPs.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

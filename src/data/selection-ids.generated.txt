@@ -3255,3 +3255,5 @@ daypicker-date-picker
 panels-resizable
 panels-resizable-sidebar
 panels-resizable-editor
+numberflow-timer
+numberflow-currency

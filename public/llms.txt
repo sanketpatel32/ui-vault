@@ -4,14 +4,14 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3257 entries, 41 sources, 25 categories).
+> lives in TypeScript files under src/data (3259 entries, 41 sources, 25 categories).
 
 ## Sources
 
 - [React Bits](https://reactbits.dev) — Open-source animated, interactive & fully customizable React components. (MIT, live-previewable, 25 cataloged)
 - [Motion Primitives](https://motion-primitives.com) — UI kit to make beautiful, animated interfaces, faster. (MIT, live-previewable, 18 cataloged)
 - [FancyComponents](https://fancycomponents.dev) — Make the web fun again. (MIT, live-previewable, 16 cataloged)
-- [NumberFlow](https://number-flow.barvian.me) — Animated number component, for React, Vue, Svelte & vanilla. (MIT, live-previewable, 4 cataloged)
+- [NumberFlow](https://number-flow.barvian.me) — Animated number component, for React, Vue, Svelte & vanilla. (MIT, live-previewable, 6 cataloged)
 - [Watermelon UI](https://watermelon.sh) — 600+ free open-source components, 100+ animations, 230+ blocks. (Free, live-previewable, 12 cataloged)
 - [Aceternity UI](https://ui.aceternity.com) — The React component library for beautiful landing pages. (Freemium, live-previewable, 15 cataloged)
 - [shadcn/ui](https://ui.shadcn.com) — The canonical copy-paste component collection you own outright. (MIT, live-previewable, 77 cataloged)
@@ -61,7 +61,7 @@
 - `navigation` Navigation (90) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
 - `forms` Forms & Inputs (276) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
 - `overlays` Overlays (141) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
-- `numbers` Numbers & Counters (21) — Animated numbers, tickers and odometers.
+- `numbers` Numbers & Counters (23) — Animated numbers, tickers and odometers.
 - `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
 - `feedback` Feedback & Status (323) — Spinners, progress, skeletons, empty states and notifications.
 - `data-display` Data Display (187) — Tables, charts, stats, badges and avatars for showing data.

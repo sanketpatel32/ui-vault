@@ -45,6 +45,14 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("NumberFlow timer and currency examples only require React and NumberFlow", async () => {
+  for (const id of ["numberflow-timer", "numberflow-currency"]) {
+    const { install, snippets } = await projectSource(id);
+    expect(install).toBe("npm install @number-flow/react@0.6.2");
+    expect(snippets["src/examples/" + id + ".tsx"]).toContain("respectMotionPreference");
+  }
+});
+
 test("Streamdown projects ship exactly the runtime packages and style sources needed", async () => {
   const examples = entries.filter((item) => item.source === "streamdown");
   expect(examples).toHaveLength(5);

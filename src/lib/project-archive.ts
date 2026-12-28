@@ -8,7 +8,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -25,6 +25,7 @@ const packages = {
   amicro: { "framer-motion": "13.1.1" },
   skullet: { skullet: "0.0.3" },
   streamdown: { streamdown: "2.8.4" },
+  numberflow: { "@number-flow/react": "0.6.2" },
   panels: { "react-resizable-panels": "4.12.3" },
   daypicker: { "@daypicker/react": "10.0.1" },
   embla: { "embla-carousel-react": "8.6.0" },

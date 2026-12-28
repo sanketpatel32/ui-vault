@@ -1326,3 +1326,12 @@ Original UI Vault examples built with Streamdown 2.8.4 and the official code, ma
 | `streamdown-math`     | https://streamdown.ai/docs/plugins/math    | Apache-2.0 | 2026-12-28 |
 | `streamdown-mermaid`  | https://streamdown.ai/docs/plugins/mermaid | Apache-2.0 | 2026-12-28 |
 | `streamdown-cjk`      | https://streamdown.ai/docs/plugins/cjk     | Apache-2.0 | 2026-12-28 |
+
+## NumberFlow tools
+
+Original UI Vault examples built with @number-flow/react 0.6.2 (MIT). The original activity demo keeps its historical `numberflow-countdown` ID so saved links stay valid.
+
+| Preview               | Documentation                                      | License | Added      |
+| --------------------- | -------------------------------------------------- | ------- | ---------- |
+| `numberflow-timer`    | https://number-flow.barvian.me/examples/#countdown | MIT     | 2026-12-28 |
+| `numberflow-currency` | https://number-flow.barvian.me/                    | MIT     | 2026-12-28 |
