@@ -728,6 +728,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Read the installer setting only in the package dialog that needs it. Rendering a download button in an isolated preview no longer loads the catalog or subscribes to personal stores.
 
+## Search and reorder selected examples (0.117.0)
+
+- [x] Keep the project summary manageable with eight rows per page. Find an example by library or name and move it directly to any position, with keyboard controls and Undo.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -2,7 +2,8 @@ import { expect, test } from "vite-plus/test";
 import {
   projectResults,
   builderProject,
-  moveExample,
+  moveExampleTo,
+  selectedExamples,
   projectExamples,
   projectPath,
   readProject,
@@ -16,9 +17,9 @@ test("projects keep ordered, distinct standalone examples and flag incompatible 
   );
   expect(missing).toBe(2);
   expect(items.map((item) => item.id)).toEqual(["baseui-switch", "radix-tabs"]);
-  const ordered = moveExample(items, 1, -1);
-  expect(moveExample(ordered, 0, -1)).toBe(ordered);
-  expect(moveExample(ordered, 0, 1)).toEqual(items);
+  const ordered = moveExampleTo(items, 1, 0);
+  expect(moveExampleTo(ordered, 0, -1)).toBe(ordered);
+  expect(moveExampleTo(ordered, 0, 1)).toEqual(items);
   const url = new URL(projectPath(ordered), "https://example.org");
   expect(readProject(url.searchParams.get("pick")).items.map((item) => item.id)).toEqual([
     "radix-tabs",
@@ -33,6 +34,22 @@ test("projects keep ordered, distinct standalone examples and flag incompatible 
         (item.license === "mit" || (item.source === "streamdown" && item.license === "free")),
     ),
   ).toBe(true);
+});
+
+test("selection search keeps the absolute position and moves preserve the order of every other item", () => {
+  const list = projectExamples;
+  const { item, index } = selectedExamples(list, "  PHYSICS amicro  ")[0];
+  expect(item.id).toBe("amicro-wave-physics-loader");
+  expect(list[index]).toBe(item);
+  expect(selectedExamples(list, "#1")).toEqual([{ item: list[0], index: 0 }]);
+  expect(selectedExamples(list, "no-match-zzz")).toEqual([]);
+  const first = moveExampleTo(list, index, 0);
+  expect(first).toEqual([item, ...list.filter((e) => e !== item)]);
+  const last = moveExampleTo(first, 0, first.length - 1);
+  expect(last.at(-1)).toBe(item);
+  expect(moveExampleTo(last, last.length - 1, index)).toEqual(list);
+  for (const value of [-1, 0.1, NaN, list.length])
+    expect(moveExampleTo(list, index, value)).toBe(list);
 });
 
 test("linked projects stay separate even when empty and only append new examples", () => {

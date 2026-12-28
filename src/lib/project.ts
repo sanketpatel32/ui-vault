@@ -1,4 +1,5 @@
 import type { SplitLayout } from "@/components/split-view";
+import { sourceById } from "./registry";
 import { entries, type EntrySummary } from "@/data";
 
 // Give every library a place near the top. Preserve curation within each one.
@@ -70,10 +71,29 @@ export function sharedSplit(params: URLSearchParams): SplitLayout | undefined {
   return { first: 0, second: 1, stacked: match[1] === "stack", percent: Number(match[2]) };
 }
 
-export function moveExample(items: EntrySummary[], index: number, delta: -1 | 1) {
-  const to = index + delta;
-  if (!items[index] || !items[to]) return items;
-  const next = [...items];
-  [next[index], next[to]] = [next[to], next[index]];
+export function selectedExamples(items: EntrySummary[], query: string) {
+  const rows = items.map((item, index) => ({ item, index }));
+  if (!query.trim()) return rows;
+  const words = query.trim().toLowerCase().split(/\s+/);
+  return rows.filter(({ item, index }) => {
+    const text = [item.name, sourceById.get(item.source)!.name, item.id].join(" ").toLowerCase();
+    return words.every((word) =>
+      word.startsWith("#") ? word === "#" + (index + 1) : text.includes(word),
+    );
+  });
+}
+
+export function moveExampleTo(items: EntrySummary[], index: number, to: number) {
+  if (
+    index === to ||
+    !Number.isInteger(index) ||
+    !Number.isInteger(to) ||
+    !items[index] ||
+    !items[to]
+  )
+    return items;
+  const next = items.slice();
+  const [item] = next.splice(index, 1);
+  next.splice(to, 0, item);
   return next;
 }

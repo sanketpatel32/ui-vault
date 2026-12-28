@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ChevronUp, ChevronDown, Eye, FolderCode, Search, X } from "lucide-react";
+import { ChevronUp, Eye, FolderCode, Search } from "lucide-react";
 import { categories, sources, type EntrySummary } from "@/data";
 import { EditCollection } from "./collections";
 import { collections, draftSelection, favorites, useStore, projectDraft } from "@/lib/store";
@@ -10,12 +10,12 @@ import {
   projectPath,
   sharedSplit,
   builderProject,
-  moveExample,
 } from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
 import { CheckProject, PackageFilter } from "@/components/check-project";
 import { exampleStatus, packageLabels, type PackageCheck } from "@/lib/package-check";
+import { ProjectOrder } from "@/components/project-order";
 import { ProjectPackages } from "@/components/project-packages";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
 import { useCompactLink } from "@/lib/packed-picks";
@@ -113,6 +113,8 @@ export default function ProjectBuilder() {
     else projectDraft.replace(next.map((item) => item.id));
   }
   function update(next: EntrySummary[]) {
+    if (!next.length && summary.current?.contains(document.activeElement))
+      summary.current.focus({ preventScroll: true });
     setUndo({ previous: items, after: projectPath(next), linked });
     apply(next);
   }
@@ -416,6 +418,7 @@ export default function ProjectBuilder() {
                 type="button"
                 className="vault-control"
                 onClick={() => {
+                  summary.current?.focus({ preventScroll: true });
                   apply(undo.previous);
                   setUndo(undefined);
                 }}
@@ -437,42 +440,7 @@ export default function ProjectBuilder() {
             </p>
           )}
           {items.length ? (
-            <ol className="max-h-[min(36dvh,23rem)] divide-y divide-border overflow-y-auto overscroll-contain border-y border-border">
-              {items.map((item, i) => (
-                <li key={item.id} className="flex items-center gap-1 py-2">
-                  <div className="mr-auto min-w-0">
-                    <p className="truncate text-sm font-medium">{item.name}</p>
-                    <SourceBadge source={item.source} />
-                  </div>
-                  <button
-                    type="button"
-                    className="vault-icon disabled:opacity-30"
-                    disabled={!i}
-                    aria-label={"Move " + label(item) + " up"}
-                    onClick={() => update(moveExample(items, i, -1))}
-                  >
-                    <ChevronUp size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="vault-icon disabled:opacity-30"
-                    disabled={i === items.length - 1}
-                    aria-label={"Move " + label(item) + " down"}
-                    onClick={() => update(moveExample(items, i, 1))}
-                  >
-                    <ChevronDown size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="vault-icon"
-                    aria-label={"Remove " + label(item)}
-                    onClick={() => toggle(item)}
-                  >
-                    <X size={15} />
-                  </button>
-                </li>
-              ))}
-            </ol>
+            <ProjectOrder items={items} update={update} />
           ) : (
             <p className="text-sm leading-relaxed text-muted-fg">
               Select an example to start. Each one gets an editable TSX file in your ZIP.
