@@ -1336,6 +1336,16 @@ Original UI Vault examples built with @number-flow/react 0.6.2 (MIT). The origin
 | `numberflow-timer`    | https://number-flow.barvian.me/examples/#countdown | MIT     | 2026-12-28 |
 | `numberflow-currency` | https://number-flow.barvian.me/                    | MIT     | 2026-12-28 |
 
+## dnd kit
+
+Original UI Vault examples using the dnd kit legacy React packages. The shared list in `dndkit/reorder-list.tsx` is included directly in each exported example.
+
+| Preview key               | Origin                                               | License | Added      |
+| ------------------------- | ---------------------------------------------------- | ------- | ---------- |
+| `dndkit-task-priority`    | https://dndkit.com/legacy/presets/sortable/overview/ | MIT     | 2026-12-28 |
+| `dndkit-sortable-columns` | https://dndkit.com/legacy/presets/sortable/overview/ | MIT     | 2026-12-28 |
+| `dndkit-gradient-stops`   | https://dndkit.com/legacy/presets/sortable/overview/ | MIT     | 2026-12-28 |
+
 ## Sonner
 
 Original UI Vault notification examples using Sonner 2.0.8 (MIT). Each toaster has its own ID so the examples can run together.

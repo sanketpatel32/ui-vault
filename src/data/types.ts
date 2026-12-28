@@ -41,7 +41,8 @@ export type SourceId =
   | "daypicker"
   | "panels"
   | "dropzone"
-  | "sonner";
+  | "sonner"
+  | "dndkit";
 
 export type License = "mit" | "mit-commons-clause" | "free" | "freemium" | "paid";
 export type PreviewMode = "live" | "linkout";

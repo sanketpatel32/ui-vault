@@ -756,6 +756,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Count real matches when relaxing a filter. Keep compatible filters, list order and compact share codes. Recover from unknown library names without losing other scopes.
 
+## dnd kit sortable examples (0.124.0)
+
+- [x] Add a task priority list, configurable table columns and a CSS gradient editor. Provide drag handles, keyboard sorting and direct move buttons, and keep each React export standalone.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -282,3 +282,4 @@
 - **Resizable Editor** https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#separator — Type a note, see a live formatted preview and resize the editor vertically. Choose writing or reading space with the preset buttons. [MIT, live-previewable, category: forms]
 - **File Upload** https://github.com/react-dropzone/react-dropzone#usage — Choose or drop up to five local documents. Check types and sizes, skip duplicates and remove attachments without uploading them. [MIT, live-previewable, category: forms]
 - **Image Upload** https://github.com/react-dropzone/react-dropzone#usage — Drop a JPEG, PNG or WebP image to check dimensions and size. Add alt text and copy the matching React image tag. [MIT, live-previewable, category: forms]
+- **Gradient Stop Editor** https://dndkit.com/legacy/presets/sortable/overview/ — Reorder four editable color stops, adjust the angle and copy the resulting CSS linear gradient. [MIT, live-previewable, category: forms]

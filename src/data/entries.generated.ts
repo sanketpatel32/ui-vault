@@ -961,6 +961,9 @@ const data: unknown = {
     {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","success","warning","error","customize"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","inbox","undo","restore","action"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","copy","clipboard","progress","retry","error"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"data-display","source":"dndkit","tags":["dndkit","sortable","drag-and-drop","reorder","keyboard","project-zip","task","list","priority","checklist"],"sourceCategory":"Sortable","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"data-display","source":"dndkit","tags":["dndkit","sortable","drag-and-drop","reorder","keyboard","project-zip","table","columns","visibility","data-grid"],"sourceCategory":"Sortable","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"category":"forms","source":"dndkit","tags":["dndkit","sortable","drag-and-drop","reorder","keyboard","project-zip","gradient","color","css","background","palette"],"sourceCategory":"Sortable","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4228,6 +4231,9 @@ const data: unknown = {
     [953,"sonner-composer","Toast Composer","Choose a message, tone, position and duration. Preview the notification and copy React code with your settings."],
     [954,"sonner-archive-undo","Archive with Undo","Archive messages and undo each action from its own notification. Restore a message even after the toast disappears."],
     [955,"sonner-clipboard","Clipboard Feedback","Show progress and success for a real clipboard write. If access is blocked, select the text for manual copying and offer a retry."],
+    [956,"dndkit-task-priority","Sortable Task List","Drag a task to change its priority, add new items and clear completed work. Keyboard moves keep checkboxes attached to the right task."],
+    [957,"dndkit-sortable-columns","Table Column Order","Choose visible columns and move them into a new order. The table updates immediately and always keeps one column visible."],
+    [958,"dndkit-gradient-stops","Gradient Stop Editor","Reorder four editable color stops, adjust the angle and copy the resulting CSS linear gradient."],
   ],
 };
 

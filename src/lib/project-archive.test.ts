@@ -113,6 +113,24 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("dnd kit exports include the keyboard-enabled sortable list in every standalone file", async () => {
+  const ids = entries.filter((item) => item.source === "dndkit").map((item) => item.id);
+  expect(ids).toHaveLength(3);
+  const files = await projectFiles(ids, "light");
+  expect(JSON.parse(files["package.json"]).dependencies).toMatchObject({
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+  });
+  for (const id of ids) {
+    const code = files["src/examples/" + id + ".tsx"];
+    expect(code).toContain("export function ReorderList");
+    expect(code).toContain("sortableKeyboardCoordinates");
+    expect(code).toContain("motion-reduce:");
+    expect(code).not.toContain("../reorder-list");
+  }
+});
+
 test("Sonner examples share the pinned package and isolate notifications by toaster ID", async () => {
   const ids = entries.filter((item) => item.source === "sonner").map((item) => item.id);
   expect(ids).toHaveLength(3);

@@ -42,6 +42,7 @@ import { embla } from "./components/embla";
 import { daypicker } from "./components/daypicker";
 import { dropzone } from "./components/dropzone";
 import { sonner } from "./components/sonner";
+import { dndkit } from "./components/dndkit";
 import { panels } from "./components/panels";
 import { tanstack } from "./components/tanstack";
 import { headlessui } from "./components/headlessui";
@@ -97,4 +98,5 @@ export const fullEntries: UIEntry[] = [
   ...panels,
   ...dropzone,
   ...sonner,
+  ...dndkit,
 ];

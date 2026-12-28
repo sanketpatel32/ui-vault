@@ -607,6 +607,22 @@ export const sources: Source[] = [
     color: "#fb923c",
   },
   {
+    id: "dndkit",
+    name: "dnd kit",
+    url: "https://dndkit.com/",
+    tagline: "Sortable interfaces for React with pointer and keyboard controls.",
+    description:
+      "Reorder a priority list, table columns or gradient stops with drag handles, arrow buttons and keyboard shortcuts.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "headless"],
+    install: "npm install @dnd-kit/core@6.3.1 @dnd-kit/sortable@10.0.0 @dnd-kit/utilities@3.2.2",
+    installLabel: "npm",
+    notes:
+      "Original UI Vault examples for the MIT legacy React API using @dnd-kit/core 6.3.1 and @dnd-kit/sortable 10.0.0. The current @dnd-kit/react API differs. Use the pinned packages for these examples.",
+    color: "#8b5cf6",
+  },
+  {
     id: "sonner",
     name: "Sonner",
     url: "https://sonner.emilkowal.ski/",

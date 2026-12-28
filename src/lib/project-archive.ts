@@ -11,7 +11,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone,sonner}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone,sonner,dndkit}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -408,6 +408,13 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
       if (!load) throw Error("Missing project file");
       const source = await load();
+      if (item.source === "dndkit") {
+        const shared = await import("../showcase/dndkit/reorder-list.tsx?raw");
+        files[path] = source.replace('import { ReorderList } from "../reorder-list";', () =>
+          shared.default.trim(),
+        );
+        return;
+      }
       files[path] = chart
         ? exportChart(source, chart)
         : table

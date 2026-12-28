@@ -6,6 +6,11 @@ const packages = {
   skullet: { skullet: "0.0.3" },
   streamdown: { streamdown: "2.8.4" },
   numberflow: { "@number-flow/react": "0.6.2" },
+  dndkit: {
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+  },
   sonner: { sonner: "2.0.8" },
   dropzone: { "react-dropzone": "20.1.1" },
   panels: { "react-resizable-panels": "4.12.3" },

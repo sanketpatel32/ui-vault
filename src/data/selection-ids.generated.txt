@@ -3263,3 +3263,6 @@ dropzone-json-explorer
 sonner-composer
 sonner-archive-undo
 sonner-clipboard
+dndkit-task-priority
+dndkit-sortable-columns
+dndkit-gradient-stops
