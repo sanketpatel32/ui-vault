@@ -326,6 +326,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-skeleton",
+    previewKey: "amicro-skeleton",
     name: "Skeleton",
     description: "Loading skeleton with smooth shimmer sweep.",
     source: "amicro",
@@ -333,7 +334,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/skeleton.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -341,6 +342,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pulse",
+    previewKey: "amicro-pulse",
     name: "Pulse",
     description: "Pulsing scaling animation for loading elements.",
     source: "amicro",
@@ -348,7 +350,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pulse.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -356,6 +358,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morph-loader",
+    previewKey: "amicro-morph-loader",
     name: "Morph Loader",
     description: "Gooey/morphing shape loader.",
     source: "amicro",
@@ -363,7 +366,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morph-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -446,6 +449,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-accordion-loader",
+    previewKey: "amicro-accordion-loader",
     name: "Accordion Loader",
     description: "Accordion Loader loading animation.",
     source: "amicro",
@@ -453,7 +457,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/accordion-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -461,6 +465,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-app-icon-load",
+    previewKey: "amicro-app-icon-load",
     name: "App Icon Load",
     description: "App Icon Load loading animation.",
     source: "amicro",
@@ -468,7 +473,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/app-icon-load.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -476,6 +481,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-breathe",
+    previewKey: "amicro-apple-breathe",
     name: "Apple Breathe",
     description: "Apple Breathe loading animation.",
     source: "amicro",
@@ -483,7 +489,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-breathe.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -491,6 +497,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-equalizer",
+    previewKey: "amicro-apple-equalizer",
     name: "Apple Equalizer",
     description: "Apple Equalizer loading animation.",
     source: "amicro",
@@ -498,7 +505,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-equalizer.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -506,6 +513,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-icon-morph",
+    previewKey: "amicro-apple-icon-morph",
     name: "Apple Icon Morph",
     description: "Apple Icon Morph loading animation.",
     source: "amicro",
@@ -513,7 +521,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-icon-morph.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -521,6 +529,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-pulse-dots",
+    previewKey: "amicro-apple-pulse-dots",
     name: "Apple Pulse Dots",
     description: "Apple Pulse Dots loading animation.",
     source: "amicro",
@@ -528,7 +537,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-pulse-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -536,6 +545,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-scale-pulse",
+    previewKey: "amicro-apple-scale-pulse",
     name: "Apple Scale Pulse",
     description: "Apple Scale Pulse loading animation.",
     source: "amicro",
@@ -543,7 +553,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-scale-pulse.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -551,6 +561,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-sound-wave",
+    previewKey: "amicro-apple-sound-wave",
     name: "Apple Sound Wave",
     description: "Apple Sound Wave loading animation.",
     source: "amicro",
@@ -558,7 +569,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-sound-wave.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -566,6 +577,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-apple-text-reveal",
+    previewKey: "amicro-apple-text-reveal",
     name: "Apple Text Reveal",
     description: "Apple Text Reveal loading animation.",
     source: "amicro",
@@ -573,7 +585,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-text-reveal.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -582,7 +594,8 @@ export const amicro: UIEntry[] = [
   {
     id: "amicro-apple-unlock",
     name: "Apple Unlock",
-    description: "Apple Unlock loading animation.",
+    description:
+      "Sliding text shimmer. The upstream example has an unused theme variable that strict TypeScript builds may flag.",
     source: "amicro",
     sourceUrl:
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-unlock.tsx",
@@ -596,6 +609,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-arc-tracer",
+    previewKey: "amicro-arc-tracer",
     name: "Arc Tracer",
     description: "Arc Tracer loading animation.",
     source: "amicro",
@@ -603,7 +617,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/arc-tracer.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -611,6 +625,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bar-cascade",
+    previewKey: "amicro-bar-cascade",
     name: "Bar Cascade",
     description: "Bar Cascade loading animation.",
     source: "amicro",
@@ -618,7 +633,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bar-cascade.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -626,6 +641,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bar-sweep",
+    previewKey: "amicro-bar-sweep",
     name: "Bar Sweep",
     description: "Bar Sweep loading animation.",
     source: "amicro",
@@ -633,7 +649,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bar-sweep.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -641,6 +657,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bobbing-dots",
+    previewKey: "amicro-bobbing-dots",
     name: "Bobbing Dots",
     description: "Bobbing Dots loading animation.",
     source: "amicro",
@@ -648,7 +665,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bobbing-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -656,6 +673,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bounce-dots",
+    previewKey: "amicro-bounce-dots",
     name: "Bounce Dots",
     description: "Bounce Dots loading animation.",
     source: "amicro",
@@ -663,7 +681,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bounce-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -671,6 +689,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bouncing-bars",
+    previewKey: "amicro-bouncing-bars",
     name: "Bouncing Bars",
     description: "Bouncing Bars loading animation.",
     source: "amicro",
@@ -678,7 +697,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bouncing-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -686,6 +705,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bouncing-dots",
+    previewKey: "amicro-bouncing-dots",
     name: "Bouncing Dots",
     description: "Bouncing Dots loading animation.",
     source: "amicro",
@@ -693,7 +713,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bouncing-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -701,6 +721,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bouncing-lines",
+    previewKey: "amicro-bouncing-lines",
     name: "Bouncing Lines",
     description: "Bouncing Lines loading animation.",
     source: "amicro",
@@ -708,7 +729,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bouncing-lines.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -716,6 +737,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-bouncing-square",
+    previewKey: "amicro-bouncing-square",
     name: "Bouncing Square",
     description: "Bouncing Square loading animation.",
     source: "amicro",
@@ -723,7 +745,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bouncing-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -731,6 +753,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-breathe-ring",
+    previewKey: "amicro-breathe-ring",
     name: "Breathe Ring",
     description: "Breathe Ring loading animation.",
     source: "amicro",
@@ -738,7 +761,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/breathe-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -746,6 +769,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-breathing-glow",
+    previewKey: "amicro-breathing-glow",
     name: "Breathing Glow",
     description: "Breathing Glow loading animation.",
     source: "amicro",
@@ -753,7 +777,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/breathing-glow.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -761,6 +785,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-breathing-square",
+    previewKey: "amicro-breathing-square",
     name: "Breathing Square",
     description: "Breathing Square loading animation.",
     source: "amicro",
@@ -768,7 +793,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/breathing-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -776,6 +801,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-circular-bars",
+    previewKey: "amicro-circular-bars",
     name: "Circular Bars",
     description: "Circular Bars loading animation.",
     source: "amicro",
@@ -783,7 +809,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/circular-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -791,6 +817,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-classic-spinner",
+    previewKey: "amicro-classic-spinner",
     name: "Classic Spinner",
     description: "Classic Spinner loading animation.",
     source: "amicro",
@@ -798,7 +825,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/classic-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -806,6 +833,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-clock-spinner",
+    previewKey: "amicro-clock-spinner",
     name: "Clock Spinner",
     description: "Clock Spinner loading animation.",
     source: "amicro",
@@ -813,7 +841,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/clock-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -821,6 +849,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-comet-spinner",
+    previewKey: "amicro-comet-spinner",
     name: "Comet Spinner",
     description: "Comet Spinner loading animation.",
     source: "amicro",
@@ -828,7 +857,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/comet-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -836,6 +865,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-concentric-pulse",
+    previewKey: "amicro-concentric-pulse",
     name: "Concentric Pulse",
     description: "Concentric Pulse loading animation.",
     source: "amicro",
@@ -843,7 +873,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/concentric-pulse.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -851,6 +881,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-concentric-ring",
+    previewKey: "amicro-concentric-ring",
     name: "Concentric Ring",
     description: "Concentric Ring loading animation.",
     source: "amicro",
@@ -858,7 +889,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/concentric-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -866,6 +897,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-concentric-squares",
+    previewKey: "amicro-concentric-squares",
     name: "Concentric Squares",
     description: "Concentric Squares loading animation.",
     source: "amicro",
@@ -873,7 +905,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/concentric-squares.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -881,6 +913,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-conveyor-loop",
+    previewKey: "amicro-conveyor-loop",
     name: "Conveyor Loop",
     description: "Conveyor Loop loading animation.",
     source: "amicro",
@@ -888,7 +921,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/conveyor-loop.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -896,6 +929,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-cross-spinner",
+    previewKey: "amicro-cross-spinner",
     name: "Cross Spinner",
     description: "Cross Spinner loading animation.",
     source: "amicro",
@@ -903,7 +937,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/cross-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -911,6 +945,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-cube-flip-spring",
+    previewKey: "amicro-cube-flip-spring",
     name: "Cube Flip Spring",
     description: "Cube Flip Spring loading animation.",
     source: "amicro",
@@ -918,7 +953,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/cube-flip-spring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -926,6 +961,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dash-ring",
+    previewKey: "amicro-dash-ring",
     name: "Dash Ring",
     description: "Dash Ring loading animation.",
     source: "amicro",
@@ -933,7 +969,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dash-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -941,6 +977,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dashed-spiral",
+    previewKey: "amicro-dashed-spiral",
     name: "Dashed Spiral",
     description: "Dashed Spiral loading animation.",
     source: "amicro",
@@ -948,7 +985,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dashed-spiral.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -956,6 +993,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-diamond-grid",
+    previewKey: "amicro-diamond-grid",
     name: "Diamond Grid",
     description: "Diamond Grid loading animation.",
     source: "amicro",
@@ -963,7 +1001,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/diamond-grid.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -971,6 +1009,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-diamond-rotate-spring",
+    previewKey: "amicro-diamond-rotate-spring",
     name: "Diamond Rotate Spring",
     description: "Diamond Rotate Spring loading animation.",
     source: "amicro",
@@ -978,7 +1017,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/diamond-rotate-spring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -986,6 +1025,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dot-spinner",
+    previewKey: "amicro-dot-spinner",
     name: "Dot Spinner",
     description: "Dot Spinner loading animation.",
     source: "amicro",
@@ -993,7 +1033,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dot-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1001,6 +1041,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dots-ring",
+    previewKey: "amicro-dots-ring",
     name: "Dots Ring",
     description: "Dots Ring loading animation.",
     source: "amicro",
@@ -1008,7 +1049,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dots-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1016,6 +1057,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-double-ring",
+    previewKey: "amicro-double-ring",
     name: "Double Ring",
     description: "Double Ring loading animation.",
     source: "amicro",
@@ -1023,7 +1065,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/double-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1031,6 +1073,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-drop-dot",
+    previewKey: "amicro-drop-dot",
     name: "Drop Dot",
     description: "Drop Dot loading animation.",
     source: "amicro",
@@ -1038,7 +1081,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/drop-dot.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1046,6 +1089,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dual-arc",
+    previewKey: "amicro-dual-arc",
     name: "Dual Arc",
     description: "Dual Arc loading animation.",
     source: "amicro",
@@ -1053,7 +1097,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dual-arc.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1061,6 +1105,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-dynamic-island",
+    previewKey: "amicro-dynamic-island",
     name: "Dynamic Island",
     description: "Dynamic Island loading animation.",
     source: "amicro",
@@ -1068,7 +1113,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/dynamic-island.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1076,6 +1121,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-elastic-bars",
+    previewKey: "amicro-elastic-bars",
     name: "Elastic Bars",
     description: "Elastic Bars loading animation.",
     source: "amicro",
@@ -1083,7 +1129,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/elastic-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1091,6 +1137,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-elastic-square",
+    previewKey: "amicro-elastic-square",
     name: "Elastic Square",
     description: "Elastic Square loading animation.",
     source: "amicro",
@@ -1098,7 +1145,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/elastic-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1106,6 +1153,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-expanding-cross",
+    previewKey: "amicro-expanding-cross",
     name: "Expanding Cross",
     description: "Expanding Cross loading animation.",
     source: "amicro",
@@ -1113,7 +1161,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/expanding-cross.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1121,6 +1169,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-face-id-scan",
+    previewKey: "amicro-face-id-scan",
     name: "Face Id Scan",
     description: "Face Id Scan loading animation.",
     source: "amicro",
@@ -1128,7 +1177,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/face-id-scan.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1136,6 +1185,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fade-arc",
+    previewKey: "amicro-fade-arc",
     name: "Fade Arc",
     description: "Fade Arc loading animation.",
     source: "amicro",
@@ -1143,7 +1193,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fade-arc.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1151,6 +1201,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fade-dots",
+    previewKey: "amicro-fade-dots",
     name: "Fade Dots",
     description: "Fade Dots loading animation.",
     source: "amicro",
@@ -1158,7 +1209,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fade-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1166,6 +1217,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-flip-square",
+    previewKey: "amicro-flip-square",
     name: "Flip Square",
     description: "Flip Square loading animation.",
     source: "amicro",
@@ -1173,7 +1225,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/flip-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1181,6 +1233,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-floating-diamonds",
+    previewKey: "amicro-floating-diamonds",
     name: "Floating Diamonds",
     description: "Floating Diamonds loading animation.",
     source: "amicro",
@@ -1188,7 +1241,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/floating-diamonds.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1196,6 +1249,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fluid-bars",
+    previewKey: "amicro-fluid-bars",
     name: "Fluid Bars",
     description: "Fluid Bars loading animation.",
     source: "amicro",
@@ -1203,7 +1257,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fluid-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1211,6 +1265,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fluid-diamond",
+    previewKey: "amicro-fluid-diamond",
     name: "Fluid Diamond",
     description: "Fluid Diamond loading animation.",
     source: "amicro",
@@ -1218,7 +1273,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fluid-diamond.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1226,6 +1281,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fluid-dot-orbit",
+    previewKey: "amicro-fluid-dot-orbit",
     name: "Fluid Dot Orbit",
     description: "Fluid Dot Orbit loading animation.",
     source: "amicro",
@@ -1233,7 +1289,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fluid-dot-orbit.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1241,6 +1297,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-fluid-skeleton",
+    previewKey: "amicro-fluid-skeleton",
     name: "Fluid Skeleton",
     description: "Fluid Skeleton loading animation.",
     source: "amicro",
@@ -1248,7 +1305,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/fluid-skeleton.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1256,6 +1313,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-gears",
+    previewKey: "amicro-gears",
     name: "Gears",
     description: "A gears loading animation — a mechanical spinner for busy states.",
     source: "amicro",
@@ -1263,7 +1321,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/gears.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1271,6 +1329,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-glassmorphic-card",
+    previewKey: "amicro-glassmorphic-card",
     name: "Glassmorphic Card",
     description: "Glassmorphic Card loading animation.",
     source: "amicro",
@@ -1278,7 +1337,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/glassmorphic-card.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1286,6 +1345,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-gradient-arc",
+    previewKey: "amicro-gradient-arc",
     name: "Gradient Arc",
     description: "Gradient Arc loading animation.",
     source: "amicro",
@@ -1293,7 +1353,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/gradient-arc.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1301,6 +1361,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-grid-dots",
+    previewKey: "amicro-grid-dots",
     name: "Grid Dots",
     description: "Grid Dots loading animation.",
     source: "amicro",
@@ -1308,7 +1369,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/grid-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1316,6 +1377,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-haptic-ring",
+    previewKey: "amicro-haptic-ring",
     name: "Haptic Ring",
     description: "Haptic Ring loading animation.",
     source: "amicro",
@@ -1323,7 +1385,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/haptic-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1331,6 +1393,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-heartbeat",
+    previewKey: "amicro-heartbeat",
     name: "Heartbeat",
     description: "Heartbeat loading animation.",
     source: "amicro",
@@ -1338,7 +1401,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/heartbeat.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1346,6 +1409,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-hexagon-spinner",
+    previewKey: "amicro-hexagon-spinner",
     name: "Hexagon Spinner",
     description: "Hexagon Spinner loading animation.",
     source: "amicro",
@@ -1353,7 +1417,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/hexagon-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1361,6 +1425,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-hourglass",
+    previewKey: "amicro-hourglass",
     name: "Hourglass",
     description: "Hourglass loading animation.",
     source: "amicro",
@@ -1368,7 +1433,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/hourglass.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1376,6 +1441,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-infinity-path",
+    previewKey: "amicro-infinity-path",
     name: "Infinity Path",
     description: "Infinity Path loading animation.",
     source: "amicro",
@@ -1383,7 +1449,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/infinity-path.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1391,6 +1457,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-intersecting-rings",
+    previewKey: "amicro-intersecting-rings",
     name: "Intersecting Rings",
     description: "Intersecting Rings loading animation.",
     source: "amicro",
@@ -1398,7 +1465,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/intersecting-rings.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1406,6 +1473,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-ios-spinner",
+    previewKey: "amicro-ios-spinner",
     name: "Ios Spinner",
     description: "Ios Spinner loading animation.",
     source: "amicro",
@@ -1413,7 +1481,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/ios-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1421,6 +1489,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-line-spinner",
+    previewKey: "amicro-line-spinner",
     name: "Line Spinner",
     description: "Line Spinner loading animation.",
     source: "amicro",
@@ -1428,7 +1497,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/line-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1436,6 +1505,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-liquid-dots",
+    previewKey: "amicro-liquid-dots",
     name: "Liquid Dots",
     description: "Liquid Dots loading animation.",
     source: "amicro",
@@ -1443,7 +1513,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/liquid-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1452,7 +1522,8 @@ export const amicro: UIEntry[] = [
   {
     id: "amicro-loader-morphing",
     name: "Loader Morphing",
-    description: "Loader Morphing loading animation.",
+    description:
+      "Morph a square into a circle. The upstream file imports motion/react, while its installer lists framer-motion. Check dependencies before using it.",
     source: "amicro",
     sourceUrl:
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/loader-morphing.tsx",
@@ -1466,6 +1537,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-mac-terminal",
+    previewKey: "amicro-mac-terminal",
     name: "Mac Terminal",
     description: "Mac Terminal loading animation.",
     source: "amicro",
@@ -1473,7 +1545,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/mac-terminal.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1481,6 +1553,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-magnetic-dots",
+    previewKey: "amicro-magnetic-dots",
     name: "Magnetic Dots",
     description: "Magnetic Dots loading animation.",
     source: "amicro",
@@ -1488,7 +1561,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/magnetic-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1496,6 +1569,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-minimal-triangle",
+    previewKey: "amicro-minimal-triangle",
     name: "Minimal Triangle",
     description: "Minimal Triangle loading animation.",
     source: "amicro",
@@ -1503,7 +1577,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/minimal-triangle.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1511,6 +1585,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morph-dot-ring",
+    previewKey: "amicro-morph-dot-ring",
     name: "Morph Dot Ring",
     description: "Morph Dot Ring loading animation.",
     source: "amicro",
@@ -1518,7 +1593,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morph-dot-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1526,6 +1601,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morphing-bars",
+    previewKey: "amicro-morphing-bars",
     name: "Morphing Bars",
     description: "Morphing Bars loading animation.",
     source: "amicro",
@@ -1533,7 +1609,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morphing-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1541,6 +1617,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morphing-infinity",
+    previewKey: "amicro-morphing-infinity",
     name: "Morphing Infinity",
     description: "Morphing Infinity loading animation.",
     source: "amicro",
@@ -1548,7 +1625,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morphing-infinity.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1556,6 +1633,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morphing-ring",
+    previewKey: "amicro-morphing-ring",
     name: "Morphing Ring",
     description: "Morphing Ring loading animation.",
     source: "amicro",
@@ -1563,7 +1641,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morphing-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1571,6 +1649,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-morphing-shape",
+    previewKey: "amicro-morphing-shape",
     name: "Morphing Shape",
     description: "Morphing Shape loading animation.",
     source: "amicro",
@@ -1578,7 +1657,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/morphing-shape.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1586,6 +1665,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-newtons-cradle",
+    previewKey: "amicro-newtons-cradle",
     name: "Newtons Cradle",
     description: "Newtons Cradle loading animation.",
     source: "amicro",
@@ -1593,7 +1673,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/newtons-cradle.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1601,6 +1681,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-offset-rings",
+    previewKey: "amicro-offset-rings",
     name: "Offset Rings",
     description: "Offset Rings loading animation.",
     source: "amicro",
@@ -1608,7 +1689,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/offset-rings.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1616,6 +1697,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-orbiting-circles",
+    previewKey: "amicro-orbiting-circles",
     name: "Orbiting Circles",
     description: "Orbiting Circles loading animation.",
     source: "amicro",
@@ -1623,7 +1705,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/orbiting-circles.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1631,6 +1713,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-orbiting-dot",
+    previewKey: "amicro-orbiting-dot",
     name: "Orbiting Dot",
     description: "Orbiting Dot loading animation.",
     source: "amicro",
@@ -1638,7 +1721,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/orbiting-dot.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1646,6 +1729,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-origami-shape",
+    previewKey: "amicro-origami-shape",
     name: "Origami Shape",
     description: "Origami Shape loading animation.",
     source: "amicro",
@@ -1653,7 +1737,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/origami-shape.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1661,6 +1745,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pendulum",
+    previewKey: "amicro-pendulum",
     name: "Pendulum",
     description: "Pendulum loading animation.",
     source: "amicro",
@@ -1668,7 +1753,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pendulum.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1676,6 +1761,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pulsating-dots",
+    previewKey: "amicro-pulsating-dots",
     name: "Pulsating Dots",
     description: "Pulsating Dots loading animation.",
     source: "amicro",
@@ -1683,7 +1769,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pulsating-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1691,6 +1777,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pulse-dot",
+    previewKey: "amicro-pulse-dot",
     name: "Pulse Dot",
     description: "Pulse Dot loading animation.",
     source: "amicro",
@@ -1698,7 +1785,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pulse-dot.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1706,6 +1793,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pulse-dots",
+    previewKey: "amicro-pulse-dots",
     name: "Pulse Dots",
     description: "Pulse Dots loading animation.",
     source: "amicro",
@@ -1713,7 +1801,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pulse-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1721,6 +1809,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pulse-square",
+    previewKey: "amicro-pulse-square",
     name: "Pulse Square",
     description: "Pulse Square loading animation.",
     source: "amicro",
@@ -1728,7 +1817,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pulse-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1736,6 +1825,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-pumping-heart",
+    previewKey: "amicro-pumping-heart",
     name: "Pumping Heart",
     description: "Pumping Heart loading animation.",
     source: "amicro",
@@ -1743,7 +1833,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/pumping-heart.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1751,6 +1841,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-radar-sweep",
+    previewKey: "amicro-radar-sweep",
     name: "Radar Sweep",
     description: "Radar Sweep loading animation.",
     source: "amicro",
@@ -1758,7 +1849,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/radar-sweep.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1766,6 +1857,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-ring-sweep",
+    previewKey: "amicro-ring-sweep",
     name: "Ring Sweep",
     description: "Ring Sweep loading animation.",
     source: "amicro",
@@ -1773,7 +1865,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/ring-sweep.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1781,6 +1873,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-ripple-effect",
+    previewKey: "amicro-ripple-effect",
     name: "Ripple Effect",
     description: "Ripple Effect loading animation.",
     source: "amicro",
@@ -1788,7 +1881,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/ripple-effect.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1796,6 +1889,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-rotating-cross",
+    previewKey: "amicro-rotating-cross",
     name: "Rotating Cross",
     description: "Rotating Cross loading animation.",
     source: "amicro",
@@ -1803,7 +1897,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/rotating-cross.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1811,6 +1905,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-rotating-triangle",
+    previewKey: "amicro-rotating-triangle",
     name: "Rotating Triangle",
     description: "Rotating Triangle loading animation.",
     source: "amicro",
@@ -1818,7 +1913,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/rotating-triangle.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1826,6 +1921,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-shape-shift-grid",
+    previewKey: "amicro-shape-shift-grid",
     name: "Shape Shift Grid",
     description: "Shape Shift Grid loading animation.",
     source: "amicro",
@@ -1833,7 +1929,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/shape-shift-grid.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1841,6 +1937,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-shimmer-line",
+    previewKey: "amicro-shimmer-line",
     name: "Shimmer Line",
     description: "Shimmer Line loading animation.",
     source: "amicro",
@@ -1848,7 +1945,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/shimmer-line.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1856,6 +1953,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-siri-wave",
+    previewKey: "amicro-siri-wave",
     name: "Siri Wave",
     description: "Siri Wave loading animation.",
     source: "amicro",
@@ -1863,7 +1961,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/siri-wave.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1871,6 +1969,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-skeleton-loader",
+    previewKey: "amicro-skeleton-loader",
     name: "Skeleton Loader",
     description: "Skeleton Loader loading animation.",
     source: "amicro",
@@ -1878,7 +1977,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/skeleton-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1886,6 +1985,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-sliding-bars",
+    previewKey: "amicro-sliding-bars",
     name: "Sliding Bars",
     description: "Sliding Bars loading animation.",
     source: "amicro",
@@ -1893,7 +1993,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/sliding-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1901,6 +2001,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-smooth-dot-shift",
+    previewKey: "amicro-smooth-dot-shift",
     name: "Smooth Dot Shift",
     description: "Smooth Dot Shift loading animation.",
     source: "amicro",
@@ -1908,7 +2009,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/smooth-dot-shift.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1916,6 +2017,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-smooth-ring",
+    previewKey: "amicro-smooth-ring",
     name: "Smooth Ring",
     description: "Smooth Ring loading animation.",
     source: "amicro",
@@ -1923,7 +2025,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/smooth-ring.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1931,6 +2033,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-smooth-rounded-square",
+    previewKey: "amicro-smooth-rounded-square",
     name: "Smooth Rounded Square",
     description: "Smooth Rounded Square loading animation.",
     source: "amicro",
@@ -1938,7 +2041,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/smooth-rounded-square.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1946,6 +2049,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spinning-squares",
+    previewKey: "amicro-spinning-squares",
     name: "Spinning Squares",
     description: "Spinning Squares loading animation.",
     source: "amicro",
@@ -1953,7 +2057,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spinning-squares.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1961,6 +2065,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spiral-spinner",
+    previewKey: "amicro-spiral-spinner",
     name: "Spiral Spinner",
     description: "Spiral Spinner loading animation.",
     source: "amicro",
@@ -1968,7 +2073,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spiral-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1976,6 +2081,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spring-bars",
+    previewKey: "amicro-spring-bars",
     name: "Spring Bars",
     description: "Spring Bars loading animation.",
     source: "amicro",
@@ -1983,7 +2089,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spring-bars.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -1991,6 +2097,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spring-dot-matrix",
+    previewKey: "amicro-spring-dot-matrix",
     name: "Spring Dot Matrix",
     description: "Spring Dot Matrix loading animation.",
     source: "amicro",
@@ -1998,7 +2105,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spring-dot-matrix.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2006,6 +2113,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spring-hexagon",
+    previewKey: "amicro-spring-hexagon",
     name: "Spring Hexagon",
     description: "Spring Hexagon loading animation.",
     source: "amicro",
@@ -2013,7 +2121,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spring-hexagon.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2021,6 +2129,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spring-ring-expand",
+    previewKey: "amicro-spring-ring-expand",
     name: "Spring Ring Expand",
     description: "Spring Ring Expand loading animation.",
     source: "amicro",
@@ -2028,7 +2137,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spring-ring-expand.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2036,6 +2145,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-spring-text-pop",
+    previewKey: "amicro-spring-text-pop",
     name: "Spring Text Pop",
     description: "Spring Text Pop loading animation.",
     source: "amicro",
@@ -2043,7 +2153,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/spring-text-pop.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2051,6 +2161,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-square-accordion",
+    previewKey: "amicro-square-accordion",
     name: "Square Accordion",
     description: "Square Accordion loading animation.",
     source: "amicro",
@@ -2058,7 +2169,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/square-accordion.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2066,6 +2177,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-square-grid",
+    previewKey: "amicro-square-grid",
     name: "Square Grid",
     description: "Square Grid loading animation.",
     source: "amicro",
@@ -2073,7 +2185,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/square-grid.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2081,6 +2193,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-square-snake",
+    previewKey: "amicro-square-snake",
     name: "Square Snake",
     description: "Square Snake loading animation.",
     source: "amicro",
@@ -2088,7 +2201,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/square-snake.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2096,6 +2209,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-square-spinner",
+    previewKey: "amicro-square-spinner",
     name: "Square Spinner",
     description: "Square Spinner loading animation.",
     source: "amicro",
@@ -2103,7 +2217,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/square-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2111,6 +2225,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-stacked-bar-pulse",
+    previewKey: "amicro-stacked-bar-pulse",
     name: "Stacked Bar Pulse",
     description: "Stacked Bar Pulse loading animation.",
     source: "amicro",
@@ -2118,7 +2233,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/stacked-bar-pulse.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2126,6 +2241,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-swapping-dots",
+    previewKey: "amicro-swapping-dots",
     name: "Swapping Dots",
     description: "Swapping Dots loading animation.",
     source: "amicro",
@@ -2133,7 +2249,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/swapping-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2141,6 +2257,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-swirling-spinner",
+    previewKey: "amicro-swirling-spinner",
     name: "Swirling Spinner",
     description: "Swirling Spinner loading animation.",
     source: "amicro",
@@ -2148,7 +2265,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/swirling-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2156,6 +2273,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-symmetric-wave",
+    previewKey: "amicro-symmetric-wave",
     name: "Symmetric Wave",
     description: "Symmetric Wave loading animation.",
     source: "amicro",
@@ -2163,7 +2281,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/symmetric-wave.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2171,6 +2289,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-terminal-loader",
+    previewKey: "amicro-terminal-loader",
     name: "Terminal Loader",
     description: "Terminal Loader loading animation.",
     source: "amicro",
@@ -2178,7 +2297,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/terminal-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2186,6 +2305,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-text-blink",
+    previewKey: "amicro-text-blink",
     name: "Text Blink",
     description: "Text Blink loading animation.",
     source: "amicro",
@@ -2193,7 +2313,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-blink.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2201,6 +2321,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-text-dots",
+    previewKey: "amicro-text-dots",
     name: "Text Dots",
     description: "Text Dots loading animation.",
     source: "amicro",
@@ -2208,7 +2329,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2216,6 +2337,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-text-morph",
+    previewKey: "amicro-text-morph",
     name: "Text Morph",
     description: "Text Morph loading animation.",
     source: "amicro",
@@ -2223,7 +2345,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-morph.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2231,6 +2353,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-text-shimmer-wave",
+    previewKey: "amicro-text-shimmer-wave",
     name: "Text Shimmer Wave",
     description: "Text Shimmer Wave loading animation.",
     source: "amicro",
@@ -2238,7 +2361,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-shimmer-wave.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2247,7 +2370,8 @@ export const amicro: UIEntry[] = [
   {
     id: "amicro-text-shimmer",
     name: "Text Shimmer",
-    description: "Text Shimmer loading animation.",
+    description:
+      "A moving highlight across text. The upstream WebkitMaskPosition animation needs a compatible Motion type definition.",
     source: "amicro",
     sourceUrl:
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-shimmer.tsx",
@@ -2261,6 +2385,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-trailing-dots",
+    previewKey: "amicro-trailing-dots",
     name: "Trailing Dots",
     description: "Trailing Dots loading animation.",
     source: "amicro",
@@ -2268,7 +2393,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/trailing-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2276,6 +2401,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-triple-dot-spinner",
+    previewKey: "amicro-triple-dot-spinner",
     name: "Triple Dot Spinner",
     description: "Triple Dot Spinner loading animation.",
     source: "amicro",
@@ -2283,7 +2409,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/triple-dot-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2291,6 +2417,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-twin-orbit",
+    previewKey: "amicro-twin-orbit",
     name: "Twin Orbit",
     description: "Twin Orbit loading animation.",
     source: "amicro",
@@ -2298,7 +2425,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/twin-orbit.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2306,6 +2433,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-typing-indicator",
+    previewKey: "amicro-typing-indicator",
     name: "Typing Indicator",
     description: "Typing Indicator loading animation.",
     source: "amicro",
@@ -2313,7 +2441,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/typing-indicator.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2321,6 +2449,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-typing",
+    previewKey: "amicro-typing",
     name: "Typing",
     description: "Typing loading animation.",
     source: "amicro",
@@ -2328,7 +2457,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/typing.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2336,6 +2465,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-wandering-cube",
+    previewKey: "amicro-wandering-cube",
     name: "Wandering Cube",
     description: "Wandering Cube loading animation.",
     source: "amicro",
@@ -2343,7 +2473,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/wandering-cube.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2351,6 +2481,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-watch-spinner",
+    previewKey: "amicro-watch-spinner",
     name: "Watch Spinner",
     description: "Watch Spinner loading animation.",
     source: "amicro",
@@ -2358,7 +2489,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/watch-spinner.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2366,6 +2497,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-wave-dots",
+    previewKey: "amicro-wave-dots",
     name: "Wave Dots",
     description: "Wave Dots loading animation.",
     source: "amicro",
@@ -2373,7 +2505,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/wave-dots.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2381,6 +2513,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-wave-physics-loader",
+    previewKey: "amicro-wave-physics-loader",
     name: "Wave Physics Loader",
     description: "Wave Physics Loader loading animation.",
     source: "amicro",
@@ -2388,7 +2521,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/wave-physics-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2396,6 +2529,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-waveform-loader",
+    previewKey: "amicro-waveform-loader",
     name: "Waveform Loader",
     description: "Waveform Loader loading animation.",
     source: "amicro",
@@ -2403,7 +2537,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/waveform-loader.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:
@@ -2411,6 +2545,7 @@ export const amicro: UIEntry[] = [
   },
   {
     id: "amicro-zig-zag-pulse",
+    previewKey: "amicro-zig-zag-pulse",
     name: "Zig Zag Pulse",
     description: "Zig Zag Pulse loading animation.",
     source: "amicro",
@@ -2418,7 +2553,7 @@ export const amicro: UIEntry[] = [
       "https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/zig-zag-pulse.tsx",
     sourceCategory: "Loading",
     category: "feedback",
-    tags: ["amicro", "motion"],
+    tags: ["amicro", "motion", "loader", "spinner", "project-zip"],
     license: "mit",
     previewMode: "live",
     install:

@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3262 entries · 25 categories · 42 sources · 1067 live previews**
+**3262 entries · 25 categories · 42 sources · 1199 live previews**
 
 </div>
 
@@ -45,6 +45,7 @@ UI Vault groups free React components from 42 libraries by purpose. It keeps fav
 - **Packages** shows the exact libraries and pinned versions for a project or split workspace. Expand a package to see which examples use it, copy one install command or download the same package.json as the starter ZIP.
 - **Split workspace** in Project builder opens two selected examples at once. Choose either example, swap the panes, drag the divider or use the keyboard. The workspace ZIP includes the selected pair, size, orientation and the rest of the project list. It opens stacked on small screens. Copy pair link shares only the two visible examples and the split ratio. Open the link to try them without changing your current project. Compatible pairs in Compare libraries have this option too. Changes inside the demos stay local.
 - **Download project ZIP** on a project-ready example, a compatible pair or a custom chart to get a runnable React and TypeScript project. Unzip the folder, run `npm install`, then `npm run dev`. For spinners, loaders and Amicro entrances, use ZIP inside the preview to keep your edits. Each Amicro project also includes standalone CSS. Projects with more than six examples include search and load examples in groups of six. A chart project contains the plotted data.
+- **[Amicro loaders](https://sanketpatel32.github.io/ui-vault/source/amicro/?tag=loader)** include 132 MIT indicators with editable labels, scale, pause and standalone TSX. Copy TSX or use ZIP inside a preview to preserve changes. With reduced motion enabled the status text replaces the animation.
 - **[Amicro transitions](https://sanketpatel32.github.io/ui-vault/source/amicro/?live=1)** let you tune duration and delay, replay the effect and export the exact timing as JSX or CSS. The CSS works without React and honors reduced motion.
 - **[Skullet](https://sanketpatel32.github.io/ui-vault/component/skullet-skeleton/)** measures a file list to draw its loading placeholder. Try the empty state, trigger an error, retry and compare reveal styles.
 - **[Loading Lab](https://sanketpatel32.github.io/ui-vault/loaders/)** compares immediate and delayed indicators on simulated requests. Try 107 spinners and loaders, tune the minimum visible time and share a link to the settings. Export `LoadingContent.tsx` for real requests or download a project ZIP that includes a simulated request.

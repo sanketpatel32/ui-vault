@@ -708,6 +708,10 @@ Machine-readable docs for the whole site, **generated — never hand-edited** �
 
 - [x] Export the chosen example files, license and setup notes and reusable imports in a separate folder for an existing React project. Leave the host’s configuration alone.
 
+## Amicro loading indicators (0.112.0)
+
+- [x] Expose 132 licensed snapshots with scalable previews, editable status text, reduced-motion fallbacks and self-contained React exports. Keep entrance timing and CSS separate from loading animations.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

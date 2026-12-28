@@ -395,7 +395,7 @@ export const sources: Source[] = [
       "npx shadcn@latest add https://raw.githubusercontent.com/Subhan-code/Amicro--Micro-transitions-/main/registry/ui/<name>.json",
     installLabel: "shadcn registry (GitHub raw)",
     notes:
-      "MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Seven entrance previews include timing controls and JSX or CSS export. Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.",
+      "MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Seven entrance previews include timing controls and JSX or CSS export. 132 loading indicators have local previews, scale controls and reusable React exports. Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.",
     color: "#2dd4bf",
   },
   {

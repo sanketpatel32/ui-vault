@@ -4,7 +4,7 @@
 - License: MIT — live-previewable
 - Stack: react, typescript, tailwind, shadcn, motion
 - Install: `npx shadcn@latest add https://raw.githubusercontent.com/Subhan-code/Amicro--Micro-transitions-/main/registry/ui/<name>.json`
-- Notes: MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Seven entrance previews include timing controls and JSX or CSS export. Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.
+- Notes: MIT (github.com/Subhan-code/Amicro--Micro-transitions-). Seven entrance previews include timing controls and JSX or CSS export. 132 loading indicators have local previews, scale controls and reusable React exports. Own CLI: npx @subhanhq/amicro@latest add <name>. The hosted @amicro registry at amicro.vercel.app rate-limits (429), so entries install from GitHub-raw URLs (hooks live under registry/hooks/). The 2 registry:lib utilities (presets, utils) are not cataloged.
 - Cataloged in UI Vault: 174 entries
 ## Entries
 - **Fade In** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/entrance/fade-in.tsx — Basic fade entrance animation. [MIT, live-previewable, category: micro-interactions]
@@ -45,7 +45,7 @@
 - **Apple Scale Pulse** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-scale-pulse.tsx — Apple Scale Pulse loading animation. [MIT, live-previewable, category: feedback]
 - **Apple Sound Wave** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-sound-wave.tsx — Apple Sound Wave loading animation. [MIT, live-previewable, category: feedback]
 - **Apple Text Reveal** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-text-reveal.tsx — Apple Text Reveal loading animation. [MIT, live-previewable, category: feedback]
-- **Apple Unlock** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-unlock.tsx — Apple Unlock loading animation. [MIT, live-previewable, category: feedback]
+- **Apple Unlock** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/apple-unlock.tsx — Sliding text shimmer. The upstream example has an unused theme variable that strict TypeScript builds may flag. [MIT, live-previewable, category: feedback]
 - **Arc Tracer** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/arc-tracer.tsx — Arc Tracer loading animation. [MIT, live-previewable, category: feedback]
 - **Bar Cascade** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bar-cascade.tsx — Bar Cascade loading animation. [MIT, live-previewable, category: feedback]
 - **Bar Sweep** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/bar-sweep.tsx — Bar Sweep loading animation. [MIT, live-previewable, category: feedback]
@@ -103,7 +103,7 @@
 - **Ios Spinner** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/ios-spinner.tsx — Ios Spinner loading animation. [MIT, live-previewable, category: feedback]
 - **Line Spinner** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/line-spinner.tsx — Line Spinner loading animation. [MIT, live-previewable, category: feedback]
 - **Liquid Dots** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/liquid-dots.tsx — Liquid Dots loading animation. [MIT, live-previewable, category: feedback]
-- **Loader Morphing** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/loader-morphing.tsx — Loader Morphing loading animation. [MIT, live-previewable, category: feedback]
+- **Loader Morphing** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/loader-morphing.tsx — Morph a square into a circle. The upstream file imports motion/react, while its installer lists framer-motion. Check dependencies before using it. [MIT, live-previewable, category: feedback]
 - **Mac Terminal** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/mac-terminal.tsx — Mac Terminal loading animation. [MIT, live-previewable, category: feedback]
 - **Magnetic Dots** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/magnetic-dots.tsx — Magnetic Dots loading animation. [MIT, live-previewable, category: feedback]
 - **Minimal Triangle** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/minimal-triangle.tsx — Minimal Triangle loading animation. [MIT, live-previewable, category: feedback]
@@ -156,7 +156,7 @@
 - **Text Dots** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-dots.tsx — Text Dots loading animation. [MIT, live-previewable, category: feedback]
 - **Text Morph** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-morph.tsx — Text Morph loading animation. [MIT, live-previewable, category: feedback]
 - **Text Shimmer Wave** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-shimmer-wave.tsx — Text Shimmer Wave loading animation. [MIT, live-previewable, category: feedback]
-- **Text Shimmer** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-shimmer.tsx — Text Shimmer loading animation. [MIT, live-previewable, category: feedback]
+- **Text Shimmer** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/text-shimmer.tsx — A moving highlight across text. The upstream WebkitMaskPosition animation needs a compatible Motion type definition. [MIT, live-previewable, category: feedback]
 - **Trailing Dots** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/trailing-dots.tsx — Trailing Dots loading animation. [MIT, live-previewable, category: feedback]
 - **Triple Dot Spinner** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/triple-dot-spinner.tsx — Triple Dot Spinner loading animation. [MIT, live-previewable, category: feedback]
 - **Twin Orbit** https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/main/registry/ui/loading/twin-orbit.tsx — Twin Orbit loading animation. [MIT, live-previewable, category: feedback]

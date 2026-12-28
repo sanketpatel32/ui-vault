@@ -3,6 +3,7 @@ import { formatInstall, type PackageManager } from "./install";
 import { componentName, componentImports, installLine, projectManifest } from "./project-packages";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
+import { amicroProject, type AmicroSettings } from "./amicro-project";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
 import { loadingContent, loadingDemo } from "./loading-export";
 import type { Timing } from "./loading-lab";
@@ -21,6 +22,18 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
   query: "?raw",
   import: "default",
 });
+
+const amicroLoaders = import.meta.glob<string>("../showcase/amicro/*/loader.tsx", {
+  query: "?raw",
+  import: "default",
+});
+
+function isEntrance(item: EntrySummary) {
+  return item.source === "amicro" && item.sourceCategory === "Entrance";
+}
+function isAmicroLoader(item: EntrySummary) {
+  return item.source === "amicro" && item.sourceCategory === "Loading";
+}
 
 function exampleLicense(item: EntrySummary) {
   return item.source === "streamdown" ? "Apache-2.0" : item.license.toUpperCase();
@@ -212,9 +225,11 @@ export async function projectFiles(
     | Timing
     | IndicatorSettings
     | EntranceSettings
+    | AmicroSettings
     | { split: SplitLayout },
 ) {
   const split = settings && "split" in settings ? settings.split : undefined;
+  const loader = settings && "loaderScale" in settings ? settings : undefined;
   const entrance = settings && "duration" in settings && "delay" in settings ? settings : undefined;
   const indicator = settings && "indicator" in settings ? settings : undefined;
   const table = settings && "rows" in settings ? settings : undefined;
@@ -227,7 +242,9 @@ export async function projectFiles(
       throw Error("Unsupported component");
     return item;
   });
-  if (entrance && (items.length !== 1 || items[0].source !== "amicro"))
+  if (loader && (items.length !== 1 || !isAmicroLoader(items[0])))
+    throw Error("Choose one Amicro loader");
+  if (entrance && (items.length !== 1 || !isEntrance(items[0])))
     throw Error("Choose a single entrance");
   if (indicator && (items.length !== 1 || !["loadingdev", "genloaders"].includes(items[0].source)))
     throw Error("Choose one indicator");
@@ -304,7 +321,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "## Sources",
       "",
       "UI Vault examples include library references and applicable attribution in the source files.",
-      ...(items.some((item) => item.source === "amicro")
+      ...(items.some(isEntrance)
         ? [
             "",
             "Amicro effects include the MIT source in the TSX file. For the standalone CSS variant, use the corresponding file in `src/effects/` and follow the class name in its first line.",
@@ -358,7 +375,18 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
   await Promise.all(
     items.map(async (item) => {
       const path = "src/examples/" + item.id + ".tsx";
-      if (item.source === "amicro") {
+      if (isAmicroLoader(item)) {
+        const load =
+          amicroLoaders["../showcase/amicro/" + item.id.slice("amicro-".length) + "/loader.tsx"];
+        if (!load) throw Error("Missing loader");
+        const [source, status] = await Promise.all([
+          load(),
+          import("@/components/amicro-status.tsx?raw"),
+        ]);
+        files[path] = amicroProject(source, status.default, loader);
+        return;
+      }
+      if (isEntrance(item)) {
         const slug = item.id.slice("amicro-".length) as Entrance;
         const load = effects["../showcase/amicro/" + slug + "/effect.tsx"];
         if (!load) throw Error("Missing effect");
@@ -438,7 +466,7 @@ export async function componentArchive(ids: string[], manager: PackageManager = 
           "",
         ]
       : []),
-    ...(items.some((item) => item.source === "amicro")
+    ...(items.some(isEntrance)
       ? [
           "Optional Amicro styles are in `effects/`. Use the class in the first line of each CSS file for the CSS-only version.",
           "",

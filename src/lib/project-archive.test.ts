@@ -99,8 +99,10 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
     expect(snippets[path]).toContain("export default");
     expect(install).toMatch(/^npm install (?:\S+@\d+\.\d+\.\d+)(?: \S+@\d+\.\d+\.\d+)*$/);
     expect(install).not.toMatch(/ react(?:-dom)?@/);
-    expect(Object.keys(snippets)).toHaveLength(entry.source === "amicro" ? 2 : 1);
-    if (entry.source === "amicro")
+    expect(Object.keys(snippets)).toHaveLength(
+      entry.source === "amicro" && entry.sourceCategory === "Entrance" ? 2 : 1,
+    );
+    if (entry.source === "amicro" && entry.sourceCategory === "Entrance")
       expect(snippets["src/effects/" + entry.id.slice(7) + ".css"]).toContain(
         "prefers-reduced-motion",
       );
