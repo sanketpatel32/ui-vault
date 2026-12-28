@@ -792,6 +792,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Give complex demos the full available screen without leaving search or resetting their state. Keep navigation, theme and source controls available, and return focus to Expand on Escape.
 
+## Keyboard exit from embedded previews (0.133.0)
+
+- [x] Let Escape restore an expanded demo or dismiss its containing dialog after interacting inside the iframe. Leave keyboard handling to open menus and other controls that consume Escape.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

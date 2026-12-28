@@ -32,10 +32,44 @@ const Preview = Object.hasOwn(showcaseLoaders, key)
     })
   : null;
 
+// Key events inside an iframe never bubble to the hosting dialog. Keep the
+// first Escape inside open menus and let demo controls handle their own keys.
+function dismissPreview(event: React.KeyboardEvent<HTMLDivElement>) {
+  if (
+    event.key !== "Escape" ||
+    event.defaultPrevented ||
+    event.repeat ||
+    event.nativeEvent.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
+  const dialog = window.frameElement?.closest<HTMLDialogElement>("dialog[open]");
+  if (
+    !dialog?.requestClose ||
+    document.querySelector(
+      'dialog[open], [role="dialog"], [role="menu"], [role="listbox"], [aria-expanded="true"][aria-controls]',
+    )
+  )
+    return;
+  const active = document.activeElement;
+  if (
+    active instanceof HTMLSelectElement ||
+    (active instanceof HTMLInputElement && active.type === "search" && active.value)
+  )
+    return;
+  if (CSS.supports("selector(:popover-open)") && document.querySelector(":popover-open")) return;
+  event.preventDefault();
+  dialog.requestClose();
+}
+
 export default function Demo() {
   return (
     <div
       className="preview-dots flex min-h-dvh items-center justify-center-safe p-5"
+      onKeyDown={dismissPreview}
       onErrorCapture={(event) => {
         const target = event.target;
         if (!(target instanceof HTMLImageElement)) return;
