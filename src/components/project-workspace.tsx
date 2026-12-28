@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { PackageCheck } from "@/lib/package-check";
 import type { EntrySummary } from "@/data";
 import { sourceById } from "@/lib/registry";
 import { splitPath } from "@/lib/project";
@@ -12,11 +13,13 @@ import { ProjectDownload } from "./project-download";
 import { SplitView, type SplitLayout } from "./split-view";
 
 export default function ProjectWorkspace({
+  check,
   items,
   initial,
   onClose,
 }: {
   items: EntrySummary[];
+  check?: PackageCheck;
   initial?: SplitLayout;
   onClose: () => void;
 }) {
@@ -64,7 +67,7 @@ export default function ProjectWorkspace({
           showLabel
           className="max-sm:px-2 max-sm:text-xs"
         />
-        <ProjectPackages items={items} split />
+        <ProjectPackages items={items} split check={check} />
         <ProjectDownload
           theme={theme}
           ids={items.map((item) => item.id)}

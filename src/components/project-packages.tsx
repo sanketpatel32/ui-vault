@@ -1,3 +1,4 @@
+import { missingPackages, packageLabels, type PackageCheck } from "@/lib/package-check";
 import { useState } from "react";
 import { Download, Package } from "lucide-react";
 import type { EntrySummary } from "@/data";
@@ -14,16 +15,19 @@ import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy-button";
 
 export function ProjectPackages({
+  check,
   items,
   split = false,
 }: {
   items: EntrySummary[];
   split?: boolean;
+  check?: PackageCheck;
 }) {
   const [open, setOpen] = useState(false);
   if (!items.length) return null;
   const packages = projectPackages(items, split);
   const count = Object.keys(packages).length;
+  const missing = check && Object.keys(missingPackages(packages, check)).length;
   return (
     <>
       <button
@@ -32,10 +36,11 @@ export function ProjectPackages({
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <Package size={15} /> Packages ({count})
+        <Package size={15} /> Packages ({count}){missing ? " · " + missing + " missing" : ""}
       </button>
       {open && (
         <PackageList
+          check={check}
           items={items}
           split={split}
           packages={packages}
@@ -47,17 +52,21 @@ export function ProjectPackages({
 }
 
 function PackageList({
+  check,
   items,
   split,
   packages,
   onClose,
 }: {
   items: EntrySummary[];
+  check?: PackageCheck;
   split: boolean;
   packages: Record<string, string>;
   onClose: () => void;
 }) {
   const manifest = projectManifest(items, split);
+  const install = installLine(check ? missingPackages(packages, check) : packages);
+  const review = check && Object.keys(packages).some((name) => check.get(name) === "review");
   const setup = {
     react: manifest.dependencies.react,
     "react-dom": manifest.dependencies["react-dom"],
@@ -67,12 +76,30 @@ function PackageList({
     <Modal title="Project packages" className="w-[min(94vw,39rem)] max-sm:p-4" onClose={onClose}>
       <div className="space-y-4">
         <div className="space-y-2">
-          <h3 className="font-semibold">Add to an existing app</h3>
+          <h3 className="font-semibold">
+            {check
+              ? install
+                ? "Add missing packages"
+                : "All example packages declared"
+              : "Add to an existing app"}
+          </h3>
           <p className="text-[.8125rem] leading-relaxed text-muted-fg">
-            For React 19 with Tailwind CSS 4. This command installs the versions used by your{" "}
-            {split ? "split workspace" : "selection"}. Check existing versions before installing.
+            {check ? (
+              "Your existing packages are left out. React and Tailwind setup is separate."
+            ) : (
+              <>
+                For React 19 with Tailwind CSS 4. This command installs the versions used by your{" "}
+                {split ? "split workspace" : "selection"}. Check existing versions before
+                installing.
+              </>
+            )}
           </p>
-          <CodeBlock code={installLine(packages)} />
+          {install && <CodeBlock code={install} />}
+          {review && (
+            <p className="text-xs text-warning-text">
+              Review the marked versions before using these examples.
+            </p>
+          )}
         </div>
         <div className="rounded-xl border border-border bg-bg">
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -96,6 +123,17 @@ function PackageList({
                       uses.length + (uses.length === 1 ? " example" : " examples")}
                     {layout && (uses.length ? " + split view" : "Split view")}
                   </span>
+                  {check && (
+                    <span
+                      className={
+                        check.get(name) === "match"
+                          ? "ml-2 inline-block text-accent-text"
+                          : "ml-2 inline-block text-warning-text"
+                      }
+                    >
+                      {packageLabels[check.get(name)!]}
+                    </span>
+                  )}
                 </summary>
                 <ul className="max-h-44 space-y-1.5 overflow-y-auto overscroll-contain pb-3 pl-7 pr-3 text-xs text-muted-fg">
                   {layout && <li>Resizable divider in the workspace</li>}

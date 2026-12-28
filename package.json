@@ -1,6 +1,6 @@
 {
   "name": "ui-vault",
-  "version": "0.108.0",
+  "version": "0.109.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -139,6 +139,7 @@
     "react-wrap-balancer": "^1.1.1",
     "recharts": "^3.10.1",
     "rough-notation": "^0.5.1",
+    "semver": "7.8.6",
     "shiki": "^4.4.3",
     "simplex-noise": "^4.0.3",
     "skullet": "0.0.3",
@@ -159,6 +160,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
+    "@types/semver": "7.8.0",
     "@vitejs/plugin-react": "^6.1.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.12",

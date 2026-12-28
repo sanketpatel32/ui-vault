@@ -14,6 +14,8 @@ import {
 } from "@/lib/project";
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
+import { CheckProject, PackageFilter } from "@/components/check-project";
+import { exampleStatus, packageLabels, type PackageCheck } from "@/lib/package-check";
 import { ProjectPackages } from "@/components/project-packages";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
 import { useCompactLink } from "@/lib/packed-picks";
@@ -49,6 +51,13 @@ export default function ProjectBuilder() {
     additions: incoming,
   } = builderProject(params.get("pick"), draft);
   const skipped = missing + (Number(location.state?.skipped) || 0);
+  const [check, setCheck] = useState<PackageCheck>();
+  const [filter, setFilter] = useState("");
+  function changeCheck(next?: PackageCheck) {
+    setCheck(next);
+    setFilter("");
+    setLimit(pageSize);
+  }
   const [source, setSource] = useState("");
   const [query, setQuery] = useState("");
   const [preview, setPreview] = useState<{ items: EntrySummary[]; start: number }>();
@@ -84,7 +93,9 @@ export default function ProjectBuilder() {
           : scope.startsWith("collection:")
             ? (collection?.ids ?? [])
             : undefined;
-  const shown = projectResults(pool, source, ids ? "" : scope, ids);
+  const results = projectResults(pool, source, ids ? "" : scope, ids);
+  const shown =
+    check && filter ? results.filter((item) => exampleStatus(item, check) === filter) : results;
   const compatible = ids ? projectResults(projectExamples, "", "", ids).length : 0;
   const visible = shown.slice(0, limit);
   const additions = shown.filter((item) => !picked.has(item.id));
@@ -117,12 +128,28 @@ export default function ProjectBuilder() {
 
   return (
     <div className="@container space-y-5">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight">Project builder</h1>
-        <p className="mt-1.5 text-sm text-muted-fg">
-          Choose examples for a React project with TypeScript, Vite and Tailwind CSS.
-        </p>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-96">
+          <h1 className="text-3xl font-semibold tracking-tight">Project builder</h1>
+          <p className="mt-1.5 text-sm text-muted-fg">
+            Choose examples for a React project with TypeScript, Vite and Tailwind CSS.
+          </p>
+        </div>
+        <CheckProject active={!!check} onCheck={changeCheck} />
       </header>
+      {check && (
+        <PackageFilter
+          check={check}
+          filter={filter}
+          total={projectExamples.length}
+          matches={projectExamples.filter((item) => exampleStatus(item, check) === "match").length}
+          onFilter={(value) => {
+            setFilter(value);
+            setLimit(pageSize);
+          }}
+          onClear={() => changeCheck()}
+        />
+      )}
       {linked && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-panel p-4 text-sm">
           <p className="min-w-0 flex-1 basis-60 text-muted-fg">
@@ -263,6 +290,7 @@ export default function ProjectBuilder() {
                   setScope("");
                   setLimit(pageSize);
                   setQuery("");
+                  setFilter("");
                 }}
               >
                 Clear filters
@@ -280,7 +308,11 @@ export default function ProjectBuilder() {
                     type="checkbox"
                     className="size-4 shrink-0 accent-accent-solid"
                     checked={picked.has(item.id)}
-                    aria-label={label(item)}
+                    aria-label={
+                      check
+                        ? label(item) + " · " + packageLabels[exampleStatus(item, check)]
+                        : label(item)
+                    }
                     onChange={() => toggle(item)}
                   />
                   {item.source === "loadingdev" && (
@@ -305,6 +337,17 @@ export default function ProjectBuilder() {
                       {item.name}
                     </span>
                     <SourceBadge source={item.source} />
+                    {check && (
+                      <span
+                        className={
+                          exampleStatus(item, check) === "match"
+                            ? "text-xs text-accent-text"
+                            : "text-xs text-muted-fg"
+                        }
+                      >
+                        {packageLabels[exampleStatus(item, check)]}
+                      </span>
+                    )}
                   </span>
                 </label>
                 <button
@@ -437,8 +480,9 @@ export default function ProjectBuilder() {
           )}
           <div className="grid gap-2">
             <ProjectButton primary items={items} />
-            <ProjectPackages items={items} />
+            <ProjectPackages items={items} check={check} />
             <WorkspaceButton
+              check={check}
               key={params.get("split")}
               items={items}
               initial={split}

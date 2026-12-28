@@ -696,6 +696,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Show exact runtime packages before download, including shared dependencies and the optional resizable workspace. Copy one command or the dependencies as JSON and download the full starter manifest.
 
+## Check an existing project's dependencies (0.109.0)
+
+- [x] Compare a pasted or selected package.json locally. Filter examples by declared version ranges and copy a command for missing packages while keeping existing declarations intact.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

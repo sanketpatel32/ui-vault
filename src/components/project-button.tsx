@@ -1,3 +1,4 @@
+import type { PackageCheck } from "@/lib/package-check";
 import type { SplitLayout } from "./split-view";
 import { lazy, Suspense, useState } from "react";
 import { ProjectDownload } from "./project-download";
@@ -80,11 +81,13 @@ export function ProjectLink({ items }: { items: EntrySummary[] }) {
 const ProjectWorkspace = lazy(() => import("./project-workspace"));
 
 export function WorkspaceButton({
+  check,
   items,
   initial,
   onDismiss,
 }: {
   items: EntrySummary[];
+  check?: PackageCheck;
   initial?: SplitLayout;
   onDismiss?: () => void;
 }) {
@@ -110,6 +113,7 @@ export function WorkspaceButton({
           }
         >
           <ProjectWorkspace
+            check={check}
             items={selection ?? items}
             initial={initial}
             onClose={() => {
