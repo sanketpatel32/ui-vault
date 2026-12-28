@@ -64,6 +64,15 @@ function indexEntries() {
 let index: ReturnType<typeof indexEntries> | undefined;
 let fuzzy: Fuse<ReturnType<typeof indexEntries>[number]> | undefined;
 
+// Preserve relevance and registry order inside a tier, breaking ties by what
+// you can try or reuse. Decide before slicing so Quick jump sees the same top hits.
+function availability(entry: EntrySummary) {
+  return entry.tags.includes("project-zip") ? 2 : entry.previewKey ? 1 : 0;
+}
+function actionableFirst(a: EntrySummary, b: EntrySummary) {
+  return availability(b) - availability(a);
+}
+
 export function searchEntries(query: string, limit = 24): EntrySummary[] {
   const { text: term, libraries, unknown, exact } = libraryQuery(query);
   if (unknown || limit <= 0) return [];
@@ -75,8 +84,9 @@ export function searchEntries(query: string, limit = 24): EntrySummary[] {
     const key = nameKey(term);
     return pool
       .filter((item) => item.control === key)
-      .slice(0, limit)
-      .map((item) => item.entry);
+      .map((item) => item.entry)
+      .sort(actionableFirst)
+      .slice(0, limit);
   }
   if (!q) return libraries.size ? pool.slice(0, limit).map((item) => item.entry) : [];
   if (q.length === 1)
@@ -102,7 +112,7 @@ export function searchEntries(query: string, limit = 24): EntrySummary[] {
       ranked[tokens.some((token) => name.includes(token)) ? 3 : 4].push(entry);
     }
   }
-  const matches = ranked.flat();
+  const matches = ranked.flatMap((tier) => tier.sort(actionableFirst));
   // Fall back to typo tolerance only if the full query has no literal matches.
   if (matches.length || q.length < 3) return matches.slice(0, limit);
   fuzzy ??= new Fuse(items, { keys: ["name", "source"], threshold: 0.28, ignoreLocation: true });

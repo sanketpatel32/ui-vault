@@ -9,6 +9,7 @@ import { SourceBadge } from "./source-badge";
 import { CollectionButton } from "./collection-button";
 import { StarButton } from "./star-button";
 import { CopyButton } from "./copy-button";
+import { ProjectDownload } from "./project-download";
 import { PreviewFrame } from "./preview-frame";
 import { iconUrl } from "@/lib/icon-svg";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,10 @@ export function EntryCard({
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setReplaying(true);
   };
   const label = entry.name + " from " + sourceById.get(entry.source)?.name;
+  const download =
+    !onSelect && entry.tags.includes("project-zip") ? (
+      <ProjectDownload ids={[entry.id]} cardLabel={label} />
+    ) : null;
   const quick = "Quick view — " + label;
   const mark = (
     <span
@@ -161,6 +166,11 @@ export function EntryCard({
           )}
         </button>
       )}
+      {download && !list && !live && (
+        <div className="absolute left-2.5 top-2.5 z-[2] max-w-[calc(100%-1.25rem)] rounded-lg bg-panel [&_p]:p-2">
+          {download}
+        </div>
+      )}
       <div className="entry-footer">
         {(list || live) && onSelect && (
           <button
@@ -188,7 +198,7 @@ export function EntryCard({
           <div className="entry-meta mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-fg">
             <SourceBadge
               source={entry.source}
-              className="max-w-[70%] shrink-0 truncate text-xs font-normal"
+              className="max-w-full shrink-0 truncate text-xs font-normal @min-[19rem]:max-w-[70%]"
             />
             <span aria-hidden className="text-faint-fg">
               ·
@@ -201,9 +211,9 @@ export function EntryCard({
             <p className="hidden min-w-0 flex-[1.5] truncate text-sm text-muted-fg xl:block">
               {entry.description}
             </p>
-            <span className="hidden items-center gap-1.5 text-xs text-muted-fg sm:flex">
-              {status}
-            </span>
+            <div className="relative hidden items-center gap-1.5 text-xs text-muted-fg sm:flex">
+              {download ?? status}
+            </div>
           </>
         )}
         <div className="relative flex shrink-0 items-center">

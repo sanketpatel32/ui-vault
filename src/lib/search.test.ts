@@ -47,6 +47,19 @@ describe("searchEntries", () => {
     expect(searchEntries("@baseui @unknown switch")).toEqual([]);
   });
 
+  test("runnable matches lead within a relevance tier, even when limited", () => {
+    for (const query of ["date picker", '"date picker"']) {
+      const hits = searchEntries(query);
+      expect(searchEntries(query, 1)[0].id).toBe("daypicker-date-picker");
+      expect(hits.slice(0, 3).every((entry) => entry.previewKey)).toBe(true);
+      expect(hits.findIndex((entry) => entry.id === "uisdk-date-picker")).toBeGreaterThan(2);
+    }
+    expect(searchEntries("date picker @uisdk", 1)[0].id).toBe("uisdk-date-picker");
+    expect(
+      searchEntries("date picker").findIndex((item) => item.id === "daypicker-date-range-picker"),
+    ).toBeGreaterThan(5);
+  });
+
   test("respects the limit", () => {
     expect(searchEntries("button", 5).length).toBeLessThanOrEqual(5);
   });

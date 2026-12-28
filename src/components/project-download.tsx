@@ -10,6 +10,7 @@ export function ProjectDownload({
   settings,
   primary = false,
   compact = false,
+  cardLabel,
   sourcesOnly,
   theme,
 }: {
@@ -17,6 +18,7 @@ export function ProjectDownload({
   settings?: Parameters<typeof projectArchive>[2];
   primary?: boolean;
   compact?: boolean;
+  cardLabel?: string;
   // Only the integration guide needs the host’s installer preference. Preview frames
   // should never subscribe to the host store or load the catalog to render a ZIP button.
   sourcesOnly?: { manager: PackageManager };
@@ -55,7 +57,14 @@ export function ProjectDownload({
       <Button
         type="button"
         variant={primary ? "default" : "outline"}
-        className={primary ? "w-full" : undefined}
+        size={cardLabel ? "sm" : "default"}
+        className={
+          cardLabel
+            ? "gap-1.5 border-border bg-panel px-2 text-accent-text pointer-coarse:min-h-11"
+            : primary
+              ? "w-full"
+              : undefined
+        }
         disabled={status === "busy" || !ids.length}
         onClick={() => void download()}
         title={
@@ -65,14 +74,21 @@ export function ProjectDownload({
               ? "Download customized project ZIP"
               : "React, TypeScript, Vite and Tailwind CSS with a setup guide"
         }
-        aria-label={compact ? "Download customized project ZIP" : undefined}
+        aria-label={
+          cardLabel
+            ? (status === "busy" ? "Preparing project ZIP for " : "Download project ZIP for ") +
+              cardLabel
+            : compact
+              ? "Download customized project ZIP"
+              : undefined
+        }
       >
         <FileArchive size={15} />
         {status === "busy"
           ? "Preparing ZIP…"
           : sourcesOnly
             ? "Components ZIP"
-            : compact
+            : compact || cardLabel
               ? "ZIP"
               : workspace
                 ? "Download ZIP"

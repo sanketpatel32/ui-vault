@@ -16,6 +16,7 @@ import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 import { collections, draftSelection, favorites, recents, useStore } from "@/lib/store";
 import { browseResults, liveOnly } from "@/lib/browse";
+import { isIndicator } from "@/lib/loading-lab";
 import { comparableDemos, controlName, nameKey } from "@/lib/alternatives";
 import { libraryQuery, toggleExactName } from "@/lib/search";
 import { FilterBar } from "@/components/filter-bar";
@@ -132,9 +133,6 @@ export function Browse({
   const [params, setParams] = useSearchParams();
   const category = categoryBySlug.get(slug ?? "");
   const source = sourceById.get(sourceId ?? "");
-  const indicator =
-    (sourceId === "loadingdev" || sourceId === "genloaders") &&
-    entries.find((item) => item.previewKey && item.source === sourceId);
   const saved = collection === "saved";
   const shortlist = collection === "shortlist";
   const library = useStore(shortlist ? draftSelection : saved ? favorites : recents);
@@ -168,6 +166,7 @@ export function Browse({
       project?.itemNotes,
     );
   }, [pool, params, slug, sourceId, project?.itemNotes]);
+  const indicator = source && items.find(isIndicator);
   // End comparison if a removal or search leaves fewer than two choices.
   useEffect(() => {
     if (!personal || items.length >= 2 || params.get("compare") !== "1") return;

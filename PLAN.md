@@ -744,6 +744,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add a toast composer with reusable React code, reversible inbox actions and clipboard feedback with a manual fallback. Keep notifications scoped per example and include all three in project and component exports.
 
+## Runnable search results (0.121.0)
+
+- [x] Prioritize reusable examples and live previews at equal relevance. Download projects from the grid, list or Quick view. Test loader timing directly from Quick view or a filtered library.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

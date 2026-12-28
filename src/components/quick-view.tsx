@@ -13,7 +13,8 @@ import { Modal } from "./modal";
 import { PreviewFrame } from "./preview-frame";
 import { SourceBadge } from "./source-badge";
 import { ShortlistButton } from "@/components/shortlist-button";
-import { ProjectToggle, type BuilderSelection } from "./project-button";
+import { isIndicator } from "@/lib/loading-lab";
+import { ProjectButton, ProjectToggle, type BuilderSelection } from "./project-button";
 import { StarButton } from "./star-button";
 
 export function NoPreview({ entry }: { entry: EntrySummary }) {
@@ -212,6 +213,12 @@ export function QuickView({
             <ArrowUpRight size={15} />
           </Link>
         )}
+        {isIndicator(summary) && (
+          <Link className="vault-control" to={"/loaders?indicator=" + summary.id}>
+            Test timing <ArrowUpRight size={15} />
+          </Link>
+        )}
+        <ProjectButton key={"zip-" + summary.id} items={[summary]} />
         <Alternatives key={summary.id} entry={summary} />
         <Link
           to={"/component/" + summary.id}
