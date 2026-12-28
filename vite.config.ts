@@ -7,6 +7,20 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 export default defineConfig(({ command, isPreview }) => ({
   // Preview the built assets at the same subpath as GitHub Pages.
   base: command === "build" || isPreview ? "/ui-vault/" : "/",
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            // Keep the shared runtime out of the library groups below.
+            { name: "react-core", test: /[\\/]node_modules[\\/]react[\\/]/, priority: 10 },
+            { name: "icons", test: /[\\/]node_modules[\\/]lucide-react[\\/]/ },
+            { name: "spinners", test: /[\\/]node_modules[\\/]loading-dev[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   fmt: {
     ignorePatterns: ["public/**", "src/data/entries.generated.ts"],
   },

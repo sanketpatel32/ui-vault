@@ -2,6 +2,12 @@ import { version } from "../../package.json";
 
 export { version };
 
+export function moduleLoadFailed(message: string) {
+  return /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|unable to preload css|loading chunk [\w.-]+ failed/i.test(
+    message,
+  );
+}
+
 export function newerRelease(value: string, current = version) {
   const next = value.trim();
   return /^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(next) &&

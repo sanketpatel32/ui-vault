@@ -140,6 +140,8 @@ npm run registry:check
 GitHub Pages serves the site at `/ui-vault/`. The workflow runs `npm run build` and then
 `npm run pages` to create directory indexes with titles, descriptions and available cover
 images for public links. Browser-only collection IDs use the existing 404 fallback.
+The production build groups shared icons and spinners to cut requests. If a module fails
+to download, reloading fetches fresh HTML and keeps the current route and filters.
 
 For a root-hosted copy, use `npm run build -- --base=/` and serve `dist/` with a fallback
 to `index.html` for client routes. The included `vercel.json` sets this up for Vercel.

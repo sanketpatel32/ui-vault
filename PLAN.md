@@ -720,6 +720,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Filter the Loading Lab grid by library and search for a design by name or kind. Select a preview without losing request settings or starting 239 animations.
 
+## Fewer startup requests and clearer recovery (0.115.0)
+
+- [x] Group shared icons and loading.dev spinners. Preserve the link and saved data on a download failure and keep long error messages readable on phones.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
