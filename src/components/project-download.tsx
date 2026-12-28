@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FileArchive } from "lucide-react";
 import { Button } from "./ui/button";
-import { useManager } from "@/lib/store";
+import type { PackageManager } from "@/lib/install";
 import { downloadBlob } from "@/lib/download";
 import type { projectArchive } from "@/lib/project-archive";
 
@@ -10,17 +10,18 @@ export function ProjectDownload({
   settings,
   primary = false,
   compact = false,
-  sourcesOnly = false,
+  sourcesOnly,
   theme,
 }: {
   ids: string[];
   settings?: Parameters<typeof projectArchive>[2];
   primary?: boolean;
   compact?: boolean;
-  sourcesOnly?: boolean;
+  // Only the integration guide needs the host’s installer preference. Preview frames
+  // should never subscribe to the host store or load the catalog to render a ZIP button.
+  sourcesOnly?: { manager: PackageManager };
   theme?: "light" | "dark";
 }) {
-  const manager = useManager();
   const workspace = !!settings && "split" in settings;
   const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");
   async function download() {
@@ -28,7 +29,7 @@ export function ProjectDownload({
     try {
       const { componentArchive, projectArchive } = await import("@/lib/project-archive");
       const blob = sourcesOnly
-        ? await componentArchive(ids, manager)
+        ? await componentArchive(ids, sourcesOnly.manager)
         : await projectArchive(
             ids,
             theme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light"),

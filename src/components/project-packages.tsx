@@ -2,6 +2,7 @@ import { missingPackages, packageLabels, type PackageCheck } from "@/lib/package
 import { useState } from "react";
 import { Download, Package } from "lucide-react";
 import type { EntrySummary } from "@/data";
+import { useManager } from "@/lib/store";
 import { sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import {
@@ -66,6 +67,7 @@ function PackageList({
   packages: Record<string, string>;
   onClose: () => void;
 }) {
+  const manager = useManager();
   const manifest = projectManifest(items, split);
   const install = installLine(check ? missingPackages(packages, check) : packages);
   const review = check && Object.keys(packages).some((name) => check.get(name) === "review");
@@ -111,7 +113,7 @@ function PackageList({
               files and setup instructions. Your app keeps its own configuration.
             </p>
             <div className="flex flex-wrap gap-2">
-              <ProjectDownload ids={items.map((item) => item.id)} sourcesOnly />
+              <ProjectDownload ids={items.map((item) => item.id)} sourcesOnly={{ manager }} />
               <CopyButton label="Copy imports" text={componentImports(items)} showLabel />
             </div>
           </section>

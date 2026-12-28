@@ -724,6 +724,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Group shared icons and loading.dev spinners. Preserve the link and saved data on a download failure and keep long error messages readable on phones.
 
+## Lighter editable previews (0.116.0)
+
+- [x] Read the installer setting only in the package dialog that needs it. Rendering a download button in an isolated preview no longer loads the catalog or subscribes to personal stores.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
