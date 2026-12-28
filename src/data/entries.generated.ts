@@ -954,6 +954,9 @@ const data: unknown = {
     {"source":"panels","category":"sections-misc","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","split","palette","orientation"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"panels","category":"navigation","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","sidebar","collapse","rail"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"panels","category":"forms","sourceCategory":"Layout","tags":["resizable","panels","layout","project-zip","editor","textarea","preview","vertical"],"license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"dropzone","category":"forms","tags":["dropzone","drag-and-drop","project-zip","attachment","file","validation","multiple"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"dropzone","category":"forms","tags":["dropzone","drag-and-drop","project-zip","image","preview","alt-text","dimensions"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"dropzone","category":"data-display","tags":["dropzone","drag-and-drop","project-zip","json","tree","inspector","file","search"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4215,6 +4218,9 @@ const data: unknown = {
     [946,"panels-resizable","Resizable","Choose a color palette and resize its details pane. Switch between split and stacked layouts or set the ratio with one click."],
     [947,"panels-resizable-sidebar","Resizable Sidebar","Collapse a project sidebar to a compact icon rail. Open a section and restore the sidebar to its previous width."],
     [948,"panels-resizable-editor","Resizable Editor","Type a note, see a live formatted preview and resize the editor vertically. Choose writing or reading space with the preset buttons."],
+    [949,"dropzone-file-upload","File Upload","Choose or drop up to five local documents. Check types and sizes, skip duplicates and remove attachments without uploading them."],
+    [950,"dropzone-image-upload","Image Upload","Drop a JPEG, PNG or WebP image to check dimensions and size. Add alt text and copy the matching React image tag."],
+    [951,"dropzone-json-explorer","JSON Explorer","Explore a local JSON file one level at a time. Filter keys, inspect values and select the JavaScript path to copy it."],
   ],
 };
 

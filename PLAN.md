@@ -700,6 +700,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compare a pasted or selected package.json locally. Filter examples by declared version ranges and copy a command for missing packages while keeping existing declarations intact.
 
+## Local file tools with React Dropzone (0.110.0)
+
+- [x] Add a document picker with validation, image details with a reusable React tag and a searchable JSON tree. Keep all files on device and include only example code in ZIPs.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

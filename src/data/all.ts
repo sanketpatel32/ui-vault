@@ -40,6 +40,7 @@ import { radix } from "./components/radix";
 import { recharts } from "./components/recharts";
 import { embla } from "./components/embla";
 import { daypicker } from "./components/daypicker";
+import { dropzone } from "./components/dropzone";
 import { panels } from "./components/panels";
 import { tanstack } from "./components/tanstack";
 import { headlessui } from "./components/headlessui";
@@ -93,4 +94,5 @@ export const fullEntries: UIEntry[] = [
   ...embla,
   ...daypicker,
   ...panels,
+  ...dropzone,
 ];

@@ -72,6 +72,22 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("React Dropzone examples share one dependency and only load local files", async () => {
+  const ids = entries.filter((item) => item.source === "dropzone").map((item) => item.id);
+  expect(ids).toHaveLength(3);
+  const examples = await projectFiles(ids, "light");
+  expect(Object.keys(JSON.parse(examples["package.json"]).dependencies)).toEqual([
+    "react",
+    "react-dom",
+    "react-dropzone",
+  ]);
+  for (const id of ids) {
+    const code = examples["src/examples/" + id + ".tsx"];
+    expect(code).toContain("useDropzone(");
+    expect(code).not.toMatch(/\b(fetch|XMLHttpRequest|localStorage|sessionStorage)\b/);
+  }
+});
+
 test("NumberFlow timer and currency examples only require React and NumberFlow", async () => {
   for (const id of ["numberflow-timer", "numberflow-currency"]) {
     const { install, snippets } = await projectSource(id);

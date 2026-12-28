@@ -39,7 +39,8 @@ export type SourceId =
   | "tanstack"
   | "embla"
   | "daypicker"
-  | "panels";
+  | "panels"
+  | "dropzone";
 
 export type License = "mit" | "mit-commons-clause" | "free" | "freemium" | "paid";
 export type PreviewMode = "live" | "linkout";

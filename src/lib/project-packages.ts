@@ -6,6 +6,7 @@ const packages = {
   skullet: { skullet: "0.0.3" },
   streamdown: { streamdown: "2.8.4" },
   numberflow: { "@number-flow/react": "0.6.2" },
+  dropzone: { "react-dropzone": "20.1.1" },
   panels: { "react-resizable-panels": "4.12.3" },
   daypicker: { "@daypicker/react": "10.0.1" },
   embla: { "embla-carousel-react": "8.6.0" },

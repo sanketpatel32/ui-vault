@@ -6,18 +6,18 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3259 entries · 25 categories · 41 sources · 1064 live previews**
+**3262 entries · 25 categories · 42 sources · 1067 live previews**
 
 </div>
 
-UI Vault groups free React components from 41 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 42 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 
 - **Updates** appear in the top bar when a newer catalog is available. Finish or save any unsaved work, then choose Reload and update. If an older page cannot load its app files, use Retry with the latest version.
 
 - **Preview styles** load inside the demo frames. Browsing the catalog uses a smaller stylesheet, including the templates used directly by Gallery Studio and Chart Studio.
-- **One registry** — every component from the 41 vendorable sources, categorized into a
+- **One registry** — every component from the 42 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
@@ -80,6 +80,8 @@ UI Vault groups free React components from 41 libraries by purpose. It keeps fav
 [Base UI](https://base-ui.com/react/overview/quick-start) and [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/getting-started) each have 14 live examples with standalone React and Tailwind CSS files. The first 12 examples cover the same interactions in both libraries.
 
 [Recharts](https://recharts.github.io/) has eight live chart examples with standalone TSX files.
+
+[React Dropzone](https://react-dropzone.js.org/) has three [local file examples](https://sanketpatel32.github.io/ui-vault/source/dropzone/). Validate attachments, build an image tag or inspect JSON without sending files to a server.
 
 [Headless UI](https://headlessui.com/) adds 15 original examples using the [MIT package](https://github.com/tailwindlabs/headlessui/blob/main/LICENSE).
 

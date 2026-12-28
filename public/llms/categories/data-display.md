@@ -191,3 +191,4 @@
 - **Inventory Filters** https://tanstack.com/table/v8/docs/guide/column-filtering — Narrow a stock list by category and remaining quantity. Clear both filters to recover from empty results. [MIT, live-previewable, category: data-display]
 - **Column Chooser** https://tanstack.com/table/v8/docs/guide/column-visibility — Toggle contact fields in a directory while keeping the name column visible. Restore all fields in one click. [MIT, live-previewable, category: data-display]
 - **Expandable Orders** https://tanstack.com/table/v8/docs/guide/expanding — Open order details inside a table to check shipment contents and delivery estimates without leaving the list. [MIT, live-previewable, category: data-display]
+- **JSON Explorer** https://github.com/react-dropzone/react-dropzone#usage — Explore a local JSON file one level at a time. Filter keys, inspect values and select the JavaScript path to copy it. [MIT, live-previewable, category: data-display]

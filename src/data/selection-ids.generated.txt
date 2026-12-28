@@ -3257,3 +3257,6 @@ panels-resizable-sidebar
 panels-resizable-editor
 numberflow-timer
 numberflow-currency
+dropzone-file-upload
+dropzone-image-upload
+dropzone-json-explorer

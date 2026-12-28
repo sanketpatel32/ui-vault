@@ -607,6 +607,22 @@ export const sources: Source[] = [
     color: "#fb923c",
   },
   {
+    id: "dropzone",
+    name: "React Dropzone",
+    url: "https://react-dropzone.js.org/",
+    tagline: "Keyboard and drag-and-drop file selection for React.",
+    description:
+      "Validate attachments, inspect image sizes or explore JSON locally with the useDropzone hook.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "headless"],
+    install: "npm install react-dropzone@20",
+    installLabel: "npm",
+    notes:
+      "UI Vault examples use react-dropzone 20.1.1 and Tailwind CSS 4. Files stay in this preview. The project ZIP includes the example code only.",
+    color: "#14b8a6",
+  },
+  {
     id: "panels",
     name: "React Resizable Panels",
     url: "https://github.com/bvaughn/react-resizable-panels/tree/4.12.3",
