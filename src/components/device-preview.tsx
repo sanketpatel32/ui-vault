@@ -1,7 +1,14 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
-import { ImagePlus, RotateCcw } from "lucide-react";
+import { Download, ImagePlus, RotateCcw } from "lucide-react";
 import { processPhoto } from "@/lib/gallery";
-import { prepareScreen, screens, type Device, type Placement } from "@/lib/device-screen";
+import { downloadBlob } from "@/lib/download";
+import {
+  devicePNG,
+  prepareScreen,
+  screens,
+  type Device,
+  type Placement,
+} from "@/lib/device-screen";
 import { Button } from "./ui/button";
 import { Select } from "./ui/input";
 
@@ -21,6 +28,22 @@ export function DevicePreview({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const request = useRef(0);
+  const frame = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
+  async function save() {
+    const svg = frame.current?.querySelector("svg");
+    if (!svg || busy || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      const blob = await devicePNG(device, svg, screen ?? sample);
+      downloadBlob(blob, device + "-mockup.png");
+    } catch {
+      setError("Couldn’t export this mockup. Try another image.");
+    } finally {
+      setSaving(false);
+    }
+  }
   const horizontal =
     photo &&
     photo.naturalWidth / photo.naturalHeight > screens[device].width / screens[device].height;
@@ -84,6 +107,7 @@ export function DevicePreview({
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <div
+        ref={frame}
         role="img"
         aria-label={
           (photo ? "Your screenshot" : "UI Vault sample") +
@@ -120,6 +144,18 @@ export function DevicePreview({
         >
           <ImagePlus />
           {busy ? "Reading…" : photo ? "Replace" : "Open image"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className="px-3 pointer-coarse:h-11"
+          disabled={saving || busy}
+          onClick={() => void save()}
+          aria-label="Download mockup PNG"
+          title="Download a transparent PNG at double resolution"
+        >
+          <Download />
+          {saving ? "Saving…" : "PNG"}
         </Button>
         {photo && (
           <>

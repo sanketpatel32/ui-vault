@@ -800,6 +800,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Populate Magic UI phone and browser frames with local sample screenshots. Accept dropped, pasted or selected images and let users fit or crop without saving the image.
 
+## Device PNG export (0.135.0)
+
+- [x] Export just the framed screenshot as a double-resolution transparent PNG with the current theme and crop. Reuse the gradient rasterizer.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
