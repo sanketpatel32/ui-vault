@@ -1,8 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Command, Menu, Moon, PanelLeftOpen, Search, Shuffle, Sun, X } from "lucide-react";
 import { UpdateNotice } from "./update-notice";
-import { entries } from "@/data";
+import { entries, type SourceId } from "@/data";
+import { applyLibrary, librarySuggestions } from "@/lib/quick-jump";
+import { SourceBadge } from "./source-badge";
 import { toggleTheme, useTheme } from "@/lib/theme";
 
 const demos = entries.filter((e) => e.previewKey);
@@ -24,6 +26,25 @@ function SearchBox() {
   const current = new URLSearchParams(search).get("q") ?? "";
   const [value, setValue] = useState(current);
   const [old, setOld] = useState(current);
+  const [suggest, setSuggest] = useState(false);
+  const [active, setActive] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const allowScopes =
+    !pathname.startsWith("/source/") && !["/kits", "/collections", "/libraries"].includes(pathname);
+  const options = suggest && allowScopes ? librarySuggestions(value) : null;
+  const expanded = !!options?.length;
+  const optionId = (id: SourceId) => listId + "-" + id;
+  const selected = options?.[active];
+  function choose(id: SourceId) {
+    setValue(applyLibrary(value, id));
+    setSuggest(false);
+    input.current?.focus();
+  }
+  useEffect(() => {
+    if (selected)
+      document.getElementById(listId + "-" + selected.id)?.scrollIntoView({ block: "nearest" });
+  }, [selected, listId]);
   if (old !== current) {
     setOld(current);
     setValue(current);
@@ -42,27 +63,29 @@ function SearchBox() {
     [global, search, navigate, pathname],
   );
   useEffect(() => {
-    if (current === value || global) return;
+    if (current === value || global || expanded) return;
     const id = setTimeout(() => submit(value), 130);
     return () => clearTimeout(id);
-  }, [value, current, submit, global]);
+  }, [value, current, submit, global, expanded]);
   const placeholder = global
     ? "Search all components and press Enter…"
-    : pathname === "/kits"
-      ? "Search starter kits…"
-      : pathname === "/collections"
-        ? "Search collections, notes, components…"
-        : pathname.startsWith("/collections/")
-          ? "Search components and notes…"
-          : pathname === "/libraries"
-            ? "Search libraries…"
-            : pathname === "/shortlist"
-              ? "Search shortlisted components…"
-              : pathname === "/favorites"
-                ? "Search saved components…"
-                : pathname === "/recent"
-                  ? "Search recently viewed…"
-                  : "Search components, tags or @library…";
+    : pathname.startsWith("/source/")
+      ? "Search this library…"
+      : pathname === "/kits"
+        ? "Search starter kits…"
+        : pathname === "/collections"
+          ? "Search collections, notes, components…"
+          : pathname.startsWith("/collections/")
+            ? "Search components and notes…"
+            : pathname === "/libraries"
+              ? "Search libraries…"
+              : pathname === "/shortlist"
+                ? "Search shortlisted components…"
+                : pathname === "/favorites"
+                  ? "Search saved components…"
+                  : pathname === "/recent"
+                    ? "Search recently viewed…"
+                    : "Search components, tags or @library…";
   return (
     <form
       role="search"
@@ -77,6 +100,7 @@ function SearchBox() {
         className={value ? "shrink-0 text-muted-fg max-[420px]:hidden" : "shrink-0 text-muted-fg"}
       />
       <input
+        ref={input}
         id="catalog-search"
         type="search"
         autoComplete="off"
@@ -84,7 +108,36 @@ function SearchBox() {
         placeholder="Search…"
         className="peer h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-faint-fg sm:text-sm sm:placeholder:text-transparent [&::-webkit-search-cancel-button]:hidden"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        role={allowScopes ? "combobox" : undefined}
+        aria-autocomplete={allowScopes ? "list" : undefined}
+        aria-expanded={allowScopes ? expanded : undefined}
+        aria-controls={expanded ? listId : undefined}
+        aria-activedescendant={selected ? optionId(selected.id) : undefined}
+        onFocus={() => {
+          setSuggest(true);
+          setActive(0);
+        }}
+        onBlur={() => setSuggest(false)}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setActive(0);
+          setSuggest(true);
+        }}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing || !options?.length) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            setSuggest(false);
+          } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            setActive(
+              (i) => (i + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length,
+            );
+          } else if (e.key === "Enter" && selected) {
+            e.preventDefault();
+            choose(selected.id);
+          }
+        }}
       />
       <span
         aria-hidden="true"
@@ -92,6 +145,29 @@ function SearchBox() {
       >
         {placeholder}
       </span>
+      {expanded && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label="Matching libraries"
+          className="absolute right-0 left-0 top-full z-20 mt-2 max-h-[min(20rem,43dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-panel p-1.5 shadow-xl"
+        >
+          {options.map((source) => (
+            <li
+              key={source.id}
+              id={optionId(source.id)}
+              role="option"
+              aria-selected={selected === source}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => choose(source.id)}
+              className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 text-sm aria-selected:bg-accent-soft aria-selected:text-accent-text"
+            >
+              <SourceBadge source={source.id} className="min-w-0 text-sm text-inherit" />
+              <span className="shrink-0 font-mono text-xs text-muted-fg">@{source.id}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {value ? (
         <button
           type="button"

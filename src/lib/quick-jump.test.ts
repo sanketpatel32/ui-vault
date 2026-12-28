@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { applyLibrary, jumpResults } from "./quick-jump";
+import { applyLibrary, jumpResults, librarySuggestions } from "./quick-jump";
 
 const projects = [{ name: "Design system", id: "mine", notes: "Personal note", ids: [] }];
 const pins = [{ name: "Buttons to try", query: "cat=buttons&live=1" }];
@@ -25,6 +25,19 @@ test("the playground only suggests real demos and handles outdated recents", () 
   expect(search("button", true).every((r) => r.entry?.previewKey)).toBe(true);
   expect(search("design system", true).every((r) => r.entry?.previewKey)).toBe(true);
   expect(search("zzxqyy999991111")).toEqual([]);
+});
+
+test("main search and Quick jump complete the same library aliases and exclude existing scopes", () => {
+  for (const text of ["@", "date picker @shad", "switch @base-ui @rad", "icon @unknown-xyz"]) {
+    expect(librarySuggestions(text)?.map((s) => s.id)).toEqual(
+      search(text).map((row) => row.filter),
+    );
+  }
+  expect(librarySuggestions("@shad")?.[0].id).toBe("shadcn");
+  expect(librarySuggestions("switch @base-ui @")?.some((s) => s.id === "baseui")).toBe(false);
+  expect(librarySuggestions("name@example.com")).toBeNull();
+  expect(librarySuggestions("@baseui ")).toBeNull();
+  expect(applyLibrary('"date picker" @dayp', "daypicker")).toBe('"date picker" @daypicker ');
 });
 
 test("library completion preserves the component query and accepts a second scope", () => {

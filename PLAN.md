@@ -748,6 +748,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Prioritize reusable examples and live previews at equal relevance. Download projects from the grid, list or Quick view. Test loader timing directly from Quick view or a filtered library.
 
+## Library completion in catalog search (0.122.0)
+
+- [x] Complete @library filters by name or alias with the keyboard or pointer. Keep the current results while choosing a library and allow multiple scopes in one query.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

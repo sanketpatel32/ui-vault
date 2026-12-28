@@ -17,7 +17,7 @@ UI Vault groups free React components from 43 libraries by purpose. It keeps fav
 - **Updates** appear in the top bar when a newer catalog is available. Finish or save any unsaved work, then choose Reload and update. If an older page cannot load its app files, use Retry with the latest version.
 
 - **Preview styles** load inside the demo frames. Browsing the catalog uses a smaller stylesheet, including the templates used directly by Gallery Studio and Chart Studio.
-- **One registry** — every component from the 42 vendorable sources, categorized into a
+- **One registry** — every component from the vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,
   chat, heroes, dashboards, …), each with description, tags, license, deep link and install
   command. Every entry ships free code — paid/gated/gallery sources are not carried as
@@ -25,7 +25,7 @@ UI Vault groups free React components from 43 libraries by purpose. It keeps fav
 - **Explore** opens directly to the catalog. The first 18 cards have illustrations. Other
   images are captures of local demos, including open menus, drawers and hover cards. If a cover fails to load, the card shows its description. Hover or focus a Generative Loaders tile to replay the effect for up to four seconds. Reduced motion keeps the still image. Open a card for the interactive example. Seven demos use local sample artwork if the original image is unavailable. Demo code preserves the upstream URLs.
 - **Runnable results** appear first among equally relevant search matches. Download a starter from the ZIP button on an example or in Quick view. For loading indicators, choose **Test timing** to open the selected design in Loading Lab.
-- **Search** with a component name, tags or a library and a name together. To limit results to one or more libraries, type `@baseui @radix switch` or choose **@ Library** in Quick jump. Press / to search
+- **Search** with a component name, tags or a library and a name together. To limit results to one or more libraries, type `@baseui @radix switch` or choose **@ Library** in Quick jump. Type `@` in the search field to see library names. Select with the arrow keys and Enter or choose a library by touch. Press / to search
   this view, or Ctrl/⌘ K to jump to components, libraries, categories, kits, collections and pinned searches. Alt+Enter opens a live result in the playground. Ctrl/⌘+Enter shows all matching components. Filter by library, category, license,
   tag, library stack or live preview availability. Search tags and check result counts before applying filters. The stack describes the library as a whole. The URL keeps the query, filters, layout and page.
 - **Exact name** removes matches that only mention a control in their descriptions. Quotes work too, as in `@baseui @radix "switch"`. Choose Compare above the results to open matching live controls side by side, one per library, and share a pair. Framework suffixes count as the same control.
