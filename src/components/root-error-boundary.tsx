@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { reloadLatest } from "@/lib/release";
 import { Button } from "@/components/ui/button";
 
 interface RootErrorBoundaryProps {
@@ -16,7 +17,7 @@ function resetDisplayAndReload() {
   } catch {
     // storage unavailable — reload anyway
   }
-  window.location.reload();
+  reloadLatest();
 }
 
 function CrashScreen({ error }: { error: Error }) {
@@ -34,10 +35,10 @@ function CrashScreen({ error }: { error: Error }) {
         {error.message || String(error)}
       </pre>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="outline" onClick={() => window.location.reload()}>
-          Reload
+        <Button onClick={reloadLatest}>Reload latest version</Button>
+        <Button variant="outline" onClick={resetDisplayAndReload}>
+          Reset theme and history
         </Button>
-        <Button onClick={resetDisplayAndReload}>Reset theme and history</Button>
       </div>
     </div>
   );

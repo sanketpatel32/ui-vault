@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { version } from "@/lib/release";
 import { accentPair, type Accent, type Hex } from "@/lib/accent";
 
 interface Props {
@@ -49,7 +50,7 @@ export function DemoFrame({
   const url =
     import.meta.env.BASE_URL +
     "?" +
-    new URLSearchParams({ preview: previewKey, theme: initialTheme }).toString();
+    new URLSearchParams({ preview: previewKey, theme: initialTheme, v: version }).toString();
   return (
     <iframe
       ref={frame}

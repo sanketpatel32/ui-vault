@@ -14,6 +14,8 @@ UI Vault groups free React components from 41 libraries by purpose. It keeps fav
 
 ## What it does
 
+- **Updates** appear in the top bar when a newer catalog is available. Finish or save any unsaved work, then choose Reload and update. If an older page cannot load its app files, use Retry with the latest version.
+
 - **Preview styles** load inside the demo frames. Browsing the catalog uses a smaller stylesheet, including the templates used directly by Gallery Studio and Chart Studio.
 - **One registry** — every component from the 41 vendorable sources, categorized into a
   unified taxonomy (text effects, backgrounds, buttons, cards, forms, overlays, data display,

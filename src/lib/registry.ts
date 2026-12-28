@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { version } from "./release";
 import { alternativesFor } from "./alternatives";
 import { commandList, type PackageManager } from "./install";
 import {
@@ -39,9 +40,11 @@ export function loadSourceEntries(source: string): Promise<UIEntry[]> {
   let p = fullBySource.get(source);
   if (!p) {
     const fetchJson = () =>
-      fetch(`${import.meta.env.BASE_URL}registry/${source}.json`).then(async (r) => {
+      fetch(`${import.meta.env.BASE_URL}registry/${source}.json?v=${version}`).then(async (r) => {
         const json = (r.headers.get("content-type") ?? "").includes("json");
         if (!r.ok || !json) {
+          if (!import.meta.env.DEV)
+            throw new Error(`registry fetch failed for ${source}: ${r.status}`);
           // Dev server mounts public/ at root, not under the deploy base.
           const fallback = await fetch(`/registry/${source}.json`);
           if (!fallback.ok) {

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { version } from "../package.json";
 import { pageHtml, staticPages } from "./static-pages";
 
 const base = new URL("https://sanketpatel32.github.io/ui-vault/");
@@ -17,4 +18,5 @@ for (const page of staticPages()) {
   paths.add(page.path);
 }
 writeFileSync("dist/404.html", template);
+writeFileSync("dist/version.txt", version + "\n");
 console.log("Generated " + paths.size + " direct links and a fallback for GitHub Pages");

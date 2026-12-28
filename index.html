@@ -37,7 +37,36 @@
         UI Vault needs JavaScript — it is a client-only catalog.
       </div>
     </noscript>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        hidden
+        id="boot-retry"
+        role="alert"
+        style="padding: 2rem; font-family: system-ui, sans-serif"
+      >
+        <p>
+          UI Vault is taking longer than usual to load. Check your connection or try the latest
+          version.
+        </p>
+        <button type="button" class="vault-control" style="margin-top: 1rem">
+          Retry with the latest version
+        </button>
+      </div>
+    </div>
+    <script>
+      // A cached HTML page can reference a bundle that no longer exists.
+      // React removes this fallback on startup. Never reload without a click.
+      setTimeout(function () {
+        var retry = document.getElementById("boot-retry");
+        if (!retry) return;
+        retry.hidden = false;
+        retry.querySelector("button").onclick = function () {
+          var page = new URL(location.href);
+          page.searchParams.set("__uv", Date.now().toString(36));
+          location.replace(page);
+        };
+      }, 8000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

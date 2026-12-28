@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { RouteFallback } from "@/components/route-fallback";
 import { RootErrorBoundary } from "@/components/root-error-boundary";
+import { appURL } from "@/lib/release";
 import "@/index.css";
 
 // Keep the preview viewport separate so media queries, portals, and theme classes
@@ -18,11 +19,8 @@ export const Content = embedded
 
 // Static hosts serve directory indexes with a trailing slash. Keep router paths
 // consistent with in-app navigation, including on reloads of shared links.
-const url = new URL(window.location.href);
-if (url.pathname !== import.meta.env.BASE_URL && url.pathname.endsWith("/")) {
-  url.pathname = url.pathname.replace(/\/+$/, "");
-  history.replaceState(history.state, "", url);
-}
+const url = appURL(window.location.href, import.meta.env.BASE_URL);
+if (url !== window.location.href) history.replaceState(history.state, "", url);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

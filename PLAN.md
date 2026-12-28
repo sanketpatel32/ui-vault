@@ -684,6 +684,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Separate activity counters from the countdown, keep existing IDs, and add timer controls and locale-aware currency formatting with portable code and ZIPs.
 
+## Recover from stale deployments (0.106.0)
+
+- [x] Offer new releases without reloading open tabs automatically. Keep the current route and selection, version preview and registry URLs, and provide a retry if old HTML cannot start the app.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
