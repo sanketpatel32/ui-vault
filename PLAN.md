@@ -788,6 +788,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Make the 18 live Kokonut UI examples available as standalone TSX, component bundles and full starter projects. Embed the upstream MIT notice in each file and use only the dependencies that example needs.
 
+## Expanded Quick view (0.132.0)
+
+- [x] Give complex demos the full available screen without leaving search or resetting their state. Keep navigation, theme and source controls available, and return focus to Expand on Escape.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

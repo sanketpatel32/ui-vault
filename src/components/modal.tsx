@@ -6,6 +6,7 @@ export function Modal({
   title,
   actions,
   onKeyDown,
+  onCancel,
   children,
   onClose,
   className,
@@ -13,6 +14,7 @@ export function Modal({
   title: string;
   actions?: ReactNode;
   onKeyDown?: KeyboardEventHandler<HTMLDialogElement>;
+  onCancel?: React.ReactEventHandler<HTMLDialogElement>;
   children: ReactNode;
   onClose: () => void;
   className?: string;
@@ -30,6 +32,7 @@ export function Modal({
     <dialog
       ref={ref}
       onKeyDown={onKeyDown}
+      onCancel={onCancel}
       onClose={(e) => {
         if (!e.currentTarget.open) onClose();
       }}

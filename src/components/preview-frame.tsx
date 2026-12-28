@@ -13,11 +13,13 @@ export function PreviewFrame({
   name,
   previewKey,
   inline = false,
+  expanded = false,
   request,
 }: {
   name: string;
   previewKey: string;
   inline?: boolean;
+  expanded?: boolean;
   request?: CodeRequest;
 }) {
   const theme = useTheme();
@@ -33,7 +35,13 @@ export function PreviewFrame({
       aria-label={inline ? name + " example" : "Component example"}
       className={
         "@container relative min-w-0 overflow-clip border-border bg-panel " +
-        (inline ? "mt-auto rounded-b-[13px] border-t" : "rounded-2xl border")
+        (expanded
+          ? code
+            ? "shrink-0 border-t"
+            : "flex min-h-[15rem] flex-1 flex-col border-t"
+          : inline
+            ? "mt-auto rounded-b-[13px] border-t"
+            : "rounded-2xl border")
       }
     >
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-1 border-b border-border px-1.5 py-2 @sm:px-3">
@@ -106,7 +114,7 @@ export function PreviewFrame({
           <DemoSource key={previewKey} previewKey={previewKey} request={request} />
         </Suspense>
       )}
-      <div hidden={code}>
+      <div hidden={code} className={expanded ? "min-h-0 flex-1" : undefined}>
         <DemoFrame
           name={name}
           lazy={inline || !!request}
@@ -115,7 +123,7 @@ export function PreviewFrame({
           key={previewKey + ":" + restart}
           className={
             "mx-auto block w-full " +
-            (inline ? "h-[320px] " : "h-[clamp(345px,50dvh,560px)] ") +
+            (expanded ? "h-full " : inline ? "h-[320px] " : "h-[clamp(345px,50dvh,560px)] ") +
             (mobile ? "max-w-[390px] border-x border-border" : "")
           }
         />
