@@ -1504,3 +1504,28 @@ Original UI Vault controls around snapshots of the public MIT registry at commit
 | `amicro-wave-physics-loader`   | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/fa5f8ffbe39537a8db191806066b8773c47c82e9/registry/ui/loading/wave-physics-loader.tsx   | MIT     | 2026-12-28 |
 | `amicro-waveform-loader`       | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/fa5f8ffbe39537a8db191806066b8773c47c82e9/registry/ui/loading/waveform-loader.tsx       | MIT     | 2026-12-28 |
 | `amicro-zig-zag-pulse`         | https://github.com/Subhan-code/Amicro--Micro-transitions-/blob/fa5f8ffbe39537a8db191806066b8773c47c82e9/registry/ui/loading/zig-zag-pulse.tsx         | MIT     | 2026-12-28 |
+
+## Kokonut UI
+
+Free component snapshots from kokonut-labs/kokonutui. The MIT notice is in [kokonutui/LICENSE](./kokonutui/LICENSE). All data and actions are local demonstrations.
+
+| Preview key                       | Origin                                                                                                                                 | License | Copied     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------- |
+| `kokonutui-ai-diff-review`        | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-diff-review.tsx        | MIT     | 2026-12-28 |
+| `kokonutui-ai-model-selector`     | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-model-selector.tsx     | MIT     | 2026-12-28 |
+| `kokonutui-ai-redact`             | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-redact.tsx             | MIT     | 2026-12-28 |
+| `kokonutui-ai-branches`           | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-branches.tsx           | MIT     | 2026-12-28 |
+| `kokonutui-ai-memory`             | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-memory.tsx             | MIT     | 2026-12-28 |
+| `kokonutui-ai-token-alternatives` | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-token-alternatives.tsx | MIT     | 2026-12-28 |
+| `kokonutui-ai-tool-approval`      | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-tool-approval.tsx      | MIT     | 2026-12-28 |
+| `kokonutui-ai-attachment`         | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/ai-attachment.tsx         | MIT     | 2026-12-28 |
+| `kokonutui-empty-state`           | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/empty-state.tsx           | MIT     | 2026-12-28 |
+| `kokonutui-helpful-rating`        | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/helpful-rating.tsx        | MIT     | 2026-12-28 |
+| `kokonutui-inline-alert`          | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/inline-alert.tsx          | MIT     | 2026-12-28 |
+| `kokonutui-seat-map`              | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/seat-map.tsx              | MIT     | 2026-12-28 |
+| `kokonutui-stay-picker`           | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/stay-picker.tsx           | MIT     | 2026-12-28 |
+| `kokonutui-timezone-planner`      | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/timezone-planner.tsx      | MIT     | 2026-12-28 |
+| `kokonutui-tip-selector`          | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/tip-selector.tsx          | MIT     | 2026-12-28 |
+| `kokonutui-apple-activity-card`   | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/apple-activity-card.tsx   | MIT     | 2026-12-28 |
+| `kokonutui-save-button`           | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/save-button.tsx           | MIT     | 2026-12-28 |
+| `kokonutui-cart-button`           | https://github.com/kokonut-labs/kokonutui/blob/1eb6418765b30d5610eacf234d5db8c47937fce8/components/kokonutui/cart-button.tsx           | MIT     | 2026-12-28 |

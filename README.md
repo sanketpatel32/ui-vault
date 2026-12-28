@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3268 entries · 25 categories · 44 sources · 1205 live previews**
+**3268 entries · 25 categories · 44 sources · 1223 live previews**
 
 </div>
 
@@ -114,7 +114,7 @@ All vendorable (free code + install command): [React Bits](https://reactbits.dev
 [EasyUI](https://easyui.site) · [editorcn](https://www.rtecn.space) (Tiptap) ·
 [loading.dev](https://loading.dev) · [Its Hover](https://itshover.com) (Apache-2.0) ·
 [Amicro](https://amicro.vercel.app) ·
-[Kokonut UI](https://kokonutui.com) (free set, AI chat) ·
+[Kokonut UI](https://kokonutui.com) (free set, 18 interactive previews including booking, shopping and simulated AI workflows) ·
 [Arc UI](https://uiarc.dev) (free set) ·
 [snapcn](https://snapcn.dev) (free set, Remotion video) ·
 [beUI](https://beui.dev) (free set) ·

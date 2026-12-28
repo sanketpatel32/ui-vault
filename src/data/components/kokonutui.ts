@@ -76,14 +76,15 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-ai-tool-approval",
+    previewKey: "kokonutui-ai-tool-approval",
     name: "AI Tool Approval",
     description:
-      "Approve or deny an agent's tool calls. Destructive calls need a press and hold, and decided calls fold into a trace with their output.",
+      "Approve or deny simulated tool calls. Hold to confirm a destructive action, then inspect the sample output. The demo runs no commands.",
     source: "kokonutui",
     sourceUrl: "https://kokonutui.com/docs/ai/ai-tool-approval",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "permissions", "confirmation", "agent"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-tool-approval",
@@ -160,14 +161,15 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-ai-attachment",
+    previewKey: "kokonutui-ai-attachment",
     name: "AI Attachment",
     description:
-      "A file dropped into the chat uploads, then the assistant reads it page by page. Page citations in the answer light up the page they point at.",
+      "Follow a simulated PDF upload and page scan. Focus a citation in the sample answer to highlight its page.",
     source: "kokonutui",
     sourceUrl: "https://kokonutui.com/docs/ai/ai-attachment",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "file-upload", "pdf", "citations"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-attachment",
@@ -244,6 +246,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-ai-diff-review",
+    previewKey: "kokonutui-ai-diff-review",
     name: "AI Diff Review",
     description:
       "A coding agent's edits streaming in file by file, then reviewed per file with accept, reject and undo.",
@@ -251,13 +254,14 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/ai/ai-diff-review",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "code-review", "diff", "undo"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-diff-review",
   },
   {
     id: "kokonutui-ai-model-selector",
+    previewKey: "kokonutui-ai-model-selector",
     name: "AI Model Selector",
     description:
       "Pick a model and how hard it thinks. Effort is a detent track that reshapes for each model and keeps your level when you switch.",
@@ -265,13 +269,14 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/ai/ai-model-selector",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "combobox", "dropdown", "reasoning"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-model-selector",
   },
   {
     id: "kokonutui-ai-token-alternatives",
+    previewKey: "kokonutui-ai-token-alternatives",
     name: "AI Token Alternatives",
     description:
       "An answer where every unsure word shows what else the model weighed. Pick another word and the reply writes itself again from there.",
@@ -279,13 +284,14 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/ai/ai-token-alternatives",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "tokens", "autocomplete", "confidence"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-token-alternatives",
   },
   {
     id: "kokonutui-ai-branches",
+    previewKey: "kokonutui-ai-branches",
     name: "AI Conversation Branches",
     description:
       "A chat where editing a message starts a new branch. A small tree beside it shows every version, and you can jump between them.",
@@ -293,7 +299,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/ai/ai-branches",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "conversation", "history", "tree"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-branches",
@@ -342,20 +348,22 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-ai-redact",
+    previewKey: "kokonutui-ai-redact",
     name: "AI Redact",
     description:
-      "Masks names, emails, card numbers and keys as placeholders before a prompt is sent, then fills the real values back into the reply.",
+      "Switch between a sample prompt and its masked version. The demo uses a simulated reply. Use sample data only.",
     source: "kokonutui",
     sourceUrl: "https://kokonutui.com/docs/ai/ai-redact",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "privacy", "masking", "pii"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-redact",
   },
   {
     id: "kokonutui-ai-memory",
+    previewKey: "kokonutui-ai-memory",
     name: "AI Memory",
     description:
       "An assistant that saves what it learns about you into a memory list. New facts replace the ones they contradict, and you can edit or forget any of them.",
@@ -363,7 +371,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/ai/ai-memory",
     sourceCategory: "AI",
     category: "chat",
-    tags: ["kokonutui", "ai"],
+    tags: ["kokonutui", "ai", "preferences", "edit", "assistant"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/ai-memory",
@@ -566,6 +574,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-apple-activity-card",
+    previewKey: "kokonutui-apple-activity-card",
     name: "Apple Activity Card",
     description:
       "Activity rings that draw with a count-up, lap past 100% with a shadowed end cap and dim to focus, built with React and Motion.",
@@ -573,7 +582,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/cards/apple-activity-card",
     sourceCategory: "Cards",
     category: "data-display",
-    tags: ["kokonutui", "cards"],
+    tags: ["kokonutui", "cards", "chart", "progress", "rings"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/apple-activity-card",
@@ -1009,6 +1018,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-timezone-planner",
+    previewKey: "kokonutui-timezone-planner",
     name: "Time Zone Planner",
     description:
       "Find a meeting time across time zones. Turn the meeting round a 24-hour dial where each ring is someone's day.",
@@ -1016,7 +1026,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/inputs/timezone-planner",
     sourceCategory: "Inputs",
     category: "forms",
-    tags: ["kokonutui", "inputs"],
+    tags: ["kokonutui", "inputs", "scheduling", "timezones", "meeting"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/timezone-planner",
@@ -1037,6 +1047,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-seat-map",
+    previewKey: "kokonutui-seat-map",
     name: "Seat Map",
     description:
       "Pick seats for a show. Drag along a row to take several, and it points out any single seat you'd leave stranded.",
@@ -1044,7 +1055,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/inputs/seat-map",
     sourceCategory: "Inputs",
     category: "forms",
-    tags: ["kokonutui", "inputs"],
+    tags: ["kokonutui", "inputs", "booking", "tickets", "selection"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/seat-map",
@@ -1065,6 +1076,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-stay-picker",
+    previewKey: "kokonutui-stay-picker",
     name: "Stay Picker",
     description:
       "A date range picker for booking stays. Every night shows its price, sold-out nights are hatched, and your stay is one pill that wraps across weeks.",
@@ -1072,7 +1084,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/inputs/stay-picker",
     sourceCategory: "Inputs",
     category: "forms",
-    tags: ["kokonutui", "inputs"],
+    tags: ["kokonutui", "inputs", "date-range", "calendar", "booking"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/stay-picker",
@@ -1093,6 +1105,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-tip-selector",
+    previewKey: "kokonutui-tip-selector",
     name: "Tip Selector",
     description:
       "A tip picker for checkout, set on a tape you drag and flick. The ticks you pass fill in, the amounts roll, and Round up makes the total a whole amount.",
@@ -1100,7 +1113,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/inputs/tip-selector",
     sourceCategory: "Inputs",
     category: "forms",
-    tags: ["kokonutui", "inputs"],
+    tags: ["kokonutui", "inputs", "checkout", "payment", "slider"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/tip-selector",
@@ -1205,14 +1218,14 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-inline-alert",
+    previewKey: "kokonutui-inline-alert",
     name: "Inline Alert",
-    description:
-      "An alert that does something about the problem: it lists the failed checks, re-runs them one by one, and turns from red to green when they pass.",
+    description: "Inspect failed deployment checks and retry them one by one in a simulated build.",
     source: "kokonutui",
     sourceUrl: "https://kokonutui.com/docs/feedback/inline-alert",
     sourceCategory: "Feedback",
     category: "feedback",
-    tags: ["kokonutui", "feedback"],
+    tags: ["kokonutui", "feedback", "error", "retry", "validation"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/inline-alert",
@@ -1233,20 +1246,22 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-empty-state",
+    previewKey: "kokonutui-empty-state",
     name: "Empty State",
     description:
-      "An empty list that shows what is missing and turns into it: the card in the drawing becomes your first project, ready to rename.",
+      "An empty project list where the illustrated card becomes a new project you can rename.",
     source: "kokonutui",
     sourceUrl: "https://kokonutui.com/docs/feedback/empty-state",
     sourceCategory: "Feedback",
     category: "feedback",
-    tags: ["kokonutui", "feedback"],
+    tags: ["kokonutui", "feedback", "onboarding", "projects"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/empty-state",
   },
   {
     id: "kokonutui-helpful-rating",
+    previewKey: "kokonutui-helpful-rating",
     name: "Helpful Rating",
     description:
       "A page rating whose face changes with each answer, then asks what went wrong or what helped, with quick reasons and an optional note.",
@@ -1254,7 +1269,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/feedback/helpful-rating",
     sourceCategory: "Feedback",
     category: "feedback",
-    tags: ["kokonutui", "feedback"],
+    tags: ["kokonutui", "feedback", "rating", "survey", "reactions"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/helpful-rating",
@@ -1596,6 +1611,7 @@ export const kokonutui: UIEntry[] = [
   },
   {
     id: "kokonutui-save-button",
+    previewKey: "kokonutui-save-button",
     name: "Save Button",
     description:
       "A bookmark button that files into collections. Tap to save to the last one, then change it or make a new one from the strip.",
@@ -1603,13 +1619,14 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/buttons/save-button",
     sourceCategory: "Buttons",
     category: "buttons",
-    tags: ["kokonutui", "buttons"],
+    tags: ["kokonutui", "buttons", "bookmark", "collections"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/save-button",
   },
   {
     id: "kokonutui-cart-button",
+    previewKey: "kokonutui-cart-button",
     name: "Cart Button",
     description:
       "An Add button that opens into a quantity stepper in place, with a bin at one and press-and-hold to repeat.",
@@ -1617,7 +1634,7 @@ export const kokonutui: UIEntry[] = [
     sourceUrl: "https://kokonutui.com/docs/buttons/cart-button",
     sourceCategory: "Buttons",
     category: "buttons",
-    tags: ["kokonutui", "buttons"],
+    tags: ["kokonutui", "buttons", "shopping", "quantity", "stepper"],
     license: "mit",
     previewMode: "live",
     install: "npx shadcn@latest add @kokonutui/cart-button",

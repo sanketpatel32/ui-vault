@@ -780,6 +780,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Apply custom backgrounds, saved gradients, accent pairs and individual swatches without remounting interactive demos. Share validated values through existing setup and comparison links.
 
+## Kokonut UI live demos (0.130.0)
+
+- [x] Add 18 lazy-loaded, MIT-licensed interactive previews and WebP covers across chat, forms, feedback, shopping and data displays. Include the upstream license and revision. Keep all actions inside the demos.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

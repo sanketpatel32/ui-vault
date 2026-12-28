@@ -411,7 +411,7 @@ export const sources: Source[] = [
     install: "npx shadcn@latest add @kokonutui/<name>",
     installLabel: "shadcn registry (@kokonutui)",
     notes:
-      'MIT (github.com/kokonut-labs/kokonutui). Free set only — the 10 items marked "Part of Kokonut UI Pro" and the Pro templates are paid and excluded. Registry is per-item (kokonutui.com/r/<name>.json; /r/index.json 404s) — the list comes from kokonutui.com/llms.txt. Catalog-only: no vendored previews yet.',
+      'MIT (github.com/kokonut-labs/kokonutui). Free set only — the 10 items marked "Part of Kokonut UI Pro" and the Pro templates are paid and excluded. Registry is per-item (kokonutui.com/r/<name>.json; /r/index.json 404s) — the list comes from kokonutui.com/llms.txt. 18 local demos cover chat, planning, checkout and feedback. All actions use sample data.',
     color: "#f59e0b",
   },
   {
