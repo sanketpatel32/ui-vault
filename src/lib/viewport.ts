@@ -1,4 +1,5 @@
 import { parseAccent, parseHex } from "./accent";
+import { gradientKey, readGradient } from "./gradient";
 
 export const devices = [
   { name: "Phone", width: 390, height: 844 },
@@ -36,13 +37,15 @@ export function viewportSettings(params: URLSearchParams, theme: "dark" | "light
   const mode = params.get("theme");
   const text = Number(params.get("text"));
   const accent = parseAccent(params.get("accent") ?? "");
+  const surface = params.get("surface");
   return {
     width: dimension(params.get("w"), devices[2].width),
     height: dimension(params.get("h"), devices[2].height),
     theme: mode === "light" || mode === "dark" ? mode : theme,
     accent,
     ink: accent === "default" ? undefined : parseHex(params.get("ink") ?? ""),
-    dots: params.get("surface") === "dots",
+    dots: surface === "dots",
+    backdrop: surface?.startsWith("solid.") ? parseHex(surface.slice(6)) : readGradient(surface),
     screens: readScreens(params),
     rtl: params.get("dir") === "rtl",
     text: textSizes.includes(text) ? text : 100,
@@ -69,7 +72,13 @@ export function viewportQuery(settings: Viewport, partner?: string) {
   else if (partner) params.set("with", partner);
   if (settings.rtl) params.set("dir", "rtl");
   if (settings.text !== 100) params.set("text", String(settings.text));
-  if (settings.dots) params.set("surface", "dots");
+  const { backdrop } = settings;
+  if (backdrop)
+    params.set(
+      "surface",
+      typeof backdrop === "string" ? "solid." + backdrop.slice(1) : gradientKey(backdrop),
+    );
+  else if (settings.dots) params.set("surface", "dots");
   if (!settings.fit) params.set("zoom", "100");
   return params.toString();
 }

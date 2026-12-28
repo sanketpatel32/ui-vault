@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { gradientImage, type Gradient } from "@/lib/gradient";
 import { version } from "@/lib/release";
 import { accentPair, type Accent, type Hex } from "@/lib/accent";
 
@@ -7,6 +8,7 @@ interface Props {
   previewKey: string;
   theme: "light" | "dark";
   dots?: boolean;
+  backdrop?: Hex | Gradient;
   lazy?: boolean;
   rtl?: boolean;
   text?: number;
@@ -23,6 +25,7 @@ export function DemoFrame({
   previewKey,
   theme,
   dots = true,
+  backdrop,
   lazy = false,
   rtl = false,
   text = 100,
@@ -38,6 +41,16 @@ export function DemoFrame({
     if (!root) return;
     root.classList.toggle("dark", theme === "dark");
     root.toggleAttribute("data-solid-preview", !dots);
+    root.toggleAttribute("data-custom-preview", !!backdrop);
+    const solid = typeof backdrop === "string";
+    root.style.setProperty(
+      "--preview-backdrop",
+      solid ? backdrop : backdrop ? gradientImage(backdrop) : "",
+    );
+    root.style.setProperty(
+      "--preview-ink",
+      solid ? accentPair(backdrop)!.ink : (backdrop?.text ?? ""),
+    );
     root.dir = rtl ? "rtl" : "ltr";
     root.style.fontSize = text === 100 ? "" : text + "%";
     const pair = accentPair(accent);
@@ -45,7 +58,7 @@ export function DemoFrame({
       root.style.setProperty(key, pair?.color ?? "");
     }
     root.style.setProperty("--accent-fg", accentInk ?? pair?.ink ?? "");
-  }, [theme, dots, accent, rtl, text, accentInk]);
+  }, [theme, dots, accent, rtl, text, accentInk, backdrop]);
   useLayoutEffect(apply, [apply]);
   const url =
     import.meta.env.BASE_URL +

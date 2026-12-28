@@ -16,6 +16,10 @@ function summary(view: Viewport) {
     view.text !== 100 && view.text + "% text",
     view.rtl && "RTL",
     view.dots && "Dots",
+    view.backdrop &&
+      (typeof view.backdrop === "string"
+        ? view.backdrop + " background"
+        : view.backdrop.shape + " gradient"),
     !view.fit && "Actual size",
   ]
     .filter(Boolean)

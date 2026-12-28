@@ -41,6 +41,7 @@ import {
 } from "@/lib/viewport";
 import { accents, accentPair } from "@/lib/accent";
 import { AccentButton, AccentEditor } from "@/components/accent-editor";
+import { PlaygroundColors } from "@/components/playground-colors";
 import { PlaygroundSetups } from "@/components/playground-setups";
 import { LayoutTools } from "@/components/layout-tools";
 import { StyleInspector } from "@/components/style-inspector";
@@ -167,6 +168,7 @@ function Canvas({
               rtl={settings.rtl}
               text={settings.text}
               dots={settings.dots}
+              backdrop={settings.backdrop}
               accent={settings.accent}
               accentInk={settings.ink}
               className="absolute left-0 top-0 origin-top-left bg-bg"
@@ -427,7 +429,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
             className="vault-icon"
             aria-label={state.dots ? "Plain background" : "Dotted background"}
             title={state.dots ? "Plain background" : "Dotted background"}
-            onClick={() => update({ dots: !state.dots })}
+            onClick={() => update({ dots: !state.dots, backdrop: undefined })}
           >
             {state.dots ? <SquareDashed size={17} /> : <Grid2X2 size={16} />}
           </button>
@@ -550,6 +552,14 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
               </span>
             </button>
           ))}
+          <PlaygroundColors
+            settings={state}
+            apply={(patch) => {
+              setEditing(false);
+              setInspecting(false);
+              update(patch);
+            }}
+          />
           <AccentButton
             accent={state.accent}
             open={editing}

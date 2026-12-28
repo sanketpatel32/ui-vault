@@ -776,6 +776,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Edit each plotted series and donut position, apply local Color Lab palettes or gradient stops, and preserve chosen colors in drafts, chart templates, TSX files and React projects.
 
+## Playground backgrounds (0.129.0)
+
+- [x] Apply custom backgrounds, saved gradients, accent pairs and individual swatches without remounting interactive demos. Share validated values through existing setup and comparison links.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -1,4 +1,4 @@
-import { useId, useRef, useEffect, type KeyboardEventHandler, type ReactNode } from "react";
+import { useId, useRef, useLayoutEffect, type KeyboardEventHandler, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,8 @@ export function Modal({
 }) {
   const id = useId();
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Close before React removes the dialog so the browser can focus its trigger.
+  useLayoutEffect(() => {
     const el = ref.current!;
     el.showModal();
     el.querySelector<HTMLElement>("[data-initial-focus]")?.focus();

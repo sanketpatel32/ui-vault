@@ -31,3 +31,9 @@
   --color-4: #49b9ff;
   --color-5: #ffbe54;
 }
+
+/* Keep component surfaces themed while changing the canvas behind them. */
+html[data-custom-preview] #root > .preview-dots {
+  background: var(--preview-backdrop);
+  color: var(--preview-ink);
+}

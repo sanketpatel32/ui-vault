@@ -119,3 +119,30 @@ test("layout preferences round-trip, reject unsupported values and leave normal 
   expect(safe).toMatchObject({ text: 100, rtl: false });
   expect(viewportQuery(safe)).not.toMatch(/text=|dir=/);
 });
+
+test("custom canvases survive paired, theme and device links without accepting arbitrary CSS", () => {
+  const read = (surface: string) => viewportSettings(new URLSearchParams({ surface }), "light");
+  for (const surface of [
+    "solid.223355",
+    "linear.115.45.ffffff.153859.27aa85.fab555",
+    "radial.0.70.111111.bbeeff.ffffff",
+  ]) {
+    const view = read(surface);
+    expect(view.backdrop).toBeDefined();
+    expect(view.dots).toBe(false);
+    for (const mode of [{}, { split: true }, { screens: defaultScreens }]) {
+      const q = viewportQuery({ ...view, ...mode }, "shadcn-button");
+      expect(new URLSearchParams(q).get("surface")).toBe(surface);
+      expect(viewportSettings(new URLSearchParams(q), "dark")).toEqual({ ...view, ...mode });
+    }
+  }
+  for (const bad of [
+    "url(test)",
+    "linear.459.45.ffffff.153859.27aa85",
+    "solid.#123;url(test)",
+    "linear-gradient(red,black)",
+    "solid.var(--bg)",
+  ]) {
+    expect(viewportQuery(read(bad))).not.toContain("surface");
+  }
+});
