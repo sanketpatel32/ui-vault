@@ -1,19 +1,29 @@
 import { useEffect, useState } from "react";
 import { Download, QrCode } from "lucide-react";
+import { compactPicks } from "@/lib/packed-picks";
 import { phoneTargets } from "@/lib/phone-link";
 import { Modal } from "./modal";
 import { CopyButton } from "./copy-button";
 
 function Code({ href }: { href: string }) {
   const [image, setImage] = useState<string>();
+  const [link, setLink] = useState(href);
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
     import("qrcode").then(
       async ({ default: qr }) => {
         try {
-          const url = await qr.toDataURL(href, { errorCorrectionLevel: "M", margin: 4, scale: 8 });
-          if (active) setImage(url);
+          const target = await compactPicks(href).catch(() => href);
+          const url = await qr.toDataURL(target, {
+            errorCorrectionLevel: "M",
+            margin: 4,
+            scale: 8,
+          });
+          if (active) {
+            setImage(url);
+            setLink(target);
+          }
         } catch {
           if (active) setError("Couldn’t encode this link. Try fewer items or copy the link.");
         }
@@ -49,11 +59,11 @@ function Code({ href }: { href: string }) {
         readOnly
         className="h-10 w-full min-w-0 rounded-lg border border-border bg-bg px-3 text-sm"
         aria-label="Phone link"
-        value={href}
+        value={link}
         onFocus={(e) => e.target.select()}
       />
       <div className="flex flex-wrap justify-center gap-2">
-        <CopyButton text={href} label="Copy link" showLabel />
+        <CopyButton key={link} text={link} label="Copy link" showLabel />
         {image && (
           <a download="ui-vault-qr.png" href={image} className="vault-control">
             <Download size={15} />

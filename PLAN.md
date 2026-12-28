@@ -668,6 +668,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Generate a QR code in the browser for a component, a playground setup, a split pair, a project or a shareable list. Offer a published link for local testing, PNG downloads and a copy fallback for large selections.
 
+## Compact phone links (0.102.0)
+
+- [x] Compress only the ordered component IDs in long QR links, keep existing links working and reject malformed or oversized selections without changing local data.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

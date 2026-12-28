@@ -4,6 +4,8 @@ import { useSelection, type Selection } from "@/lib/use-selection";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 import { CommandPalette } from "@/components/command-palette";
+import { OpenSelection } from "@/components/open-selection";
+import { packedPicks } from "@/lib/packed-picks";
 import { RouteFallback } from "@/components/route-fallback";
 import { pageTitle } from "@/lib/page-title";
 import { Kits, KitDetail } from "@/pages/kits";
@@ -41,6 +43,10 @@ function Page({ selection }: { selection: Selection }) {
     window.addEventListener("scroll", remember, { passive: true });
     return () => window.removeEventListener("scroll", remember);
   }, [location.key, location.state, navigation]);
+  if (["/", "/browse", "/builder"].includes(location.pathname)) {
+    const code = packedPicks(new URLSearchParams(location.search));
+    if (code !== null) return <OpenSelection key={code} code={code} />;
+  }
   return (
     <Routes>
       <Route path="/" element={catalog} />
