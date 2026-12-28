@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { PhoneLink } from "./phone-link";
+import type { CodeRequest } from "@/lib/code-link";
 import { DemoFrame } from "./demo-frame";
 import { Code2, Eye, Monitor, Moon, RotateCcw, Smartphone, Sun, Maximize2 } from "lucide-react";
 import { useTheme } from "@/lib/theme";
@@ -12,13 +13,15 @@ export function PreviewFrame({
   name,
   previewKey,
   inline = false,
+  request,
 }: {
   name: string;
   previewKey: string;
   inline?: boolean;
+  request?: CodeRequest;
 }) {
   const theme = useTheme();
-  const [code, setCode] = useState(false);
+  const [code, setCode] = useState(!!request);
   const [mobile, setMobile] = useState(false);
   const [forced, setForced] = useState<"light" | "dark">();
   const [restart, setRestart] = useState(0);
@@ -100,13 +103,13 @@ export function PreviewFrame({
       </div>
       {code && (
         <Suspense fallback={<RouteFallback />}>
-          <DemoSource key={previewKey} previewKey={previewKey} />
+          <DemoSource key={previewKey} previewKey={previewKey} request={request} />
         </Suspense>
       )}
       <div hidden={code}>
         <DemoFrame
           name={name}
-          lazy={inline}
+          lazy={inline || !!request}
           previewKey={previewKey}
           theme={canvas}
           key={previewKey + ":" + restart}

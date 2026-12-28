@@ -688,6 +688,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Offer new releases without reloading open tabs automatically. Keep the current route and selection, version preview and registry URLs, and provide a retry if old HTML cannot start the app.
 
+## Copy and link to demo lines (0.107.0)
+
+- [x] Open a demo directly at a file and line range. Use text selection, a search match or line numbers to copy reusable code and share a link without any private context.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -5,7 +5,8 @@ import { CodeBlock } from "./code-block";
 import { demoSamples } from "@/lib/demo-media";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "./copy-button";
-import { Select } from "./ui/input";
+import { codeLink, fileKey, lineRange, type CodeRequest } from "@/lib/code-link";
+import { Input, Select } from "./ui/input";
 import { RouteFallback } from "./route-fallback";
 
 const files = import.meta.glob<string>(
@@ -13,7 +14,10 @@ const files = import.meta.glob<string>(
   { query: "?raw", import: "default" },
 );
 
-function SourceFile({ path }: { path: string }) {
+type FileProps = { path: string; previewKey: string; requestedLines?: string | null };
+
+function SourceFile(props: FileProps) {
+  const { path } = props;
   const [code, setCode] = useState<string | null>();
   useEffect(() => {
     let active = true;
@@ -35,12 +39,12 @@ function SourceFile({ path }: { path: string }) {
         Couldn’t load this file. Reopen Demo code to retry.
       </p>
     );
-  return <FileViewer path={path} code={code} />;
+  return <FileViewer {...props} code={code} />;
 }
 
 type Tokens = Awaited<ReturnType<typeof import("@/lib/highlight-demo").highlightDemo>>;
 
-function FileViewer({ code, path }: { code: string; path: string }) {
+function FileViewer({ code, path, previewKey, requestedLines }: FileProps & { code: string }) {
   const [tokens, setTokens] = useState<Tokens>();
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState(0);
@@ -52,6 +56,37 @@ function FileViewer({ code, path }: { code: string; path: string }) {
     return words ? lines.flatMap((line, i) => (line.toLowerCase().includes(words) ? [i] : [])) : [];
   }, [lines, query]);
   const selected = results[current];
+  const [range, setRange] = useState<string[] | null>(() => {
+    if (requestedLines == null) return null;
+    return lineRange(requestedLines, lines.length) ? requestedLines.split("-") : ["", ""];
+  });
+  const marked = useRef<string[] | null>(null);
+  const picked = range && lineRange(range.join("-"), lines.length);
+  const firstLine = picked?.first;
+
+  function rememberSelection() {
+    const selection = window.getSelection();
+    marked.current = null;
+    if (!selection?.rangeCount || selection.isCollapsed) return;
+    const { startContainer, endContainer } = selection.getRangeAt(0);
+    function numberOf(node: Node) {
+      if (!display.current?.contains(node)) return;
+      const el = node instanceof Element ? node : node.parentElement;
+      return el?.closest<HTMLElement>("[data-line]")?.dataset.line;
+    }
+    const first = numberOf(startContainer),
+      last = numberOf(endContainer);
+    if (first && last) {
+      if (range) setRange([first, last]);
+      else marked.current = [first, last];
+    }
+  }
+
+  function toggleLines() {
+    const currentLine = String((selected ?? 0) + 1);
+    setRange(range ? null : (marked.current ?? [currentLine, currentLine]));
+    marked.current = null;
+  }
 
   useEffect(() => {
     // Keep raw text available instantly and bound highlighting work for large vendored sources.
@@ -75,6 +110,19 @@ function FileViewer({ code, path }: { code: string; path: string }) {
     const row = area.querySelector<HTMLElement>('[data-line="' + (selected + 1) + '"]');
     if (row) area.scrollTop = row.offsetTop - area.clientHeight / 2 + row.offsetHeight / 2;
   }, [selected, wrap]);
+
+  useEffect(() => {
+    const area = display.current;
+    if (!area || !firstLine) return;
+    const row = area.querySelector<HTMLElement>('[data-line="' + firstLine + '"]');
+    if (row) area.scrollTop = row.offsetTop - 10;
+  }, [firstLine, wrap]);
+
+  useEffect(() => {
+    const area = display.current;
+    if (requestedLines && area && area.getBoundingClientRect().bottom > window.innerHeight)
+      area.scrollIntoView({ block: "center" });
+  }, [requestedLines]);
   function move(delta: number) {
     if (results.length) setCurrent((i) => (i + results.length + delta) % results.length);
   }
@@ -155,6 +203,15 @@ function FileViewer({ code, path }: { code: string; path: string }) {
         </div>
         <div className="ml-auto flex items-center gap-1">
           <button
+            type="button"
+            className="vault-control aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+            aria-pressed={!!range}
+            onClick={toggleLines}
+            title="Copy or link to lines"
+          >
+            Lines
+          </button>
+          <button
             className="vault-icon aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
             type="button"
             title="Wrap lines"
@@ -176,7 +233,59 @@ function FileViewer({ code, path }: { code: string; path: string }) {
           <CopyButton label="Copy file" text={code} />
         </div>
       </div>
+      {range && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/40 px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            {["From", "To"].map((label, i) => (
+              <label key={label} className="flex items-center gap-1.5">
+                {label}
+                <Input
+                  type="number"
+                  min={1}
+                  max={lines.length}
+                  inputMode="numeric"
+                  aria-label={label + " line"}
+                  className="h-9 w-[4.5rem] px-1.5 text-sm tabular-nums"
+                  value={range[i]}
+                  onChange={(e) => {
+                    const next = range.slice();
+                    next[i] = e.target.value;
+                    if (i === 0 && Number(next[0]) > Number(next[1])) next[1] = next[0];
+                    setRange(next);
+                  }}
+                />
+              </label>
+            ))}
+            <span className="text-muted-fg">of {lines.length}</span>
+          </div>
+          {picked ? (
+            <div className="ml-auto flex flex-wrap items-center gap-2" key={range.join("-")}>
+              <CopyButton
+                showLabel
+                label="Copy lines"
+                text={lines.slice(picked.first - 1, picked.last).join("\n") || "\n"}
+              />
+              <CopyButton
+                showLabel
+                label="Copy link"
+                text={codeLink(
+                  new URL(import.meta.env.BASE_URL, window.location.origin),
+                  previewKey,
+                  path,
+                  range.join("-"),
+                )}
+              />
+            </div>
+          ) : (
+            <span role="status" className="text-warning-text">
+              Choose a range from 1 to {lines.length}.
+            </span>
+          )}
+        </div>
+      )}
       <pre
+        onPointerUp={rememberSelection}
+        onKeyUp={rememberSelection}
         tabIndex={0}
         aria-label={fileName + " source code"}
         ref={display}
@@ -193,8 +302,11 @@ function FileViewer({ code, path }: { code: string; path: string }) {
             <span
               key={i}
               data-line={i + 1}
+              data-picked={
+                picked && i + 1 >= picked.first && i + 1 <= picked.last ? "true" : undefined
+              }
               aria-current={selected === i ? "true" : undefined}
-              className="grid min-h-[1lh] grid-cols-[3.25rem_1fr] pr-4 aria-current:bg-sky-400/20 before:select-none before:pr-3 before:text-right before:text-zinc-500 before:content-[attr(data-line)]"
+              className="grid min-h-[1lh] grid-cols-[3.25rem_1fr] pr-4 data-[picked=true]:bg-teal-400/15 aria-current:bg-sky-400/20 before:select-none before:pr-3 before:text-right before:text-zinc-500 before:content-[attr(data-line)]"
             >
               <span className="min-w-0">{line}</span>
             </span>
@@ -250,7 +362,13 @@ function Setup({ path, install, styles }: { path: string; install: string; style
   );
 }
 
-export default function DemoSource({ previewKey }: { previewKey: string }) {
+export default function DemoSource({
+  previewKey,
+  request,
+}: {
+  previewKey: string;
+  request?: CodeRequest;
+}) {
   const portable = entryById.get(previewKey)?.tags.includes("project-zip");
   const [project, setProject] = useState<ProjectSource | null>();
   useEffect(() => {
@@ -279,8 +397,11 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
   const [choice, setChoice] = useState("");
   if (portable && project === undefined) return <RouteFallback />;
   const standalone = Object.keys(project?.snippets ?? {});
+  const linked =
+    request && [...standalone, ...paths].find((path) => fileKey(path) === request.file);
   const selected =
     choice ||
+    linked ||
     standalone[0] ||
     (previewKey.startsWith("itshover-")
       ? paths[1]
@@ -291,6 +412,11 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
     project && Object.hasOwn(project.snippets, selected) ? project.snippets[selected] : undefined;
   if (!code && (!paths.includes(selected) || !Object.hasOwn(files, selected)))
     return <p className="p-6 text-sm">No demo file available. Open the component at its source.</p>;
+  const props = {
+    path: selected,
+    previewKey,
+    requestedLines: linked === selected ? request?.lines : undefined,
+  };
   const css = selected.endsWith(".css");
   function options(list: string[]) {
     return list.map((path) => (
@@ -301,6 +427,11 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
   }
   return (
     <div>
+      {request && !linked && !choice && (
+        <p role="alert" className="px-4 pt-3 text-xs text-warning-text">
+          This file isn’t available. Showing the default demo file.
+        </p>
+      )}
       {portable && project === null && (
         <p role="alert" className="px-4 pt-3 text-xs text-warning-text">
           Couldn’t load the standalone example. Showing local files. Reopen Demo code to retry.
@@ -336,9 +467,9 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
         <Setup install={project.install} path={selected} styles={project.styles} />
       )}
       {code ? (
-        <FileViewer key={selected} path={selected} code={code} />
+        <FileViewer key={selected} {...props} code={code} />
       ) : (
-        <SourceFile key={selected} path={selected} />
+        <SourceFile key={selected} {...props} />
       )}
     </div>
   );

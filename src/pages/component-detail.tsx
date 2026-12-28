@@ -16,6 +16,7 @@ import { CollectionButton } from "@/components/collection-button";
 import { ShortlistButton } from "@/components/shortlist-button";
 import { StarButton } from "@/components/star-button";
 import { NoPreview } from "@/components/quick-view";
+import { codeRequest } from "@/lib/code-link";
 import { PreviewFrame } from "@/components/preview-frame";
 import { CodeBlock } from "@/components/code-block";
 import { isIndicator } from "@/lib/loading-lab";
@@ -192,7 +193,12 @@ export function ComponentDetail() {
       </header>
       {summary.previewKey ? (
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <PreviewFrame name={summary.name} previewKey={summary.previewKey} />
+          <PreviewFrame
+            key={summary.id + location.search}
+            name={summary.name}
+            previewKey={summary.previewKey}
+            request={codeRequest(location.search)}
+          />
           <aside className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-1">
             {install}
             {about}
