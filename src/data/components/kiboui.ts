@@ -465,7 +465,7 @@ export const kiboui: UIEntry[] = [
     id: "kiboui-marquee",
     name: "Marquee",
     description:
-      "Marquees are a great way to show a list of items in a horizontal scrolling motion.",
+      "Build a scrolling label strip with editable text, direction, speed and edge fades. Copy the TSX with a pause button and a static layout for reduced motion.",
     source: "kiboui",
     sourceUrl: "https://www.kibo-ui.com/components/marquee",
     sourceCategory: "Other",

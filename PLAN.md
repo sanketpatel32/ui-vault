@@ -836,6 +836,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Use the Origin UI cropper with local images, five exact export sizes, arrow key and touch positioning, a zoom control, transparent avatar masking and a warning for upscaling.
 
+## Kibo marquee builder (0.144.0)
+
+- [x] Edit a scrolling label strip, reverse its direction, tune speed, pause playback and copy matching TSX. Keep the labels in a static list for reduced motion.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

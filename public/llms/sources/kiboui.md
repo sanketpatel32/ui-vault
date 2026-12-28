@@ -38,7 +38,7 @@
 - **Dialog Stack** https://www.kibo-ui.com/components/dialog-stack — Composable stacked dialogs, useful for creating a wizard, nested form or multi-step process. It provides a consistent layout and styling for each dialog, and includes navigation components to move between them. [MIT, live-previewable, category: overlays]
 - **Editor** https://www.kibo-ui.com/components/editor — The Editor component is a powerful and flexible text editor that allows you to create and edit rich text content. [MIT, live-previewable, category: forms]
 - **Glimpse** https://www.kibo-ui.com/components/glimpse — A component that shows a preview of a URL when hovering over a link. [MIT, live-previewable, category: micro-interactions]
-- **Marquee** https://www.kibo-ui.com/components/marquee — Marquees are a great way to show a list of items in a horizontal scrolling motion. [MIT, live-previewable, category: micro-interactions]
+- **Marquee** https://www.kibo-ui.com/components/marquee — Build a scrolling label strip with editable text, direction, speed and edge fades. Copy the TSX with a pause button and a static layout for reduced motion. [MIT, live-previewable, category: micro-interactions]
 - **Pill** https://www.kibo-ui.com/components/pill — A flexible badge component designed for a variety of use cases. [MIT, live-previewable, category: data-display]
 - **QR Code** https://www.kibo-ui.com/components/qr-code — Create a QR code locally from text or a URL. Choose an error correction level and download the SVG or PNG, or copy Kibo UI JSX. [MIT, live-previewable, category: data-display]
 - **Rating** https://www.kibo-ui.com/components/rating — A star rating component with keyboard navigation and hover effects. [MIT, live-previewable, category: forms]
