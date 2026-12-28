@@ -808,6 +808,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Show actual component images on the remaining 19 Animata live cards. Repair missing art and contrast, fit the action menu on small screens, control progress with a slider and replay locally loaded reveals.
 
+## Interactive QR Code (0.137.0)
+
+- [x] Replace oversized static links with a local QR generator, encoder-based validation, correction levels and reusable SVG, PNG and JSX output.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

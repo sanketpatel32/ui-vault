@@ -40,7 +40,7 @@
 - **Glimpse** https://www.kibo-ui.com/components/glimpse — A component that shows a preview of a URL when hovering over a link. [MIT, live-previewable, category: micro-interactions]
 - **Marquee** https://www.kibo-ui.com/components/marquee — Marquees are a great way to show a list of items in a horizontal scrolling motion. [MIT, live-previewable, category: micro-interactions]
 - **Pill** https://www.kibo-ui.com/components/pill — A flexible badge component designed for a variety of use cases. [MIT, live-previewable, category: data-display]
-- **QR Code** https://www.kibo-ui.com/components/qr-code — QR Code is a component that generates a QR code from a string. [MIT, live-previewable, category: data-display]
+- **QR Code** https://www.kibo-ui.com/components/qr-code — Create a QR code locally from text or a URL. Choose an error correction level and download the SVG or PNG, or copy Kibo UI JSX. [MIT, live-previewable, category: data-display]
 - **Rating** https://www.kibo-ui.com/components/rating — A star rating component with keyboard navigation and hover effects. [MIT, live-previewable, category: forms]
 - **Relative Time** https://www.kibo-ui.com/components/relative-time — A component that displays time in various timezones. [MIT, live-previewable, category: data-display]
 - **Spinner** https://www.kibo-ui.com/components/spinner — The Spinner component expands the shadcn spinner component with additional variants. [MIT, live-previewable, category: feedback]

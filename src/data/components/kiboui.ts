@@ -491,12 +491,13 @@ export const kiboui: UIEntry[] = [
   {
     id: "kiboui-qr-code",
     name: "QR Code",
-    description: "QR Code is a component that generates a QR code from a string.",
+    description:
+      "Create a QR code locally from text or a URL. Choose an error correction level and download the SVG or PNG, or copy Kibo UI JSX.",
     source: "kiboui",
     sourceUrl: "https://www.kibo-ui.com/components/qr-code",
     sourceCategory: "Other",
     category: "data-display",
-    tags: ["kibo"],
+    tags: ["kibo", "qr", "generator", "link", "png", "svg"],
     license: "mit",
     previewMode: "live",
     install: "npx kibo-ui add qr-code",

@@ -57,7 +57,7 @@
 - **Sandbox** https://www.kibo-ui.com/components/sandbox — The sandbox component allows you to preview and test components in a sandboxed environment. [MIT, live-previewable, category: data-display]
 - **Snippet** https://www.kibo-ui.com/components/snippet — Snippet is a component that allows you to display and copy code in a tabbed interface. [MIT, live-previewable, category: data-display]
 - **Pill** https://www.kibo-ui.com/components/pill — A flexible badge component designed for a variety of use cases. [MIT, live-previewable, category: data-display]
-- **QR Code** https://www.kibo-ui.com/components/qr-code — QR Code is a component that generates a QR code from a string. [MIT, live-previewable, category: data-display]
+- **QR Code** https://www.kibo-ui.com/components/qr-code — Create a QR code locally from text or a URL. Choose an error correction level and download the SVG or PNG, or copy Kibo UI JSX. [MIT, live-previewable, category: data-display]
 - **Relative Time** https://www.kibo-ui.com/components/relative-time — A component that displays time in various timezones. [MIT, live-previewable, category: data-display]
 - **Status** https://www.kibo-ui.com/components/status — Status components are used to display the uptime of a service. [MIT, live-previewable, category: data-display]
 - **Tree** https://www.kibo-ui.com/components/tree — A composable tree component with animated expand/collapse and customizable nodes for displaying hierarchical data structures. [MIT, live-previewable, category: data-display]
