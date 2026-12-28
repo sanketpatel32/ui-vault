@@ -664,6 +664,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Copy the visible workspace pair and its dimensions without exposing the rest of a project. Reopen it from a link or a compatible library comparison. Keep the existing draft untouched.
 
+## Open on a phone (0.101.0)
+
+- [x] Generate a QR code in the browser for a component, a playground setup, a split pair, a project or a shareable list. Offer a published link for local testing, PNG downloads and a copy fallback for large selections.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -48,6 +48,7 @@ import type { StyleSample } from "@/lib/inspect";
 import { DemoFrame } from "@/components/demo-frame";
 import { StarButton } from "@/components/star-button";
 import { CollectionButton } from "@/components/collection-button";
+import { PhoneLink } from "@/components/phone-link";
 import { CopyButton } from "@/components/copy-button";
 import { EmptyState } from "@/components/empty-state";
 
@@ -313,6 +314,7 @@ export default function Playground({ changeDemo }: { changeDemo: () => void }) {
           >
             <ArrowUpRight size={18} />
           </Link>
+          <PhoneLink url={link} className="hidden sm:inline-flex" />
           <CopyButton
             text={link}
             label="Copy link"

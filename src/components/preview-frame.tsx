@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
+import { PhoneLink } from "./phone-link";
 import { DemoFrame } from "./demo-frame";
 import { Code2, Eye, Monitor, Moon, RotateCcw, Smartphone, Sun, Maximize2 } from "lucide-react";
 import { useTheme } from "@/lib/theme";
@@ -65,6 +66,7 @@ export function PreviewFrame({
               <Maximize2 size={15} />
               <span className="hidden @min-[525px]:inline">Playground</span>
             </Link>
+            <PhoneLink url={"component/" + previewKey} />
             <button
               type="button"
               className="vault-icon hidden @min-[400px]:inline-flex"

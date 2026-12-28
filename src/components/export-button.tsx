@@ -8,6 +8,7 @@ import { useManager } from "@/lib/store";
 import { CommandPicker } from "./command-picker";
 import { ManagerSelect } from "./manager-select";
 import { Modal } from "./modal";
+import { PhoneLink } from "./phone-link";
 import { CopyButton } from "./copy-button";
 import { Button } from "./ui/button";
 
@@ -122,6 +123,7 @@ function ExportDialog({
                   aria-label={kitLink ? "Starter kit link" : "Shortlist link"}
                 />
                 <CopyButton text={url} label="Copy link" showLabel />
+                <PhoneLink url={url} />
               </div>
             </>
           ) : (

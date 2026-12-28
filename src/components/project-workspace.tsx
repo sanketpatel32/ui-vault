@@ -4,6 +4,7 @@ import { sourceById } from "@/lib/registry";
 import { splitPath } from "@/lib/project";
 import { CopyButton } from "./copy-button";
 import { useTheme } from "@/lib/theme";
+import { PhoneLink } from "./phone-link";
 import { DemoFrame } from "./demo-frame";
 import { Modal } from "./modal";
 import { ProjectDownload } from "./project-download";
@@ -33,6 +34,7 @@ export default function ProjectWorkspace({
   return (
     <Modal
       title="Split workspace"
+      actions={<PhoneLink url={href} className="ml-auto" />}
       onClose={onClose}
       className="w-[min(96vw,88rem)] p-3 sm:p-5 max-h-[96dvh]"
     >

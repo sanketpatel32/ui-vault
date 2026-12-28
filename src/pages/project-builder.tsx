@@ -15,6 +15,7 @@ import {
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
+import { PhoneLink } from "@/components/phone-link";
 import { CopyButton } from "@/components/copy-button";
 import { QuickView } from "@/components/quick-view";
 import { SourceBadge } from "@/components/source-badge";
@@ -448,7 +449,16 @@ export default function ProjectBuilder() {
             {!!items.length && (
               <>
                 <EditCollection initialIds={items.map((item) => item.id)} variant="outline" />
-                <CopyButton key={link} label="Copy project link" text={link} showLabel />
+                <div className="flex items-center gap-2">
+                  <CopyButton
+                    key={link}
+                    label="Copy project link"
+                    text={link}
+                    showLabel
+                    className="flex-1"
+                  />
+                  <PhoneLink url={link} />
+                </div>
               </>
             )}
           </div>
