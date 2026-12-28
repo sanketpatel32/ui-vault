@@ -1,7 +1,14 @@
 import { entries, type EntrySummary } from "@/data";
 
+export function isAmicroLoader(item: EntrySummary) {
+  return item.source === "amicro" && item.sourceCategory === "Loading";
+}
+
 export function isIndicator(item: EntrySummary) {
-  return !!item.previewKey && (item.source === "loadingdev" || item.source === "genloaders");
+  return (
+    !!item.previewKey &&
+    (item.source === "loadingdev" || item.source === "genloaders" || isAmicroLoader(item))
+  );
 }
 
 export const indicators = entries.filter(isIndicator).sort((a, b) => a.name.localeCompare(b.name));

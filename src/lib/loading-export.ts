@@ -2,20 +2,19 @@ import hook from "./use-loading-indicator.ts?raw";
 import { loadingExample } from "./loading-code";
 import { controls, indicators, type Timing } from "./loading-lab";
 
-export function loadingContent(id: string, timing: Timing) {
+export function loadingContent(id: string, timing: Timing, amicro?: string) {
   if (!indicators.some((item) => item.id === id)) throw Error("Choose a live indicator");
   for (const { key, min, max } of controls) {
     const value = timing[key];
     if (!Number.isInteger(value) || value < min || value > max || value % 50 !== 0)
       throw Error("Invalid timing");
   }
-  const name = id.startsWith("loadingdev-") ? "LoadingIndicator" : "LoadingState";
-  return `"use client";
+  const name = id.startsWith("genloaders-") ? "LoadingState" : "LoadingIndicator";
+  if (id.startsWith("amicro-") !== !!amicro) throw Error("Missing or mismatched indicator source");
+  return `${amicro ?? '"use client";\n\n' + loadingExample(id, "lab")}
 
 import type { ReactNode } from "react";
 ${hook.trim()}
-
-${loadingExample(id, "lab")}
 
 // Pass your request's pending flag. No simulated delay is added to the request.
 export default function LoadingContent({ pending, children }: {

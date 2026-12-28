@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check, Download, Play, RotateCcw, Square } from "lucide-react";
 import { SPINNERS } from "loading-dev";
@@ -6,6 +6,8 @@ import { GenerativeIndicator } from "@/components/generative-indicator";
 import { CodeBlock } from "@/components/code-block";
 import { ProjectButton } from "@/components/project-button";
 import { downloadText } from "@/lib/download";
+import type { simulation } from "@/components/amicro-simulation";
+import { examplePackages, installLine } from "@/lib/project-packages";
 import { loadingContent } from "@/lib/loading-export";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
@@ -21,6 +23,37 @@ import {
   type Timing,
 } from "@/lib/loading-lab";
 
+type Simulation = Awaited<ReturnType<typeof simulation>>;
+
+function useSimulation(id: string | undefined) {
+  const [attempt, retry] = useState(0);
+  const [result, setResult] = useState<Simulation | { id: string; failed: true }>();
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    void import("@/components/amicro-simulation")
+      .then(({ simulation }) => simulation(id))
+      .then(
+        (data) => {
+          if (active) setResult(data);
+        },
+        () => {
+          if (active) setResult({ id, failed: true });
+        },
+      );
+    return () => {
+      active = false;
+    };
+  }, [id, attempt]);
+  return {
+    result: id === result?.id ? result : undefined,
+    retry: () => {
+      setResult(undefined);
+      retry(attempt + 1);
+    },
+  };
+}
+
 function Indicator({ id, paused }: { id: string; paused: boolean }) {
   if (id.startsWith("loadingdev-")) {
     const Spinner = SPINNERS[id.slice("loadingdev-".length) as keyof typeof SPINNERS];
@@ -29,24 +62,46 @@ function Indicator({ id, paused }: { id: string; paused: boolean }) {
   return <GenerativeIndicator id={id} paused={paused} />;
 }
 
-function Preview({ title, id, stage }: { title: string; id: string; stage: "idle" | Phase }) {
+function Preview({
+  title,
+  id,
+  stage,
+  view,
+}: {
+  title: string;
+  view?: ReactNode;
+  id: string;
+  stage: "idle" | Phase;
+}) {
   return (
     <div className="min-w-0 text-center">
       <h2 className="text-sm font-medium">{title}</h2>
       <div
         aria-hidden="true"
-        className="preview-dots my-3 grid h-36 place-items-center overflow-hidden rounded-xl border border-border bg-bg px-2 font-medium text-accent-text [overflow-wrap:anywhere]"
+        className="preview-dots my-3 grid h-36 grid-cols-1 place-items-center overflow-hidden rounded-xl border border-border bg-bg px-2 font-medium text-accent-text [overflow-wrap:anywhere]"
       >
         {stage === "done" ? (
           <Check size={32} />
         ) : stage === "waiting" ? null : (
           <>
-            <div className="min-w-0 max-w-full motion-reduce:hidden">
-              <Indicator
-                key={stage === "idle" ? "idle" : "run"}
-                id={id}
-                paused={stage === "idle"}
-              />
+            <div className="grid w-full min-w-0 grid-cols-1 place-items-center motion-reduce:hidden">
+              {view ? (
+                stage === "idle" ? (
+                  <img
+                    alt=""
+                    className="h-32 w-full max-w-60 rounded-lg object-contain invert dark:invert-0"
+                    src={import.meta.env.BASE_URL + "covers/" + id + ".webp"}
+                  />
+                ) : (
+                  view
+                )
+              ) : (
+                <Indicator
+                  key={stage === "idle" ? "idle" : "run"}
+                  id={id}
+                  paused={stage === "idle"}
+                />
+              )}
             </div>
             <span className="hidden text-sm motion-reduce:block">Loading…</span>
           </>
@@ -67,7 +122,7 @@ function Preview({ title, id, stage }: { title: string; id: string; stage: "idle
   );
 }
 
-function Comparison({ id, timing }: { id: string; timing: Timing }) {
+function Comparison({ id, timing, view }: { id: string; timing: Timing; view?: ReactNode }) {
   const [phase, setPhase] = useState<Phase | "idle">("idle");
   const cancel = useRef<() => void>(undefined);
   useEffect(() => () => cancel.current?.(), []);
@@ -83,10 +138,11 @@ function Comparison({ id, timing }: { id: string; timing: Timing }) {
       <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <Preview
           title="Immediate"
+          view={view}
           id={id}
           stage={phase === "waiting" ? "visible" : phase === "holding" ? "done" : phase}
         />
-        <Preview title="With delay" id={id} stage={phase} />
+        <Preview title="With delay" view={view} id={id} stage={phase} />
       </div>
       <div className="mt-5 flex justify-center">
         <Button size="md" onClick={toggle} className="w-full scroll-mt-24 sm:w-52">
@@ -176,7 +232,10 @@ function Timeline({ timing }: { timing: Timing }) {
 export default function LoadingLab() {
   const [params, setParams] = useSearchParams();
   const { indicator, timing } = labSettings(params);
-  const code = loadingContent(indicator.id, timing);
+  const amicro = indicator.source === "amicro";
+  const { result, retry } = useSimulation(amicro ? indicator.id : undefined);
+  const demo = result && "view" in result ? result : undefined;
+  const code = amicro && !demo ? undefined : loadingContent(indicator.id, timing, demo?.source);
   function adjust(key?: string, value?: string | number) {
     const next = new URLSearchParams(window.location.search);
     if (key && value !== undefined) next.set(key, String(value));
@@ -205,7 +264,7 @@ export default function LoadingLab() {
               value={indicator.id}
               onChange={(e) => adjust("indicator", e.target.value)}
             >
-              {(["loadingdev", "genloaders"] as const).map((source) => (
+              {(["loadingdev", "genloaders", "amicro"] as const).map((source) => (
                 <optgroup key={source} label={sourceById.get(source)!.name}>
                   {indicators
                     .filter((item) => item.source === source)
@@ -243,7 +302,25 @@ export default function LoadingLab() {
               </Button>
             ))}
           </div>
-          <Comparison key={params.toString()} id={indicator.id} timing={timing} />
+          {code ? (
+            <Comparison
+              key={params.toString()}
+              id={indicator.id}
+              timing={timing}
+              view={demo?.view}
+            />
+          ) : (
+            <div className="grid min-h-64 place-content-center justify-items-center gap-3 text-sm text-muted-fg">
+              {result ? (
+                <>
+                  <p role="alert">Couldn’t load this indicator.</p>
+                  <Button onClick={retry}>Retry</Button>
+                </>
+              ) : (
+                <p role="status">Preparing {indicator.name}…</p>
+              )}
+            </div>
+          )}
           <Timeline timing={timing} />
         </div>
         <section className="min-w-0 rounded-2xl border border-border bg-panel p-4 sm:p-6">
@@ -289,46 +366,51 @@ export default function LoadingLab() {
           </Link>
         </section>
       </div>
-      <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h2 className="font-semibold tracking-tight">Use in React</h2>
-            <p className="text-sm leading-relaxed text-muted-fg">
-              Pass your request’s pending state to <code>LoadingContent</code>. Only the ZIP demo
-              simulates the request.
-            </p>
+      {code && (
+        <section className="min-w-0 space-y-4 rounded-2xl border border-border bg-panel p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h2 className="font-semibold tracking-tight">Use in React</h2>
+              <p className="text-sm leading-relaxed text-muted-fg">
+                Pass your request’s pending state to <code>LoadingContent</code>. Only the ZIP demo
+                simulates the request.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <CopyButton key={code} text={code} label="Copy TSX" showLabel />
+              <ProjectButton items={[indicator]} settings={timing} />
+              <Button
+                type="button"
+                onClick={() => downloadText(code, "LoadingContent.tsx", "text/plain")}
+              >
+                <Download />
+                Download .tsx
+              </Button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <CopyButton key={code} text={code} label="Copy TSX" showLabel />
-            <ProjectButton items={[indicator]} settings={timing} />
-            <Button
-              type="button"
-              onClick={() => downloadText(code, "LoadingContent.tsx", "text/plain")}
-            >
-              <Download />
-              Download .tsx
-            </Button>
-          </div>
-        </div>
-        <details className="text-sm">
-          <summary className="cursor-pointer font-medium text-accent-text">
-            Install and view code
-          </summary>
-          <div className="mt-3 space-y-3">
-            <CodeBlock code={sourceById.get(indicator.source)!.install!} />
-            <code className="block overflow-x-auto rounded-lg bg-muted p-3 text-xs">
-              {"<LoadingContent pending={isFetching}>{results}</LoadingContent>"}
-            </code>
-            <pre
-              tabIndex={0}
-              aria-label="LoadingContent.tsx"
-              className="max-h-96 overflow-auto overscroll-contain rounded-lg bg-[#0d1117] p-4 text-xs leading-relaxed text-zinc-100"
-            >
-              <code>{code}</code>
-            </pre>
-          </div>
-        </details>
-      </section>
+          <details className="text-sm">
+            <summary className="cursor-pointer font-medium text-accent-text">
+              Install and view code
+            </summary>
+            <div className="mt-3 space-y-3">
+              {amicro && (
+                <p>Include this file in your Tailwind CSS sources to style the indicator.</p>
+              )}
+              <CodeBlock code={installLine(examplePackages(indicator))} />
+              <code className="block overflow-x-auto rounded-lg bg-muted p-3 text-xs">
+                {"<LoadingContent pending={isFetching}>{results}</LoadingContent>"}
+              </code>
+              <pre
+                tabIndex={0}
+                aria-label="LoadingContent.tsx"
+                className="max-h-96 overflow-auto overscroll-contain rounded-lg bg-[#0d1117] p-4 text-xs leading-relaxed text-zinc-100"
+              >
+                <code>{code}</code>
+              </pre>
+            </div>
+          </details>
+        </section>
+      )}
     </div>
   );
 }

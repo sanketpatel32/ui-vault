@@ -1,8 +1,20 @@
 export type AmicroSettings = { loaderScale: number; label: string };
 
-export function amicroProject(source: string, status: string, settings?: AmicroSettings) {
-  const scale = settings?.loaderScale ?? 100;
-  const label = settings?.label ?? "";
+const amicroLoaders = import.meta.glob<string>("../showcase/amicro/*/loader.tsx", {
+  query: "?raw",
+  import: "default",
+});
+
+export async function amicroProject(id: string, settings?: AmicroSettings | "lab") {
+  const load = amicroLoaders["../showcase/amicro/" + id.slice("amicro-".length) + "/loader.tsx"];
+  if (!load) throw Error("Missing loader");
+  const [source, { default: status }] = await Promise.all([
+    load(),
+    import("@/components/amicro-status.tsx?raw"),
+  ]);
+  const lab = settings === "lab";
+  const scale = lab ? 100 : (settings?.loaderScale ?? 100);
+  const label = lab ? "" : (settings?.label ?? "");
   if (
     !Number.isInteger(scale) ||
     scale < 50 ||
@@ -22,7 +34,9 @@ export function amicroProject(source: string, status: string, settings?: AmicroS
     source.replace(pragma, "").trim() +
     "\n\n" +
     status.trim() +
-    "\n\nexport default function LoadingIndicator({ label = " +
+    "\n\n" +
+    (lab ? "" : "export default ") +
+    "function LoadingIndicator({ label = " +
     safeLabel +
     ", scale = " +
     scale +

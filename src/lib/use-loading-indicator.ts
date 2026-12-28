@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import * as Hooks from "react";
 
 // Keep an already visible indicator on screen if a new request starts during the hold.
 export function useLoadingIndicator(pending: boolean, delay: number, minimum: number) {
-  const [visible, setVisible] = useState(false);
-  const shownAt = useRef<number | null>(null);
+  const [visible, setVisible] = Hooks.useState(false);
+  const shownAt = Hooks.useRef<number | null>(null);
 
-  useEffect(() => {
+  Hooks.useEffect(() => {
     if (pending === (shownAt.current !== null)) return;
     const wait = pending ? delay : Math.max(0, minimum - (performance.now() - shownAt.current!));
     const timer = setTimeout(() => {

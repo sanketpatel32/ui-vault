@@ -8,7 +8,7 @@ afterEach(() => {
 
 test("shared simulations accept only live loaders and valid slider stops", () => {
   expect(pageTitle("/loaders/")).toBe("Loading Lab · UI Vault");
-  expect(indicators).toHaveLength(107);
+  expect(indicators).toHaveLength(239);
   for (const { id } of indicators)
     expect(labSettings(new URLSearchParams({ indicator: id })).indicator.id).toBe(id);
   const settings = labSettings(

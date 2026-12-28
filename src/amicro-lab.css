@@ -1,0 +1,5 @@
+/* Only the selected Amicro simulation needs these utilities in the main document. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./showcase/amicro/*/loader.tsx";
+@custom-variant dark (&:where(.dark, .dark *));

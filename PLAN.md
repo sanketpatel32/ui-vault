@@ -712,6 +712,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Expose 132 licensed snapshots with scalable previews, editable status text, reduced-motion fallbacks and self-contained React exports. Keep entrance timing and CSS separate from loading animations.
 
+## Amicro in Loading Lab (0.113.0)
+
+- [x] Compare immediate and delayed feedback with 239 indicators. Wait for the selected animation before timing it and export its licensed React code with the same timing and dependencies.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

@@ -6,7 +6,7 @@ import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./char
 import { amicroProject, type AmicroSettings } from "./amicro-project";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
 import { loadingContent, loadingDemo } from "./loading-export";
-import type { Timing } from "./loading-lab";
+import { isAmicroLoader, type Timing } from "./loading-lab";
 import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
@@ -23,16 +23,8 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
   import: "default",
 });
 
-const amicroLoaders = import.meta.glob<string>("../showcase/amicro/*/loader.tsx", {
-  query: "?raw",
-  import: "default",
-});
-
 function isEntrance(item: EntrySummary) {
   return item.source === "amicro" && item.sourceCategory === "Entrance";
-}
-function isAmicroLoader(item: EntrySummary) {
-  return item.source === "amicro" && item.sourceCategory === "Loading";
 }
 
 function exampleLicense(item: EntrySummary) {
@@ -354,7 +346,11 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "\n## Split workspace\n\nUse the dropdowns to switch examples. Drag the divider or focus it and press the arrow keys. On narrow screens, the workspace opens stacked. Edit the initial panes and ratio in `src/main.tsx`. The layout uses react-resizable-panels (MIT).\n";
   }
   if (timing) {
-    files["src/LoadingContent.tsx"] = loadingContent(items[0].id, timing);
+    files["src/LoadingContent.tsx"] = loadingContent(
+      items[0].id,
+      timing,
+      isAmicroLoader(items[0]) ? await amicroProject(items[0].id, "lab") : undefined,
+    );
     files["README.md"] +=
       "\n## Loading timing\n\nCopy `src/LoadingContent.tsx` into your app. Use `<LoadingContent pending={isFetching}>{results}</LoadingContent>`. Only this demo simulates a network request.\n";
   }
@@ -376,14 +372,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
     items.map(async (item) => {
       const path = "src/examples/" + item.id + ".tsx";
       if (isAmicroLoader(item)) {
-        const load =
-          amicroLoaders["../showcase/amicro/" + item.id.slice("amicro-".length) + "/loader.tsx"];
-        if (!load) throw Error("Missing loader");
-        const [source, status] = await Promise.all([
-          load(),
-          import("@/components/amicro-status.tsx?raw"),
-        ]);
-        files[path] = amicroProject(source, status.default, loader);
+        files[path] = timing ? loadingDemo(timing.request) : await amicroProject(item.id, loader);
         return;
       }
       if (isEntrance(item)) {
