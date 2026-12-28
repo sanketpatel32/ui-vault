@@ -7,10 +7,10 @@
 - Notes: MIT (github.com/nolly-studio/cult-ui). The site fronts a bot challenge, so previews vendor the identical registry JSON committed at apps/www/public/r in the repo. Two docs/registry name mismatches were corrected during cataloging (fractal-grid, color-panels).
 - Cataloged in UI Vault: 77 entries
 ## Entries
-- **Hero Dithering** https://cult-ui.com/docs/components/hero-dithering — Split-layout hero section with responsive dithering shader visuals, CTA content, and tech stack badges. [MIT, live-previewable, category: hero]
+- **Hero Dithering** https://cult-ui.com/docs/components/hero-dithering — Test a moving dither pattern next to a responsive headline. Adjust the speed or pause it to inspect the layout. [MIT, live-previewable, category: hero]
 - **Hero Color Panels** https://cult-ui.com/docs/components/hero-color-panels — Split-layout hero section with responsive ColorPanels shader visuals, CTA content, and tech stack badges. [MIT, live-previewable, category: hero]
-- **Hero Heatmap** https://cult-ui.com/docs/components/hero-heatmap — Split-layout hero section with responsive Heatmap shader visuals (glowing gradient through an input shape), CTA content, and tech stack badges. [MIT, live-previewable, category: hero]
-- **Hero Liquid Metal** https://cult-ui.com/docs/components/hero-liquid-metal — Split-layout hero section with responsive LiquidMetal shader visuals, CTA content, and tech stack badges. [MIT, live-previewable, category: hero]
+- **Hero Heatmap** https://cult-ui.com/docs/components/hero-heatmap — Try a local logo with a glowing heatmap effect beside a responsive headline. Change the speed and pause the shader. [MIT, live-previewable, category: hero]
+- **Hero Liquid Metal** https://cult-ui.com/docs/components/hero-liquid-metal — Apply a moving liquid metal shader to a local logo. Try different speeds and compare the mobile and desktop hero layouts. [MIT, live-previewable, category: hero]
 - **Hero Static Radial Gradient** https://cult-ui.com/docs/components/hero-static-radial-gradient — Split-layout hero section with responsive StaticRadialGradient shader visuals, CTA content, and tech stack badges. [MIT, live-previewable, category: hero]
 - **Bg Media Hero** https://cult-ui.com/docs/components/bg-media — A full screen background media component for videos or images [MIT, live-previewable, category: backgrounds]
 - **Logo Carousel** https://cult-ui.com/docs/components/logo-carousel — An animated carousel component for displaying brand logos with smooth transitions. [MIT, live-previewable, category: sections-misc]

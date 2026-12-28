@@ -1,9 +1,12 @@
-import Demo from "./demo";
+import { HeroPreview } from "@/components/hero-preview";
+import { HeroDithering } from "./hero-dithering";
 
 export default function Preview() {
   return (
-    <div className="w-full">
-      <Demo />
-    </div>
+    <HeroPreview effect="Dithering" useLogo={false}>
+      {(content, speed) => (
+        <HeroDithering {...content} desktopShaderProps={{ speed }} mobileShaderProps={{ speed }} />
+      )}
+    </HeroPreview>
   );
 }

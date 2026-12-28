@@ -824,6 +824,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Load the existing CSS plugin in the preview stylesheet. Replace broken external sample paths with a local illustration, adjustable controls and JSX export.
 
+## Interactive shader previews (0.141.0)
+
+- [x] Fix missing shader artwork on GitHub Pages. Show a single hero instead of three sets of looping examples. Offer local logo tests, play and pause controls and speed settings.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

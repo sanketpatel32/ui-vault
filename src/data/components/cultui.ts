@@ -6,7 +6,7 @@ export const cultui: UIEntry[] = [
     id: "cultui-hero-dithering",
     name: "Hero Dithering",
     description:
-      "Split-layout hero section with responsive dithering shader visuals, CTA content, and tech stack badges.",
+      "Test a moving dither pattern next to a responsive headline. Adjust the speed or pause it to inspect the layout.",
     source: "cultui",
     sourceUrl: "https://cult-ui.com/docs/components/hero-dithering",
     sourceCategory: "Marketing & Heroes",
@@ -36,7 +36,7 @@ export const cultui: UIEntry[] = [
     id: "cultui-hero-heatmap",
     name: "Hero Heatmap",
     description:
-      "Split-layout hero section with responsive Heatmap shader visuals (glowing gradient through an input shape), CTA content, and tech stack badges.",
+      "Try a local logo with a glowing heatmap effect beside a responsive headline. Change the speed and pause the shader.",
     source: "cultui",
     sourceUrl: "https://cult-ui.com/docs/components/hero-heatmap",
     sourceCategory: "Marketing & Heroes",
@@ -51,7 +51,7 @@ export const cultui: UIEntry[] = [
     id: "cultui-hero-liquid-metal",
     name: "Hero Liquid Metal",
     description:
-      "Split-layout hero section with responsive LiquidMetal shader visuals, CTA content, and tech stack badges.",
+      "Apply a moving liquid metal shader to a local logo. Try different speeds and compare the mobile and desktop hero layouts.",
     source: "cultui",
     sourceUrl: "https://cult-ui.com/docs/components/hero-liquid-metal",
     sourceCategory: "Marketing & Heroes",
