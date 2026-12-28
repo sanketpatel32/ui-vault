@@ -1,11 +1,12 @@
-// Generates the two registry artifacts the app actually ships:
+// Generates the registry artifacts the app ships:
 //   1. src/data/entries.generated.ts — the bundled EntrySummary projection
 //      (every UIEntry minus `install`/`sourceUrl`, which only detail pages need).
 //   2. public/registry/<source>.json — the full per-source records, fetched on
 //      demand by the component detail page.
+//   3. src/data/selection-ids.generated.txt — permanent short-link positions.
 // Run: npm run registry:gen (also runs inside `npm run llms`, predev/prebuild).
 // Output is GENERATED — never hand-edit these files.
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fullEntries } from "../src/data/all";
@@ -45,6 +46,18 @@ export const entries = unpackSummaries(data as SummaryData);
 `,
 );
 console.log(`wrote src/data/entries.generated.ts (${summaries.length} entries)`);
+
+// Published links depend on these positions. Append new IDs, keeping retired ones
+// so older links resolve to a missing entry instead of an unrelated component.
+const dictionary = join(root, "src/data/selection-ids.generated.txt");
+const ids = readFileSync(dictionary, "utf8").trim().split(/\r?\n/);
+const positions = new Set(ids);
+if (positions.size !== ids.length || ids.some((id) => !/^[a-z0-9-]+$/.test(id)))
+  throw Error(
+    "Restore the original selection dictionary. Published links require stable positions.",
+  );
+for (const entry of summaries) positions.add(entry.id);
+writeFileSync(dictionary, [...positions].join("\n") + "\n");
 
 const registryDir = join(root, "public", "registry");
 mkdirSync(registryDir, { recursive: true });

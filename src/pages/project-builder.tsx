@@ -15,6 +15,7 @@ import {
 import { sourceById } from "@/lib/registry";
 import { searchEntries } from "@/lib/search";
 import { ProjectButton, WorkspaceButton } from "@/components/project-button";
+import { useCompactLink } from "@/lib/packed-picks";
 import { PhoneLink } from "@/components/phone-link";
 import { CopyButton } from "@/components/copy-button";
 import { QuickView } from "@/components/quick-view";
@@ -86,10 +87,10 @@ export default function ProjectBuilder() {
   const compatible = ids ? projectResults(projectExamples, "", "", ids).length : 0;
   const visible = shown.slice(0, limit);
   const additions = shown.filter((item) => !picked.has(item.id));
-  const link = new URL(
-    projectPath(items).slice(1),
-    new URL(import.meta.env.BASE_URL, window.location.origin),
-  ).href;
+  const link = useCompactLink(
+    new URL(projectPath(items).slice(1), new URL(import.meta.env.BASE_URL, window.location.origin))
+      .href,
+  );
 
   function apply(next: EntrySummary[]) {
     if (linked)

@@ -676,6 +676,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add scrubbable Markdown, highlighted code, a live equation, locally rendered diagrams and side-by-side CJK parsing. Generate runnable projects with scoped plugin dependencies and style instructions.
 
+## Smaller shared selections (0.104.0)
+
+- [x] Use permanent catalog numbers and consecutive ranges to shorten copied project links, shortlist links and dense QR codes. Keep older links working with bounded decoding.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

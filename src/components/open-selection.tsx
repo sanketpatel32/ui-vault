@@ -28,9 +28,9 @@ export function OpenSelection({ code }: { code: string }) {
       <EmptyState
         title="Couldn’t open this selection"
         description={
-          typeof DecompressionStream === "undefined"
+          !code.startsWith("i.") && typeof DecompressionStream === "undefined"
             ? "This browser can’t expand compact links. Try an updated browser or use the original link."
-            : "The compact link is incomplete or damaged. Try scanning again or use the original link."
+            : "This link may be incomplete or use a newer catalog. Refresh the page or scan the code again."
         }
         action={
           <Link className="vault-control" to="/">
