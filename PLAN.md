@@ -828,6 +828,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Fix missing shader artwork on GitHub Pages. Show a single hero instead of three sets of looping examples. Offer local logo tests, play and pause controls and speed settings.
 
+## Cult UI gallery and interaction fixes (0.142.0)
+
+- [x] Replace the external side panel video and dock thumbnails with local art, keep the dock in view on phones, support keyboard toggling in Family Button, improve feedback and canvas contrast, and add 14 checked covers.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

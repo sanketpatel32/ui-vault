@@ -30,7 +30,7 @@
 - **Expandable Screen** https://cult-ui.com/docs/components/expandable-screen — A full-screen expandable component with morphing animations using shared layout IDs for smooth transitions [MIT, live-previewable, category: micro-interactions]
 - **Expandable Card** https://cult-ui.com/docs/components/expandable — Expandable Card primitive to easily condense and expand details [MIT, live-previewable, category: micro-interactions]
 - **Morph Surface** https://cult-ui.com/docs/components/morph-surface — A morphing surface component with smooth animations, customizable dimensions, and configurable content [MIT, live-previewable, category: micro-interactions]
-- **Side Panel** https://cult-ui.com/docs/components/side-panel — A side panel that triggers an expansion animation. Useful for video components or learn more etc. [MIT, live-previewable, category: micro-interactions]
+- **Side Panel** https://cult-ui.com/docs/components/side-panel — Expand a compact trigger into a panel for extra content. Open the sample gallery and step through three illustrations. [MIT, live-previewable, category: micro-interactions]
 - **Family Drawer** https://cult-ui.com/docs/components/family-drawer — A multi-view drawer component with smooth animations, view navigation, and customizable content views [MIT, live-previewable, category: micro-interactions]
 - **Intro Disclosure** https://cult-ui.com/docs/components/intro-disclosure — A multi-step onboarding and feature introduction component with responsive design. [MIT, live-previewable, category: micro-interactions]
 - **Minimal Card** https://cult-ui.com/docs/components/minimal-card — A minimal image card with a clean caption area — a quiet content tile. [MIT, live-previewable, category: cards]

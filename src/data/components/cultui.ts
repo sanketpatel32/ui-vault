@@ -343,7 +343,7 @@ export const cultui: UIEntry[] = [
     id: "cultui-side-panel",
     name: "Side Panel",
     description:
-      "A side panel that triggers an expansion animation. Useful for video components or learn more etc.",
+      "Expand a compact trigger into a panel for extra content. Open the sample gallery and step through three illustrations.",
     source: "cultui",
     sourceUrl: "https://cult-ui.com/docs/components/side-panel",
     sourceCategory: "Expandable Widgets",
