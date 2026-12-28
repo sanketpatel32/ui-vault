@@ -11,6 +11,7 @@ import {
 import { formatContrast } from "@/lib/accent";
 import { downloadText } from "@/lib/download";
 import { ReorderList } from "@/showcase/dndkit/reorder-list";
+import { GradientDownload } from "./gradient-download";
 import { ColorField } from "./color-field";
 import { CopyButton } from "./copy-button";
 import { Modal } from "./modal";
@@ -208,30 +209,31 @@ export default function GradientEditor({
             )}
           </ReorderList>
         </div>
-      </div>
-      <div className="mt-5 space-y-3 border-t border-border pt-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <CopyButton key={css} label="Copy gradient CSS" text={css} showLabel />
-          <button
-            type="button"
-            className="vault-control"
-            onClick={() => downloadText(css, "gradient.css", "text/css")}
-          >
-            <Download size={15} />
-            Download CSS
-          </button>
-          <CopyButton key={link.href} text={link.href} label="Copy gradient link" showLabel />
-          <button
-            type="button"
-            onClick={(e) => e.currentTarget.closest("dialog")?.close()}
-            className="vault-control @min-[41rem]:hidden"
-          >
-            Done
-          </button>
+        <div className="min-w-0 space-y-3 border-t border-border pt-4 @min-[41rem]:col-span-2">
+          <GradientDownload settings={settings} />
+          <div className="flex flex-wrap items-center gap-2">
+            <CopyButton key={css} label="Copy gradient CSS" text={css} showLabel />
+            <button
+              type="button"
+              className="vault-control"
+              onClick={() => downloadText(css, "gradient.css", "text/css")}
+            >
+              <Download size={15} />
+              Download CSS
+            </button>
+            <CopyButton key={link.href} text={link.href} label="Copy gradient link" showLabel />
+            <button
+              type="button"
+              onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+              className="vault-control @min-[41rem]:hidden"
+            >
+              Done
+            </button>
+          </div>
+          <p className="text-xs text-muted-fg">
+            The link includes your palette and gradient settings. Your image stays on this device.
+          </p>
         </div>
-        <p className="text-xs text-muted-fg">
-          The link includes your palette and gradient settings. Your image stays on this device.
-        </p>
       </div>
     </Modal>
   );

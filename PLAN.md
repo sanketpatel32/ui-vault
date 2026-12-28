@@ -764,6 +764,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Build linear and radial gradients using extracted swatches, reorder up to six stops, sample text contrast between stops and undo adjustments. Export CSS and share a palette and gradient without the input image.
 
+## Gradient image downloads (0.126.0)
+
+- [x] Export just the gradient as SVG or PNG, matching CSS angles and radial sizing. Include common aspect ratios, bounded custom dimensions, SVG copy and a background-only preview.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
