@@ -258,7 +258,8 @@ export const kiboui: UIEntry[] = [
   {
     id: "kiboui-image-zoom",
     name: "Image Zoom",
-    description: "Image zoom is a component that allows you to zoom in on an image.",
+    description:
+      "Open a local screenshot or photo and zoom in with a click or keyboard. Press Escape to return.",
     source: "kiboui",
     sourceUrl: "https://www.kibo-ui.com/components/image-zoom",
     sourceCategory: "Images",
@@ -389,12 +390,13 @@ export const kiboui: UIEntry[] = [
   {
     id: "kiboui-comparison",
     name: "Comparison",
-    description: "A slider-based component for comparing two items in an overlay.",
+    description:
+      "Compare before and after screenshots with a draggable divider or the arrow keys. Swap sides, fit or fill, or use one image to check grayscale.",
     source: "kiboui",
     sourceUrl: "https://www.kibo-ui.com/components/comparison",
     sourceCategory: "Other",
     category: "micro-interactions",
-    tags: ["kibo"],
+    tags: ["kibo", "before", "after", "compare", "image", "screenshot", "slider"],
     license: "mit",
     previewMode: "live",
     install: "npx kibo-ui add comparison",

@@ -86,7 +86,7 @@
 - **Popover** https://cult-ui.com/docs/components/popover — A headless popover animation component with customizable options. [MIT, live-previewable, category: overlays]
 - **Popover Form** https://cult-ui.com/docs/components/popover-form — A headless popover form animation component with customizable options. [MIT, live-previewable, category: overlays]
 - **YouTube Video Player** https://cult-ui.com/docs/components/youtube-video-player — A modern YouTube video player component with expandable modal view, custom thumbnails, and smooth animations. [MIT, live-previewable, category: overlays]
-- **Image Zoom** https://www.kibo-ui.com/components/image-zoom — Image zoom is a component that allows you to zoom in on an image. [MIT, live-previewable, category: overlays]
+- **Image Zoom** https://www.kibo-ui.com/components/image-zoom — Open a local screenshot or photo and zoom in with a click or keyboard. Press Escape to return. [MIT, live-previewable, category: overlays]
 - **Video Player** https://www.kibo-ui.com/components/video-player — A composable, shadcn/ui styled video player component that uses the media-chrome library. [MIT, live-previewable, category: overlays]
 - **Dialog Stack** https://www.kibo-ui.com/components/dialog-stack — Composable stacked dialogs, useful for creating a wizard, nested form or multi-step process. It provides a consistent layout and styling for each dialog, and includes navigation components to move between them. [MIT, live-previewable, category: overlays]
 - **Alert Dialog** https://ui-sdk.dev/docs/react/components/alert-dialog — Ask someone to confirm an action before you continue. Headless and styling-agnostic — bring your own Tailwind classes. [Free, live-previewable, category: overlays]

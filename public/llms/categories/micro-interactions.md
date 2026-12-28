@@ -115,7 +115,7 @@
 - **Cursor** https://www.kibo-ui.com/components/cursor — A cursor component, great for realtime interactive applications. [MIT, live-previewable, category: micro-interactions]
 - **Stories** https://www.kibo-ui.com/components/stories — A carousel of friends' stories, in video, image or avatar format. [MIT, live-previewable, category: micro-interactions]
 - **Reel** https://www.kibo-ui.com/components/reel — A composable, Instagram-style Reel component with progress indicators and navigation controls. [MIT, live-previewable, category: micro-interactions]
-- **Comparison** https://www.kibo-ui.com/components/comparison — A slider-based component for comparing two items in an overlay. [MIT, live-previewable, category: micro-interactions]
+- **Comparison** https://www.kibo-ui.com/components/comparison — Compare before and after screenshots with a draggable divider or the arrow keys. Swap sides, fit or fill, or use one image to check grayscale. [MIT, live-previewable, category: micro-interactions]
 - **Deck** https://www.kibo-ui.com/components/deck — A Tinder-like swipeable card stack component with smooth animations. [MIT, live-previewable, category: micro-interactions]
 - **Glimpse** https://www.kibo-ui.com/components/glimpse — A component that shows a preview of a URL when hovering over a link. [MIT, live-previewable, category: micro-interactions]
 - **Marquee** https://www.kibo-ui.com/components/marquee — Marquees are a great way to show a list of items in a horizontal scrolling motion. [MIT, live-previewable, category: micro-interactions]

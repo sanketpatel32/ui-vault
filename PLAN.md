@@ -812,6 +812,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Replace oversized static links with a local QR generator, encoder-based validation, correction levels and reusable SVG, PNG and JSX output.
 
+## Screenshot comparison and zoom (0.138.0)
+
+- [x] Compare local images, reverse them, fit the complete canvas or fill the viewport. Keep the divider keyboard and touch accessible. Zoom into local screenshots and release object URLs on reset or close.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

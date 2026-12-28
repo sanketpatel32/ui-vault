@@ -32,15 +32,19 @@ export function scaledSize(width: number, height: number) {
   };
 }
 
-// Decode a local raster and write only its pixels. File paths and camera metadata
-// are never used to generate an asset name or included in the gallery settings.
-export async function processPhoto(file: File) {
+export async function decodePhoto(file: File) {
   if (!["image/png", "image/webp", "image/jpeg"].includes(file.type))
     throw Error("Choose a PNG, JPEG or WebP image.");
   if (file.size > 12 * 1024 * 1024) throw Error("Choose a file under 12 MB.");
-  const bitmap = await createImageBitmap(file).catch(() => {
+  return createImageBitmap(file).catch(() => {
     throw Error("This image could not be decoded.");
   });
+}
+
+// Decode a local raster and write only its pixels. File paths and camera metadata
+// are never used to generate an asset name or included in the gallery settings.
+export async function processPhoto(file: File) {
+  const bitmap = await decodePhoto(file);
   try {
     const canvas = document.createElement("canvas");
     const { width, height } = scaledSize(bitmap.width, bitmap.height);

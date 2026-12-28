@@ -1,36 +1,152 @@
+import { useState } from "react";
+import { ArrowLeftRight, RotateCcw } from "lucide-react";
+import { PhotoButton } from "@/components/local-photo";
+import { useLocalPhoto } from "@/lib/use-local-photo";
+import { Button } from "@/components/ui/button";
 import { Comparison, ComparisonHandle, ComparisonItem } from "./index";
 
+const sample = {
+  src: import.meta.env.BASE_URL + "demo-samples/ridgeline.svg",
+  width: 1000,
+  height: 650,
+};
+
 export default function Preview() {
+  const before = useLocalPhoto();
+  const after = useLocalPhoto();
+  const [reversed, reverse] = useState(false);
+  const [position, setPosition] = useState(50);
+  const [fill, setFill] = useState(false);
+  const error = before.error || after.error;
+  const first = before.photo ?? after.photo ?? sample;
+  const pair = [
+    { label: "Before", image: first, muted: !before.photo },
+    { label: "After", image: after.photo ?? sample, muted: false },
+  ];
+  if (reversed) pair.reverse();
+  function reset() {
+    reverse(false);
+    setPosition(50);
+    setFill(false);
+    before.clear();
+    after.clear();
+  }
   return (
-    <div className="w-full">
-      <div className="flex min-h-48 items-center justify-center p-6">
-        <div className="relative h-56 w-full max-w-md overflow-hidden rounded-lg border border-border">
-          <Comparison className="size-full">
-            <ComparisonItem position="left">
+    <div className="grid w-full min-w-0 max-w-2xl grid-cols-1 gap-3">
+      <div
+        className="relative mx-auto w-full overflow-hidden rounded-xl border border-border bg-panel focus-within:ring-2 focus-within:ring-ring"
+        style={{
+          aspectRatio: first.width + "/" + first.height,
+          maxWidth: fill
+            ? undefined
+            : "max(15rem, calc((100dvh - 10rem) * " + first.width / first.height + "))",
+          maxHeight: "max(11rem, calc(100dvh - 10rem))",
+          minHeight: "9rem",
+        }}
+      >
+        <Comparison
+          className="pointer-events-none size-full"
+          role="presentation"
+          tabIndex={undefined}
+          aria-label={undefined}
+          aria-valuemin={undefined}
+          aria-valuemax={undefined}
+          aria-valuenow={undefined}
+        >
+          {pair.map(({ label, image, muted }, index) => (
+            <ComparisonItem
+              key={label}
+              position={index === 0 ? "right" : "left"}
+              style={{
+                clipPath:
+                  index === 0
+                    ? "inset(0 " + (100 - position) + "% 0 0)"
+                    : "inset(0 0 0 " + position + "%)",
+              }}
+            >
               <img
-                alt="Original photo"
-                className="size-full object-cover"
-                src="https://picsum.photos/seed/kibo-compare/800/450"
+                className={"size-full " + (fill ? "object-cover" : "object-contain")}
+                alt=""
+                src={image.src}
+                style={{ filter: muted ? "grayscale(1)" : undefined }}
               />
             </ComparisonItem>
-            <ComparisonItem position="right">
-              <img
-                alt="Desaturated photo"
-                className="size-full object-cover"
-                src="https://picsum.photos/seed/kibo-compare/800/450"
-                style={{ filter: "grayscale(1) contrast(1.05)" }}
-              />
-            </ComparisonItem>
-            <ComparisonHandle />
-          </Comparison>
-          <span className="pointer-events-none absolute bottom-2 left-2 z-50 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
-            Color
+          ))}
+          <ComparisonHandle style={{ left: position + "%" }} />
+        </Comparison>
+        {pair.map(({ label, muted }, i) => (
+          <span
+            key={label}
+            className={
+              "absolute bottom-2 rounded-full bg-black/75 px-2 py-1 text-xs text-white " +
+              (i === 0 ? "left-2" : "right-2")
+            }
+          >
+            {label}
+            {muted ? " · grayscale" : ""}
           </span>
-          <span className="pointer-events-none absolute right-2 bottom-2 z-50 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
-            Grayscale
-          </span>
+        ))}
+        {/* One native range controls both clips and the grip, including touch and arrow keys. */}
+        <input
+          aria-label="Comparison divider"
+          aria-valuetext={
+            position + "% " + pair[0].label + ", " + (100 - position) + "% " + pair[1].label
+          }
+          type="range"
+          min={0}
+          max={100}
+          value={position}
+          onChange={(e) => setPosition(e.currentTarget.valueAsNumber)}
+          className="absolute inset-0 z-10 m-0 size-full cursor-ew-resize touch-pan-y opacity-0"
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        <PhotoButton label="Before" picker={before} />
+        <PhotoButton label="After" picker={after} />
+        <div className="flex items-center gap-1.5 pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11">
+          <Button
+            variant="outline"
+            type="button"
+            size="icon"
+            title="Swap images"
+            aria-label="Swap images"
+            onClick={() => reverse(!reversed)}
+          >
+            <ArrowLeftRight />
+          </Button>
+          <Button
+            variant="outline"
+            type="button"
+            className="px-3"
+            title={fill ? "Fit entire images" : "Fill the comparison area"}
+            onClick={() => setFill(!fill)}
+          >
+            {fill ? "Fit" : "Fill"}
+          </Button>
+          <Button
+            variant="outline"
+            type="button"
+            size="icon"
+            title="Reset comparison"
+            aria-label="Reset comparison"
+            onClick={reset}
+          >
+            <RotateCcw />
+          </Button>
         </div>
       </div>
+      {error ? (
+        <p role="alert" className="text-center text-xs text-warning-text">
+          {error}
+        </p>
+      ) : (
+        <p className="text-center text-xs leading-relaxed text-muted-fg">
+          Drag or use the arrow keys.{" "}
+          {before.photo && after.photo
+            ? "Both images stay local."
+            : "Choose two images or load After to check grayscale."}
+        </p>
+      )}
     </div>
   );
 }
