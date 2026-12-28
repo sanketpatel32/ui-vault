@@ -12,6 +12,8 @@ import {
 import { entries } from "@/data";
 import { sourceById } from "@/lib/registry";
 import { accentPair, contrast, formatContrast, parseHex, type Hex } from "@/lib/accent";
+import { SaveColors } from "@/components/save-colors";
+import { savedPalettes, useStore } from "@/lib/store";
 import { ColorField } from "@/components/color-field";
 import { gradientImage, readGradient, type Gradient } from "@/lib/gradient";
 import { ReadablePairs } from "@/components/readable-pairs";
@@ -201,6 +203,7 @@ function ImageSampler({
 
 export default function ColorLab() {
   const [params, setParams] = useSearchParams();
+  const saved = useStore(savedPalettes);
   const entry = covers.find((e) => e.id === params.get("cover")) ?? covers[0];
   const shared = readPalette(params.get("palette"));
   const [gradient, setGradient] = useState(() =>
@@ -298,21 +301,26 @@ export default function ColorLab() {
             Pick colors from a preview or paste a screenshot. Images stay in your browser.
           </p>
         </div>
-        <label className="vault-control relative overflow-hidden focus-within:ring-2 focus-within:ring-ring">
-          <ImageUp size={16} />
-          Open image
-          <input
-            type="file"
-            aria-label="Open image"
-            accept="image/png,image/webp,image/jpeg,image/avif"
-            className="absolute inset-0 w-full cursor-pointer opacity-0"
-            onChange={(e) => {
-              const f = e.currentTarget.files?.[0];
-              if (f) load(f);
-              e.currentTarget.value = "";
-            }}
-          />
-        </label>
+        <div className="flex flex-wrap gap-2">
+          <Link className="vault-control" to="/colors/saved">
+            Saved colors ({saved.length})
+          </Link>
+          <label className="vault-control relative overflow-hidden focus-within:ring-2 focus-within:ring-ring">
+            <ImageUp size={16} />
+            Open image
+            <input
+              type="file"
+              aria-label="Open image"
+              accept="image/png,image/webp,image/jpeg,image/avif"
+              className="absolute inset-0 w-full cursor-pointer opacity-0"
+              onChange={(e) => {
+                const f = e.currentTarget.files?.[0];
+                if (f) load(f);
+                e.currentTarget.value = "";
+              }}
+            />
+          </label>
+        </div>
       </header>
       {params.has("palette") && !shared && !local && (
         <p className="text-sm text-warning-text" role="alert">
@@ -589,6 +597,7 @@ export default function ColorLab() {
             </div>
           )}
           <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+            <SaveColors query={link.searchParams.toString()} />
             <CopyButton key={css} text={css} label="Copy CSS" showLabel />
             <button
               type="button"

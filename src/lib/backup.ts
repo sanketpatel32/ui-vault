@@ -3,6 +3,7 @@ import { entryById } from "./registry";
 import {
   itemNoteLimit,
   parseCollections,
+  parsePalettes,
   parseProjectDraft,
   parseSearches,
   parseSetups,
@@ -27,6 +28,7 @@ export function createBackup(
   searches?: SavedSearch[],
   setups?: NamedQuery[],
   progress?: Progress,
+  palettes?: NamedQuery[],
 ) {
   return JSON.stringify({
     format: "ui-vault",
@@ -35,6 +37,7 @@ export function createBackup(
     collections,
     searches,
     setups,
+    palettes,
     progress,
   });
 }
@@ -112,6 +115,14 @@ export function readBackup(text: string) {
     new Set(setups.map((s) => s.name.toLowerCase())).size !== setups.length
   )
     throw Error("A playground setup is invalid or duplicated.");
+  const colors = "palettes" in data ? data.palettes : [];
+  if (!Array.isArray(colors)) throw Error("The saved colors list is invalid.");
+  const palettes = parsePalettes(colors);
+  if (
+    palettes.length !== colors.length ||
+    new Set(palettes.map((item) => item.name.toLowerCase())).size !== palettes.length
+  )
+    throw Error("A saved palette or gradient is invalid or duplicated.");
   const projects = parseCollections(data.collections);
   const unavailable = new Set<string>();
   const names = new Set(projects.map((project) => project.name.toLowerCase()));
@@ -146,6 +157,7 @@ export function readBackup(text: string) {
     collections: projects,
     searches,
     setups,
+    palettes,
     progress: readProgress("progress" in data ? data.progress : undefined, unavailable),
     unavailable: unavailable.size,
   };
@@ -159,6 +171,7 @@ export function mergeBackup(
   pins: SavedSearch[] = [],
   layouts: NamedQuery[] = [],
   progress: Progress = emptyProgress,
+  colors: NamedQuery[] = [],
 ) {
   const existing = new Set(saved);
   const bookmarks = data.saved.filter((id) => !existing.has(id));
@@ -197,12 +210,23 @@ export function mergeBackup(
   }
   const searches = newQueries(data.searches, pins, renamed);
   const setups = newQueries(data.setups, layouts, renamed);
+  const palettes = newQueries(data.palettes, colors, renamed);
   const drafts = new Set(progress.draft),
     selected = new Set(progress.shortlist);
   const draft = data.progress.draft.filter((id) => !drafts.has(id));
   const shortlist = data.progress.shortlist.filter((id) => !selected.has(id));
   const comparisons = mergeBlindTests(progress.tests, data.progress.tests);
-  return { bookmarks, additions, renamed, searches, setups, draft, shortlist, comparisons };
+  return {
+    bookmarks,
+    additions,
+    renamed,
+    searches,
+    setups,
+    palettes,
+    draft,
+    shortlist,
+    comparisons,
+  };
 }
 
 function newQueries(incoming: NamedQuery[], pins: NamedQuery[], renamed: string[]) {

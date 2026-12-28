@@ -768,6 +768,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Export just the gradient as SVG or PNG, matching CSS angles and radial sizing. Include common aspect ratios, bounded custom dimensions, SVG copy and a background-only preview.
 
+## Saved colors (0.127.0)
+
+- [x] Name palettes and gradients, reopen them from a searchable local library and back them up without the original images. Merge restores without replacing existing colors or importing duplicates.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

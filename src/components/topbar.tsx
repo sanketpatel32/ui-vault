@@ -31,7 +31,8 @@ function SearchBox() {
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
   const allowScopes =
-    !pathname.startsWith("/source/") && !["/kits", "/collections", "/libraries"].includes(pathname);
+    !pathname.startsWith("/source/") &&
+    !["/kits", "/collections", "/libraries", "/colors/saved"].includes(pathname);
   const options = suggest && allowScopes ? librarySuggestions(value) : null;
   const expanded = !!options?.length;
   const optionId = (id: SourceId) => listId + "-" + id;
@@ -73,19 +74,21 @@ function SearchBox() {
       ? "Search this library…"
       : pathname === "/kits"
         ? "Search starter kits…"
-        : pathname === "/collections"
-          ? "Search collections, notes, components…"
-          : pathname.startsWith("/collections/")
-            ? "Search components and notes…"
-            : pathname === "/libraries"
-              ? "Search libraries…"
-              : pathname === "/shortlist"
-                ? "Search shortlisted components…"
-                : pathname === "/favorites"
-                  ? "Search saved components…"
-                  : pathname === "/recent"
-                    ? "Search recently viewed…"
-                    : "Search components, tags or @library…";
+        : pathname === "/colors/saved"
+          ? "Search names or hex colors…"
+          : pathname === "/collections"
+            ? "Search collections, notes, components…"
+            : pathname.startsWith("/collections/")
+              ? "Search components and notes…"
+              : pathname === "/libraries"
+                ? "Search libraries…"
+                : pathname === "/shortlist"
+                  ? "Search shortlisted components…"
+                  : pathname === "/favorites"
+                    ? "Search saved components…"
+                    : pathname === "/recent"
+                      ? "Search recently viewed…"
+                      : "Search components, tags or @library…";
   return (
     <form
       role="search"

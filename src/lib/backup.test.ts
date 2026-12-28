@@ -17,7 +17,33 @@ test("restores only local library fields, prunes retired IDs and preserves order
     unavailable: 1,
     searches: [],
     setups: [],
+    palettes: [],
   });
+});
+
+test("palettes and gradients merge safely and never import unexpected fields in their links", () => {
+  const mine = { name: "Sea", query: "palette=112233.ffffff" };
+  const other = {
+    name: "sea",
+    query: "palette=123456.abcdef.112233&gradient=radial.115.45.ffffff.123456.654321",
+  };
+  const make = (rows: (typeof mine)[]) => readBackup(createBackup([], [], [], [], undefined, rows));
+  const data = make([other]);
+  const merged = mergeBackup(data, [], [], [], [], undefined, [mine]);
+  expect(merged.palettes).toEqual([{ ...other, name: "sea (2)" }]);
+  expect(mergeBackup(data, [], [], [], [], undefined, [mine, ...merged.palettes]).palettes).toEqual(
+    [],
+  );
+  for (const extra of [
+    "&image=blob:local",
+    "&gradient=broken",
+    "&cover=private",
+    "&palette=333333.444444",
+  ]) {
+    expect(() => make([{ ...mine, query: mine.query + extra }])).toThrow();
+  }
+  expect(() => make([mine, other])).toThrow();
+  expect(() => make([mine, { ...mine, name: "duplicate" }])).toThrow();
 });
 
 test("previewing a conflicting backup preserves local edits and importing twice is safe", () => {

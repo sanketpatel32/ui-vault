@@ -11,6 +11,7 @@ import {
 import { formatContrast } from "@/lib/accent";
 import { downloadText } from "@/lib/download";
 import { ReorderList } from "@/showcase/dndkit/reorder-list";
+import { SaveColors } from "./save-colors";
 import { GradientDownload } from "./gradient-download";
 import { ColorField } from "./color-field";
 import { CopyButton } from "./copy-button";
@@ -212,6 +213,7 @@ export default function GradientEditor({
         <div className="min-w-0 space-y-3 border-t border-border pt-4 @min-[41rem]:col-span-2">
           <GradientDownload settings={settings} />
           <div className="flex flex-wrap items-center gap-2">
+            <SaveColors query={link.searchParams.toString()} />
             <CopyButton key={css} label="Copy gradient CSS" text={css} showLabel />
             <button
               type="button"

@@ -5,6 +5,7 @@ import {
   favorites,
   pinnedSearches,
   setups,
+  savedPalettes,
   useStore,
   blindTests,
   projectDraft,
@@ -19,6 +20,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
   const projects = useStore(collections);
   const pins = useStore(pinnedSearches);
   const layouts = useStore(setups);
+  const colors = useStore(savedPalettes);
   const saved = useStore(favorites);
   const draft = useStore(projectDraft);
   const shortlist = useStore(draftSelection);
@@ -29,8 +31,10 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
   const [message, setMessage] = useState("");
   const plan = useMemo(
     () =>
-      file ? mergeBackup(file, saved, projects, pins, layouts, { draft, shortlist, tests }) : null,
-    [file, saved, projects, pins, layouts, draft, shortlist, tests],
+      file
+        ? mergeBackup(file, saved, projects, pins, layouts, { draft, shortlist, tests }, colors)
+        : null,
+    [file, saved, projects, pins, layouts, draft, shortlist, tests, colors],
   );
   const counts = plan
     ? [
@@ -38,6 +42,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
         ["Collections", plan.additions.length],
         ["Pinned searches", plan.searches.length],
         ["Playground setups", plan.setups.length],
+        ["Saved colors", plan.palettes.length],
         ["Draft examples", plan.draft.length],
         ["Shortlist items", plan.shortlist.length],
         ["Blind test answers", plan.comparisons.restored],
@@ -70,6 +75,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
     if (plan.draft.length) projectDraft.replace([...draft, ...plan.draft]);
     if (plan.shortlist.length) draftSelection.replace([...shortlist, ...plan.shortlist]);
     if (plan.comparisons.restored) blindTests.replace(plan.comparisons.tests);
+    if (plan.palettes.length) savedPalettes.replace([...colors, ...plan.palettes]);
     if (plan.setups.length) setups.replace([...layouts, ...plan.setups]);
     if (plan.searches.length) pinnedSearches.replace([...pins, ...plan.searches]);
     if (plan.additions.length) collections.replace([...plan.additions, ...projects]);
@@ -80,6 +86,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       favorites.isTemporary() ||
       pinnedSearches.isTemporary() ||
       setups.isTemporary() ||
+      savedPalettes.isTemporary() ||
       projectDraft.isTemporary() ||
       draftSelection.isTemporary() ||
       blindTests.isTemporary()
@@ -94,8 +101,9 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
       <div className="space-y-3">
         <h3 className="font-semibold">Download a backup</h3>
         <p className="leading-relaxed text-muted-fg">
-          Includes bookmarks, collections and notes, pinned searches, playground setups, your
-          project draft, shortlist and blind tests. Keep the JSON file private.
+          Includes bookmarks, collections and notes, pinned searches, palettes, gradients,
+          playground setups, your project draft, shortlist and blind tests. Keep the JSON file
+          private.
         </p>
         <Button
           type="button"
@@ -103,7 +111,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
           size="md"
           onClick={() =>
             downloadText(
-              createBackup(saved, projects, pins, layouts, { draft, shortlist, tests }),
+              createBackup(saved, projects, pins, layouts, { draft, shortlist, tests }, colors),
               backupFilename(),
               "application/json",
             )
@@ -113,6 +121,7 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
             !projects.length &&
             !pins.length &&
             !layouts.length &&
+            !colors.length &&
             !draft.length &&
             !shortlist.length &&
             !tests.length
@@ -196,6 +205,11 @@ function BackupDialog({ onClose }: { onClose: () => void }) {
             {plan.setups.length > 0 && (
               <p className="max-h-24 overflow-auto text-xs text-muted-fg [overflow-wrap:anywhere]">
                 Playground setups · {plan.setups.map((p) => p.name).join(" · ")}
+              </p>
+            )}
+            {plan.palettes.length > 0 && (
+              <p className="max-h-24 overflow-auto text-xs text-muted-fg [overflow-wrap:anywhere]">
+                Saved colors · {plan.palettes.map((p) => p.name).join(" · ")}
               </p>
             )}
             {plan.renamed.length > 0 && (

@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { paletteKey, readPalette } from "./palette";
+import { gradientKey, readGradient } from "./gradient";
 import { managers, type PackageManager } from "./install";
 import { viewportQuery, viewportSettings } from "./viewport";
 import { parseBlindTests, type BlindSession } from "./blind-test";
@@ -289,6 +291,19 @@ export type SavedSearch = NamedQuery;
 export function parseSearches(items: unknown[]) {
   return parseNamedQueries(items, searchKey);
 }
+// Save only canonical Color Lab settings, never an image URL or file metadata.
+export function parsePalettes(items: unknown[]) {
+  return parseNamedQueries(items, (params) => {
+    const palette = readPalette(params.get("palette"));
+    if (!palette) return "";
+    const result = new URLSearchParams({
+      palette: paletteKey(palette.bg, palette.fg, palette.colors),
+    });
+    const gradient = readGradient(params.get("gradient"));
+    if (gradient) result.set("gradient", gradientKey(gradient));
+    return result.toString();
+  });
+}
 export function parseSetups(items: unknown[]) {
   return parseNamedQueries(items, (params) => viewportQuery(viewportSettings(params, "dark")));
 }
@@ -316,6 +331,10 @@ function parseNamedQueries(items: unknown[], canonical: (params: URLSearchParams
 }
 
 export const pinnedSearches = localList("ui-vault:searches", parseSearches);
+export const savedPalettes = localList("ui-vault:palettes", parsePalettes);
+export function savePalette(query: string, name: string) {
+  saveNamed(savedPalettes, parsePalettes([{ query, name }])[0]);
+}
 export const setups = localList("ui-vault:playground-setups", parseSetups);
 
 function saveNamed(store: typeof setups, item: NamedQuery | undefined) {

@@ -37,6 +37,12 @@ export const sections = [
       "Pick colors from a screenshot, check text contrast and export your palette as CSS.",
   },
   {
+    path: "colors/saved",
+    title: "Saved colors",
+    description:
+      "Reopen named palettes and gradients saved in this browser, copy CSS and share colors.",
+  },
+  {
     path: "loaders",
     title: "Loading Lab",
     description: "Simulate fast and slow responses and compare loading indicator timing.",

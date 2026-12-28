@@ -14,6 +14,7 @@ import { Browse } from "@/pages/browse";
 import { NotFound } from "@/pages/not-found";
 import { Libraries } from "@/pages/source";
 
+const SavedColors = lazy(() => import("@/pages/saved-colors"));
 const ColorLab = lazy(() => import("@/pages/color-lab"));
 const ProjectBuilder = lazy(() => import("@/pages/project-builder"));
 const GalleryStudio = lazy(() => import("@/pages/gallery-studio"));
@@ -57,6 +58,7 @@ function Page({ selection }: { selection: Selection }) {
       <Route path="/kits" element={<Kits />} />
       <Route path="/kits/:slug" element={<KitDetail />} />
       <Route path="/colors" element={<ColorLab />} />
+      <Route path="/colors/saved" element={<SavedColors />} />
       <Route path="/builder" element={<ProjectBuilder sharedPick={sharedPick} />} />
       <Route path="/loaders" element={<LoadingLab />} />
       <Route path="/gallery" element={<GalleryStudio />} />
