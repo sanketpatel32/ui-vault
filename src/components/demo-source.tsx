@@ -207,7 +207,7 @@ function FileViewer({ code, path }: { code: string; path: string }) {
 
 type ProjectSource = Awaited<ReturnType<typeof import("@/lib/project-archive").projectSource>>;
 
-function Setup({ path, install }: { path: string; install: string }) {
+function Setup({ path, install, styles }: { path: string; install: string; styles: string }) {
   const name = path
     .split("/")
     .at(-1)!
@@ -224,6 +224,20 @@ function Setup({ path, install }: { path: string; install: string }) {
       <div className="mt-3 space-y-3 text-muted-fg">
         <p>Start with React 19 and Tailwind CSS 4. Install the same packages as the project ZIP.</p>
         <CodeBlock code={install} />
+        {styles && (
+          <>
+            <p>
+              Paste these lines into src/styles.css after the Tailwind import. Keep your own theme
+              colors if you already define them.
+            </p>
+            <div className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-border bg-bg p-3">
+              <pre className="min-w-0 flex-1 basis-60 whitespace-pre-wrap text-xs leading-relaxed text-fg [overflow-wrap:anywhere]">
+                {styles}
+              </pre>
+              <CopyButton text={styles} label="Copy CSS" />
+            </div>
+          </>
+        )}
         <p>Download the TSX file next to your app file. Import it as a default export.</p>
         <div className="flex items-start justify-between gap-2 rounded-lg border border-border bg-bg p-3">
           <pre className="min-w-0 whitespace-pre-wrap text-xs leading-relaxed text-fg [overflow-wrap:anywhere]">
@@ -318,7 +332,9 @@ export default function DemoSource({ previewKey }: { previewKey: string }) {
               : "Local demo files may import shared styles and utilities. Use the install command for your project."}
         </p>
       </div>
-      {code && project && !css && <Setup install={project.install} path={selected} />}
+      {code && project && !css && (
+        <Setup install={project.install} path={selected} styles={project.styles} />
+      )}
       {code ? (
         <FileViewer key={selected} path={selected} code={code} />
       ) : (

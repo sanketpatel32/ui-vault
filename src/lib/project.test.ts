@@ -26,7 +26,13 @@ test("projects keep ordered, distinct standalone examples and flag incompatible 
   ]);
   expect(projectPath([])).toBe("/builder");
   expect(readProject(null)).toEqual({ items: [], missing: 0 });
-  expect(projectExamples.every((item) => item.previewKey && item.license === "mit")).toBe(true);
+  expect(
+    projectExamples.every(
+      (item) =>
+        item.previewKey &&
+        (item.license === "mit" || (item.source === "streamdown" && item.license === "free")),
+    ),
+  ).toBe(true);
 });
 
 test("linked projects stay separate even when empty and only append new examples", () => {

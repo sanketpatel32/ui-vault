@@ -40,8 +40,29 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
       );
   }
   const chart = await projectSource("recharts-line-chart");
+  expect(chart.styles).toBe("");
   expect(chart.install).toMatch(/recharts@.+ react-is@/);
   await expect(projectSource("shadcn-button")).rejects.toThrow();
+});
+
+test("Streamdown projects ship exactly the runtime packages and style sources needed", async () => {
+  const examples = entries.filter((item) => item.source === "streamdown");
+  expect(examples).toHaveLength(5);
+  for (const item of examples) {
+    const plugin = item.id.slice("streamdown-".length);
+    const files = await projectFiles([item.id], "dark");
+    const names = Object.keys(JSON.parse(files["package.json"]).dependencies);
+    expect(names.filter((n) => n.startsWith("@streamdown/"))).toEqual(
+      plugin === "markdown" ? [] : ["@streamdown/" + plugin],
+    );
+    expect(names.includes("katex")).toBe(plugin === "math");
+    for (const name of names.filter((n) => n.includes("streamdown")))
+      expect(files["src/styles.css"]).toContain("/node_modules/" + name + "/dist/*.js");
+    expect(files["README.md"]).toContain("Apache-2.0");
+    const { styles } = await projectSource(item.id);
+    expect(styles).toMatch(/^@source /);
+    expect(files["src/styles.css"].endsWith(styles)).toBe(true);
+  }
 });
 
 test("panel examples include keyboard separators and a pinned React dependency", async () => {

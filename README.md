@@ -6,7 +6,7 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3257 entries · 25 categories · 41 sources · 1057 live previews**
+**3257 entries · 25 categories · 41 sources · 1062 live previews**
 
 </div>
 
@@ -55,6 +55,7 @@ UI Vault groups free React components from 41 libraries by purpose. It keeps fav
 - **Try a component** at phone width or full width, change its theme, replay animations
   and inspect, copy or download individual demo files. Find in file matches lines case-insensitively. Enter and Shift+Enter jump between matches. On examples with a project ZIP, Demo code opens the standalone TSX with the original settings, package versions and a usage example. Amicro also offers plain CSS. Local preview files can include UI Vault imports.
   Each entry also links to the original documentation and includes a copyable install command.
+- **[Streamdown](https://sanketpatel32.github.io/ui-vault/source/streamdown/)** lets you scrub a streaming message, try syntax highlighting, adjust a live equation, inspect diagrams and compare East Asian emphasis. Project ZIPs include the selected plugins and their Tailwind setup.
 - **Generative Loaders** previews 39 effects. Try your own text, adjust playback speed and copy a working React component with the required CSS import. Eight older entries explain which variants are unavailable in version 0.1.1.
 - **Its Hover** has 263 animated icons with adjustable size and color. Use Play on a touch screen, or copy or download a static SVG with attribution. Icon-only grids also offer direct SVG copying. Use Export icons on a filtered library, selection or collection to download the SVG files, sprite, usage guide and license in a ZIP. Demo code includes the upstream component and its types.
 - **Spinner previews** let you adjust size, duration and color on all 68 loading.dev indicators and copy a React component with those settings.

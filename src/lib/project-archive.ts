@@ -8,7 +8,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -24,6 +24,7 @@ const react = "19.2.8";
 const packages = {
   amicro: { "framer-motion": "13.1.1" },
   skullet: { skullet: "0.0.3" },
+  streamdown: { streamdown: "2.8.4" },
   panels: { "react-resizable-panels": "4.12.3" },
   daypicker: { "@daypicker/react": "10.0.1" },
   embla: { "embla-carousel-react": "8.6.0" },
@@ -36,6 +37,38 @@ const packages = {
   recharts: { recharts: "3.10.1", "react-is": react },
 };
 
+const streamPlugins: Record<string, Record<string, string>> = {
+  "streamdown-markdown": {},
+  "streamdown-code": { "@streamdown/code": "2.0.2" },
+  "streamdown-math": { "@streamdown/math": "1.1.0", katex: "0.19.4" },
+  "streamdown-cjk": { "@streamdown/cjk": "1.0.8" },
+  "streamdown-mermaid": { "@streamdown/mermaid": "2.0.0" },
+};
+
+function streamStyles(dependencies: Record<string, string>) {
+  if (!dependencies.streamdown) return "";
+  const deps = Object.keys(dependencies);
+  return (
+    deps
+      .filter((name) => name === "streamdown" || name.startsWith("@streamdown/"))
+      .map((name) => '@source "../node_modules/' + name + '/dist/*.js";')
+      .join("\n") +
+    `
+@theme inline {
+  --color-background: light-dark(#fff, #18181b);
+  --color-foreground: light-dark(#18181b, #fafafa);
+  --color-muted: light-dark(#f4f4f5, #27272a);
+  --color-muted-foreground: light-dark(#52525b, #d4d4d8);
+  --color-primary: light-dark(#0f766e, #5eead4);
+  --color-primary-foreground: light-dark(#fff, #0f172a);
+  --color-secondary: light-dark(#e4e4e7, #3f3f46);
+  --color-secondary-foreground: light-dark(#18181b, #fafafa);
+  --color-border: light-dark(#e4e4e7, #3f3f46);
+}
+`
+  );
+}
+
 function json(value: unknown) {
   return JSON.stringify(value, null, 2) + "\n";
 }
@@ -45,6 +78,10 @@ function manifest(items: EntrySummary[], split?: SplitLayout) {
   for (const item of items) {
     if (!Object.hasOwn(packages, item.source)) throw Error("Missing project dependencies");
     Object.assign(dependencies, packages[item.source as keyof typeof packages]);
+    if (item.source === "streamdown") {
+      if (!Object.hasOwn(streamPlugins, item.id)) throw Error("Unsupported Streamdown plugin");
+      Object.assign(dependencies, streamPlugins[item.id]);
+    }
   }
   if (split) Object.assign(dependencies, packages.panels);
   return json({
@@ -330,7 +367,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
           " · " +
           sourceById.get(item.source)!.name +
           " · " +
-          item.license.toUpperCase() +
+          (item.source === "streamdown" ? "Apache-2.0" : item.license.toUpperCase()) +
           " · src/examples/" +
           item.id +
           ".tsx",
@@ -338,6 +375,11 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       "",
     ].join("\n"),
   };
+  if (items.some((item) => item.source === "streamdown")) {
+    files["src/styles.css"] += streamStyles(JSON.parse(files["package.json"]).dependencies);
+    files["README.md"] +=
+      "\n## Streamdown\n\nKeep the @source directives from `src/styles.css` when copying the example. Streamdown and its plugins use Apache-2.0. See https://github.com/vercel/streamdown for documentation.\n";
+  }
   if (split) {
     files["src/SplitView.tsx"] = (await import("@/components/split-view.tsx?raw")).default;
     files["README.md"] +=
@@ -408,7 +450,7 @@ export async function projectSource(id: string) {
       ([path]) => path.startsWith("src/examples/") || path.startsWith("src/effects/"),
     ),
   );
-  return { snippets, install };
+  return { snippets, install, styles: streamStyles(dependencies) };
 }
 
 export async function projectArchive(...options: Parameters<typeof projectFiles>) {

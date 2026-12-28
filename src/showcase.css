@@ -2,6 +2,8 @@
    and the showcase together so both follow Tailwind's normal cascade order. */
 @import "./index.css";
 @source "./showcase";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/*/dist/*.js";
 
 /* Some upstream components read the shadcn tokens directly instead of using
    Tailwind's --color-* aliases. Include portals outside the preview wrapper. */

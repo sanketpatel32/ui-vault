@@ -672,6 +672,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compress only the ordered component IDs in long QR links, keep existing links working and reject malformed or oversized selections without changing local data.
 
+## Live Streamdown examples (0.103.0)
+
+- [x] Add scrubbable Markdown, highlighted code, a live equation, locally rendered diagrams and side-by-side CJK parsing. Generate runnable projects with scoped plugin dependencies and style instructions.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

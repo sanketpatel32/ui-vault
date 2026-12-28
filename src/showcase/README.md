@@ -1314,3 +1314,15 @@ Original UI Vault examples built with react-resizable-panels 4.12.3 (MIT).
 | `panels-resizable`         | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#group     | MIT     | 2026-12-28 |
 | `panels-resizable-sidebar` | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#panel     | MIT     | 2026-12-28 |
 | `panels-resizable-editor`  | https://github.com/bvaughn/react-resizable-panels/tree/4.12.3#separator | MIT     | 2026-12-28 |
+
+## Streamdown
+
+Original UI Vault examples built with Streamdown 2.8.4 and the official code, math, Mermaid and CJK plugins. All demos use local samples.
+
+| Preview               | Documentation                              | License    | Added      |
+| --------------------- | ------------------------------------------ | ---------- | ---------- |
+| `streamdown-markdown` | https://streamdown.ai/docs/getting-started | Apache-2.0 | 2026-12-28 |
+| `streamdown-code`     | https://streamdown.ai/docs/plugins/code    | Apache-2.0 | 2026-12-28 |
+| `streamdown-math`     | https://streamdown.ai/docs/plugins/math    | Apache-2.0 | 2026-12-28 |
+| `streamdown-mermaid`  | https://streamdown.ai/docs/plugins/mermaid | Apache-2.0 | 2026-12-28 |
+| `streamdown-cjk`      | https://streamdown.ai/docs/plugins/cjk     | Apache-2.0 | 2026-12-28 |
