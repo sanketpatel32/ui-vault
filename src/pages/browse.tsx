@@ -15,6 +15,7 @@ import { kits } from "@/data/kits";
 import { entries, type EntrySummary } from "@/data";
 import { categoryBySlug, entryById, sourceById } from "@/lib/registry";
 import { collections, draftSelection, favorites, recents, useStore } from "@/lib/store";
+import { readFilters, resetFilters, searchRecovery } from "@/lib/search-recovery";
 import { browseResults, liveOnly } from "@/lib/browse";
 import { isIndicator } from "@/lib/loading-lab";
 import { comparableDemos, controlName, nameKey } from "@/lib/alternatives";
@@ -44,6 +45,71 @@ const curated = [...entries].sort(
     Number(!!b.previewKey) - Number(!!a.previewKey) ||
     Number(!!b.featured) - Number(!!a.featured),
 );
+
+function SearchRecovery({
+  pool,
+  itemNotes,
+  category,
+  source,
+}: {
+  pool: EntrySummary[];
+  itemNotes?: Record<string, string>;
+  category?: string;
+  source?: string;
+}) {
+  const [params, setParams] = useSearchParams();
+  const { alternatives, unknown } = searchRecovery(params, pool, { source, category }, itemNotes);
+  const downloadable = params.get("zip") === "1" || params.get("tag") === "project-zip";
+  function change(next: URLSearchParams) {
+    document.getElementById("main")?.focus({ preventScroll: true });
+    setParams(next, { replace: true });
+  }
+  return (
+    <EmptyState
+      icon={<SearchX />}
+      title={
+        unknown
+          ? "Unknown library"
+          : downloadable
+            ? "No downloadable projects match"
+            : liveOnly(params)
+              ? "No live demos in these results"
+              : "No matching components"
+      }
+      description={
+        unknown
+          ? "Type @ and choose a library from the suggestions."
+          : alternatives.length
+            ? "Choose a change to see matching components."
+            : "Try another name or clear your search and filters."
+      }
+      action={
+        <div className="grid max-w-full gap-2">
+          {alternatives.map(({ label, count, params: next }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => change(next)}
+              className="flex min-h-11 items-center justify-between gap-4 rounded-lg border border-border bg-panel px-3 py-2 text-left text-sm font-medium"
+            >
+              <span>{label}</span>
+              <span className="shrink-0 text-xs tabular-nums text-accent-text">
+                {count.toLocaleString("en-US")} {count === 1 ? "result" : "results"}
+              </span>
+            </button>
+          ))}
+          <Button
+            variant="ghost"
+            className="min-h-11 whitespace-normal"
+            onClick={() => change(resetFilters(params))}
+          >
+            Clear search and filters
+          </Button>
+        </div>
+      }
+    />
+  );
+}
 
 function SearchMatches({ items }: { items: EntrySummary[] }) {
   const [params, setParams] = useSearchParams();
@@ -149,19 +215,8 @@ export function Browse({
     return saved ? rows.reverse() : rows;
   }, [collection, shared, ids, saved]);
   const items = useMemo(() => {
-    const get = (key: string) => params.get(key) ?? "";
     return browseResults(
-      {
-        q: get("q"),
-        src: sourceId ?? get("src"),
-        cat: slug ?? get("cat"),
-        lic: get("lic"),
-        tag: get("tag"),
-        stack: get("stack"),
-        sort: get("sort"),
-        live: liveOnly(params),
-        zip: get("zip") === "1",
-      },
+      readFilters(params, { source: sourceId, category: slug }),
       pool,
       project?.itemNotes,
     );
@@ -459,57 +514,12 @@ export function Browse({
             </Button>
           }
         />
-      ) : params.get("zip") === "1" || params.get("tag") === "project-zip" ? (
-        <EmptyState
-          icon={<SearchX />}
-          title="No downloadable projects match"
-          description="Remove the ZIP filter to see other components with your current search and filters."
-          action={
-            <Button
-              variant="outline"
-              onClick={() => {
-                const next = new URLSearchParams(params);
-                next.delete("zip");
-                if (next.get("tag") === "project-zip") next.delete("tag");
-                next.delete("page");
-                setParams(next, { replace: true });
-              }}
-            >
-              Remove ZIP filter
-            </Button>
-          }
-        />
-      ) : params.get("view") === "live" ? (
-        <EmptyState
-          icon={<SearchX />}
-          title="No live demos in these results"
-          description="Switch to the grid to include components with install instructions only."
-          action={
-            <Button
-              variant="outline"
-              onClick={() => {
-                const next = new URLSearchParams(params);
-                for (const key of ["live", "view", "page"]) next.delete(key);
-                setParams(next, { replace: true });
-              }}
-            >
-              Show all matching components
-            </Button>
-          }
-        />
       ) : (
-        <EmptyState
-          icon={<SearchX />}
-          title="No matching components"
-          description="Try a different search or remove a filter."
-          action={
-            <Button
-              variant="outline"
-              onClick={() => setParams(pick ? { pick } : {}, { replace: true })}
-            >
-              Clear search and filters
-            </Button>
-          }
+        <SearchRecovery
+          pool={pool}
+          source={sourceId}
+          category={slug}
+          itemNotes={project?.itemNotes}
         />
       )}
       {picking && <SelectionTray selection={picking} />}

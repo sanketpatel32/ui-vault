@@ -752,6 +752,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Complete @library filters by name or alias with the keyboard or pointer. Keep the current results while choosing a library and allow multiple scopes in one query.
 
+## Recover filtered searches (0.123.0)
+
+- [x] Count real matches when relaxing a filter. Keep compatible filters, list order and compact share codes. Recover from unknown library names without losing other scopes.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
