@@ -1,6 +1,7 @@
 /* Loaded only by the isolated preview document. Compile the common utilities
    and the showcase together so both follow Tailwind's normal cascade order. */
 @import "./index.css";
+@import "dither-plugin";
 @source "./showcase";
 @source "../node_modules/streamdown/dist/*.js";
 @source "../node_modules/@streamdown/*/dist/*.js";

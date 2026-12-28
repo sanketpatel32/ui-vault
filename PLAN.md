@@ -820,6 +820,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compare local screenshots in a worker and count pixels that exceed an adjustable RGBA threshold. Export the marked pixels at their original dimensions. Keep the slider available when dimensions differ.
 
+## Working Dither Image demo (0.140.0)
+
+- [x] Load the existing CSS plugin in the preview stylesheet. Replace broken external sample paths with a local illustration, adjustable controls and JSX export.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
