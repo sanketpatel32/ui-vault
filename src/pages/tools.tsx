@@ -57,6 +57,7 @@ function Tool({ id }: { id: string }) {
       <DemoFrame
         name={tool.title}
         previewKey={entry.previewKey}
+        forwardPaste
         theme={theme}
         className="block min-h-0 w-full flex-1 rounded-2xl border border-border"
       />

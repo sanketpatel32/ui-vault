@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeftRight, RotateCcw } from "lucide-react";
 import { PhotoButton } from "@/components/local-photo";
 import { PixelChanges } from "@/components/pixel-changes";
+import { useImageTransfer, comparisonSlot } from "@/lib/image-transfer";
 import { diffIssue } from "@/lib/pixel-diff";
 import { useLocalPhoto } from "@/lib/use-local-photo";
 import { Button } from "@/components/ui/button";
@@ -14,8 +15,17 @@ const sample = {
 };
 
 export default function Preview() {
-  const before = useLocalPhoto();
-  const after = useLocalPhoto();
+  const before = useLocalPhoto(false);
+  const after = useLocalPhoto(false);
+  useImageTransfer((files, target) => {
+    if (files.length > 1) {
+      void before.choose(files[0]);
+      void after.choose(files[1]);
+    } else {
+      const slot = comparisonSlot(target, !!before.photo || before.busy);
+      void (slot === "before" ? before : after).choose(files[0]);
+    }
+  });
   const [reversed, reverse] = useState(false);
   const [position, setPosition] = useState(50);
   const [fill, setFill] = useState(false);
@@ -167,8 +177,12 @@ export default function Preview() {
         <p className="text-center text-xs leading-relaxed text-muted-fg">
           Drag or use the arrow keys.{" "}
           {before.photo && after.photo
-            ? "Both images stay local."
-            : "Choose two images or load After to check grayscale."}
+            ? "Drop a replacement on Before or After."
+            : before.photo
+              ? "Paste or drop the second image for After."
+              : after.photo
+                ? "Paste or drop the original for Before."
+                : "Drop two files or paste images one at a time."}
         </p>
       )}
     </div>

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useImageTransfer } from "./image-transfer";
 import { decodePhoto } from "@/lib/gallery";
 
 export type Photo = { file: File; src: string; width: number; height: number };
 
 // Each picker owns its URL. Reversing the comparison only changes the order of
 // the images on screen, so both original files continue to work after a swap.
-export function useLocalPhoto() {
+export function useLocalPhoto(acceptTransfers = true) {
   const [photo, setPhoto] = useState<Photo>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -44,5 +45,6 @@ export function useLocalPhoto() {
     setError("");
     setBusy(false);
   }
+  useImageTransfer((files) => void choose(files[0]), acceptTransfers);
   return { photo, choose, clear, error, busy };
 }

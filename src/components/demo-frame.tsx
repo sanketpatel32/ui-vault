@@ -1,4 +1,11 @@
-import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { gradientImage, type Gradient } from "@/lib/gradient";
 import { version } from "@/lib/release";
 import { accentPair, type Accent, type Hex } from "@/lib/accent";
@@ -10,6 +17,7 @@ interface Props {
   dots?: boolean;
   backdrop?: Hex | Gradient;
   lazy?: boolean;
+  forwardPaste?: boolean;
   rtl?: boolean;
   text?: number;
   accent?: Accent;
@@ -27,6 +35,7 @@ export function DemoFrame({
   dots = true,
   backdrop,
   lazy = false,
+  forwardPaste = false,
   rtl = false,
   text = 100,
   accent = "default",
@@ -60,6 +69,32 @@ export function DemoFrame({
     root.style.setProperty("--accent-fg", accentInk ?? pair?.ink ?? "");
   }, [theme, dots, accent, rtl, text, accentInk, backdrop]);
   useLayoutEffect(apply, [apply]);
+  // A newly opened tool may not have focus inside its iframe yet. Only
+  // forward file pastes from the page background, never a search or dialog.
+  useEffect(() => {
+    if (!forwardPaste) return;
+    function paste(event: ClipboardEvent) {
+      if (
+        event.target !== document.body ||
+        event.defaultPrevented ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      const files = event.clipboardData?.files;
+      const target = frame.current?.contentDocument;
+      if (!files?.length || !target) return;
+      const data = new DataTransfer();
+      for (const file of files) data.items.add(file);
+      if (
+        !target.dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData: data, cancelable: true, bubbles: true }),
+        )
+      )
+        event.preventDefault();
+    }
+    window.addEventListener("paste", paste);
+    return () => window.removeEventListener("paste", paste);
+  }, [forwardPaste]);
   const url =
     import.meta.env.BASE_URL +
     "?" +

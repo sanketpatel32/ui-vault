@@ -1,5 +1,6 @@
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Download, ImagePlus, RotateCcw } from "lucide-react";
+import { useImageTransfer } from "@/lib/image-transfer";
 import { processPhoto } from "@/lib/gallery";
 import { downloadBlob } from "@/lib/download";
 import {
@@ -74,36 +75,7 @@ export function DevicePreview({
       if (ticket === request.current) setBusy(false);
     }
   }
-  // The preview owns this iframe. A click on the screen itself focuses the
-  // document, not the upload button, so listen on the frame's window.
-  const importImage = useEffectEvent((file: File) => void load(file));
-  useEffect(() => {
-    function paste(event: ClipboardEvent) {
-      const file = event.clipboardData?.files[0];
-      if (file) {
-        event.preventDefault();
-        importImage(file);
-      }
-    }
-    function drag(event: DragEvent) {
-      if (event.dataTransfer?.types.includes("Files")) event.preventDefault();
-    }
-    function drop(event: DragEvent) {
-      const file = event.dataTransfer?.files[0];
-      if (file) {
-        event.preventDefault();
-        importImage(file);
-      }
-    }
-    window.addEventListener("paste", paste);
-    window.addEventListener("dragover", drag);
-    window.addEventListener("drop", drop);
-    return () => {
-      window.removeEventListener("paste", paste);
-      window.removeEventListener("dragover", drag);
-      window.removeEventListener("drop", drop);
-    };
-  }, []);
+  useImageTransfer((files) => void load(files[0]));
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <div

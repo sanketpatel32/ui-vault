@@ -25,7 +25,7 @@ export function HeroPreview({
 }) {
   const [paused, setPaused] = useState(false);
   const [value, setValue] = useState(1);
-  const logo = useLocalPhoto();
+  const logo = useLocalPhoto(useLogo);
   const image = logo.photo?.src ?? import.meta.env.BASE_URL + "favicon.svg";
   return (
     <div className="isolate w-full min-w-0">

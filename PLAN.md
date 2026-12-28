@@ -852,6 +852,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Open 16 tools at full size from Explore, Quick jump or a direct link. Find a task by name, filter by group and keep frequent tools in Saved.
 
+## Paste and drop local images (0.148.0)
+
+- [x] Share image import handling across photo, logo and device tools. Drop two screenshots for a comparison or paste them one at a time. Keep the previous image on validation errors.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
