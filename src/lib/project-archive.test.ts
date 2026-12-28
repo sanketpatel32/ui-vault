@@ -113,6 +113,24 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("Sonner examples share the pinned package and isolate notifications by toaster ID", async () => {
+  const ids = entries.filter((item) => item.source === "sonner").map((item) => item.id);
+  expect(ids).toHaveLength(3);
+  const files = await projectFiles(ids, "dark");
+  expect(JSON.parse(files["package.json"]).dependencies.sonner).toBe("2.0.8");
+  expect(files["src/main.tsx"]).toContain('<Toaster id="examples"');
+  expect(files["src/main.tsx"].match(/Demo: withToaster/g)).toHaveLength(3);
+  const solo = await projectFiles([ids[0]], "dark");
+  expect(solo["src/main.tsx"]).not.toContain("Toaster");
+  for (const id of ids) {
+    const code = files["src/examples/" + id + ".tsx"];
+    expect(code).toContain('from "sonner"');
+    expect(code).toContain("id={channel}");
+    expect(code).toContain("toasterId: toasterId ?? channel");
+    expect(code).not.toContain("@/");
+  }
+});
+
 test("React Dropzone examples share one dependency and only load local files", async () => {
   const ids = entries.filter((item) => item.source === "dropzone").map((item) => item.id);
   expect(ids).toHaveLength(3);

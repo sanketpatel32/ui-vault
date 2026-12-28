@@ -958,6 +958,9 @@ const data: unknown = {
     {"source":"dropzone","category":"forms","tags":["dropzone","drag-and-drop","project-zip","attachment","file","validation","multiple"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"dropzone","category":"forms","tags":["dropzone","drag-and-drop","project-zip","image","preview","alt-text","dimensions"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
     {"source":"dropzone","category":"data-display","tags":["dropzone","drag-and-drop","project-zip","json","tree","inspector","file","search"],"sourceCategory":"File selection","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","success","warning","error","customize"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","inbox","undo","restore","action"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
+    {"source":"sonner","category":"feedback","tags":["sonner","toast","notification","project-zip","copy","clipboard","progress","retry","error"],"sourceCategory":"Notifications","license":"mit","previewMode":"live","thumbnail":true,"previewKey":true},
   ],
   rows: [
     [0,"reactbits-split-text","SplitText","Splits text into words or lines and reveals them with a smooth staggered animation as they enter the viewport."],
@@ -4222,6 +4225,9 @@ const data: unknown = {
     [950,"dropzone-file-upload","File Upload","Choose or drop up to five local documents. Check types and sizes, skip duplicates and remove attachments without uploading them."],
     [951,"dropzone-image-upload","Image Upload","Drop a JPEG, PNG or WebP image to check dimensions and size. Add alt text and copy the matching React image tag."],
     [952,"dropzone-json-explorer","JSON Explorer","Explore a local JSON file one level at a time. Filter keys, inspect values and select the JavaScript path to copy it."],
+    [953,"sonner-composer","Toast Composer","Choose a message, tone, position and duration. Preview the notification and copy React code with your settings."],
+    [954,"sonner-archive-undo","Archive with Undo","Archive messages and undo each action from its own notification. Restore a message even after the toast disappears."],
+    [955,"sonner-clipboard","Clipboard Feedback","Show progress and success for a real clipboard write. If access is blocked, select the text for manual copying and offer a retry."],
   ],
 };
 

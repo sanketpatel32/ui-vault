@@ -607,6 +607,22 @@ export const sources: Source[] = [
     color: "#fb923c",
   },
   {
+    id: "sonner",
+    name: "Sonner",
+    url: "https://sonner.emilkowal.ski/",
+    tagline: "Toast notifications and actions for React.",
+    description:
+      "Compose a toast, add an Undo action or show progress and recovery for a clipboard operation.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript"],
+    install: "npm install sonner@2",
+    installLabel: "npm",
+    notes:
+      "Original examples using Sonner 2.0.8 (MIT) with Tailwind CSS 4. Each example has its own toaster ID. Automatic clipboard writes require a secure context and permission.",
+    color: "#0d9488",
+  },
+  {
     id: "dropzone",
     name: "React Dropzone",
     url: "https://react-dropzone.js.org/",

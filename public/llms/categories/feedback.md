@@ -327,3 +327,6 @@
 - **Progress** https://base-ui.com/react/components/progress — Complete onboarding tasks and track how many steps are left in a setup checklist. [MIT, live-previewable, category: feedback]
 - **Meter** https://base-ui.com/react/components/meter — Inspect storage usage by toggling an optional backup in a quota meter. [MIT, live-previewable, category: feedback]
 - **Progress** https://www.radix-ui.com/primitives/docs/components/progress — Complete onboarding tasks and track how many steps are left in a setup checklist. [MIT, live-previewable, category: feedback]
+- **Toast Composer** https://sonner.emilkowal.ski/toast — Choose a message, tone, position and duration. Preview the notification and copy React code with your settings. [MIT, live-previewable, category: feedback]
+- **Archive with Undo** https://sonner.emilkowal.ski/toast — Archive messages and undo each action from its own notification. Restore a message even after the toast disappears. [MIT, live-previewable, category: feedback]
+- **Clipboard Feedback** https://sonner.emilkowal.ski/toast — Show progress and success for a real clipboard write. If access is blocked, select the text for manual copying and offer a retry. [MIT, live-previewable, category: feedback]

@@ -740,6 +740,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Find imported examples by name and library, distinguish exact from multiple matches, and change only filtered results across pages. Preserve overrides when editing a list.
 
+## Sonner notifications (0.120.0)
+
+- [x] Add a toast composer with reusable React code, reversible inbox actions and clipboard feedback with a manual fallback. Keep notifications scoped per example and include all three in project and component exports.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

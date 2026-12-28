@@ -6,11 +6,11 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3262 entries · 25 categories · 42 sources · 1199 live previews**
+**3265 entries · 25 categories · 43 sources · 1202 live previews**
 
 </div>
 
-UI Vault groups free React components from 42 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 43 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 
@@ -82,6 +82,8 @@ UI Vault groups free React components from 42 libraries by purpose. It keeps fav
 [Base UI](https://base-ui.com/react/overview/quick-start) and [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/getting-started) each have 14 live examples with standalone React and Tailwind CSS files. The first 12 examples cover the same interactions in both libraries.
 
 [Recharts](https://recharts.github.io/) has eight live chart examples with standalone TSX files.
+
+[Sonner](https://sonner.emilkowal.ski/) has three [notification examples](https://sanketpatel32.github.io/ui-vault/source/sonner/). Compose a toast, undo an archive action or handle clipboard errors.
 
 [React Dropzone](https://react-dropzone.js.org/) has three [local file examples](https://sanketpatel32.github.io/ui-vault/source/dropzone/). Validate attachments, build an image tag or inspect JSON without sending files to a server.
 

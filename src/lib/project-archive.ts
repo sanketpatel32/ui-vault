@@ -11,7 +11,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone,sonner}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -64,7 +64,23 @@ function groupName(i: number) {
   return "group-" + (Math.floor(i / pageSize) + 1);
 }
 
+const toastImport = 'import { Toaster } from "sonner";';
+const toastHost = '<Toaster id="examples" position="bottom-center" richColors closeButton />';
+function sharesToasts(items: EntrySummary[]) {
+  return items.filter((item) => item.source === "sonner").length > 1;
+}
+
 function app(items: EntrySummary[], split?: SplitLayout) {
+  const shared = sharesToasts(items);
+  const root = shared ? "<><App />" + toastHost + "</>" : "<App />";
+  const toastAdapter = shared
+    ? `${toastImport}
+
+function withToaster(Demo: React.ComponentType<{toasterId?:string}>) {
+  return function NotificationExample() { return <Demo toasterId="examples" />; };
+}
+`
+    : "";
   const gallery = items.length > pageSize;
   const imports = gallery
     ? ""
@@ -81,7 +97,8 @@ function app(items: EntrySummary[], split?: SplitLayout) {
           i +
           " })))"
         : "Example" + i;
-      return "  { title: " + title + ", Demo: " + demo + " },";
+      const render = shared && item.source === "sonner" ? "withToaster(" + demo + ")" : demo;
+      return "  { title: " + title + ", Demo: " + render + " },";
     })
     .join("\n");
   if (split)
@@ -90,7 +107,7 @@ import {createRoot} from "react-dom/client";
 import {SplitView, type SplitLayout} from "./SplitView";
 import "./styles.css";
 ${imports}
-
+${toastAdapter}
 const examples = [
 ${list}
 ];
@@ -114,13 +131,13 @@ function App(){
   </main>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(${root});
 `;
   return `import { ${gallery ? "lazy, Suspense, " : ""}useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 ${imports}
-
+${toastAdapter}
 const examples = [
 ${list}
 ];
@@ -204,7 +221,7 @@ ${
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(${root});
 `;
 }
 
@@ -430,6 +447,7 @@ export async function componentArchive(ids: string[], manager: PackageManager = 
   const { dependencies } = projectManifest(items);
   const styles = streamStyles(dependencies);
   const sample = items.length > pageSize ? items.slice(0, 1) : items;
+  const shared = sharesToasts(sample);
   result["ui-vault/README.md"] = [
     "# UI Vault components",
     "",
@@ -466,12 +484,20 @@ export async function componentArchive(ids: string[], manager: PackageManager = 
     "In `src/App.tsx`, keep the imports you need. Each example is a standalone default export.",
     "",
     "```tsx",
+    ...(shared ? [toastImport] : []),
     componentImports(sample),
     "",
     "export default function App() {",
     "  return (",
     '    <div className="grid w-full min-w-0 justify-items-center gap-6 p-4">',
-    ...sample.map((item) => "      <" + componentName(item.id) + " />"),
+    ...(shared ? ["      " + toastHost] : []),
+    ...sample.map(
+      (item) =>
+        "      <" +
+        componentName(item.id) +
+        (shared && item.source === "sonner" ? ' toasterId="examples"' : "") +
+        " />",
+    ),
     "    </div>",
     "  );",
     "}",

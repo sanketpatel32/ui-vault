@@ -3260,3 +3260,6 @@ numberflow-currency
 dropzone-file-upload
 dropzone-image-upload
 dropzone-json-explorer
+sonner-composer
+sonner-archive-undo
+sonner-clipboard

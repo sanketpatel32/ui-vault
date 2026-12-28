@@ -1336,6 +1336,16 @@ Original UI Vault examples built with @number-flow/react 0.6.2 (MIT). The origin
 | `numberflow-timer`    | https://number-flow.barvian.me/examples/#countdown | MIT     | 2026-12-28 |
 | `numberflow-currency` | https://number-flow.barvian.me/                    | MIT     | 2026-12-28 |
 
+## Sonner
+
+Original UI Vault notification examples using Sonner 2.0.8 (MIT). Each toaster has its own ID so the examples can run together.
+
+| Preview key           | Origin                             | License | Added      |
+| --------------------- | ---------------------------------- | ------- | ---------- |
+| `sonner-composer`     | https://sonner.emilkowal.ski/toast | MIT     | 2026-12-28 |
+| `sonner-archive-undo` | https://sonner.emilkowal.ski/toast | MIT     | 2026-12-28 |
+| `sonner-clipboard`    | https://sonner.emilkowal.ski/toast | MIT     | 2026-12-28 |
+
 ## React Dropzone
 
 Original UI Vault file selection examples using react-dropzone 20.1.1 (MIT). The previews read files inside the browser.
