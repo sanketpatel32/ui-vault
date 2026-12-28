@@ -1,9 +1,12 @@
 import { Safari } from "./safari";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-80">
-      <Safari url="magicui.design" className="size-full" />
-    </div>
+    <DevicePreview device="safari">
+      {(src, custom) => (
+        <Safari url={custom ? "Local preview" : "UI Vault"} imageSrc={src} className="w-full" />
+      )}
+    </DevicePreview>
   );
 }

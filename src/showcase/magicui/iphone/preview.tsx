@@ -1,9 +1,10 @@
 import { Iphone } from "./iphone";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-48">
-      <Iphone className="size-full" />
-    </div>
+    <DevicePreview device="iphone">
+      {(src) => <Iphone src={src} className="w-full" />}
+    </DevicePreview>
   );
 }

@@ -1,9 +1,10 @@
 import { Android } from "./android";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-48">
-      <Android className="size-full" />
-    </div>
+    <DevicePreview device="android">
+      {(src) => <Android width={380} height={830} src={src} className="h-auto w-full" />}
+    </DevicePreview>
   );
 }

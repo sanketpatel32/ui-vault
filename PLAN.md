@@ -796,6 +796,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Let Escape restore an expanded demo or dismiss its containing dialog after interacting inside the iframe. Leave keyboard handling to open menus and other controls that consume Escape.
 
+## Interactive device mockups (0.134.0)
+
+- [x] Populate Magic UI phone and browser frames with local sample screenshots. Accept dropped, pasted or selected images and let users fit or crop without saving the image.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

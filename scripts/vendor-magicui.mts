@@ -471,34 +471,37 @@ export default function Preview() {
 `;
     case "safari":
       return `import { Safari } from "./safari";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-80">
-      <Safari url="magicui.design" className="size-full" />
-    </div>
+    <DevicePreview device="safari">
+      {(src,custom) => <Safari url={custom ? "Local preview" : "UI Vault"} imageSrc={src} className="w-full" />}
+    </DevicePreview>
   );
 }
 `;
     case "iphone":
       return `import { Iphone } from "./iphone";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-48">
-      <Iphone className="size-full" />
-    </div>
+    <DevicePreview device="iphone">
+      {(src) => <Iphone src={src} className="w-full" />}
+    </DevicePreview>
   );
 }
 `;
     case "android":
       return `import { Android } from "./android";
+import { DevicePreview } from "@/components/device-preview";
 
 export default function Preview() {
   return (
-    <div className="relative w-48">
-      <Android className="size-full" />
-    </div>
+    <DevicePreview device="android">
+      {(src) => <Android width={380} height={830} src={src} className="h-auto w-full" />}
+    </DevicePreview>
   );
 }
 `;
