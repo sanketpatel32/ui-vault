@@ -20,6 +20,7 @@ export interface StudioDraft {
   title: string;
   tableTitle: string;
   accent: string;
+  additionalColors?: string[];
   fields: Fields;
   pageSize: number;
   included?: string[];
@@ -46,6 +47,7 @@ export function studioFile(draft: StudioDraft, template: boolean) {
       title,
       tableTitle,
       accent,
+      additionalColors: draft.additionalColors,
       fields,
       pageSize,
       included,
@@ -66,6 +68,7 @@ export function studioFile(draft: StudioDraft, template: boolean) {
     chart,
     title,
     accent,
+    additionalColors: draft.additionalColors,
     label: sheet.headers[fields.label],
     primary: draft.layout?.group === "count" ? undefined : primary,
     comparison,
@@ -172,6 +175,16 @@ export function readStudioFile(input: string, current: StudioDraft) {
     !/^#[a-f0-9]{6}$/i.test(accent)
   )
     throw Error("Invalid chart or color.");
+  const additionalColors = "additionalColors" in data ? data.additionalColors : undefined;
+  if (
+    additionalColors !== undefined &&
+    (!Array.isArray(additionalColors) ||
+      additionalColors.length > 7 ||
+      additionalColors.some(
+        (color: unknown) => typeof color !== "string" || !/^#[a-f0-9]{6}$/i.test(color),
+      ))
+  )
+    throw Error("Invalid chart colors.");
   const layout = readLayout("layout" in data ? data.layout : undefined);
   if (kind === "chart") {
     const count = layout?.group === "count";
@@ -190,7 +203,16 @@ export function readStudioFile(input: string, current: StudioDraft) {
     };
     chartSpec(chart, sheet, mapped, title, accent, layout);
     return {
-      draft: { ...current, chart, table: false, title, accent, layout, fields: mapped },
+      draft: {
+        ...current,
+        chart,
+        table: false,
+        title,
+        accent,
+        additionalColors,
+        layout,
+        fields: mapped,
+      },
       template: true,
     };
   }
@@ -214,6 +236,7 @@ export function readStudioFile(input: string, current: StudioDraft) {
     title,
     tableTitle,
     accent,
+    additionalColors,
     fields: { label: fields.label, primary: fields.primary, comparison: fields.comparison },
     pageSize,
     included,

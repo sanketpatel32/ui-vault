@@ -9,6 +9,7 @@ export interface ChartSpec {
   primary: string;
   comparison?: string;
   accent: string;
+  additionalColors?: string[];
   data: { label: string; value: number; other?: number }[];
 }
 
@@ -186,6 +187,25 @@ function arrange(rows: ChartSpec["data"], { group, sort, limit }: ChartLayout, d
   return points.slice(0, limit);
 }
 
+export const chartDefaults = [
+  "#38bdf8",
+  "#f59e0b",
+  "#8b5cf6",
+  "#2dd4bf",
+  "#f472b6",
+  "#84cc16",
+  "#fb7185",
+  "#a3a3a3",
+];
+
+// Keep explicit assignments in plot order. Fill any remaining slices without
+// repeating a chosen color, even when a preset matches a later slice.
+export function chartColors(chosen: string[]) {
+  const colors = chosen.map((color) => color.toLowerCase());
+  const fallback = [...chartDefaults.slice(1), "#818cf8", chartDefaults[0]];
+  return [...colors, ...fallback.filter((color) => !colors.includes(color))].slice(0, 8);
+}
+
 export function chartSpec(
   id: string,
   sheet: ReturnType<typeof readSheet>,
@@ -193,6 +213,7 @@ export function chartSpec(
   title: string,
   accent: string,
   layout: ChartLayout = originalLayout,
+  additionalColors: string[] = [],
 ): ChartSpec {
   const { headers, rows } = sheet;
   const { label, primary } = fields;
@@ -247,6 +268,14 @@ export function chartSpec(
   return {
     title: title.trim() || (count ? "Count by " + headers[label] : summary + headers[primary]),
     accent,
+    ...(donut || secondary !== -1
+      ? {
+          additionalColors: chartColors([accent, ...additionalColors]).slice(
+            1,
+            donut ? data.length : 2,
+          ),
+        }
+      : {}),
     primary: count ? "Count" : headers[primary],
     ...(secondary === -1 ? {} : { comparison: headers[secondary] }),
     data,

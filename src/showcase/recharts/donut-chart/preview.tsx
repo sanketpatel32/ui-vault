@@ -8,20 +8,14 @@ type ChartProps = {
   primary: string;
   comparison?: string;
   accent: string;
+  additionalColors?: string[];
   data: { label: string; value: number; other?: number }[];
 };
 
-export function Chart({ title, primary, accent, data }: ChartProps) {
-  const palette = [
-    accent,
-    "#f59e0b",
-    "#8b5cf6",
-    "#2dd4bf",
-    "#f472b6",
-    "#84cc16",
-    "#fb7185",
-    "#a3a3a3",
-  ];
+export function Chart({ title, primary, accent, additionalColors, data }: ChartProps) {
+  const palette = additionalColors
+    ? [accent, ...additionalColors]
+    : [accent, "#f59e0b", "#8b5cf6", "#2dd4bf", "#f472b6", "#84cc16", "#fb7185", "#a3a3a3"];
   return (
     <figure
       style={{

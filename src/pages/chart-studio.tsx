@@ -1,17 +1,9 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Check,
-  Code2,
-  Download,
-  Eye,
-  FolderOpen,
-  RotateCcw,
-  Upload,
-} from "lucide-react";
+import { ArrowUpRight, Code2, Download, Eye, FolderOpen, RotateCcw, Upload } from "lucide-react";
 import {
   chartSpec,
+  chartDefaults,
   suggestFields,
   tableSpec,
   exportTable,
@@ -34,6 +26,7 @@ import type { EntrySummary } from "@/data";
 import { entriesBySource, entryById, sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import { CopyButton } from "@/components/copy-button";
+import { ChartColors } from "@/components/chart-colors";
 import { StudioFiles } from "@/components/studio-files";
 import { ProjectButton } from "@/components/project-button";
 import { CodeBlock } from "@/components/code-block";
@@ -54,7 +47,7 @@ const templates = import.meta.glob<string>(
     import: "default",
   },
 );
-const palette = ["#38bdf8", "#14b8a6", "#8b5cf6", "#f43f5e", "#ea580c"];
+
 const defaults = { label: 0, primary: 1, comparison: -1 };
 const initialTitle = "Weekly traffic";
 
@@ -196,7 +189,8 @@ export default function ChartStudio() {
   const [text, setText] = useState(sampleSheet);
   const [manualFields, setFields] = useState<Fields>();
   const [title, setTitle] = useState(initialTitle);
-  const [accent, setAccent] = useState(palette[0]);
+  const [colors, setColors] = useState([chartDefaults[0]]);
+  const [accent, ...additionalColors] = colors;
   const [layout, setLayout] = useState<ChartLayout>(originalLayout);
   const [filesOpen, setFilesOpen] = useState(false);
   const [fileError, setFileError] = useState("");
@@ -214,7 +208,7 @@ export default function ChartStudio() {
     ? result(() =>
         isTable
           ? tableSpec(sheet.value!, included, tableTitle, pageSize)
-          : chartSpec(chart.id, sheet.value!, mapped, title, accent, layout),
+          : chartSpec(chart.id, sheet.value!, mapped, title, accent, layout, additionalColors),
       )
     : { error: sheet.error };
   function load(value: string) {
@@ -280,6 +274,7 @@ export default function ChartStudio() {
             title,
             tableTitle,
             accent,
+            additionalColors,
             pageSize,
             fields: sheet.value ? mapped : fields,
             layout,
@@ -291,7 +286,7 @@ export default function ChartStudio() {
             setText(next.text);
             setTableTitle(next.tableTitle);
             setTitle(next.title);
-            setAccent(next.accent);
+            setColors([next.accent, ...(next.additionalColors ?? [])]);
             setIncluded(next.included);
             setPageSize(next.pageSize);
             setFields(next.fields);
@@ -322,7 +317,7 @@ export default function ChartStudio() {
                 onClick={() => {
                   load(sampleSheet);
                   setTitle(initialTitle);
-                  setAccent(palette[0]);
+                  setColors([chartDefaults[0]]);
                 }}
               >
                 <RotateCcw size={14} />
@@ -601,28 +596,21 @@ export default function ChartStudio() {
                     </option>
                   ))}
                 </Select>
-                <div role="group" aria-label="Chart color" className="flex items-center gap-1">
-                  {palette.map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      aria-label={"Chart color " + color}
-                      title={color}
-                      aria-pressed={color === accent}
-                      onClick={() => setAccent(color)}
-                      className="grid size-9 cursor-pointer place-items-center rounded-full aria-pressed:ring-1 aria-pressed:ring-fg"
-                    >
-                      <span
-                        className="grid size-7 place-items-center rounded-full"
-                        style={{ background: color }}
-                      >
-                        {accent === color && (
-                          <Check className="text-white drop-shadow-sm" size={17} />
-                        )}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                {view.value && "data" in view.value && (
+                  <ChartColors
+                    key={chart.id}
+                    chosen={colors}
+                    change={setColors}
+                    labels={
+                      chart.id === "recharts-donut-chart"
+                        ? view.value.data.map((row) => row.label)
+                        : [
+                            view.value.primary,
+                            ...(view.value.comparison ? [view.value.comparison] : []),
+                          ]
+                    }
+                  />
+                )}
               </>
             )}
           </div>

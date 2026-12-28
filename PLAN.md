@@ -772,6 +772,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Name palettes and gradients, reopen them from a searchable local library and back them up without the original images. Merge restores without replacing existing colors or importing duplicates.
 
+## Chart colors (0.128.0)
+
+- [x] Edit each plotted series and donut position, apply local Color Lab palettes or gradient stops, and preserve chosen colors in drafts, chart templates, TSX files and React projects.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

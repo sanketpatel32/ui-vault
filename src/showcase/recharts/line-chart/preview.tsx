@@ -16,11 +16,12 @@ type ChartProps = {
   primary: string;
   comparison?: string;
   accent: string;
+  additionalColors?: string[];
   data: { label: string; value: number; other?: number }[];
 };
 
-export function Chart({ title, primary, comparison, accent, data }: ChartProps) {
-  const secondary = accent === "#f59e0b" ? "#818cf8" : "#f59e0b";
+export function Chart({ title, primary, comparison, accent, additionalColors, data }: ChartProps) {
+  const secondary = additionalColors?.[0] ?? (accent === "#f59e0b" ? "#818cf8" : "#f59e0b");
   return (
     <figure
       style={{

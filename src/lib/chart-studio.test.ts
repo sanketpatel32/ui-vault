@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import { entriesBySource } from "./registry";
-import { readSheet, chartSpec, exportChart, sampleSheet } from "./chart-studio";
+import { chartColors, readSheet, chartSpec, exportChart, sampleSheet } from "./chart-studio";
 
 const fields = { label: 0, primary: 1, comparison: 2 };
 function spec(text: string, kind = "line-chart") {
@@ -130,4 +130,18 @@ test("counts work without numeric columns and donut limits keep the full total",
       { ...config, group: "sum" },
     ),
   ).toThrow(/too large/);
+});
+
+test("additional chart colors follow plotted positions, avoid repeated defaults and omit unused settings", () => {
+  expect(new Set(chartColors(["#8B5CF6", "#2dd4bf"])).size).toBe(8);
+  const sheet = readSheet(sampleSheet);
+  const chosen = ["#123456", "#abcdef", "#cafeda"];
+  const chart = (id: string) =>
+    chartSpec("recharts-" + id + "-chart", sheet, fields, "", "#abcdef", undefined, chosen);
+  expect(chart("donut").additionalColors).toHaveLength(6);
+  expect(chart("donut").additionalColors?.slice(0, 3)).toEqual(chosen);
+  expect(chart("horizontal-bar").additionalColors).toBeUndefined();
+  expect(chart("area").additionalColors).toEqual(["#123456"]);
+  expect(chart("stacked-bar").additionalColors).toEqual(["#123456"]);
+  expect(chart("radar").additionalColors).toEqual(["#123456"]);
 });

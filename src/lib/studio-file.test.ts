@@ -93,3 +93,27 @@ test("grouping and ranking travel with a template applied to different rows, inc
     ).toThrow(/Invalid chart/);
   }
 });
+
+test("saved colors survive drafts and templates, while legacy files reset additional colors", () => {
+  const colors = ["#112233", "#4567ab"];
+  const custom = { ...state, additionalColors: colors };
+  for (const template of [true, false]) {
+    const file = studioFile(custom, template);
+    expect(readStudioFile(file, target).draft.additionalColors).toEqual(colors);
+    expect(
+      readStudioFile(studioFile(state, template), custom).draft.additionalColors,
+    ).toBeUndefined();
+    for (const additionalColors of [
+      null,
+      "#000000",
+      ["#123"],
+      [42],
+      Array(8).fill("#ffffff"),
+      ["red"],
+    ]) {
+      expect(() =>
+        readStudioFile(JSON.stringify({ ...JSON.parse(file), additionalColors }), state),
+      ).toThrow(/chart colors/);
+    }
+  }
+});
