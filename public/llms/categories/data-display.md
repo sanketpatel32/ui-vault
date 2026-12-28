@@ -15,7 +15,7 @@
 - **Avatar Circles** https://magicui.design/docs/components/avatar-circles — Overlapping row of avatar images, e.g. for social proof or user groups. [MIT, live-previewable, category: data-display]
 - **Dotted Map** https://magicui.design/docs/components/dotted-map — SVG dotted world map for visualizing geographic data. [MIT, live-previewable, category: data-display]
 - **Bar Chart** https://animata.design/docs/graphs/bar-chart — A sample bar chart for widgets/presentation [MIT, live-previewable, category: data-display]
-- **Donut Chart** https://animata.design/docs/graphs/donut-chart — A simple donut chart for showing progress. Useful for widget and bento grids. [MIT, live-previewable, category: data-display]
+- **Donut Chart** https://animata.design/docs/graphs/donut-chart — Adjust the progress slider to test a circular gauge at different percentages. [MIT, live-previewable, category: data-display]
 - **Gauge Chart** https://animata.design/docs/graphs/gauge-chart — This graph shows the progress in a donut chart with a gap at bottom. [MIT, live-previewable, category: data-display]
 - **Progress** https://animata.design/docs/graphs/progress — A sample progress graph for widgets/presentation. This is not a full-fledged chart library. Just use for presentation or as an interactive part of the app. [MIT, live-previewable, category: data-display]
 - **Ring Chart** https://animata.design/docs/graphs/ring-chart — A simple ring-chart chart as seen in iOS apps [MIT, live-previewable, category: data-display]

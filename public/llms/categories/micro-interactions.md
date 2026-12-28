@@ -54,7 +54,7 @@
 - **Fund Widget** https://animata.design/docs/widget/fund-widget — This component is a financial dashboard-like UI element for showing the current status of the funds. [MIT, live-previewable, category: micro-interactions]
 - **Live score** https://animata.design/docs/widget/live-score — Live score widget that displays the score of a match. [MIT, live-previewable, category: micro-interactions]
 - **Mobile Detail** https://animata.design/docs/widget/mobile-detail — A mobile-style detail widget card for showing a product or item summary. [MIT, live-previewable, category: micro-interactions]
-- **Music Widget** https://animata.design/docs/widget/music-widget — Widget to display music playing/paused. [MIT, live-previewable, category: micro-interactions]
+- **Music Widget** https://animata.design/docs/widget/music-widget — Preview playback controls, change the sample track and toggle the playing state. This visual demo has no audio. [MIT, live-previewable, category: micro-interactions]
 - **Notes** https://animata.design/docs/widget/notes — A notes widget card with editable-looking text lines for dashboard-style layouts. [MIT, live-previewable, category: micro-interactions]
 - **Profile** https://animata.design/docs/widget/profile — A widget that shows user profile [MIT, live-previewable, category: micro-interactions]
 - **Reminder** https://animata.design/docs/widget/reminder — Glance at open tasks by list and see what is coming up next. [MIT, live-previewable, category: micro-interactions]

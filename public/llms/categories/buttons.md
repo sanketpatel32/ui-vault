@@ -29,7 +29,7 @@
 - **Toggle Switch** https://animata.design/docs/button/toggle-switch — Animated toggle switch for on/off settings with smooth thumb transition. [MIT, live-previewable, category: buttons]
 - **Work Button** https://animata.design/docs/button/work-button — Minimal button with underline and arrow slide on hover. [MIT, live-previewable, category: buttons]
 - **Flower Menu** https://animata.design/docs/fabs/flower-menu — Circular FAB that fans links out from a center toggle. CSS stagger, keyboard nav. [MIT, live-previewable, category: buttons]
-- **Speed Dial** https://animata.design/docs/fabs/speed-dial — FAB that expands into a row of actions on click. CSS stagger, no hover gate. [MIT, live-previewable, category: buttons]
+- **Speed Dial** https://animata.design/docs/fabs/speed-dial — Open a floating action menu with the keyboard or a tap. Choose a sample action to see its label. [MIT, live-previewable, category: buttons]
 - **Button** https://animate-ui.com/docs/components/buttons/button — An animated button component with a variety of styles. [MIT + Commons Clause, live-previewable, category: buttons]
 - **Copy Button** https://animate-ui.com/docs/components/buttons/copy — A copy button component with a variety of styles and animations. [MIT + Commons Clause, live-previewable, category: buttons]
 - **Flip Button** https://animate-ui.com/docs/components/buttons/flip — An animated flip button component with a variety of styles. [MIT + Commons Clause, live-previewable, category: buttons]

@@ -619,7 +619,8 @@ export const animata: UIEntry[] = [
     previewKey: "animata-speed-dial",
     id: "animata-speed-dial",
     name: "Speed Dial",
-    description: "FAB that expands into a row of actions on click. CSS stagger, no hover gate.",
+    description:
+      "Open a floating action menu with the keyboard or a tap. Choose a sample action to see its label.",
     source: "animata",
     sourceUrl: "https://animata.design/docs/fabs/speed-dial",
     sourceCategory: "FABs",
@@ -647,7 +648,7 @@ export const animata: UIEntry[] = [
     previewKey: "animata-donut-chart",
     id: "animata-donut-chart",
     name: "Donut Chart",
-    description: "A simple donut chart for showing progress. Useful for widget and bento grids.",
+    description: "Adjust the progress slider to test a circular gauge at different percentages.",
     source: "animata",
     sourceUrl: "https://animata.design/docs/graphs/donut-chart",
     sourceCategory: "Graphs & Charts",
@@ -977,7 +978,7 @@ export const animata: UIEntry[] = [
     id: "animata-split-reveal",
     name: "Split Reveal",
     description:
-      "Full-screen preloader that loads images, locks scroll, then opens from the center seam.",
+      "A full-screen preloader opens from the center as images load. Replay the reveal with a different local illustration.",
     source: "animata",
     sourceUrl: "https://animata.design/docs/preloader/split-reveal",
     sourceCategory: "PreLoader",
@@ -1979,7 +1980,8 @@ export const animata: UIEntry[] = [
     previewKey: "animata-music-widget",
     id: "animata-music-widget",
     name: "Music Widget",
-    description: "Widget to display music playing/paused.",
+    description:
+      "Preview playback controls, change the sample track and toggle the playing state. This visual demo has no audio.",
     source: "animata",
     sourceUrl: "https://animata.design/docs/widget/music-widget",
     sourceCategory: "Widget",

@@ -1,6 +1,7 @@
-import meta, { Primary } from "./short-slide-right.stories";
-import { AnimataStory } from "@/showcase/_shared/animata/story";
+import ShortSlideRight from "./short-slide-right";
 
 export default function Preview() {
-  return <AnimataStory meta={meta} story={Primary} />;
+  return (
+    <ShortSlideRight className="h-56 w-full max-w-lg rounded-xl border border-border bg-panel text-center text-2xl font-semibold" />
+  );
 }

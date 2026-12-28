@@ -804,6 +804,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Export just the framed screenshot as a double-resolution transparent PNG with the current theme and crop. Reuse the gradient rasterizer.
 
+## Complete Animata covers (0.136.0)
+
+- [x] Show actual component images on the remaining 19 Animata live cards. Repair missing art and contrast, fit the action menu on small screens, control progress with a slider and replay locally loaded reveals.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
