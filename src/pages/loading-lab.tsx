@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check, Download, Play, RotateCcw, Square } from "lucide-react";
 import { SPINNERS } from "loading-dev";
+import { IndicatorPicker } from "@/components/indicator-picker";
 import { GenerativeIndicator } from "@/components/generative-indicator";
 import { CodeBlock } from "@/components/code-block";
 import { ProjectButton } from "@/components/project-button";
@@ -276,6 +277,7 @@ export default function LoadingLab() {
                 </optgroup>
               ))}
             </Select>
+            <IndicatorPicker current={indicator.id} onSelect={(id) => adjust("indicator", id)} />
             <Link className="vault-control" to={"/component/" + indicator.id}>
               Customize <ArrowUpRight size={14} />
             </Link>

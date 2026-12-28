@@ -12,6 +12,18 @@ export function isIndicator(item: EntrySummary) {
 }
 
 export const indicators = entries.filter(isIndicator).sort((a, b) => a.name.localeCompare(b.name));
+export function filterIndicators(query: string, source: string) {
+  const words = query
+    .toLowerCase()
+    .trim()
+    .split(/[\s.:_-]+/);
+  return indicators.filter((item) => {
+    if (source && item.source !== source) return false;
+    const text = [item.name, item.id, item.sourceCategory, ...item.tags].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
 export const controls = [
   { key: "request", label: "Request duration", min: 50, max: 5000, initial: 350 },
   { key: "delay", label: "Show after", min: 0, max: 1500, initial: 200 },

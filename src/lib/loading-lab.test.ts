@@ -1,5 +1,5 @@
 import { expect, test, vi, afterEach } from "vite-plus/test";
-import { indicators, labSettings, runComparison, timeline } from "./loading-lab";
+import { filterIndicators, indicators, labSettings, runComparison, timeline } from "./loading-lab";
 import { pageTitle } from "./page-title";
 
 afterEach(() => {
@@ -21,6 +21,20 @@ test("shared simulations accept only live loaders and valid slider stops", () =>
     request: 5000,
     minimum: 0,
   });
+});
+
+test("the visual picker filters real indicators by library, words and kind", () => {
+  expect(filterIndicators("  ", "")).toEqual(indicators);
+  expect(filterIndicators("", "amicro")).toHaveLength(132);
+  expect(filterIndicators("  physics-WAVE ", "amicro").map((e) => e.id)).toEqual([
+    "amicro-wave-physics-loader",
+  ]);
+  expect(filterIndicators("wave physics", "loadingdev")).toEqual([]);
+  expect(filterIndicators("text: decode", "genloaders").map((e) => e.id)).toEqual([
+    "genloaders-text-decode",
+  ]);
+  expect(filterIndicators("image bloom", "genloaders")).toEqual([]);
+  expect(indicators.filter((item) => item.source !== "loadingdev" && !item.thumbnail)).toEqual([]);
 });
 
 test.each([

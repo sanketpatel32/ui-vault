@@ -15,13 +15,15 @@ export async function simulation(id: string) {
     id,
     source,
     view: (
-      <AmicroStatus
-        indicator={Indicator}
-        label=""
-        scale={100}
-        skeleton={id === "amicro-skeleton"}
-        wide={id === "amicro-wave-physics-loader"}
-      />
+      <div className="amicro-simulation w-full min-w-0">
+        <AmicroStatus
+          indicator={Indicator}
+          label=""
+          scale={100}
+          skeleton={id === "amicro-skeleton"}
+          wide={id === "amicro-wave-physics-loader"}
+        />
+      </div>
     ),
   };
 }

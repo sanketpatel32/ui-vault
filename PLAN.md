@@ -716,6 +716,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Compare immediate and delayed feedback with 239 indicators. Wait for the selected animation before timing it and export its licensed React code with the same timing and dependencies.
 
+## Visual indicator search (0.114.0)
+
+- [x] Filter the Loading Lab grid by library and search for a design by name or kind. Select a preview without losing request settings or starting 239 animations.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)
