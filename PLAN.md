@@ -704,6 +704,10 @@ Machine-readable docs for the whole site, **generated — never hand-edited** �
 
 - [x] Add a document picker with validation, image details with a reusable React tag and a searchable JSON tree. Keep all files on device and include only example code in ZIPs.
 
+## Components-only exports (0.111.0)
+
+- [x] Export the chosen example files, license and setup notes and reusable imports in a separate folder for an existing React project. Leave the host’s configuration alone.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

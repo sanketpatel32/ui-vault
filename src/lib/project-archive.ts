@@ -1,5 +1,6 @@
 import type { SplitLayout } from "@/components/split-view";
-import { installLine, projectManifest } from "./project-packages";
+import { formatInstall, type PackageManager } from "./install";
+import { componentName, componentImports, installLine, projectManifest } from "./project-packages";
 import { entryById, sourceById } from "./registry";
 import { exportChart, exportTable, type ChartSpec, type TableSpec } from "./chart-studio";
 import { entranceProject, type Entrance, type EntranceSettings } from "./entrance";
@@ -20,6 +21,10 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
   query: "?raw",
   import: "default",
 });
+
+function exampleLicense(item: EntrySummary) {
+  return item.source === "streamdown" ? "Apache-2.0" : item.license.toUpperCase();
+}
 
 function streamStyles(dependencies: Record<string, string>) {
   if (!dependencies.streamdown) return "";
@@ -313,7 +318,7 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
           " · " +
           sourceById.get(item.source)!.name +
           " · " +
-          (item.source === "streamdown" ? "Apache-2.0" : item.license.toUpperCase()) +
+          exampleLicense(item) +
           " · src/examples/" +
           item.id +
           ".tsx",
@@ -392,6 +397,95 @@ export async function projectSource(id: string) {
     ),
   );
   return { snippets, install, styles: streamStyles(dependencies) };
+}
+
+// Use the same files as Demo code without bringing the starter's app shell into an existing app.
+export async function componentArchive(ids: string[], manager: PackageManager = "original") {
+  const files = await projectFiles(ids, "light");
+  // projectFiles validates all IDs before any paths are constructed.
+  const items = [...new Set(ids)].map((id) => entryById.get(id)!);
+  const result: Record<string, string> = {};
+  for (const [path, text] of Object.entries(files)) {
+    if (path.startsWith("src/examples/"))
+      result["ui-vault/" + path.slice("src/examples/".length)] = text;
+    if (path.startsWith("src/effects/")) result["ui-vault/" + path.slice(4)] = text;
+  }
+  const { dependencies } = projectManifest(items);
+  const styles = streamStyles(dependencies);
+  const sample = items.length > pageSize ? items.slice(0, 1) : items;
+  result["ui-vault/README.md"] = [
+    "# UI Vault components",
+    "",
+    "Copy the `ui-vault` folder into `src` in a React 19 project with TypeScript and Tailwind CSS 4. If this folder already exists, merge files individually to keep your edits.",
+    "",
+    "## Packages",
+    "",
+    "These are all example dependencies at the versions tested by UI Vault. Skip packages your app already declares and check version differences before installing.",
+    "",
+    "```sh",
+    formatInstall(installLine(dependencies), manager),
+    "```",
+    "",
+    ...(styles
+      ? [
+          "## Streamdown styles",
+          "",
+          "Add the following to `src/styles.css` after the Tailwind import. If your theme already defines these colors, keep your own.",
+          "",
+          "```css",
+          styles.trimEnd(),
+          "```",
+          "",
+        ]
+      : []),
+    ...(items.some((item) => item.source === "amicro")
+      ? [
+          "Optional Amicro styles are in `effects/`. Use the class in the first line of each CSS file for the CSS-only version.",
+          "",
+        ]
+      : []),
+    "## Usage",
+    "",
+    "In `src/App.tsx`, keep the imports you need. Each example is a standalone default export.",
+    "",
+    "```tsx",
+    componentImports(sample),
+    "",
+    "export default function App() {",
+    "  return (",
+    '    <div className="grid w-full min-w-0 justify-items-center gap-6 p-4">',
+    ...sample.map((item) => "      <" + componentName(item.id) + " />"),
+    "    </div>",
+    "  );",
+    "}",
+    "```",
+    "",
+    ...(sample.length !== items.length
+      ? [
+          "## All imports",
+          "",
+          "The example above mounts only the first component. Add imports as needed.",
+          "",
+          "```tsx",
+          componentImports(items),
+          "```",
+          "",
+        ]
+      : []),
+    "## Sources",
+    "",
+    ...items.map(
+      (item) =>
+        "- `" +
+        item.id +
+        ".tsx` · " +
+        sourceById.get(item.source)!.name +
+        " · " +
+        exampleLicense(item),
+    ),
+    "",
+  ].join("\n");
+  return zipProject(result);
 }
 
 export async function projectArchive(...options: Parameters<typeof projectFiles>) {

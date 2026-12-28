@@ -43,6 +43,19 @@ export function projectPackages(items: EntrySummary[], split = false) {
   return dependencies;
 }
 
+export function componentName(id: string) {
+  return id
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
+export function componentImports(items: EntrySummary[]) {
+  return items
+    .map(({ id }) => "import " + componentName(id) + ' from "./ui-vault/' + id + '";')
+    .join("\n");
+}
+
 export function installLine(dependencies: Record<string, string>) {
   const specs = Object.entries(dependencies)
     .filter(([name]) => name !== "react" && name !== "react-dom")

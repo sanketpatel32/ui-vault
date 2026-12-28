@@ -512,7 +512,7 @@ export default function ProjectBuilder() {
           <p className="text-xs leading-relaxed text-muted-fg">
             {items.length > 6 && "Includes search and loads six examples at a time. "}Unzip and run{" "}
             <code>npm install</code>, then <code>npm run dev</code>. Links include the selected
-            examples in order.
+            examples in order. {items.length > 0 && "Open Packages for a components-only ZIP."}
           </p>
         </section>
       </div>

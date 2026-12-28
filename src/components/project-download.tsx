@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FileArchive } from "lucide-react";
 import { Button } from "./ui/button";
+import { useManager } from "@/lib/store";
 import { downloadBlob } from "@/lib/download";
 import type { projectArchive } from "@/lib/project-archive";
 
@@ -9,32 +10,39 @@ export function ProjectDownload({
   settings,
   primary = false,
   compact = false,
+  sourcesOnly = false,
   theme,
 }: {
   ids: string[];
   settings?: Parameters<typeof projectArchive>[2];
   primary?: boolean;
   compact?: boolean;
+  sourcesOnly?: boolean;
   theme?: "light" | "dark";
 }) {
+  const manager = useManager();
   const workspace = !!settings && "split" in settings;
   const [status, setStatus] = useState<"ready" | "busy" | "error">("ready");
   async function download() {
     setStatus("busy");
     try {
-      const { projectArchive } = await import("@/lib/project-archive");
-      const blob = await projectArchive(
-        ids,
-        theme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light"),
-        settings,
-      );
+      const { componentArchive, projectArchive } = await import("@/lib/project-archive");
+      const blob = sourcesOnly
+        ? await componentArchive(ids, manager)
+        : await projectArchive(
+            ids,
+            theme ?? (document.documentElement.classList.contains("dark") ? "dark" : "light"),
+            settings,
+          );
       downloadBlob(
         blob,
-        workspace
-          ? "ui-vault-workspace.zip"
-          : ids.length === 1
-            ? ids[0] + "-project.zip"
-            : "ui-vault-project.zip",
+        sourcesOnly
+          ? "ui-vault-components.zip"
+          : workspace
+            ? "ui-vault-workspace.zip"
+            : ids.length === 1
+              ? ids[0] + "-project.zip"
+              : "ui-vault-project.zip",
       );
       setStatus("ready");
     } catch {
@@ -50,20 +58,24 @@ export function ProjectDownload({
         disabled={status === "busy" || !ids.length}
         onClick={() => void download()}
         title={
-          compact
-            ? "Download customized project ZIP"
-            : "React, TypeScript, Vite and Tailwind CSS with a setup guide"
+          sourcesOnly
+            ? "Download the selected TSX files and integration guide"
+            : compact
+              ? "Download customized project ZIP"
+              : "React, TypeScript, Vite and Tailwind CSS with a setup guide"
         }
         aria-label={compact ? "Download customized project ZIP" : undefined}
       >
         <FileArchive size={15} />
         {status === "busy"
           ? "Preparing ZIP…"
-          : compact
-            ? "ZIP"
-            : workspace
-              ? "Download ZIP"
-              : "Download project ZIP"}
+          : sourcesOnly
+            ? "Components ZIP"
+            : compact
+              ? "ZIP"
+              : workspace
+                ? "Download ZIP"
+                : "Download project ZIP"}
       </Button>
       {status === "error" && (
         <p role="alert" className="text-xs text-warning-text">

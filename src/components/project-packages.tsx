@@ -5,11 +5,13 @@ import type { EntrySummary } from "@/data";
 import { sourceById } from "@/lib/registry";
 import { downloadText } from "@/lib/download";
 import {
+  componentImports,
   examplePackages,
   projectManifest,
   projectPackages,
   installLine,
 } from "@/lib/project-packages";
+import { ProjectDownload } from "./project-download";
 import { Modal } from "./modal";
 import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy-button";
@@ -101,6 +103,19 @@ function PackageList({
             </p>
           )}
         </div>
+        {!split && (
+          <section className="space-y-2 rounded-xl border border-border p-3">
+            <h3 className="font-medium">Use the components in your app</h3>
+            <p className="text-xs leading-relaxed text-muted-fg">
+              Copy the <code>ui-vault</code> folder into <code>src</code>. The ZIP includes TSX
+              files and setup instructions. Your app keeps its own configuration.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <ProjectDownload ids={items.map((item) => item.id)} sourcesOnly />
+              <CopyButton label="Copy imports" text={componentImports(items)} showLabel />
+            </div>
+          </section>
+        )}
         <div className="rounded-xl border border-border bg-bg">
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
             <h3 className="font-medium">

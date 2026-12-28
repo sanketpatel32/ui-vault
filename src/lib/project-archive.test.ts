@@ -1,8 +1,8 @@
 import { strFromU8, unzipSync } from "fflate";
 import { expect, test } from "vite-plus/test";
 import { entries } from "@/data";
-import { projectManifest, projectPackages, installLine } from "./project-packages";
-import { projectArchive, projectFiles, projectSource } from "./project-archive";
+import { componentName, projectManifest, projectPackages, installLine } from "./project-packages";
+import { componentArchive, projectArchive, projectFiles, projectSource } from "./project-archive";
 
 test("package inspector matches both ZIP layouts and only installs shared packages once", async () => {
   const ids = ["radix-switch", "radix-tabs", "streamdown-math", "streamdown-code"];
@@ -28,6 +28,45 @@ test("package inspector matches both ZIP layouts and only installs shared packag
     expect(installLine(deps).split(" radix-ui@")).toHaveLength(2);
   }
   expect(installLine({})).toBe("");
+});
+
+test("components ZIP puts portable files in one folder and keeps guides and imports consistent", async () => {
+  const ids = ["streamdown-math", "amicro-fade-in", "numberflow-timer", "streamdown-math"];
+  const bundle = unzipSync(
+    new Uint8Array(await (await componentArchive(ids, "pnpm")).arrayBuffer()),
+  );
+  const guide = strFromU8(bundle["ui-vault/README.md"]);
+  expect(Object.keys(bundle).sort()).toEqual([
+    "ui-vault/README.md",
+    "ui-vault/amicro-fade-in.tsx",
+    "ui-vault/effects/fade-in.css",
+    "ui-vault/numberflow-timer.tsx",
+    "ui-vault/streamdown-math.tsx",
+  ]);
+  expect(guide).toContain("pnpm add streamdown@");
+  expect(guide).toContain("node_modules/@streamdown/math/dist/*.js");
+  expect(guide).toContain("Apache-2.0");
+  expect(guide).toContain('import NumberflowTimer from "./ui-vault/numberflow-timer";');
+  for (const id of new Set(ids)) {
+    const source = await projectSource(id);
+    expect(strFromU8(bundle["ui-vault/" + id + ".tsx"])).toBe(
+      source.snippets["src/examples/" + id + ".tsx"],
+    );
+  }
+  const names = entries
+    .filter((item) => item.tags.includes("project-zip"))
+    .map((item) => componentName(item.id));
+  expect(new Set(names).size).toBe(names.length);
+  expect(names.every((n) => /^[A-Z][A-Za-z0-9]*$/.test(n))).toBe(true);
+  const radix = entries.filter((item) => item.source === "radix");
+  const many = unzipSync(
+    new Uint8Array(await (await componentArchive(radix.map((item) => item.id))).arrayBuffer()),
+  );
+  const readme = strFromU8(many["ui-vault/README.md"]);
+  const [usage, all] = readme.split("## All imports");
+  expect(usage.match(/import Radix/g)).toHaveLength(1);
+  expect(all.match(/import Radix/g)).toHaveLength(radix.length);
+  await expect(componentArchive(["../../outside"])).rejects.toThrow();
 });
 
 test("every project-ready entry resolves to a self-contained React example", async () => {
