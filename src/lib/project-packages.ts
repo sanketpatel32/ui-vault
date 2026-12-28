@@ -3,6 +3,11 @@ import type { EntrySummary } from "@/data";
 const react = "19.2.8";
 const packages = {
   amicro: { "framer-motion": "13.1.1" },
+  kokonutui: {
+    motion: "13.1.1",
+    clsx: "2.1.1",
+    "tailwind-merge": "3.7.3",
+  },
   skullet: { skullet: "0.0.3" },
   streamdown: { streamdown: "2.8.4" },
   numberflow: { "@number-flow/react": "0.6.2" },
@@ -36,6 +41,16 @@ const streamPlugins: Record<string, Record<string, string>> = {
 export function examplePackages(item: EntrySummary): Record<string, string> {
   if (!Object.hasOwn(packages, item.source)) throw Error("Missing project dependencies");
   const deps = packages[item.source as keyof typeof packages];
+  if (
+    item.source === "kokonutui" &&
+    ![
+      "kokonutui-apple-activity-card",
+      "kokonutui-timezone-planner",
+      "kokonutui-ai-attachment",
+    ].includes(item.id)
+  ) {
+    return { ...deps, "lucide-react": "1.35.0" };
+  }
   if (item.source !== "streamdown") return deps;
   if (!Object.hasOwn(streamPlugins, item.id)) throw Error("Unsupported Streamdown plugin");
   return { ...deps, ...streamPlugins[item.id] };

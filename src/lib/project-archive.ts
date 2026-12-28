@@ -11,7 +11,7 @@ import { loadingExample, type IndicatorSettings } from "./loading-code";
 import type { EntrySummary } from "@/data";
 
 const templates = import.meta.glob<string>(
-  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone,sonner,dndkit}/*/preview.tsx",
+  "../showcase/{baseui,radix,recharts,headlessui,tanstack,embla,skullet,daypicker,panels,streamdown,numberflow,dropzone,sonner,dndkit,kokonutui}/*/preview.tsx",
   {
     query: "?raw",
     import: "default",
@@ -22,6 +22,37 @@ const effects = import.meta.glob<string>("../showcase/amicro/*/effect.tsx", {
   query: "?raw",
   import: "default",
 });
+
+// Keep the downloaded TSX independent of this site's path aliases. Include
+// the upstream notice inside each file so it travels with individual copies.
+async function kokonutSource(id: string, preview: string) {
+  const [{ default: license }, { default: utils }] = await Promise.all([
+    import("../showcase/kokonutui/LICENSE?raw"),
+    import("./utils.ts?raw"),
+  ]);
+  let source = preview;
+  if (id === "kokonutui-ai-model-selector") {
+    const { default: selector } =
+      await import("../showcase/kokonutui/ai-model-selector/model-selector.tsx?raw");
+    source = preview.replace('import ModelSelector from "./model-selector";', () =>
+      selector
+        .replace("export default function AIModelSelector(", "function ModelSelector(")
+        .trim(),
+    );
+  }
+  // Currency formatting in the booking examples needs this declaration
+  // even when pasted into an existing project targeting ES2022.
+  const lib = source.includes("trailingZeroDisplay") ? '/// <reference lib="es2023.intl" />\n' : "";
+  return (
+    lib +
+    "/*\n" +
+    license.trim() +
+    "\n*/\n" +
+    source.replace('import { cn } from "@/lib/utils";', () =>
+      utils.trim().replace("export function cn(", "function cn("),
+    )
+  );
+}
 
 function isEntrance(item: EntrySummary) {
   return item.source === "amicro" && item.sourceCategory === "Entrance";
@@ -408,6 +439,10 @@ body { color: light-dark(#18181b, #fafafa); background: light-dark(#fafafa, #181
       const load = templates["../showcase/" + item.id.replace("-", "/") + "/preview.tsx"];
       if (!load) throw Error("Missing project file");
       const source = await load();
+      if (item.source === "kokonutui") {
+        files[path] = await kokonutSource(item.id, source);
+        return;
+      }
       if (item.source === "dndkit") {
         const shared = await import("../showcase/dndkit/reorder-list.tsx?raw");
         files[path] = source.replace('import { ReorderList } from "../reorder-list";', () =>

@@ -784,6 +784,10 @@ Machine-readable docs for the whole site, **generated â€” never hand-edited** â€
 
 - [x] Add 18 lazy-loaded, MIT-licensed interactive previews and WebP covers across chat, forms, feedback, shopping and data displays. Include the upstream license and revision. Keep all actions inside the demos.
 
+## Portable Kokonut UI examples (0.131.0)
+
+- [x] Make the 18 live Kokonut UI examples available as standalone TSX, component bundles and full starter projects. Embed the upstream MIT notice in each file and use only the dependencies that example needs.
+
 ## 10. Later ideas (out of scope for v1)
 
 - One-click "copy install command" per source registry (shadcn.json deep integration)

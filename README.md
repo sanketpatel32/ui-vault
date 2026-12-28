@@ -114,7 +114,7 @@ All vendorable (free code + install command): [React Bits](https://reactbits.dev
 [EasyUI](https://easyui.site) · [editorcn](https://www.rtecn.space) (Tiptap) ·
 [loading.dev](https://loading.dev) · [Its Hover](https://itshover.com) (Apache-2.0) ·
 [Amicro](https://amicro.vercel.app) ·
-[Kokonut UI](https://kokonutui.com) (free set, 18 interactive previews including booking, shopping and simulated AI workflows) ·
+[Kokonut UI](https://kokonutui.com) (free set, 18 live demos and [standalone React projects](https://sanketpatel32.github.io/ui-vault/source/kokonutui/?zip=1) including booking, shopping and simulated AI workflows) ·
 [Arc UI](https://uiarc.dev) (free set) ·
 [snapcn](https://snapcn.dev) (free set, Remotion video) ·
 [beUI](https://beui.dev) (free set) ·

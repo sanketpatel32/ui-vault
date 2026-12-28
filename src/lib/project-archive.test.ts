@@ -113,6 +113,29 @@ test("every portable demo shows its ZIP source and pinned runtime libraries with
   await expect(projectSource("shadcn-button")).rejects.toThrow();
 });
 
+test("Kokonut UI demos keep their MIT notice, inline dependencies and model selector in both ZIPs", async () => {
+  const items = entries.filter((e) => e.source === "kokonutui" && !!e.previewKey);
+  const ids = items.map((e) => e.id);
+  expect(ids.length).toBeGreaterThan(0);
+  const files = await projectFiles(ids, "light");
+  const zip = unzipSync(new Uint8Array(await (await componentArchive(ids)).arrayBuffer()));
+  for (const item of items) {
+    const code = files["src/examples/" + item.id + ".tsx"];
+    expect(strFromU8(zip["ui-vault/" + item.id + ".tsx"])).toBe(code);
+    expect(code).toContain("Copyright (c) 2025 kokonutUI");
+    expect(code).toContain("Permission is hereby granted");
+    if (code.includes("trailingZeroDisplay"))
+      expect(code.startsWith('/// <reference lib="es2023.intl" />')).toBe(true);
+    expect(code).toContain("function cn(");
+    expect(code).toContain("motion/react");
+    expect(Boolean(projectPackages([item])["lucide-react"])).toBe(code.includes("lucide-react"));
+    expect(code.match(/export default function/g)).toHaveLength(1);
+  }
+  const selector = files["src/examples/kokonutui-ai-model-selector.tsx"];
+  expect(selector).toContain("function ModelSelector(");
+  expect(selector).toContain("<ModelSelector defaultOpen");
+});
+
 test("dnd kit exports include the keyboard-enabled sortable list in every standalone file", async () => {
   const ids = entries.filter((item) => item.source === "dndkit").map((item) => item.id);
   expect(ids).toHaveLength(3);

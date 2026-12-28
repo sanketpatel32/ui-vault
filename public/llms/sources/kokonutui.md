@@ -4,7 +4,7 @@
 - License: MIT — live-previewable
 - Stack: react, nextjs, typescript, tailwind, motion
 - Install: `npx shadcn@latest add @kokonutui/<name>`
-- Notes: MIT (github.com/kokonut-labs/kokonutui). Free set only — the 10 items marked "Part of Kokonut UI Pro" and the Pro templates are paid and excluded. Registry is per-item (kokonutui.com/r/<name>.json; /r/index.json 404s) — the list comes from kokonutui.com/llms.txt. 18 local demos cover chat, planning, checkout and feedback. All actions use sample data.
+- Notes: MIT (github.com/kokonut-labs/kokonutui). Free set only — the 10 items marked "Part of Kokonut UI Pro" and the Pro templates are paid and excluded. Registry is per-item (kokonutui.com/r/<name>.json; /r/index.json 404s) — the list comes from kokonutui.com/llms.txt. 18 live demos with downloadable React projects cover chat, planning, checkout and feedback. All actions use sample data.
 - Cataloged in UI Vault: 116 entries
 ## Entries
 - **AI Input Selector** https://kokonutui.com/docs/ai/ai-prompt — AI chat input with a model menu, a separate Effort control, file chips you can drop or paste, a / command menu, and Stop while replying. [MIT, live-previewable, category: chat]
