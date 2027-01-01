@@ -105,3 +105,6 @@
 - **Expandable Action Bar** https://beui.dev/components/blocks/expandable-action-bar — Compact icon actions that expand into labeled controls on hover or focus with shared layout motion. [MIT, live-previewable, category: buttons]
 - **Overflow Actions** https://beui.dev/components/blocks/overflow-actions — Connected pill rail for primary actions that springs open to reveal extra controls. [MIT, live-previewable, category: buttons]
 - **Button** https://headlessui.com/react/button — Star a repository and update its count without leaving the page. [MIT, live-previewable, category: buttons]
+- **Button** https://www.affectui.com/components/button — Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state [MIT, live-previewable, category: buttons]
+- **Icon Button** https://www.affectui.com/components/icon-button — A square button that is only an icon – ghost, outlined or solid, two sizes, a pressed state for toggles and its label as the tooltip [MIT, live-previewable, category: buttons]
+- **Toggle Group** https://www.affectui.com/components/toggle-group — A row of toggle buttons – several on at once or one that can be cleared, labels or icons, a tray or separate chips, one tab stop with arrow keys [MIT, live-previewable, category: buttons]

@@ -46,6 +46,7 @@ import { dndkit } from "./components/dndkit";
 import { panels } from "./components/panels";
 import { tanstack } from "./components/tanstack";
 import { headlessui } from "./components/headlessui";
+import { affectui } from "./components/affectui";
 
 // The complete registry with every field. Imported ONLY by scripts and
 // scripts/generate-registry.ts — the app bundles the EntrySummary projection
@@ -99,4 +100,5 @@ export const fullEntries: UIEntry[] = [
   ...dropzone,
   ...sonner,
   ...dndkit,
+  ...affectui,
 ];

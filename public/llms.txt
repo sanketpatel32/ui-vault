@@ -4,7 +4,7 @@
 > (open-source animated React libraries and component registries), organized into one
 > categorized, searchable library. Every entry ships free code with its source, license,
 > install command and — where vendored — a live React preview. No backend: the catalog itself
-> lives in TypeScript files under src/data (3268 entries, 44 sources, 25 categories).
+> lives in TypeScript files under src/data (3343 entries, 45 sources, 25 categories).
 
 ## Sources
 
@@ -52,35 +52,36 @@
 - [React Resizable Panels](https://github.com/bvaughn/react-resizable-panels/tree/4.12.3) — Split layouts with keyboard controls and collapsible panes. (MIT, live-previewable, 3 cataloged)
 - [React DayPicker](https://daypicker.dev/) — Calendars for appointments, booking ranges and multiple dates. (MIT, live-previewable, 4 cataloged)
 - [Embla Carousel](https://www.embla-carousel.com/docs/v8/get-started/react) — Touch-friendly carousels and galleries for React. (MIT, live-previewable, 4 cataloged)
+- [affectUI](https://www.affectui.com) — Self-contained React components for AI agents, product UI, blocks and motion. (MIT, live-previewable, 75 cataloged)
 
 ## Categories
 
 ### Components
-- `text-animation` Text & Typography (163) — Animated text reveals, scrambles, gradients and typographic effects.
-- `backgrounds` Backgrounds (80) — Shader, gradient and generative backgrounds for heroes and panels.
+- `text-animation` Text & Typography (164) — Animated text reveals, scrambles, gradients and typographic effects.
+- `backgrounds` Backgrounds (81) — Shader, gradient and generative backgrounds for heroes and panels.
 - `3d-webgl` 3D & WebGL (7) — Globes, physics and Three.js scenes that drop into a page.
-- `buttons` Buttons & Actions (101) — Buttons with borders, magnets and sparks — actions that feel alive.
-- `cards` Cards & Bento (85) — Spotlight, tilt, bento and stacking card treatments.
-- `navigation` Navigation (90) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
-- `forms` Forms & Inputs (279) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
-- `overlays` Overlays (141) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
-- `numbers` Numbers & Counters (23) — Animated numbers, tickers and odometers.
-- `micro-interactions` Micro-interactions (429) — Cursor tricks, physics toys and small moments of delight.
-- `feedback` Feedback & Status (326) — Spinners, progress, skeletons, empty states and notifications.
-- `data-display` Data Display (190) — Tables, charts, stats, badges and avatars for showing data.
-- `chat` Chat & AI (223) — Chat and AI conversation UI — bubbles, message streams, attachments.
+- `buttons` Buttons & Actions (104) — Buttons with borders, magnets and sparks — actions that feel alive.
+- `cards` Cards & Bento (94) — Spotlight, tilt, bento and stacking card treatments.
+- `navigation` Navigation (94) — Navbars, docks, sidebars, tabs, breadcrumbs and scroll progress.
+- `forms` Forms & Inputs (293) — Inputs, selects, OTP, uploads, sliders, toggles and date pickers.
+- `overlays` Overlays (147) — Dialogs, drawers, popovers, tooltips, toasts and command bars.
+- `numbers` Numbers & Counters (24) — Animated numbers, tickers and odometers.
+- `micro-interactions` Micro-interactions (434) — Cursor tricks, physics toys and small moments of delight.
+- `feedback` Feedback & Status (332) — Spinners, progress, skeletons, empty states and notifications.
+- `data-display` Data Display (197) — Tables, charts, stats, badges and avatars for showing data.
+- `chat` Chat & AI (232) — Chat and AI conversation UI — bubbles, message streams, attachments.
 - `pdf` PDF Documents (44) — Components and templates that render PDF documents (invoices, reports, tickets).
 - `video` Video & Remotion (925) — Programmatic video components — scenes, transitions, captions and stings rendered with Remotion.
 
 ### Blocks
 - `hero` Hero Sections (31) — Above-the-fold sections that set the tone of a page.
-- `features` Feature Sections (15) — Feature grids, bento layouts and product story sections.
+- `features` Feature Sections (19) — Feature grids, bento layouts and product story sections.
 - `pricing` Pricing (6) — Pricing tables, plan comparisons and checkout prompts.
-- `testimonials` Testimonials & Social Proof (8) — Quotes, marquees, logos and proof sections.
+- `testimonials` Testimonials & Social Proof (10) — Quotes, marquees, logos and proof sections.
 - `cta` CTA Sections (5) — Big closing calls-to-action and conversion moments.
 - `faq` FAQ (20) — Frequently-asked-question sections and accordion groups.
 - `footers` Footers (3) — Multi-column footers, sitemaps and newsletter captures.
-- `sections-misc` Other Sections (52) — Team, blog, contact, stats, onboarding and everything else.
+- `sections-misc` Other Sections (55) — Team, blog, contact, stats, onboarding and everything else.
 
 ### Templates
 - `dashboards` Dashboards (3) — Complete admin and analytics app layouts.

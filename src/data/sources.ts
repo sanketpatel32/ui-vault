@@ -702,4 +702,20 @@ export const sources: Source[] = [
       "Original UI Vault examples with embla-carousel-react 8.6.0 and Tailwind CSS v4. The sample artwork is included. Focus the slides and use the arrow keys, Home or End.",
     color: "#f472b6",
   },
+  {
+    id: "affectui",
+    name: "affectUI",
+    url: "https://www.affectui.com",
+    tagline: "Self-contained React components for AI agents, product UI, blocks and motion.",
+    description:
+      "75 free MIT items — 51 product and AI-agent components, 2 marketing blocks, 18 animated illustrations and 4 motion effects. Every item is a single zero-dependency .tsx file with inline styles, dark mode and reduced motion. Pro adds 270 more items and is excluded.",
+    license: "mit",
+    previewMode: "live",
+    stack: ["react", "typescript", "css"],
+    install: "npx shadcn@latest add https://www.affectui.com/r/<name>-clean.json",
+    installLabel: "shadcn registry",
+    notes:
+      'MIT (github.com/flohoeller/affectui). Free set only — the 270 affectUI Pro items (token-gated, 401 without AFFECTUI_TOKEN) are excluded. Requires React 19; no Tailwind or animation library needed. The 51 components and 2 blocks default to the Clean style (<name>-clean.json); swap to <name>.json for Classic. Short names work after registering {"@affectui": "https://www.affectui.com/r/{name}.json"} in components.json. Catalog-only: no vendored previews yet.',
+    color: "#4f8cff",
+  },
 ];

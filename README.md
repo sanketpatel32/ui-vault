@@ -6,11 +6,11 @@
 
 [Live catalog](https://sanketpatel32.github.io/ui-vault/) · [Browse source](src/data/) · [Operating guide](AGENTS.md)
 
-**3268 entries · 25 categories · 44 sources · 1223 live previews**
+**3343 entries · 25 categories · 45 sources · 1223 live previews**
 
 </div>
 
-UI Vault groups free React components from 44 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
+UI Vault groups free React components from 45 libraries by purpose. It keeps favorites in your browser and publishes machine-readable indexes for developers and AI agents.
 
 ## What it does
 

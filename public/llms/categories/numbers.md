@@ -27,3 +27,4 @@
 - **Number Animation** https://beui.dev/components/motion/number — Animated number primitives for count-up values, rolling tickers, and fixed-slot digit swaps. [MIT, live-previewable, category: numbers]
 - **Number ticker** https://www.assistant-ui.com/elements/number-ticker — Digits that roll into place as a count updates in real time. [MIT, live-previewable, category: numbers]
 - **Number Roll** https://www.assistant-ui.com/elements — Animated number that rolls its digits odometer style when the value changes. [MIT, live-previewable, category: numbers]
+- **Number Ticker** https://www.affectui.com/motion/number-ticker — Odometer-style numbers – every digit rolls to its new value and counts in from zero when it scrolls into view [MIT, live-previewable, category: numbers]
